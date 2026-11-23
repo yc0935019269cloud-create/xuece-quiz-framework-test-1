@@ -1102,7 +1102,7 @@ const LEARN_UI = (() => {
       pageMoved({ boss: null, done: false, shown: 0 });
 
       if (s.type === 'intro') {
-        body.innerHTML = head + `<h3>${U.esc(s.title || l.title)}</h3>${md(s.body)}` +
+        body.innerHTML = head + `<h3>${U.esc(s.title || l.title)}</h3>${s.img ? cardBody(s) : md(s.body)}` +
           ((l.goals || []).length ? `<div class="lp-goals"><b>🎯 這課學完你會：</b><ul>${l.goals.map(g => `<li>${inl(g)}</li>`).join('')}</ul></div>` : '');
         const bare = t => String(t || '').replace(/⭐/g, '').trim();
         U.$$('#lpBody .lp-goto').forEach(el => {
@@ -2099,7 +2099,7 @@ const LEARN_UI = (() => {
     const qlink = id => { const q = Store.Q[id], ex = q && Store.EX[q.exam]; return q && ex ? `<button type="button" class="cram-question-link" data-related-q="${U.esc(id)}"><span><b class="tag">題庫題</b> ${U.esc(QV.exLabel(ex))}・第 ${U.esc(q.n)} 題</span><span class="dim small-t">${U.esc(String(q.stem || '圖片題').replace(/【[^】]*】\s*/, '').replace(/\s+/g, ' ').slice(0, 100))}</span></button>` : ''; };
     let content;
     if (s.type === 'card' || s.type === 'recap') content = noteCard(p, l, s);
-    else if (s.type === 'intro') content = `<div class="lnote-card"><h4>${U.esc(ttl)}</h4>${md(s.body)}${(l.goals || []).length ? `<div class="lp-goals"><b>🎯 這課學完你會：</b><ul>${l.goals.map(g => `<li>${inl(g)}</li>`).join('')}</ul></div>` : ''}</div>`;
+    else if (s.type === 'intro') content = `<div class="lnote-card"><h4>${U.esc(ttl)}</h4>${s.img ? cardBody(s) : md(s.body)}${(l.goals || []).length ? `<div class="lp-goals"><b>🎯 這課學完你會：</b><ul>${l.goals.map(g => `<li>${inl(g)}</li>`).join('')}</ul></div>` : ''}</div>`;
     else if (s.type === 'example') content = `<div class="lnote-card"><h4>🧩 ${U.esc(ttl)}</h4><div class="lp-prob">${md(s.problem)}</div><div class="lp-steps">${(s.steps || []).map((t, k) => `<div class="lp-step"><b>${k + 1}</b><div>${md(t)}</div></div>`).join('')}${s.answer ? `<div class="lp-exans">✅ ${md(s.answer)}</div>` : ''}</div></div>`;
     else if (s.type === 'check') content = `<div class="lnote-card">${checkAnswerHTML(s)}</div>`;
     else if (s.type === 'practice') content = `<div class="lnote-card"><h4>⚔ ${U.esc(ttl)}</h4>${(s.qids || []).map(qlink).join('')}${(s.checks || []).map(c => `<div class="knowledge-page-check">${checkAnswerHTML(c)}</div>`).join('')}${!(s.qids || []).length && !(s.checks || []).length ? '<p class="dim small-t">這一頁的題目是從題庫隨機抽的，到課程裡練習。</p>' : ''}</div>`;
