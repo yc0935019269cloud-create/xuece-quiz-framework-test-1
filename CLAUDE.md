@@ -611,3 +611,10 @@
 
 - `js/picfind.js` 提供 `PICFIND.open(term)`：先依名詞和別名搜尋學習包圖解及構造清單的紅圈位置，再按需查詢 Wikimedia Commons；無站內圖時自動連線。字源視窗與 AI 回答都有「🖼 看圖」，指定外觀的提問會在回答後自動開啟。
 - 站內圖沿用教材圖片與放大視窗；Commons 中繼資料以文字呈現，附授權與出處。網路搜尋結果僅供參考，圖片可能是示意圖。測試：`tools/picfind-qa/check.cjs`，結果 `docs/picfind-qa.json`。
+
+## 115 大二上第二批：眼解剖、眼解剖實驗、視光學二、生理光學、法規（2026-11-23，v204）
+
+- 素材：`E:\學習\大二上\<科目>\` 新講義（校務系統教材下載）與 11/04～11/20 錄音（MedicalTranscriber Turbo 轉錄＋Haiku 初校，初校很淺，寫教材以原始 `時間戳.txt` 為主、依講義判斷）。派工說明與報告在 `.workers/s115b-*.md`、`.workers/report-<科目>.md`（覆蓋清單、🧑‍🏫 清單、待確認題）。
+- 新科目 `law`「視光法規與倫理」（content/project.json）：`content/learn/law/` 10 單元（驗光人員法源起總則附則／執業／開業與驗光所設置標準／公會／罰則、執業登記及繼續教育、醫療器材管理法與醫療法、勞基法、倫理），`content/bank/law/` 國考 390 題（對官方答案 0 不一致）。修法前舊題保留官方答案、詳解註明現行法答案；課外補充題（人事條例、訴願、職安法等）題內標 ⚠️；114 師高 41／45 官方答案與條文不一致，詳解已註明。
+- eye_ans：`lens/`（水晶體與玻璃體 9 課）、`retina/`（視網膜 8 課，11/16 錄音未到，尚無 🧑‍🏫，補錄音後要加）；國考新收 133 題。eye_anat：`s115b/` 三單元（11/17 眼外肌與滑車神經麻痺、骨質眼窩 PBL、11/24 豬眼解剖）。optometry：optom2 u5 散光技巧、u6 色覺、u7 遮蓋測試；兩題答案存疑移到 `content/bank/optometry/optom2/disputed/`（optIn）。physopt：u7 模型眼、u8 屈光狀態、u9 調節老花景深、u10 孔徑與光路，u3、u6 補課（u6 新課 id `l5b`）；`content/bank/physopt/s115b/` 國考 289 題＋老師課堂題 53 題。
+- 標記規則同大二上眼解剖：`🧑‍🏫 老師說會考：…（出處：檔名 時間戳）`、`🧑‍🏫 老師強調：…`，每個會考點至少一題。驗收：`python tools/build.py --strict --index` 通過；`tools/learn-redo/sweep.cjs <新單元 id>` 逐頁（桌機＋390px）。無醫學審稿、未逐句回聽錄音。

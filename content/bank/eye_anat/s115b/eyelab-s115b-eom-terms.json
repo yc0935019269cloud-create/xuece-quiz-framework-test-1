@@ -1,0 +1,133 @@
+{
+  "schema": "xd-bank/1",
+  "set": {
+    "id": "eyelab-s115b-eom-terms",
+    "subject": "eye_anat",
+    "name": "跑台名詞：11/17 眼外肌與腦神經（中英文都可）",
+    "order": 5100,
+    "path": ["眼解剖實驗", "實驗課（依老師講義）", "跑台名詞（11/17 眼外肌與腦神經）"],
+    "source": "《眼解剖生理 實驗 1117.pdf》第 5、7 頁要辨認的構造；題目自編"
+  },
+  "questions": [
+    {
+      "n": 1,
+      "type": "fill",
+      "stem": "跑台：這條肌肉起自眶尖，肌腱穿過眼眶內上方的滑車後折返，附著在眼球上方、赤道之後。寫出名稱（中文或英文皆可）。",
+      "answer": "上斜肌 superior oblique muscle",
+      "accept": ["上斜肌", "superior oblique", "superior oblique muscle", "SO", "上斜肌 superior oblique muscle", "上斜肌superior oblique"],
+      "explain": ["**上斜肌 superior oblique muscle（SO）**：唯一穿過滑車的肌肉；神經是第四對（滑車神經）。", "作用：下轉、外轉、內旋。考試要寫中英文合併時寫「上斜肌 superior oblique」。"],
+      "tags": ["跑台名詞", "上斜肌"],
+      "level": 1
+    },
+    {
+      "n": 2,
+      "type": "fill",
+      "stem": "跑台：唯一不是從眶尖出發、而是起自眶底前內側（上頜骨）的眼外肌。寫出名稱（中文或英文皆可）。",
+      "answer": "下斜肌 inferior oblique muscle",
+      "accept": ["下斜肌", "inferior oblique", "inferior oblique muscle", "IO", "下斜肌 inferior oblique muscle", "下斜肌inferior oblique"],
+      "explain": ["**下斜肌 inferior oblique muscle（IO）**：從眶底前內側往後外側繞過眼球下方，附著在赤道之後。", "作用：上轉、外轉、外旋；神經是動眼神經（第三對）。"],
+      "tags": ["跑台名詞", "下斜肌"],
+      "level": 1
+    },
+    {
+      "n": 3,
+      "type": "fill",
+      "stem": "跑台：四條直肌中，附著點離角膜輪部最近（約 5.5 mm）的是哪一條？寫出名稱（中文或英文皆可）。",
+      "answer": "內直肌 medial rectus muscle",
+      "accept": ["內直肌", "medial rectus", "medial rectus muscle", "MR", "內直肌 medial rectus", "內直肌medial rectus muscle"],
+      "explain": ["**內直肌 medial rectus（MR）**：Tillaux 螺旋由近到遠＝內直肌 5.5 → 下直肌 6.5 → 外直肌 6.9 → 上直肌 7.7 mm。", "只負責內轉，不會旋轉眼球。"],
+      "tags": ["跑台名詞", "Tillaux 螺旋"],
+      "level": 1
+    },
+    {
+      "n": 4,
+      "type": "fill",
+      "stem": "跑台：走在視神經正上方、附著在眼球上方赤道之前，主要讓眼睛往上看的肌肉。寫出名稱（中文或英文皆可）。",
+      "answer": "上直肌 superior rectus muscle",
+      "accept": ["上直肌", "superior rectus", "superior rectus muscle", "SR", "上直肌 superior rectus", "上直肌superior rectus muscle"],
+      "explain": ["**上直肌 superior rectus（SR）**：上轉＋內轉＋內旋；神經是動眼神經上支。", "提上眼瞼肌就疊在它的上方，跑台時別認錯。"],
+      "tags": ["跑台名詞", "上直肌"],
+      "level": 1
+    },
+    {
+      "n": 5,
+      "type": "fill",
+      "stem": "跑台：走在視神經正下方、附著在眼球下方赤道之前，主要讓眼睛往下看的直肌。寫出名稱（中文或英文皆可）。",
+      "answer": "下直肌 inferior rectus muscle",
+      "accept": ["下直肌", "inferior rectus", "inferior rectus muscle", "IR", "下直肌 inferior rectus", "下直肌inferior rectus muscle"],
+      "explain": ["**下直肌 inferior rectus（IR）**：下轉＋內轉＋外旋；神經是動眼神經下支。", "眼窩底骨折時最常被夾住的就是它。"],
+      "tags": ["跑台名詞", "下直肌"],
+      "level": 1
+    },
+    {
+      "n": 6,
+      "type": "fill",
+      "stem": "跑台：位在顳側（外側）、由第六對腦神經支配、讓眼睛往外轉的肌肉。寫出名稱（中文或英文皆可）。",
+      "answer": "外直肌 lateral rectus muscle",
+      "accept": ["外直肌", "lateral rectus", "lateral rectus muscle", "LR", "外直肌 lateral rectus", "外直肌lateral rectus muscle"],
+      "explain": ["**外直肌 lateral rectus（LR）**：只負責外轉；神經是外展神經（第六對）。", "口訣 LR₆ SO₄，其餘都是 III。"],
+      "tags": ["跑台名詞", "外直肌"],
+      "level": 1
+    },
+    {
+      "n": 7,
+      "type": "fill",
+      "stem": "跑台：疊在上直肌上方、往前伸進上眼瞼、不會轉動眼球的肌肉。寫出名稱（中文或英文皆可）。",
+      "answer": "提上眼瞼肌 levator palpebrae superioris",
+      "accept": ["提上眼瞼肌", "提上瞼肌", "上瞼提肌", "levator palpebrae superioris", "levator palpebrae superioris muscle", "LPS", "提上眼瞼肌 levator palpebrae superioris"],
+      "explain": ["**提上眼瞼肌 levator palpebrae superioris（LPS）**：抬起上眼瞼；神經是動眼神經上支。", "動眼神經麻痺會眼瞼下垂；11/17 案例「沒有眼瞼下垂」就是用來排除第三對。"],
+      "tags": ["跑台名詞", "提上眼瞼肌"],
+      "level": 1
+    },
+    {
+      "n": 8,
+      "type": "fill",
+      "stem": "跑台：眼眶內上方、額骨上的纖維軟骨小環，上斜肌肌腱從這裡穿過再轉彎。寫出名稱（中文或英文皆可）。",
+      "answer": "滑車 trochlea",
+      "accept": ["滑車", "trochlea", "滑車 trochlea", "滑車trochlea"],
+      "explain": ["**滑車 trochlea**：像滑輪，把上斜肌的拉力方向轉向後外側。", "滑車所在的骨凹＝滑車窩（額骨內上方）。"],
+      "tags": ["跑台名詞", "滑車"],
+      "level": 1
+    },
+    {
+      "n": 9,
+      "type": "fill",
+      "stem": "跑台：腦幹標本上，唯一從腦幹「背側」出來、出口在下丘下方的腦神經。寫出名稱（中文或英文皆可）。",
+      "answer": "滑車神經 trochlear nerve（CN IV）",
+      "accept": ["滑車神經", "trochlear nerve", "trochlear", "CN IV", "CNIV", "第四對腦神經", "第四對", "滑車神經 trochlear nerve", "滑車神經trochlear nerve"],
+      "explain": ["**滑車神經 trochlear nerve（CN IV）**：從中腦背側、下丘下方出腦，纖維先交叉再繞到腦幹前面。", "顱內走最長的路，頭部外傷容易受傷。"],
+      "tags": ["跑台名詞", "滑車神經"],
+      "level": 1
+    },
+    {
+      "n": 10,
+      "type": "fill",
+      "stem": "跑台：中腦背側兩對小丘中，靠下面的那一對（滑車神經就從它的下方出腦）。寫出名稱（中文或英文皆可）。",
+      "answer": "下丘 inferior colliculus",
+      "accept": ["下丘", "inferior colliculus", "inferior colliculi", "下丘 inferior colliculus", "下丘inferior colliculus"],
+      "explain": ["**下丘 inferior colliculus**：中腦背側下方那一對；上方那一對是上丘 superior colliculus。", "講義第 7 頁要你找：中腦、下丘、滑車神經背側出口。"],
+      "tags": ["跑台名詞", "下丘"],
+      "level": 1
+    },
+    {
+      "n": 11,
+      "type": "fill",
+      "stem": "跑台：蝶骨大翼與小翼之間的裂縫，第 III、IV、V1、VI 對腦神經由此進入眼眶。寫出名稱（中文或英文皆可）。",
+      "answer": "眶上裂 superior orbital fissure",
+      "accept": ["眶上裂", "上眼眶裂", "上眼窩裂", "superior orbital fissure", "SOF", "眶上裂 superior orbital fissure"],
+      "explain": ["**眶上裂 superior orbital fissure**：顱底模型要追蹤的路線＝腦神經→海綿竇→眶上裂→眼眶。", "滑車神經走眶上裂、但在總腱環外面。"],
+      "tags": ["跑台名詞", "眶上裂"],
+      "level": 1
+    },
+    {
+      "n": 12,
+      "type": "fill",
+      "stem": "跑台：蝶鞍兩側的靜脈竇，第 III、IV、V1、V2、VI 對腦神經與內頸動脈都經過它附近再往眼眶走。寫出名稱（中文或英文皆可）。",
+      "answer": "海綿竇 cavernous sinus",
+      "accept": ["海綿竇", "cavernous sinus", "海綿竇 cavernous sinus", "海綿竇cavernous sinus"],
+      "explain": ["**海綿竇 cavernous sinus**：在蝶鞍（腦下垂體）兩側；III、IV、V1、V2 在外側壁，VI 和內頸動脈在竇內。", "講義第 5 頁顱底模型：追蹤神經經海綿竇、眶上裂進入眼窩。"],
+      "tags": ["跑台名詞", "海綿竇"],
+      "level": 2
+    }
+  ]
+}

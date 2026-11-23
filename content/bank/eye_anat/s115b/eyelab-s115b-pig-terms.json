@@ -1,0 +1,153 @@
+{
+  "schema": "xd-bank/1",
+  "set": {
+    "id": "eyelab-s115b-pig-terms",
+    "subject": "eye_anat",
+    "name": "跑台名詞：11/24 豬眼解剖（中英文都可）",
+    "order": 6100,
+    "path": ["眼解剖實驗", "實驗課（依老師講義）", "跑台名詞（11/24 豬眼解剖）"],
+    "source": "《眼球解剖實驗課操作 1124.pdf》第 3、4、8、11 頁要觀察的構造；題目自編"
+  },
+  "questions": [
+    {
+      "n": 1,
+      "type": "fill",
+      "stem": "豬眼解剖：剪開眼球後，貼在眼球內壁、一碰就剝離的那層薄膜（不含黑色那層）叫什麼？（中文或英文皆可）",
+      "answer": "神經性視網膜 neural retina",
+      "accept": ["神經性視網膜", "神經視網膜", "感覺視網膜", "神經感覺層", "neural retina", "neurosensory retina", "sensory retina", "神經性視網膜 neural retina"],
+      "explain": ["**神經性視網膜 neural retina**：除了色素上皮以外的視網膜，含感光、雙極、水平、無軸突、神經節細胞等。", "只在鋸齒緣和視神經盤兩處黏得緊，其他地方很容易剝下來。"],
+      "tags": ["跑台名詞", "神經性視網膜"],
+      "level": 1
+    },
+    {
+      "n": 2,
+      "type": "fill",
+      "stem": "豬眼解剖：神經性視網膜剝開後，底下那層單層、黑黑的細胞（會沾得手套都是黑色）叫什麼？（中文或英文皆可）",
+      "answer": "視網膜色素上皮 retinal pigment epithelium（RPE）",
+      "accept": ["視網膜色素上皮", "色素上皮", "色素上皮層", "視網膜色素上皮層", "retinal pigment epithelium", "pigment epithelium", "RPE", "視網膜色素上皮 retinal pigment epithelium"],
+      "explain": ["**視網膜色素上皮 retinal pigment epithelium（RPE）**：只有一層，含黑色素。", "視網膜剝離＝神經性視網膜和 RPE 分開。"],
+      "tags": ["跑台名詞", "視網膜色素上皮"],
+      "level": 1
+    },
+    {
+      "n": 3,
+      "type": "fill",
+      "stem": "豬眼解剖：清掉眼外肌後，包在視神經外面、和腦一樣的堅韌白色鞘膜叫什麼？（中文或英文皆可）",
+      "answer": "硬腦膜 dura mater",
+      "accept": ["硬腦膜", "硬膜", "視神經鞘", "硬腦膜鞘", "dura mater", "dura", "dural sheath", "硬腦膜 dura mater"],
+      "explain": ["**硬腦膜 dura mater**：視神經外面也有腦膜包著，所以視神經屬於中樞神經系統。", "它往前和鞏膜相連。"],
+      "tags": ["跑台名詞", "視神經硬腦膜"],
+      "level": 1
+    },
+    {
+      "n": 4,
+      "type": "fill",
+      "stem": "豬眼解剖：從眼球後方延伸出去、像一根粗電線的構造叫什麼？（中文或英文皆可）",
+      "answer": "視神經 optic nerve",
+      "accept": ["視神經", "第二對腦神經", "optic nerve", "CN II", "CNII", "視神經 optic nerve"],
+      "explain": ["**視神經 optic nerve（CN II）**：由神經節細胞的軸突組成，外面包著腦膜。"],
+      "tags": ["跑台名詞", "視神經"],
+      "level": 1
+    },
+    {
+      "n": 5,
+      "type": "fill",
+      "stem": "豬眼解剖：眼底後方視神經離開眼球的那一點，沒有感光細胞、所以看不到東西。叫什麼？（中文或英文皆可）",
+      "answer": "盲點／視神經盤 optic disc（blind spot）",
+      "accept": ["盲點", "視神經盤", "視盤", "視乳頭", "視神經乳頭", "blind spot", "optic disc", "optic disk", "optic nerve head", "盲點 blind spot", "視神經盤 optic disc"],
+      "explain": ["**視神經盤 optic disc＝盲點 blind spot**：神經纖維在這裡集合出眼球，中央動、靜脈也從這裡進出。"],
+      "tags": ["跑台名詞", "盲點"],
+      "level": 1
+    },
+    {
+      "n": 6,
+      "type": "fill",
+      "stem": "豬眼解剖：從視神經盤中央進入眼球、分支鋪在視網膜表面的動脈叫什麼？（中文或英文皆可）",
+      "answer": "視網膜中央動脈 central retinal artery",
+      "accept": ["視網膜中央動脈", "中央動脈", "中心視網膜動脈", "視網膜中心動脈", "central retinal artery", "CRA", "視網膜中央動脈 central retinal artery"],
+      "explain": ["**視網膜中央動脈 central retinal artery**：眼動脈分支，走在視神經中央，從視神經盤冒出來；伴行的是視網膜中央靜脈 central retinal vein。"],
+      "tags": ["跑台名詞", "中央動靜脈"],
+      "level": 1
+    },
+    {
+      "n": 7,
+      "type": "fill",
+      "stem": "豬眼解剖：眼球剪開後流出來的透明膠狀物，流掉之後眼球就塌下去。叫什麼？（中文或英文皆可）",
+      "answer": "玻璃體 vitreous body",
+      "accept": ["玻璃體", "vitreous", "vitreous body", "vitreous humor", "vitreous humour", "玻璃體 vitreous body"],
+      "explain": ["**玻璃體 vitreous body**：填滿水晶體後方的膠狀物，撐住眼球的形狀。"],
+      "tags": ["跑台名詞", "玻璃體"],
+      "level": 1
+    },
+    {
+      "n": 8,
+      "type": "fill",
+      "stem": "豬眼解剖：瞳孔後方透明、有彈性、放在字上會讓字變大的構造叫什麼？（中文或英文皆可）",
+      "answer": "水晶體 lens",
+      "accept": ["水晶體", "晶體", "lens", "crystalline lens", "水晶體 lens"],
+      "explain": ["**水晶體 lens**：凸透鏡，有放大效果；前面較平、後面較彎。"],
+      "tags": ["跑台名詞", "水晶體"],
+      "level": 1
+    },
+    {
+      "n": 9,
+      "type": "fill",
+      "stem": "豬眼解剖：水晶體周圍一圈、把水晶體吊住的細纖維叫什麼？（中文或英文皆可）",
+      "answer": "懸韌帶 zonule（suspensory ligament）",
+      "accept": ["懸韌帶", "睫狀小帶", "晶體懸韌帶", "zonule", "zonules", "zonular fibers", "zonule of Zinn", "suspensory ligament", "懸韌帶 zonule"],
+      "explain": ["**懸韌帶 zonule／suspensory ligament**：從睫狀體連到水晶體赤道部；取水晶體時要把它扯斷。"],
+      "tags": ["跑台名詞", "懸韌帶"],
+      "level": 1
+    },
+    {
+      "n": 10,
+      "type": "fill",
+      "stem": "豬眼解剖：虹膜後方、環繞水晶體的一圈有皺褶的黑色組織，負責分泌房水和調節。叫什麼？（中文或英文皆可）",
+      "answer": "睫狀體 ciliary body",
+      "accept": ["睫狀體", "ciliary body", "睫狀體 ciliary body"],
+      "explain": ["**睫狀體 ciliary body**：葡萄膜的中段；懸韌帶從這裡出發。"],
+      "tags": ["跑台名詞", "睫狀體"],
+      "level": 1
+    },
+    {
+      "n": 11,
+      "type": "fill",
+      "stem": "豬眼解剖：眼球最前面透明、凸出的那層叫什麼？（中文或英文皆可）",
+      "answer": "角膜 cornea",
+      "accept": ["角膜", "眼角膜", "cornea", "角膜 cornea"],
+      "explain": ["**角膜 cornea**：纖維層的前段，透明、沒有血管；往後接白色的鞏膜。"],
+      "tags": ["跑台名詞", "角膜"],
+      "level": 1
+    },
+    {
+      "n": 12,
+      "type": "fill",
+      "stem": "豬眼解剖：角膜後面、有顏色的圓盤，中間開一個洞。這個圓盤叫什麼？（中文或英文皆可）",
+      "answer": "虹膜 iris",
+      "accept": ["虹膜", "iris", "虹膜 iris"],
+      "explain": ["**虹膜 iris**：葡萄膜最前段；中間的洞是瞳孔 pupil。"],
+      "tags": ["跑台名詞", "虹膜"],
+      "level": 1
+    },
+    {
+      "n": 13,
+      "type": "fill",
+      "stem": "豬眼解剖：眼球外層白色、堅韌的纖維膜，眼外肌就附著在上面。叫什麼？（中文或英文皆可）",
+      "answer": "鞏膜 sclera",
+      "accept": ["鞏膜", "sclera", "鞏膜 sclera"],
+      "explain": ["**鞏膜 sclera**：纖維層的後段（角膜＋鞏膜＝纖維層）；往後延續成視神經的硬腦膜鞘。"],
+      "tags": ["跑台名詞", "鞏膜"],
+      "level": 1
+    },
+    {
+      "n": 14,
+      "type": "fill",
+      "stem": "豬眼解剖：視網膜「視部」與「盲部」的交界、神經性視網膜在前方黏得最緊的地方叫什麼？（中文或英文皆可）",
+      "answer": "鋸齒緣 ora serrata",
+      "accept": ["鋸齒緣", "ora serrata", "鋸齒緣 ora serrata"],
+      "explain": ["**鋸齒緣 ora serrata**：神經性視網膜只在這裡（前）和視神經盤（後）跟眼球壁黏緊。"],
+      "tags": ["跑台名詞", "鋸齒緣"],
+      "level": 1
+    }
+  ]
+}

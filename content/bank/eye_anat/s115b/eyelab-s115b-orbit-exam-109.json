@@ -1,0 +1,32 @@
+{
+  "schema": "xd-bank/1",
+  "set": {
+    "id": "eyelab-s115b-orbit-exam-109",
+    "subject": "eye_anat",
+    "name": "【國考・骨質眼窩與眼窩骨折】109 年（PBL 補收）",
+    "year": 109,
+    "order": 4109,
+    "path": ["眼解剖實驗", "實驗課（依老師講義）", "國考題（骨質眼窩 PBL）", "109 年"],
+    "source": "考選部 109 年驗光師高考原卷與標準答案；詳解自編"
+  },
+  "questions": [
+    {
+      "n": 22,
+      "type": "single",
+      "stem": "【109 師高 第 22 題】\n\n有關眼窩內的上眼眶裂（superior orbital fissure）位置之敘述，下列何者正確？",
+      "choices": ["位於蝶骨（sphenoid bone）與顎骨（palatine bone）之間", "位於顴骨（zygomatic bone）與上頜骨（maxillary bone）之間", "位於蝶骨的小翼部（lesser wing）與大翼部（greater wing）之間", "位於顎骨與上頜骨之間"],
+      "answer": "C",
+      "explain": [
+        "**考點**：眶上裂的位置。",
+        "A：顎骨在眶底後角，和眶上裂無關。",
+        "B：顴骨和上頜骨之間是眶底前外側，沒有裂。",
+        "C：眶上裂＝蝶骨小翼與大翼之間，正確。",
+        "D：顎骨與上頜骨都在眶底，也不是。",
+        "**記法**：眶「上」裂在蝶骨兩翼之間、偏上；眶「下」裂在大翼和上頜骨之間、偏下。",
+        "**出處**：109 師高 22。"
+      ],
+      "tags": ["眶上裂"],
+      "level": 1
+    }
+  ]
+}

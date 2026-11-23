@@ -1,0 +1,47 @@
+{
+  "schema": "xd-bank/1",
+  "set": {
+    "id": "optom2-exam-u7-107",
+    "subject": "optometry",
+    "name": "【國考・第07單元】107 年（遮蓋測試）",
+    "path": ["115 大二上", "107 年國考", "視光學二", "第07單元 遮蓋測試"],
+    "year": 107,
+    "order": 3707,
+    "source": "考選部 107 年驗光師《視光學》（特考）、驗光生《驗光學概要》（特考）試題與標準答案（依視光學二遮蓋測試範圍挑選）；詳解為自編"
+  },
+  "questions": [
+    {
+      "n": 142,
+      "type": "single",
+      "stem": "【107 師特 第 42 題】\n\n當右眼視軸（visual axis）高於另一隻眼的視軸，但患者仍保持單一雙眼視覺（single binocular vision）時，傳統上要如何記錄？",
+      "choices": ["右眼上隱斜位（right hyperphoria）", "左眼上隱斜位（left hyperphoria）", "右眼下斜視（right hypotropia）", "兩眼正位（orthophoria）"],
+      "answer": "A",
+      "explain": [
+        "**考點**：仍保有單一雙眼視覺＝隱斜位（phoria）；垂直偏移一般**只記 hyper**，並標出是哪一眼。",
+        "- A 對：右眼視軸較高 → **右眼上隱斜位**（R hyperphoria）。",
+        "- B 錯：左眼相對是低的，不記成左眼 hyper。",
+        "- C 錯：保有雙眼單一視覺，不是斜視；而且慣例記 hyper 不記 hypo。",
+        "- D 錯：有垂直偏移，不是正位。",
+        "**出處**：107 師特 42。"
+      ],
+      "tags": ["國考題", "隱斜位", "紀錄"],
+      "level": 2
+    },
+    {
+      "n": 317,
+      "type": "single",
+      "stem": "【107 生特 第 17 題】\n\n隱斜視（heterophoria）的檢測一般需靠下列何項檢查，才易確定？",
+      "choices": ["遮蓋－去遮蓋測試（cover-uncover test）", "交替遮蓋測試（alternating cover test）", "稜鏡遮蓋測試（prism cover test）", "柯林斯基檢查（Krimsky test）"],
+      "answer": "A",
+      "explain": [
+        "**考點**：要先分清是斜位還是斜視，靠的是**單邊遮蓋（cover-uncover）**。",
+        "- A 對：遮一眼時沒被遮的眼不動 → 不是斜視；拿開時被遮的眼回正 → 確定是隱斜位。",
+        "- B 交替遮蓋**無法分辨**斜視或斜位，只看方向與量。",
+        "- C 稜鏡遮蓋是量大小；D Krimsky 用角膜反光加稜鏡估斜視量。",
+        "**出處**：107 生特 17。"
+      ],
+      "tags": ["國考題", "單邊遮蓋", "隱斜位"],
+      "level": 2
+    }
+  ]
+}
