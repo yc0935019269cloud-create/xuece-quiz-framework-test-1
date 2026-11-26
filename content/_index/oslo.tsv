@@ -1,0 +1,122 @@
+id	題型	標籤	題幹開頭	詳解開頭
+oslo-u1-q-1	single	安裝	安裝 OSLO EDU 時出現 License Agreement 畫面，Next 按鈕是灰的按不下去。要怎麼做才能繼續	授權畫面要先選 I accept the terms… ，Next 才會亮起來。 Print 只是列印條款；Cancel
+oslo-u1-q-2	single	1603	安裝程式最後只顯示「錯誤 1603」。這個 1603 代表什麼？	1603 是 Windows Installer 的「致命錯誤」總稱：某個步驟失敗、整個安裝被復原。 要用 msiexe
+oslo-u1-q-3	single	受控資料夾存取	安裝記錄檔寫著「Error 1317. An error occurred while attempting to cr	C:\Users\Public\Documents 是「文件」類的受保護資料夾。 受控資料夾存取 只准白名單程式改這些資
+oslo-u1-q-4	single	受控資料夾存取	確定是受控資料夾存取擋住 OSLO 安裝程式。下列哪個做法最恰當？	只放行 這一個程式 ，保護功能保持開啟，是最安全的做法。 整個關掉保護也許能裝，但電腦會失去防勒索病毒的保護；改名、換隨
+oslo-u1-q-5	single	1603	用 msiexec 的 /l v 參數留下安裝記錄後，應該搜尋「Return value 3」，再往上找第一個錯誤，才看	Return value 3 表示那個動作失敗；它前面最早出現的 Error 才是根本原因（例如 Error 1317 
+oslo-u1-q-6	single	Tip of the Day	OSLO 第一次打開，畫面中間跳出 Tip of the Day 小視窗。要繼續操作，應該按哪個按鈕？	Close 關掉小技巧視窗。Next Tip 只會換下一則技巧；Show tips at startup 是勾選「下次還
+oslo-u1-q-7	single	範例資料庫	想打開 OSLO 內建的範例鏡頭清單（Database .\lib_public_edu.cdb），可以用哪個方法？	範例庫＝lens library／database。啟動視窗選 Browse the lens library ，或從 
+oslo-u1-q-8	single	Tile Windows	Tile Windows（把子視窗排回預設版面）在 OSLO 的哪個選單？	Window → Tile Windows 。排列視窗的功能都在 Window 選單。
+oslo-u1-q-9	single	TW 文字視窗	在 TW 1 文字視窗上排按 Pxc，會印出什麼？	Pxc＝paraxial constants（ 近軸常數 ）：有效焦距、Working F-number、Numeric
+oslo-u1-q-10	single	GW 圖形視窗、Surface Data	GW 1 圖形視窗是用來輸入每個面的半徑和厚度的地方。	輸入半徑、厚度在 Surface Data 表格； GW 圖形視窗 負責畫鏡片、光線與分析圖。
+oslo-u1-q-11	fill	Command 命令列	在 OSLO 的 Command 命令列輸入哪三個字母的指令，可以打開 Surface Data 表格？	講義第 12 頁的線上說明寫著 Surface Data 對應 "lse" command ；也可以從 Lens 選單打
+oslo-u1-q-12	single	Save Lens	OSLO 標題列顯示「PCX [Test01.len] - OSLO EDU」。存在硬碟裡的檔名是？	中括號裡的 Test01.len 是檔名（Save Lens 存的檔）。PCX 是 Surface Data 的 Len
+oslo-u1-q-13	single	Surface Data	要修改某一面的半徑或厚度，要在哪個視窗改？	Surface Data 是輸入用的表格：每一列一個面，欄位有 RADIUS、THICKNESS、GLASS 等。TW 
+oslo-u2-q-1	single	Field angle	設計規格寫「視場 ±15°」。Surface Data 的 Field angle 要填多少？	Field angle 只填 正值 15 ，OSLO 自動當成上下對稱 ±15°。 30 是把上下加起來；7.5 是又除
+oslo-u2-q-2	single	Ent beam radius	設計規格寫「入射光束直徑 10 mm」。Surface Data 的 Ent beam radius 要填多少？	Ent beam radius 是入射光束的 半徑 ：10 ÷ 2 = 5 。
+oslo-u2-q-3	single	RADIUS	一片雙凸透鏡，光從左邊進來。第 2 面（後表面）往右凸出，它的曲率中心在鏡片左邊。第 2 面的 RADIUS 要填正的還	OSLO：曲率中心在面的 右邊為正、左邊為負 。第 2 面中心在左 → 負 。 0 代表平面；正負號只跟幾何有關，跟玻璃
+oslo-u2-q-4	single	THICKNESS	講義平凸透鏡的 Surface Data 裡，第 2 列的 THICKNESS = 10 代表什麼？	THICKNESS 是「 這一面到下一面 」的距離。第 2 面是鏡片後表面，下一面是光欄 → 鏡片到光欄 10 mm。 
+oslo-u2-q-5	single	GLASS	建平凸透鏡時，同學把 BK7 填在第 2 列、第 1 列留 AIR（半徑仍是第 1 列 50、第 2 列 0）。結果最接	GLASS 填的是「 這一面之後 」的材料。BK7 寫在第 2 列 → 玻璃從第 2 面開始。第 1 面（R = 50）
+oslo-u2-q-6	single	RADIUS	在 OSLO 的 Surface Data 裡，RADIUS 填 0 代表那一面是平面。	OSLO 的規定：RADIUS 0（曲率 0）＝ 平面 。平凸透鏡的平面那一面就填 0。
+oslo-u2-q-7	single	OBJ	Surface Data 第 0 列 OBJ 的 THICKNESS 顯示 1.0000e+20。這代表什麼？	10²⁰ mm 對光學來說就是 無限遠 ；從無限遠的點射來的光彼此平行。
+oslo-u2-q-8	single	AST	Surface Data 的 SRF 欄有一列寫著 AST（而不是數字）。這代表什麼？	AST = aperture stop surface，孔徑光欄所在的面。像面是 IMS。
+oslo-u2-q-9	fill	平凸透鏡、Efl	BK7（n = 1.5168）平凸透鏡，凸面半徑 50 mm、另一面是平面。有效焦距 Efl 約幾 mm？（寫到小數點後	平凸透鏡只有一面有屈光力：f = R/(n − 1) = 50/0.5168 ≈ 96.75 mm 。 OSLO 顯示 
+oslo-u2-q-10	single	Axial ray height	把光欄那一列的 THICKNESS 設成 Solves → Axial ray height，並輸入 0。OSLO 會怎	Axial ray height solve = 0： 邊緣光線 在下一面的高度 = 0 → 光在那裡會聚 → 像面在焦
+oslo-u2-q-11	single	Surface Control、Drawn	平凸透鏡建好了，但 Autodraw 只畫出鏡片，看不到後面的光欄和像面。要怎麼讓它們畫出來？	空氣中的平面預設不畫。SPECIAL → Surface Control → General → Drawn 之後，小方
+oslo-u2-q-12	single	小方塊字母	GLASS 欄 BK7 旁的小方塊出現字母 C。C 代表什麼？	GLASS 旁的 C = catalog glass（目錄玻璃）。孔徑欄的 K 才是 Checked。
+oslo-u2-q-13	single	後焦距	講義的 BK7 平凸透鏡（R₁ = 50、平面）中心厚度從 4 mm 改成 6 mm。有效焦距 Efl 與後焦距（第 2	平凸透鏡 Efl = R₁/(n−1)，跟厚度無關 → 96.75 不變。 後焦距 = f − t/n：t 從 4 變 
+oslo-u2-q-14	single	IMS、APERTURE RADIUS	講義平凸透鏡（Efl 96.749205、Field angle 20°）的 IMS 列 APERTURE RADIUS	物在無限遠時，像高 = f × tanθ = 96.749 × 0.36397 = 35.214 mm 。像面的孔徑由 
+oslo-u3-q-1	single	Lens Drawing Conditions	想設定 Autodraw 要畫哪些光線、畫到哪裡，要打開哪裡？	Lens → Lens Drawing Conditions… 會打開繪圖條件試算表。講義寫成 Lens → Lens 
+oslo-u3-q-2	single	Image space rays	Autodraw 的光線畫到最後一個鏡面就停了，看不到它們在像面聚成什麼樣。Lens Drawing Condition	Image space rays 決定像空間光線畫到哪；選 Draw to image surface（顯示 Image
+oslo-u3-q-3	single	視場分數	Lens Drawing Conditions 光束表中某一列 Frac Y Obj = 0。這一列畫的是哪個視場的光？	視場分數 Frac Y Obj：0＝軸上；1＝全視場（例如 20°）；0.7＝七成視場。
+oslo-u3-q-4	single	瞳孔座標	光束表中 Min Pupil = −1、Max Pupil = 1、Rays = 3。這三條光線從哪裡出發？	瞳孔座標 −1～+1 是把整束光從下緣到上緣標準化；3 條光就是 −1、0、+1。
+oslo-u3-q-5	single	直接輸入	Surface Data 裡直接輸入（小方塊空白）的厚度，在改了前面的半徑以後會自動重算。	直接輸入 的數字是固定的；只有 solve（S）的欄位會依條件自動重算。
+oslo-u3-q-6	single	主光線	OSLO 的 chief ray（主光線）指的是哪一條光？	主光線 ：從（軸外）物點出發、穿過 孔徑光欄中心 。擦過光欄邊緣的是邊緣光線（axial／marginal ray）。
+oslo-u3-q-7	single	近軸	OSLO 的 Efl、solve 都是用「近軸」光線算的。「近軸」是什麼意思？	近軸 （paraxial）：光線離光軸很近、角度很小，sinθ ≈ θ，公式變成線性。真實光線和近軸結果的差就是像差。
+oslo-u3-q-8	single	solve	BK7（n = 1.5168）平凸透鏡：第 1 面半徑改成 60 mm（平面不變、中心厚 4 mm），光欄在透鏡後 10	Efl = 60/0.5168 = 116.10 mm。 後焦距（平面到焦點）= 116.10 − 4/1.5168 =
+oslo-u3-q-9	single	slider-wheel	OSLO 的 slider-wheel（滑桿設計）在哪裡打開？	Optimize → Slider-Wheel Design… （講義第 37 頁寫成 Silder，是錯字）。
+oslo-u3-q-10	single	Slider Window	Slider Window 中顯示「CV 4 −0.005000 Step 0.001」。Step 0.001 代表什麼	Step 是滑桿每一格的變化量；這裡綁的是 曲率 CV ，所以每格改 0.001（/mm），不是半徑。
+oslo-u3-q-11	single	Petzval、像面曲率	OSLO 的 TW 印出 Petzval radius = −151.680011 mm。若想讓像面往這個 Petzva	曲率 = 1/半徑 = 1/(−151.68) ≈ −0.0066 。A、B 把半徑直接當曲率填；C 正負號錯。講義截圖
+oslo-u3-q-12	single	場曲	一顆鏡頭的照片中央很清楚、越往邊緣越模糊，但把底片（像面）彎成適當的弧形後邊緣就變清楚。這主要是哪一種像差？	場曲 ：各視場的最佳焦點落在彎曲的面上。像面彎成那個形狀就改善。 畸變只讓像變形不會變模糊；球差、軸向色差在中央就看得到
+oslo-u3-q-13	single	點列圖、像面曲率	在 slider-wheel 拖拉「像面曲率」時，軸外的點列圖會跟著變，軸上（正中央）的點列圖幾乎不受影響。	像面彎曲時，中心點（光軸處）的位置幾乎不動，離中心越遠移動越多，所以主要影響 軸外 的點列圖。
+oslo-u3-q-14	single	Autodraw	Surface Data 打開 Draw On 之後出現的 Autodraw 視窗，有什麼特色？	Autodraw ＝自動重畫：一改半徑、厚度，鏡片和光線馬上更新，很適合邊改邊看。
+oslo-u4-q-1	single	誤差函數	要產生含 EFL、CMA3 等 21 個項目的誤差函數，OSLO 的選單路徑是？	Optimize → Generate Error Function → Aberration Operands… 會在
+oslo-u4-q-2	single	WGT	Operands Data Editor 裡某一項的 WGT 是 0.000000。這代表什麼？	WGT ＝權重。0 代表完全不在乎，不算進誤差函數。要優化哪一項，就把它的 WGT 設成 1（或其他正數）。
+oslo-u4-q-3	single	OCM、CMA3	Aberration Operands 產生的 OCM10 代表哪一個量？	講義第 30 頁對照表： OCM10 = CMA3（3rd-order coma） ；OCM21 是 EFL，第 9 號
+oslo-u4-q-4	single	DEFINITION	要讓焦距優化成 120 mm，EFL 那一項（OCM21）的 DEFINITION 應該寫？	優化會把每一項壓向 0，所以寫「值 − 目標」： OCM21-120.0 = EFL − 120。 別忘了 WGT 也要
+oslo-u4-q-5	fill	CV、曲率	某一面的 RADIUS = 40 mm。OSLO 的 Variables Data Editor 會把這個變數顯示成 T	CV（曲率）= 1/半徑 = 1/40 = 0.025 （單位 1/mm）。
+oslo-u4-q-6	single	CV	第 1 面半徑設成變數，Variables Data Editor 的 CV 欄 Minimum −0.05、Maxim	CV 的範圍 −0.05～0.05 → CV ≤ 0.05 → R = 1/ CV ≥ 20 mm ；CV = 0 是平
+oslo-u4-q-7	single	Variable	在 Surface Data 把某一欄設成優化變數之後，它旁邊的小方塊會顯示哪個字母？	V＝Variable （變數）。S 是 solve、C 是目錄玻璃、P 是 pickup。
+oslo-u4-q-8	single	Iterate	誤差函數與變數都設好了，要開始優化，講義的做法是？	Optimize → Iterate… （Perform damped-least-squares optimizati
+oslo-u4-q-9	single	MIN ERROR	TW 印出的 Iterate 結果中，MIN ERROR 從 3.250795 一路降到 1.4211e-14。這代表什	MIN ERROR 是誤差函數的值；10⁻¹⁴ 已經是電腦計算的 0。講義第 32 頁此時 EFL = 100.0000
+oslo-u4-q-10	single	阻尼最小平方法	OSLO 的阻尼最小平方法（damped least squares）裡，「阻尼」的作用像剎車，避免變數一步改得太多而跑	阻尼最小平方法 每一步用導數估計怎麼改變數；阻尼越大，一步走越小、越穩。Iterate 的 Full 模式會自動找合適的
+oslo-u4-q-11	single	光欄位置、慧差	講義用「光欄位置」（第 2 面厚度）當變數來消除慧差。為什麼這個變數有效，而且不會破壞已經調好的焦距？	光欄位置 決定主光線（以及整束斜光）從鏡片哪個部位通過 → 慧差改變。 焦距只由鏡片的半徑、厚度、玻璃決定，所以優化後 
+oslo-u4-q-12	single	TH	把第 2 面的 THICKNESS 設成變數後，Variables Data Editor 新出現的那一列 Type 是	厚度變數的 Type 是 TH （thickness）；半徑（曲率）變數才是 CV。
+oslo-u4-q-13	single	變數數量	誤差函數同時要求 EFL = 100 與 CMA3 = 0，但只把第 1 面半徑設成變數。Iterate 後最可能的結果	一個變數通常只能剛好滿足一個條件。 變數數量 不夠 → 只能折衷。講義加上第 2 面厚度（光欄位置）當第二個變數，才兩個
+oslo-u4-q-14	single	Seidel、AST3、PTZ3、DIS3	講義優化完成後（EFL 100、CMA3 ≈ 0），TW 的 Seidel 三階像差為 SA3 −0.013612、AS	AST3（像散） −0.313 和 PTZ3（場曲）−0.218 是讓軸外光斑模糊的主因。 DIS3（畸變）數字最大，但
+oslo-u4-q-15	single	SA3	OSLO 的 Seidel 像差輸出中，SA3 代表什麼？	SA3 = 3rd-order spherical aberration （三階球差）。像散是 AST3、畸變是 DIS
+oslo-u5-q-1	single	ray fan	OSLO 某視場的 ray fan（Ray Intercept Curve）是一條通過原點、像英文字母 S 的三次曲線（	ray fan 的三次方 S 形＝ 球差 （越外圈偏越多，且上下對稱反號）。 離焦是斜直線；慧差是 U 形（兩端同向翹）
+oslo-u5-q-2	single	ray fan	OSLO 的 ray fan（Ray Intercept Curves）圖，橫軸與縱軸各代表什麼？	ray fan ：橫軸是瞳孔座標，縱軸是橫向偏移量（mm）。C 是畸變圖、D 是 MTF、B 像色差焦移圖。
+oslo-u5-q-3	single	像散、子午、弧矢	OSLO 的 ASTIGMATISM 圖中，20° 視場的 T（子午）曲線偏到 −10 mm，S（弧矢）曲線貼近 0。這	T、S 兩條分開＝ 像散 （子午、弧矢方向焦點不同）；兩條一起彎才是單純場曲。
+oslo-u5-q-4	single	軸向色差	CHROMATIC FOCAL SHIFT 圖顯示：0.486 μm（藍）焦點在 −2 mm，0.656 μm（紅）在 	焦點「前後」不同＝ 軸向色差 。玻璃對藍光折射較強，藍光焦點較近（負值）。側向色差是像高不同。
+oslo-u5-q-5	single	側向色差	一顆鏡頭的 LATERAL COLOR（側向色差）很大。拍黑底上的白色小方塊，靠近畫面邊緣的地方會看到什麼？	側向色差 ：不同顏色的像高不同 → 邊緣視場的物體出現彩色鑲邊；越往邊緣越明顯。
+oslo-u5-q-6	single	畸變、枕狀	OSLO 的 DISTORTION 圖在全視場顯示 +2%（越往外，實際像高比理想像高越大）。這是哪一種畸變？	正畸變：外圍放大得比中央多，方格的角往外拉 → 枕狀 。負的是桶狀。
+oslo-u5-q-7	single	桶狀、畸變	桶狀畸變會讓照片邊緣的線條變模糊。	畸變 只改變像點的位置（形狀變形），不會讓點散開；線條仍然清楚。模糊來自像散、場曲、慧差等。
+oslo-u5-q-8	single	OPD、參考球面	OSLO 的 OPD（Optical Path Difference）圖表示什麼？	OPD ＝波前上每一點和 參考球面 （以像點為心）的光程差，通常以波長為單位。
+oslo-u5-q-9	single	RMS、繞射極限	某視場的 OPD 為 RMS = 0.05 波長。依常用標準，這代表？	經驗標準： RMS ≤ 0.07 λ （約 Strehl ≥ 0.8）＝繞射極限等級。0.05 λ 已經非常好。
+oslo-u5-q-10	single	光斑、畸變	講義寫「若光斑偏離中心，表示存在畸變」。依正確光學，下列哪個說法最好？	畸變 只讓整個像點（主光線落點）移位，光斑大小不變；OSLO 光斑圖以參考點為中心畫，看不出畸變。 光斑本身不對稱、質心
+oslo-u5-q-11	single	點列圖、像散	點列圖（spot diagram）中，軸外視場的光斑被拉成一條細長的線，而且在焦點前後移動時，線的方向轉了 90°。最可	像散 ：子午與弧矢焦點不同 → 在兩個焦點處分別成一條互相垂直的線，中間是較圓的最小模糊圓。
+oslo-u5-q-12	single	Strehl、PSF	PSF 分析顯示 Strehl 比 = 0.85。意思是？	Strehl 比 ＝實際 PSF 峰值 ÷ 完美鏡頭 PSF 峰值。≥ 0.8 通常視為繞射極限等級。
+oslo-u5-q-13	single	MTF、空間頻率	OSLO 的 Through-Frequency MTF 圖，橫軸與縱軸各是什麼？	MTF ：橫軸 空間頻率 （每 mm 幾組黑白線），縱軸 modulation（對比剩幾成）。A 比較像 through
+oslo-u5-q-14	single	Through-focus	講義第 15 頁的 MTF 圖底下寫 POLYCHR. MTF AT 25 CYCLES/MM，橫軸是 FOCUS (m	這是 Through-focus MTF：固定 25 cycles/mm，把像面前後移；曲線最高處＝最佳焦點。講義標題寫
+oslo-u5-q-15	fill	艾里斑	波長 λ = 0.5876 μm、F 數 = 10 的完美鏡頭，艾里斑（第一暗環）半徑 = 1.22 λ × F 數，約	1.22 × 0.5876 × 10 ≈ 7.2 μm 。光斑圖的光斑若比艾里斑小很多，代表光線像差已經不是主角，繞射才
+oslo-u5-q-16	single	FWHM	PSF 分析中的 FWHM 指的是？	FWHM ＝Full Width at Half Maximum，半高全寬；越窄代表點越小、解析度越高。
+oslo-exam-q-1	single	直徑與半徑、入射光束	考題寫「平行光入射直徑 40 mm」。在 OSLO 的 Ent beam radius（入射光束半徑）欄位要填多少？	Ent beam radius 的意思是「半徑」，不是直徑。直徑 40 mm → 半徑 = 40 ÷ 2 = 20 。 
+oslo-exam-q-2	single	直徑與半徑、入射光束	另一題寫「平行光入射半徑 30 mm」。Ent beam radius 要填多少？	題目已經說是「半徑」，OSLO 這格也是「半徑」，所以 直接填 30 ，不用再乘或除。 最常見的錯：因為上一題是直徑 4
+oslo-exam-q-3	single	波長、操作步驟	題目的波長是 630 nm。OSLO 的波長欄位單位是微米（µm），應該填哪個數字？	1 µm = 1000 nm，所以 630 nm = 630 ÷ 1000 = 0.63 µm 。 填 630 會被當成
+oslo-exam-q-4	fill	平面半徑0、操作步驟	平凸透鏡的平面那一面，在 OSLO 的 Surface Data 裡 Radius（曲率半徑）要填數字 ____（填一個	OSLO 用「Radius = 0」代表平面（曲率為 0，等於半徑無限大）。 不要填很大的數字（例如 1e10）湊合，也
+oslo-exam-q-5	single	F數與NA、直徑與半徑	題一的系統 EFL（有效焦距）= 200 mm，入射光束直徑 40 mm。F 數（F-number）是多少？	F 數 = 焦距 ÷ 入射光束「直徑」= 200 ÷ 40 = 5 。 老師範例畫面顯示 F-number = 5.00
+oslo-exam-q-6	fill	F數與NA	題一 F 數 = 5。近似的數值孔徑 NA ≈ 1 ÷ (2 × F 數) = ____（填小數）。	NA ≈ 1 ÷ (2 × 5) = 1 ÷ 10 = 0.1 。 老師範例畫面也顯示 NA = 0.1。F 數與 NA
+oslo-exam-q-7	single	EFL與BFL、間距求解	題目寫「焦點位於 200 mm」。老師範例畫面顯示的是 EFL = 200。考場上遇到這種寫法，最合理的做法是？	EFL（有效焦距）從「後主平面」量起；BFL（後焦距）從「最後一個鏡面」量到像面。兩個數字不一樣。 老師畫面上顯示的是 
+oslo-exam-q-8	single	間距求解、EFL與BFL	題一保持 R3 = 400，如果把雙凸透鏡的半徑改成 R1 = +200、R2 = -200（其他不變），兩片間距在 0	兩片都是正透鏡時，兩片拉遠 EFL 會變長，但第一片太強就會讓整體焦距太短，間距怎麼拉都不夠。 R1 = ±200 時，
+oslo-exam-q-9	single	間距求解、EFL與BFL	你自己選 R1 = +400、R2 = -400、R3 = 400，然後用間距去 solve EFL = 200，OSL	R1 = ±400、R3 = 400 時，兩片拉到間距 0，EFL 就已經是約 230 mm，比目標 200 還長。 間
+oslo-exam-q-10	multi	操作步驟、直徑與半徑、平面半徑0、波長、折射率與玻璃	題一（雙凸 F2 厚 10 mm ＋ 平凸 BK7 厚 5 mm，平行光入射直徑 40 mm，波長 630 nm）交卷前	B ✓：直徑 40 → 半徑 20。 C ✓：平面 Radius 填 0。 E ✓：雙凸 F2（厚 10）、平凸 BK7
+oslo-exam-q-11	single	邊緣厚度、直徑與半徑	題二：單一雙凸透鏡 R1 = +100、R2 = -100，中心厚 20 mm，光束半徑 30 mm。每個球面在半徑 3	雙凸透鏡中心厚、邊緣薄；邊緣厚度 = 中心厚 − 前面 sag − 後面 sag。 = 20 − 4.606 − 4.6
+oslo-exam-q-12	single	邊緣厚度	題二如果改用 R1 = +50、R2 = -50（中心厚 20 mm，光束半徑 30 mm），每面 sag = 50 −	邊緣厚度 = 20 − 10 − 10 = 0 ，邊緣已經是尖的，再強一點就變負（鏡片自己穿過自己，不合理）。 實際例子
+oslo-exam-q-13	fill	邊緣厚度	題二如果 R1 = +40、R2 = -40、中心厚 20 mm、光束半徑 30 mm。每面 sag = 40 − √(	邊緣厚度 = 20 − 13.542 × 2 = 20 − 27.084 = -7.08 mm 。 負的邊緣厚度表示鏡片
+oslo-exam-q-14	single	固定EFL優化、球面像差	題二要優化透鏡曲率來減少球差。為什麼一定要「固定 EFL」？	球差在透鏡很弱（很平）時自然會變小，但那只是把透鏡變成近似平板，焦距變很長，不是真的改善形狀。 固定 EFL（約 100
+oslo-exam-q-15	single	球面像差	題二（R1 = +100、R2 = -100，光束半徑 30 mm）算出邊緣光線的縱向球差約 -15.05 mm。負號代	縱向球差 = 邊緣光線的焦點位置 − 近軸光線的焦點位置。負值表示邊緣光線更早被折到軸上。 球面透鏡邊緣折得太強（過度聚
+oslo-exam-q-16	single	優化前後對比、球面像差	題二優化前縱向球差 ≈ -15.05 mm，保持 EFL 優化後約 -9.68 mm。球差大約減少了多少比例？	減少量 = 15.05 − 9.68 = 5.37 mm；5.37 ÷ 15.05 ≈ 0.357 ≈ 36% 。 單一
+oslo-exam-q-17	single	固定EFL優化、球面像差、優化前後對比	題二保持 EFL 不變的優化結果（OSLO 實測）為 R1 = +60.794648、R2 = -309.339627。	R1 = +60.79（正，前面凸出去），R2 = -309.34（負，後面也凸出去），所以仍是 雙凸 ，只是前面彎得多
+oslo-exam-q-18	multi	優化前後對比、Ray Aberration、操作步驟	題二要展示「優化前後」的 Ray Aberration 對比圖。下列哪些做法是對的？（多選）	A ✓：縱軸刻度不同，圖形大小就無法比較，會以為差很多或差很少。 C ✓：優化會覆蓋半徑；沒先存「優化前」檔和截圖，就無
+oslo-exam-q-19	single	優化前後對比、操作步驟	題二為什麼要在優化「之前」就先把 .len 檔存起來、並截下 Ray Aberration 圖？	優化的本質就是改你設為變數的數字（R1、R2）。一旦跑完，原本的數字就被覆蓋了。 考場上建議存兩個檔：例如 q2_bef
+oslo-exam-q-20	single	Ray Aberration、球面像差	題二的 Ray Aberration 圖上，曲線像一個橫躺的 S（三次曲線，邊緣翹得比中間多）。這最可能代表？	純離焦在 ray fan 上是一條「過原點的斜直線」，不是 S 形。 純球差是三次曲線（S 形）；球差加離焦就是 S 形
+oslo-exam-q-21	single	操作步驟、間距求解	題一從開 OSLO 到交卷，下列哪一個順序最合理？	必須先有光束半徑與波長，OSLO 才能算 EFL、F 數；再填鏡面資料（間距先填起始值 50，優化前 Efl 196.3
+oslo-exam-q-22	single	場角、操作步驟	題一沒有給場角（視場）。老師範例畫面顯示 Gaussian image height 很小。場角應該怎麼處理？	題目沒給場角，表示只關心軸上（平行光正對鏡頭）的焦距與孔徑，所以場角接近 0 即可。 老師範例畫面的 image hei
+oslo-exam-q-23	fill	EFL與BFL、間距求解	題一推薦值：R1 = +300、R2 = -300（F2，厚 10）、間距 ≈ 67.864 mm、R3 = +400、	OSLO 實測（Iterate 後）：像距 138.704830 mm ，EFL = 200，間距 67.864251。
+oslo-exam-q-24	fill	間距求解、EFL與BFL	題一若把 R3 改成 +300，其他維持 R1 = +300、R2 = -300（F2 厚 10）、BK7 厚 5、R4	第二片換成較強（R3 = 300 比 400 彎）後，要靠更大的間距把 EFL 拉回 200：間距 ≈ 111.31 m
+oslo-exam-q-25	single	EFL與BFL	題二（R1 = +100、R2 = -100、中心厚 20、BK7，波長 0.6438 µm）算出 EFL ≈ 100.	厚透鏡的有效焦距要從後主平面（一個看不見的假想平面）量起，BFL 才是從最後一個鏡面實際量到焦點。 後主平面在鏡片裡面，
+oslo-exam-q-26	single	題三、消色差、操作步驟	題三（BK7＋F2 雙膠合，入射半徑 20、場角 10°、波長 0.53／0.42／0.64）老師規定必須用最佳化。下列	三題都 必須使用最佳化 ：直接填最終答案只能當「對答案／保底」，交卷要看得到變數 V、操作數與 Iterate 前後的誤
+oslo-exam-q-27	single	題三、消色差、最佳化	題三最佳化時，變數要設哪幾格？	三個目標（PAC＝0、SA3＝0、EFL＝200）配三個變數（R1、R2、R3），剛好有解。 在 Variables 表
+oslo-exam-q-28	multi	題三、最佳化、操作數	題三 Generate Error Function → Aberration Operands 產生 21 列，WGT	只有 WGT≠0 的列會算進誤差函數。題三要消主軸向色差（PAC）、三階球差（SA3），並把 EFL 拉到 200。 O
+oslo-exam-q-29	single	題三、消色差、波長	題三波長表 0.53／0.42／0.64 的順序為什麼不可以改？	波長 1（0.53）是主波長，PAC 量的是波長 2（0.42）和波長 3（0.64）焦點差。 OSLO 實測優化後：0
+oslo-exam-q-30	fill	題三、最佳化	題三 Iterate 後 EFL 應該是多少 mm？（OSLO 實測，填整數）	EFL 列 DEFINITION 寫 OCM21-200，Iterate 把它壓到 0 → EFL = 200 。 優化
+oslo-exam-q-31	single	題三、最佳化	題三 OSLO EDU 26.10 實測的優化後半徑最接近哪一組？	實測 104.408／-83.312774／-475.46397（腳本估 104.10／-83.47／-481.88，差
+oslo-exam-q-32	single	題三、Spot、優化前後對比	題三 Spot Diagram：軸上 RMS 光斑由 0.093 mm 降到 0.026 mm，但 10° 全視場只由 	優化目標只有 PAC、SA3、EFL，全是軸上的量；軸外 10° 剩下的主要是像散（AST3 -0.302）和 Petz
+oslo-exam-q-33	single	題三、色差	題三 Chromatic Focal Shift（色焦移）曲線：單片 BK7 是一路單調、範圍約 5.1 mm；優化後的	U 形的兩端等高＝兩個波長同焦，這就是消色差。中間的 0.53 稍有偏移叫二級光譜，雙膠合消不掉。 優化前雙膠合 0.4
+oslo-exam-q-34	single	題三、軸外、Ray Aberration	題三優化後看 10° 的 ray fan：軸上曲線幾乎平了，但 10° 的曲線仍很大，而且切向（Y）和弧矢（X）彎曲方向	軸上已平＝SA3、PAC 已消；只在軸外出現、而且 Y、X 兩個方向不一樣，是像散與場曲的特徵。 這不是優化失敗，而是這
+oslo-exam-q-35	single	題三、優化前後對比、Spot	題三要交「優化前、優化後、單片對照」三組 Spot／ray fan／色差圖。下列哪個做法正確？	自動刻度會把每張圖都放大到滿格，看起來一樣大，比較就失去意義。 OSLO 實測用 Spot Scale 2.0、ray 
+oslo-exam-q-36	single	間距求解、最佳化	老師示範題一時，雙凸 F2 用 200／-250、平凸 BK7 用 321／0，EFL 只有 141，手動把間距拉大也收	老師依序把第 1 面半徑改成 250、300、350、400、500，EFL 變成 191.744439（IMG_612
+oslo-exam-q-37	single	操作步驟、最佳化	在 OSLO 設好 Aberration Operands（第 21 列 WGT 1、OCM21-200）之後，想檢查有	老師示範：重按 Generate Error Function → Aberration Operands 會把 21 
+oslo-exam-q-38	single	操作步驟、EFL與BFL	老師題一交卷截圖要包含 TW 1 視窗的 Pxc 輸出。Pxc 是什麼？	TW 1 工具列的 Pxc 會印出 PARAXIAL CONSTANTS：Effective focal length、
+oslo-exam-q-39	single	最佳化、間距求解	老師說：題一只要手動改間距，試到 EFL 顯示 200 附近就可以交，不需要用優化功能。	錯。老師說「我要知道你真的有做一個優化的動作…要至少有個前跟後」，手動要讓小數點後全部是 0 很困難，「所以還是要用優化
+oslo-exam-q-40	fill	操作數、EFL與BFL	題一 Aberration Operands 第 21 列 EFL 的 DEFINITION 要寫成 ____（目標 2	原本是 OCM21，後面接 -200： OCM21-200 ；WGT 改 1（IMG_6121 03:48–03:52）
+oslo-exam-q-41	single	球面像差、最佳化	老師示範題二：起始 321／-123（BK7 厚 20、入射半徑 30），只把前表面曲率設 V、只用 SA3（OCM9-	腳本掃描（R2 固定 -123）： SA3 最小出現在 R1 ≈ -761、SA3 ≈ -2.0343，與老師畫面 R1
+oslo-exam-q-42	single	最佳化、操作數	OSLO Variables 視窗裡的 CV 是曲率（1／半徑）。想讓前表面半徑落在 10～100 mm 之間，CV 的	1／100 = 0.01、1／10 = 0.1，所以 Minimum 0.01、Maximum 0.1。 老師口頭說成 
+oslo-exam-q-43	single	球面像差、最佳化	老師題二最後把變數改成第 1 面的 Conic constant（CC，範圍 -1～1），Iterate 後 Surfa	A＝Polynomial Asphere，表示這一面有圓錐／非球面係數（IMG_6124 12:02–12:32）。 球
+oslo-exam-q-44	single	Ray Aberration、操作步驟	老師題二要看三階球差 SA3 的數值，是按哪個按鈕？	TW 1 按 Abr ，印出 PAC、SA3、CMA3…等像差係數（IMG_6124 04:38–04:46，起始 SA
+oslo-exam-q-45	single	題三、波長、Spot	題三照老師設定，Wavelength 表第 1、2、3 列是 0.42、0.53、0.64 µm。Spot Diagra	OSLO 照列順序上色：WV1 綠、WV2 藍、WV3 紅，和光本身的顏色無關。 老師的 WV1 是 0.42（藍紫光）
+oslo-exam-q-46	multi	題三、Spot、Ray Aberration	題三投影片（IMG_6128 00:56）要求提交哪些東西？（多選）	原文：「提交系統的 Spot Diagram 圖與 Ray Aberration 圖和你的分析結論。」 題目沒有指定焦距
+oslo-exam-q-47	fill	題三、場角	題三「入射角度 10 度」，在 OSLO Surface Data 上方的 Field angle 欄要填 ____。	Field angle 單位是度，直接填 10 （IMG_6128 00:43–00:52）。Ent beam radi
+oslo-exam-q-48	single	題三、色差、Ray Aberration	老師示範題三的分析：Ray Aberration 圖上 0.42 µm 的曲線比 0.64 µm 更遠離水平線。這可以用	曲線越偏離水平線、越外圍越翹，代表像差越大；老師用它佐證 Spot Diagram 上紅光最聚焦、藍光較散（IMG_61
+oslo-exam-q-49	single	直徑與半徑、入射光束	IMG_6122（13:37）畫面上題二寫「入射直徑 40mm」，IMG_6124（13:38）老師說改成「半徑」並填 	老師在 IMG_6124 00:10–00:18 說「我這裡先改成半徑」，01:27 填「半徑 30」；直徑 40 是改

@@ -1,0 +1,522 @@
+{
+ "schema": "xd-learn/1",
+ "id": "oslo-u2-surface",
+ "subject": "oslo",
+ "banks": [
+  "oslo-u2-q"
+ ],
+ "prior": [
+  "oslo-u1-q"
+ ],
+ "unit": "第二單元 Surface Data 與平凸透鏡建模",
+ "title": "Surface Data 每一欄＋親手建一個平凸透鏡",
+ "desc": "先看懂表格的每一欄與小方塊字母，再照講義 15～24 頁一步一步建平凸透鏡：點哪裡、輸入什麼、畫面應該變成什麼、錯了怎麼查。",
+ "level": 2,
+ "minutes": 60,
+ "order": 2,
+ "source": "「六、oslo入門」講義第 11～24 頁；EFL／BFL／孔徑數字以 tools/oslo-qa/verify_efl.py、verify_lecture.cjs 驗算，與講義截圖逐位一致",
+ "tags": [
+  "Surface Data",
+  "平凸透鏡",
+  "solve"
+ ],
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "Surface Data 每一欄在說什麼",
+   "pace": "free",
+   "teaches": [
+    "Ent beam radius",
+    "Field angle",
+    "RADIUS",
+    "THICKNESS",
+    "GLASS",
+    "APERTURE RADIUS",
+    "AST",
+    "IMS",
+    "OBJ",
+    "Efl",
+    "小方塊字母"
+   ],
+   "goals": [
+    "說出系統資料（Lens、Efl、Ent beam radius、Field angle、Primary wavln）的意思",
+    "知道每一列是一個面、各欄填什麼",
+    "看懂欄位旁小方塊的字母 S、V、P、C、A、K、F"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "一張表格就是一顆鏡頭",
+     "body": [
+      "Surface Data 分兩塊：**上面**是整個系統的設定（光從哪來、多寬、什麼顏色），**下面**每一列是一個**面**（光會碰到的表面）。",
+      "看懂這張表，就會用 OSLO 的一半了。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "上半部：系統資料",
+     "body": [
+      "> [!big] 光多粗、從多斜的角度來、什麼顏色——寫在表格上面",
+      "[[img]]",
+      "| 欄位 | 白話 | 講義例子 |",
+      "|---|---|---|",
+      "| Lens | 鏡頭的名字（標題） | Test |",
+      "| **Efl** | **有效焦距**：平行光進來，會聚到多遠（OSLO 自動算，不能自己打） | 96.749205 |",
+      "| **Ent beam radius** | **入射光束半徑**：射進來那束平行光的**半徑**（不是直徑） | 5 |",
+      "| **Field angle** | **視場角**：最斜的光和光軸的夾角，只打正值，OSLO 自動上下對稱 | 20（＝±20°） |",
+      "| Primary wavln | 主波長（μm）：0.587560＝黃光 d 線 | 0.587560 |",
+      "",
+      "**光軸**：穿過所有鏡片中心的那條直線。",
+      "按 **Wavelength** 按鈕可以改波長；預設 3 個：0.5876（d，黃）、0.4861（F，藍）、0.6563（C，紅），用來算色差。"
+     ],
+     "img": "img/oslo/ebr-field.png",
+     "img_source": "「六、oslo入門」講義第 17 頁",
+     "keys": [
+      "Ent beam radius 是半徑",
+      "Field angle 只打正值"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "講義要求「入射光束直徑 10 mm、視場 ±20°」時，Surface Data 的 Ent beam radius 和 Field angle 應該填？",
+     "choices": [
+      "10 和 40",
+      "10 和 20",
+      "5 和 20",
+      "5 和 40"
+     ],
+     "answer": 2,
+     "hint": "radius 是半徑；±20° 是上下各 20°。",
+     "explain": "Ent beam radius＝**半徑** = 10 ÷ 2 = **5**；Field angle 只填 **20**，OSLO 自動當成 ±20°。"
+    },
+    {
+     "type": "card",
+     "title": "下半部：每一列是一個面",
+     "body": [
+      "> [!big] 由上往下＝光走過的順序：OBJ → 1 → 2 → … → IMS",
+      "| SRF 欄寫 | 意思 |",
+      "|---|---|",
+      "| **OBJ**（第 0 面） | 物面：被看的東西在這裡 |",
+      "| 1、2、3… | 光依序碰到的表面 |",
+      "| **AST** | **孔徑光欄**（aperture stop）所在的面：限制光束粗細的那個圈 |",
+      "| **IMS** | 像面（image surface）：最後成像的地方 |",
+      "",
+      "一片鏡片有**前、後兩個面**，所以要 2 列。",
+      "**孔徑光欄**：像相機的光圈、眼睛的瞳孔，決定多少光能通過。",
+      "OBJ 的 THICKNESS 是 1.0000e+20（10²⁰ mm）＝物體在**無限遠**，所以射進來的是平行光。"
+     ],
+     "keys": [
+      "一片鏡片＝2 個面",
+      "AST 標在哪一列，光欄就在哪個面"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "RADIUS、THICKNESS、GLASS：每一列的三個主角",
+     "body": [
+      "> [!big] 半徑看曲率中心在哪邊；厚度是「到下一面」；玻璃是「這一面之後」",
+      "**RADIUS（曲率半徑）**",
+      "- 曲率中心在面的**右邊** → 正；在左邊 → 負。光從左往右走。",
+      "- 填 **0** ＝ **平面**（OSLO 的特別規定，不是半徑真的是 0）。",
+      "- 凸面朝左（朝光源）的第 1 面：中心在右邊 → **+50**。",
+      "",
+      "**THICKNESS（厚度）**：這一面到**下一面**的距離。第 1 面的厚度＝鏡片中心厚；第 2 面的厚度＝鏡片到下一個東西的空氣距離。",
+      "",
+      "**GLASS（玻璃）**：這一面**之後**的材料。第 1 面填 **BK7** ＝ 第 1 面到第 2 面之間是 BK7；第 2 面之後回到空氣（**AIR**）。",
+      "BK7 是最常見的光學玻璃，黃光折射率 n = **1.5168**。"
+     ],
+     "keys": [
+      "0 半徑＝平面",
+      "GLASS 填在玻璃「前表面」那一列"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "一片 BK7 平凸透鏡，凸面朝光源、中心厚 4 mm。下列 Surface Data 哪一組正確？（第 1 列、第 2 列依序寫 RADIUS／THICKNESS／GLASS）",
+     "choices": [
+      "第 1 列 0／4／BK7；第 2 列 50／…／AIR",
+      "第 1 列 50／4／BK7；第 2 列 0／…／AIR",
+      "第 1 列 50／4／AIR；第 2 列 0／…／BK7",
+      "第 1 列 −50／4／BK7；第 2 列 0／…／AIR"
+     ],
+     "answer": 1,
+     "hint": "光先碰到凸面；凸面的曲率中心在它的右邊；玻璃寫在玻璃前表面那一列。",
+     "explain": "凸面朝光源 → 第 1 面 **+50**（中心在右）；第 2 面是平面 **0**；BK7 寫在第 1 列。A 把凸面放到後面（Efl 會變成 −96.75）；C 玻璃位置錯；D 的負號讓它變成凹面。"
+    },
+    {
+     "type": "card",
+     "title": "APERTURE RADIUS 和欄位旁的小方塊",
+     "body": [
+      "> [!big] 小方塊裡的字母＝這個數字是「誰決定的」",
+      "**APERTURE RADIUS（孔徑半徑）**：每個面要開多大的圓才讓所有光通過。通常讓 OSLO 自己算（S）。",
+      "",
+      "| 字母 | 意思 | 常見位置 |",
+      "|---|---|---|",
+      "| S | **Solve／Solved**：OSLO 依條件幫你算出來 | 孔徑、光欄後的厚度 |",
+      "| AS（A） | **Aperture Stop**：這一面是孔徑光欄 | 光欄那一列的孔徑 |",
+      "| V | **Variable**：優化時可以被改的變數 | 半徑、厚度（第 4 單元） |",
+      "| P | **Pickup**：從別的面抄數字 | 對稱鏡片 |",
+      "| C | **Catalog**：玻璃來自廠商目錄 | GLASS（BK7） |",
+      "| K | **Checked**：檢查光線有沒有超出孔徑 | 孔徑 |",
+      "| F | 設了 **Special → Surface Control** | SPECIAL 欄 |",
+      "",
+      "空白＝你直接打的數字（Direct specification）。點小方塊就會跳出選單。"
+     ],
+     "keys": [
+      "S＝OSLO 算的",
+      "V＝可以優化",
+      "AS＝光欄"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "Surface Data 某一列的 THICKNESS 顯示「84.112075 [S]」。這個 S 代表什麼？",
+     "choices": [
+      "Standard：標準值",
+      "Solve：這個數字是 OSLO 依條件算出來的，前面的資料改了它會自動更新",
+      "Stop：這一面是光欄",
+      "Special：有特殊設定"
+     ],
+     "answer": 1,
+     "hint": "講義第 23 頁：「S 的含義表示此值是由 solve 確定的」。",
+     "explain": "**S＝solve**。光欄是 AS（A），特殊設定是 F。"
+    },
+    {
+     "type": "example",
+     "title": "讀懂講義第 23 頁的完成表格",
+     "problem": [
+      "```",
+      "SRF  RADIUS       THICKNESS        APERTURE RADIUS  GLASS",
+      "OBJ  0.000000     1.0000e+20       3.6397e+19       AIR",
+      "1    50.000000    4.000000         10.290581 S      BK7 C",
+      "2    0.000000     10.000000        9.050250 S       AIR",
+      "AST  0.000000     84.112075 S      4.346913 AS      AIR",
+      "IMS  0.000000     0.000000         35.213831 S",
+      "```",
+      "Efl 96.749205、Ent beam radius 5、Field angle 20。請用白話描述這是什麼系統。"
+     ],
+     "steps": [
+      "OBJ 厚度 10²⁰ → 物在無限遠，進來的是平行光。",
+      "第 1 面 R = +50、之後是 BK7、厚 4 → 凸面朝光源，鏡片中心厚 4 mm。",
+      "第 2 面 R = 0 → 平面；之後是空氣，走 10 mm 碰到 AST。",
+      "AST 半徑 0、空氣 → 一個平的光圈（孔徑光欄），在鏡片後 10 mm。",
+      "AST 的厚度 84.112075 [S] → 由 solve 算出：光欄到像面的距離剛好讓像面落在焦點。",
+      "孔徑都有 S → 由入射光束（半徑 5）和視場角（20°）決定要開多大；IMS 的 35.213831 ≈ Efl × tan20°，就是 20° 那點的像高。"
+     ],
+     "answer": "一片 BK7 平凸透鏡（凸面朝前、厚 4 mm），後面 10 mm 放孔徑光欄，像面放在焦點；焦距 96.749205 mm。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：Surface Data 的欄位",
+     "pick": {
+      "match": [
+       "OBJ",
+       "Ent beam radius",
+       "Field angle",
+       "RADIUS",
+       "THICKNESS",
+       "GLASS",
+       "APERTURE RADIUS",
+       "小方塊字母",
+       "AST",
+       "IMS"
+      ],
+      "n": 4
+     }
+    },
+    {
+     "type": "recap",
+     "points": [
+      "上半部：Lens、Efl（自動算）、Ent beam radius（半徑）、Field angle（只打正值）、Primary wavln。",
+      "每一列是一個面：OBJ → 1 → 2 → … → IMS；AST＝孔徑光欄。",
+      "RADIUS：中心在右為正、0＝平面；THICKNESS：到下一面；GLASS：這一面之後的材料。",
+      "小方塊：S solve、AS 光欄、V 變數、P pickup、C 目錄玻璃、K checked、F special。"
+     ],
+     "flash": [
+      {
+       "front": "RADIUS 填 0 代表什麼？",
+       "back": "平面。"
+      },
+      {
+       "front": "GLASS 欄填的是哪一段的材料？",
+       "back": "這一面之後（到下一面之間）的材料。"
+      },
+      {
+       "front": "小方塊 S、V、AS 各代表？",
+       "back": "S＝solve（OSLO 算的）；V＝variable（優化變數）；AS＝aperture stop（孔徑光欄）。"
+      }
+     ],
+     "next": "下一課：照講義一步一步建出這顆平凸透鏡。"
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "動手建平凸透鏡（講義 15～24 頁）",
+   "pace": "free",
+   "teaches": [
+    "平凸透鏡",
+    "Axial ray height",
+    "Surface Control",
+    "Drawn",
+    "後焦距"
+   ],
+   "goals": [
+    "從 File → New Lens 建出講義的平凸透鏡",
+    "每一步知道畫面應該變成什麼",
+    "Efl 不對時會自己查"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "題目（講義第 15 頁）",
+     "body": [
+      "> [!big] 一片平凸透鏡＋後面一個孔徑光欄",
+      "- 物在無限遠；入射光束半徑 **5 mm**；視場角 **±20°**。",
+      "- 凸面半徑 **50 mm**，玻璃 **BK7**，厚度 **4 mm**。",
+      "- 孔徑光欄在透鏡後 **10 mm**。",
+      "- 用 **marginal ray height solve**（邊緣光線高度求解）決定光欄到像面的距離。",
+      "",
+      "**平凸透鏡**：一面凸、一面平的正透鏡。**邊緣光線**（marginal ray）：從物點出發、剛好擦過光欄邊緣的光線；OSLO 選單上叫 **Axial ray**。",
+      "完成標準：**Efl = 96.749205**，小方塊字母和講義一樣。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "步驟 1：File → New Lens，3 個面",
+     "body": [
+      "> [!big] Custom lens、Number of surfaces 填 3",
+      "[[img]]",
+      "**點哪裡**：File → New Lens…",
+      "**輸入什麼**：New file name 打檔名（例如 Test）；File type 選 **Custom lens**；Number of surfaces 填 **3**；OK。",
+      "**為什麼是 3**：鏡片前後 2 個面＋光欄 1 個面。",
+      "**畫面應該變成**：表格出現 OBJ、AST、2、3、IMS 五列（OSLO 預設先把光欄放在第 1 面，等一下要搬）。",
+      "**錯了怎麼查**：列數不對 → 重新 New Lens；選成 Perfect lens（理想透鏡）會沒有半徑、玻璃可以填。"
+     ],
+     "img": "img/oslo/file-new.png",
+     "img_source": "「六、oslo入門」講義第 16 頁"
+    },
+    {
+     "type": "card",
+     "title": "步驟 2：鏡頭名稱、入射光束半徑、視場角",
+     "body": [
+      "> [!big] Lens 打名字；Ent beam radius 5；Field angle 20",
+      "[[img]]",
+      "**點哪裡**：表格上方的 Lens、Ent beam radius、Field angle 格子，打完按 Enter。",
+      "**畫面應該變成**：Efl 顯示一個超大的數（例如 1.8199e+60）——**正常**，因為還沒有任何有屈光力的面，平行光永遠不會聚焦。",
+      "**錯了怎麼查**：Ent beam radius 打成 10（直徑）→ 改 5；Field angle 打成 40 → 改 20。"
+     ],
+     "img": "img/oslo/ebr-field.png",
+     "img_source": "「六、oslo入門」講義第 17 頁"
+    },
+    {
+     "type": "card",
+     "title": "步驟 3：第 1 面 RADIUS 50、THICKNESS 4、GLASS BK7",
+     "body": [
+      "> [!big] 填完 BK7 的瞬間，Efl 變成 96.749205",
+      "[[img]]",
+      "**點哪裡**：第 1 列（現在標著 AST）的 RADIUS、THICKNESS、GLASS 格子。GLASS 可以直接打 BK7，或點小方塊選。",
+      "**畫面應該變成**：Efl **96.749205**；GLASS 旁出現 **C**；按 **Draw On** 後右邊 Autodraw 畫出一片平凸透鏡，標題寫 FOCAL LENGTH = 96.75。",
+      "**錯了怎麼查**",
+      "- Efl 是**負的** −96.749205 → 50 填到第 2 列了（講義第 20 頁截圖就是這個狀態），或打成 −50。",
+      "- Efl 還是超大 → BK7 沒填上，或填在第 2 列（玻璃要填在第 1 列）。",
+      "- 出現找不到玻璃 → 打成 BK-7、B K7；要連在一起寫 BK7。"
+     ],
+     "img": [
+      "img/oslo/live-crop/pc_01_surface_data.png",
+      "img/oslo/live-crop/pc_02_lens_drawing.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡 R 50／T 4／BK7；左：Surface Data，右：Autodraw 鏡頭圖）",
+     "keys": [
+      "Efl 負號＝凸面放錯面或半徑正負號錯"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "建平凸透鏡時，同學的 Efl 顯示 −96.749205。最可能的原因是？",
+     "choices": [
+      "Ent beam radius 打錯",
+      "Field angle 打錯",
+      "半徑 50 填在第 2 列（平面填在第 1 列），或半徑打成 −50",
+      "還沒存檔"
+     ],
+     "answer": 2,
+     "hint": "焦距只跟半徑、厚度、玻璃有關；光束大小和視場角不影響焦距。",
+     "explain": "Efl 只由半徑、厚度、玻璃決定。變**負的**代表做成了負透鏡：凸面跑到第 2 面（曲率中心在右的第 2 面對光來說是凹面），或半徑正負號錯。"
+    },
+    {
+     "type": "card",
+     "title": "步驟 4：把光欄搬到第 3 面，第 2 面厚度 10",
+     "body": [
+      "> [!big] 第 3 列孔徑小方塊 → Aperture Stop (A)；第 2 列 THICKNESS 打 10",
+      "[[img]]",
+      "**點哪裡**：第 3 列 APERTURE RADIUS 旁的小方塊 → 選 **Aperture Stop (A)**。再到第 2 列 THICKNESS 打 **10**。",
+      "**為什麼**：光欄在鏡片後面 → 第 3 面；第 2 面的厚度＝鏡片後表面到光欄的距離。",
+      "**畫面應該變成**：第 3 列 SRF 變成 **AST**、孔徑旁出現 **AS**；第 1 列改回顯示「1」；孔徑欄變成 10.290581、9.050250、4.346913。",
+      "**錯了怎麼查**：選成 Checked (K) 或 Solved (S) → 那只是孔徑的算法，不會變成光欄；AST 一定要出現在第 3 列。"
+     ],
+     "img": "img/oslo/aperture-stop.png",
+     "img_source": "「六、oslo入門」講義第 19 頁（1＝孔徑下拉選單、2＝Autodraw）"
+    },
+    {
+     "type": "card",
+     "title": "步驟 5：光欄的 THICKNESS 用 Solve 求出像面位置",
+     "body": [
+      "> [!big] 第 3 列 THICKNESS 小方塊 → Solves → Axial ray height → 0",
+      "[[img]]",
+      "**點哪裡**：第 3 列（AST）THICKNESS 旁的小方塊 → **Solves (S)** → **Axial ray height…** → 跳出「Enter solve value」，打 **0**，OK。",
+      "**意思**：「讓邊緣光線走到下一面（像面）時高度 = 0」→ 光線在那裡會聚 → 像面剛好在**焦點**。",
+      "**畫面應該變成**：第 3 列厚度 **84.112075 [S]**；IMS 孔徑 35.213831。",
+      "**錯了怎麼查**",
+      "- 選成 Chief ray height（主光線高度）→ 不是這題要的。",
+      "- 打的不是 0 → 像面不在焦點上。",
+      "- 自己手打 84.112075 → 數字對但沒有 S；之後改半徑，像面不會跟著動。",
+      "",
+      "> [!note] 這張講義截圖的 Efl 是 −96.749205",
+      "> 截圖當下 50 被填在第 2 列（錯誤狀態）。你的畫面應該是 +96.749205。"
+     ],
+     "img": "img/oslo/solve-menu.png",
+     "img_source": "「六、oslo入門」講義第 20 頁（2＝Enter solve value 小視窗）"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "第 3 面（AST）的 THICKNESS 設成 Solves → Axial ray height = 0。這樣做的目的是？",
+     "choices": [
+      "讓主光線通過光欄中心",
+      "讓光欄變小",
+      "讓像面自動落在近軸焦點，前面改數字時也會跟著更新",
+      "讓 Efl 變成 100"
+     ],
+     "answer": 2,
+     "hint": "Axial ray（邊緣光線）高度 = 0 的地方，就是光線會聚的地方。",
+     "explain": "邊緣光線在像面上高度 0 → 像面在**焦點**。因為是 solve（S），之後改半徑或厚度，這個距離會自動重算。主光線過光欄中心是 OSLO 自動做的，Efl 要靠優化才會變 100。"
+    },
+    {
+     "type": "card",
+     "title": "步驟 6：讓光欄和像面畫出來（Special → Drawn）",
+     "body": [
+      "> [!big] 第 3 列與 IMS：SPECIAL → Surface Control (F) → General → Drawn",
+      "[[img]]",
+      "**點哪裡**：第 3 列 SPECIAL 欄小方塊 → **Surface Control (F)** → **General** → 把「Surface appearance in lens drawings」從 Automatic 改成 **Drawn**。IMS 那列也做一次。",
+      "**為什麼**：空氣中的平面預設不畫；改成 Drawn，Autodraw 才看得到光欄和像面。",
+      "**畫面應該變成**：兩列 SPECIAL 小方塊出現 **F**；Autodraw 多出光欄和像面的線。"
+     ],
+     "img": "img/oslo/surface-control.png",
+     "img_source": "「六、oslo入門」講義第 21 頁（1＝Special 選單、2＝Surface Control Data）"
+    },
+    {
+     "type": "card",
+     "title": "步驟 7：核對答案，然後存檔",
+     "body": [
+      "> [!big] Efl 96.749205＋字母都一樣＝成功",
+      "[[img]]",
+      "逐項對：",
+      "- Efl **96.749205**",
+      "- 第 1 列：50 ／ 4 ／ 10.290581 **S** ／ BK7 **C**",
+      "- 第 2 列：0 ／ 10 ／ 9.050250 **S** ／ AIR",
+      "- AST：0 ／ 84.112075 **S** ／ 4.346913 **AS** ／ AIR ／ **F**",
+      "- IMS：35.213831 **S** ／ **F**",
+      "",
+      "講義：「孔徑按鈕上的 S 表示此孔徑由 solve 決定，**入射光束和視場角會決定孔徑**」。",
+      "最後 **File → Save Lens** 存檔，再 File → Open Lens 打開確認。"
+     ],
+     "img": "img/oslo/efl-check.png",
+     "img_source": "「六、oslo入門」講義第 23 頁"
+    },
+    {
+     "type": "card",
+     "title": "錯了怎麼查：一張對照表",
+     "body": [
+      "> [!big] 先看 Efl，再看字母",
+      "| 看到 | 原因 | 修法 |",
+      "|---|---|---|",
+      "| Efl 超大（e+14、e+60） | 沒有屈光力：BK7 沒填 | 第 1 列 GLASS 填 BK7 |",
+      "| Efl −96.749205 | 凸面放錯面／半徑負號 | 50 填第 1 列，第 2 列 0 |",
+      "| Efl 對、但第 3 列厚度沒有 S | 手打數字 | 改用 Solves → Axial ray height 0 |",
+      "| AST 在第 1 列 | 光欄沒搬 | 第 3 列孔徑選 Aperture Stop (A) |",
+      "| IMS 孔徑不是 35.213831 | Field angle 打錯 | 改 20 |",
+      "| 第 1 列孔徑不是 10.290581 | Ent beam radius 或光欄距離錯 | 5、第 2 列厚度 10 |",
+      "| Autodraw 看不到光欄 | 沒設 Drawn | SPECIAL → Surface Control → Drawn |"
+     ]
+    },
+    {
+     "type": "interactive",
+     "title": "Surface Data 練習器（仿 OSLO）",
+     "body": "從 File → New 開始，照講義把平凸透鏡填進表格。小方塊點了會跳出選單（Aperture Stop、Solves、Surface Control）。Efl、孔徑、光路圖都是用真實的 Snell 定律與 BK7 折射率即時算出來的。",
+     "task": "①建完整個透鏡，讓任務清單 11 項全打勾、Efl = 96.749205。②故意把 50 填到第 2 列，看 Efl 和提示怎麼變，再改回來。③在第 3 列厚度直接打 84.112075，看它和 Solve 有什麼不同。",
+     "height": 760,
+     "html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Surface Data 練習器</title>\n<style>\nbody{margin:0;padding:8px;font:14px system-ui,\"Microsoft JhengHei\",sans-serif;background:#fbf7ec;color:#2e2116}\nbutton{font:inherit;padding:3px 8px;border:1px solid #b9a57a;background:#fff3d6;border-radius:6px;cursor:pointer}\n.win{background:#f0f0f0;border:1px solid #8a8a8a;border-radius:4px;overflow:hidden}\n.wt{background:#dfe6ef;padding:3px 6px;font-size:12px;border-bottom:1px solid #aaa}\n.sys{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;padding:4px 6px;font-size:12px;align-items:center}\n.sys input{width:110px;font:12px Consolas,monospace;padding:1px 3px}\n.tw{overflow-x:auto}\ntable{border-collapse:collapse;font:12px Consolas,monospace;background:#fff;min-width:330px;width:100%}\nth{background:#e8e8e8;font-weight:normal;padding:2px;border:1px solid #c8c8c8;font-size:11px}\ntd{border:1px solid #d6d6d6;padding:1px 2px;white-space:nowrap}\nth:first-child,td:first-child{position:sticky;left:0;background:#eef2f8;z-index:1;font-weight:bold}\n.swipe{display:none;font-size:12px;color:#7a6a50;padding:2px 6px}\n@media (max-width:520px){.swipe{display:block}}\ntd input{width:68px;font:11px Consolas,monospace;border:1px solid transparent;padding:1px 2px;background:transparent}\ntd input:focus{border-color:#4a7bd0;background:#fffbe6;outline:none}\ntd input[readonly]{color:#555}\n.bx{display:inline-block;min-width:16px;height:16px;line-height:16px;text-align:center;border:1px solid #999;background:#f7f7f7;font-size:10px;cursor:pointer;padding:0 1px;vertical-align:middle;border-radius:2px}\n.bx:hover{background:#e3ecff}\n.menu{position:absolute;z-index:9;background:#fff;border:1px solid #777;box-shadow:2px 2px 6px #0004;font-size:13px;min-width:180px}\n.menu div{padding:4px 10px;cursor:pointer}.menu div:hover{background:#3478d6;color:#fff}\n.menu .sep{border-top:1px solid #ddd;padding:0;cursor:default}\nsvg{width:100%;height:auto;background:#fff;border:1px solid #d9c9a3;border-radius:6px;margin-top:6px;display:block}\n.out{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:6px 8px;margin-top:6px;font-size:13px}\n.steps{margin:0;padding-left:20px;font-size:13px}\n.steps li{margin:1px 0}.steps li.ok{color:#1d7a3a}.steps li.cur{font-weight:bold;color:#9a4a00}\n.err{color:#b23a1f;font-weight:bold}.okk{color:#1d7a3a;font-weight:bold}\n.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}\n.dlg{background:#fff;border:1px solid #888;border-radius:6px;padding:8px;max-width:330px}\n.dlg label{display:block;margin:3px 0}\n.hl{outline:2px solid #e04a2f;outline-offset:-1px}\n</style></head><body>\n<div id=\"newdlg\" class=\"dlg\">\n<b>File → New Lens…</b>（File new 視窗）\n<label>New file name <input id=\"fn\" value=\"Test\" style=\"width:120px\"></label>\n<div>File type：</div>\n<label><input type=\"radio\" name=\"ft\" value=\"custom\"> Custom lens</label>\n<label><input type=\"radio\" name=\"ft\" value=\"catalog\"> Catalog lens</label>\n<label><input type=\"radio\" name=\"ft\" value=\"perfect\"> Perfect lens</label>\n<label>Number of surfaces <input id=\"ns\" type=\"number\" value=\"1\" min=\"1\" max=\"10\" style=\"width:50px\"></label>\n<div class=\"row\"><button id=\"newok\">OK</button><span id=\"newmsg\"></span></div>\n</div>\n<div id=\"main\" style=\"display:none\">\n<div class=\"win\">\n<div class=\"wt\" id=\"title\">Surface Data</div>\n<div class=\"sys\">\n<span>Lens:</span><input id=\"lens\" placeholder=\"No name\">\n<span>Efl</span><b id=\"efl\" style=\"font:12px Consolas,monospace\"></b>\n<span>Ent beam radius</span><input id=\"ebr\" value=\"1.000000\">\n<span>Field angle</span><input id=\"ang\" value=\"5.7296e-05\">\n<span>Primary wavln</span><input value=\"0.587560\" readonly>\n</div>\n<div class=\"swipe\">← 表格可以左右滑動，SRF 欄固定在左邊 →</div><div class=\"tw\"><table><thead><tr><th>SRF</th><th>RADIUS</th><th>THICKNESS</th><th>APERTURE RADIUS</th><th>GLASS</th><th>SPE</th></tr></thead><tbody id=\"tb\"></tbody></table></div>\n</div>\n<svg id=\"sv\" viewBox=\"0 0 640 230\"></svg>\n<div class=\"out\" id=\"msg\"></div>\n<div class=\"out\"><b>任務清單</b>（照講義 15～23 頁；做對會自動打勾）<ol class=\"steps\" id=\"steps\"></ol>\n<div class=\"row\"><button id=\"hint\">💡 提示目前這一步</button><button id=\"restart\">↻ 從 File → New 重來</button></div></div>\n</div>\n<script>\n// OSLO 互動共用光線追跡引擎（純 JS，無外部資源）。assemble.py 會把本檔內嵌到每個互動 HTML。\n// 慣例同 OSLO：長度 mm；半徑 r>0 曲率中心在右；r=0 代表平面；每個面的 t 是到下一面的距離；glass 是這個面「之後」的介質。\nvar OS = (function () {\n  var GL = {\n    AIR: { d: 1, F: 1, C: 1 },\n    // Schott N-BK7（Sellmeier，λ = 0.58756／0.48613／0.65627 μm）：nd 四捨五入 = 1.5168；OSLO 內部用的就是這種多位數值，EFL 才會是 96.749205\n    BK7: { d: sm(0.58756), F: sm(0.48613), C: sm(0.65627) }\n  };\n  function sm(l) { var l2 = l * l, B = [1.03961212, 0.231792344, 1.01046945], C = [0.00600069867, 0.0200179144, 103.560653], s = 1; for (var i = 0; i < 3; i++) s += B[i] * l2 / (l2 - C[i]); return Math.sqrt(s); }\n  function idx(g, w) { g = (g || 'AIR').toUpperCase(); var G = GL[g]; if (!G) return NaN; return G[w || 'd']; }\n  function curv(r) { return r ? 1 / r : 0; }\n  // 近軸 y-nu 追跡：回傳每面的 y、n'u'\n  function parax(S, y0, u0, w) {\n    var n = 1, y = y0, u = u0, ys = [], us = [];\n    for (var j = 0; j < S.length; j++) {\n      var s = S[j], n2 = idx(s.glass, w), c = curv(s.r);\n      var nu = n * u - y * c * (n2 - n);\n      u = nu / n2; n = n2; ys.push(y); us.push(u);\n      if (j < S.length - 1) y = y + s.t * u;\n    }\n    return { ys: ys, us: us, yl: y, ul: u, n: n };\n  }\n  // EFL、BFL（物在無限遠）。最後一面之後的距離不算進去。\n  function efl(S, w) {\n    var p = parax(S, 1, 0, w);\n    if (Math.abs(p.ul) < 1e-12) return { efl: Infinity, bfl: Infinity };\n    return { efl: -1 / p.ul, bfl: -p.yl / p.ul };\n  }\n  // 實際光線（3D、向量式 Snell）。P 在上一面頂點座標，K 單位方向。回傳每面交點或 null（沒打到／全反射）。\n  function trace(S, P, K, w, imgT) {\n    var pts = [], n = 1; P = P.slice(); K = K.slice();\n    for (var j = 0; j < S.length; j++) {\n      var s = S[j], c = curv(s.r), n2 = idx(s.glass, w);\n      var B = K[2] - c * (P[0] * K[0] + P[1] * K[1] + P[2] * K[2]);\n      var C = c * (P[0] * P[0] + P[1] * P[1] + P[2] * P[2]) - 2 * P[2];\n      var D = B * B - c * C; if (D < 0) return null;\n      var sd = C / (B + Math.sqrt(D));\n      P = [P[0] + sd * K[0], P[1] + sd * K[1], P[2] + sd * K[2]];\n      if (s.ap && Math.hypot(P[0], P[1]) > s.ap + 1e-9) return null;\n      var N = [-c * P[0], -c * P[1], 1 - c * P[2]];\n      var ci = N[0] * K[0] + N[1] * K[1] + N[2] * K[2], mu = n / n2;\n      var q = 1 - mu * mu * (1 - ci * ci); if (q < 0) return null;\n      var cr = Math.sqrt(q), g = cr - mu * ci;\n      K = [mu * K[0] + g * N[0], mu * K[1] + g * N[1], mu * K[2] + g * N[2]];\n      pts.push(P.slice()); n = n2;\n      var t = (j < S.length - 1) ? s.t : (imgT == null ? s.t : imgT);\n      P = [P[0], P[1], P[2] - t];\n    }\n    // 走到像面（z=0 of image plane）\n    var sd2 = -P[2] / K[2];\n    var I = [P[0] + sd2 * K[0], P[1] + sd2 * K[1], 0];\n    return { pts: pts, img: I, K: K };\n  }\n  // 系統：{ S:[...], stop: 面索引, ebr: 入射光束半徑, ang: 視場角(度) }\n  // 入射瞳：用近軸找主光線瞄準（主光線過光欄中心）。回傳入射瞳位置 zEP（相對第 1 面，左負右正）。\n  function entrancePupil(sys, w) {\n    var S = sys.S, k = sys.stop || 0;\n    if (k === 0) return 0;\n    // 從光欄中心往前追一條近軸光線（反向），求入射瞳位置：用兩條光線線性解\n    function yAtStop(y1, u1) {\n      var n = 1, y = y1, u = u1;\n      for (var j = 0; j < k; j++) { var s = S[j], n2 = idx(s.glass, w), c = curv(s.r); u = (n * u - y * c * (n2 - n)) / n2; n = n2; y = y + s.t * u; }\n      return y;\n    }\n    var a = yAtStop(0, 0.01), b = yAtStop(1, 0);   // y_stop = a*(u/0.01) + b*y1\n    // 主光線：y1 = -zEP*u（從入射瞳中心出發），要 y_stop = 0：a*u/0.01 + b*(-zEP*u) = 0 → zEP = a/(0.01*b)\n    return (a / 0.01) / b;\n  }\n  // 物在無限遠的一條光線：pupil 座標 (px,py) ∈ [-1,1]、視場角 ang（y 方向）\n  function ray(sys, px, py, ang, w) {\n    var zEP = entrancePupil(sys, 'd'), th = ang * Math.PI / 180;\n    var K = [0, Math.sin(th), Math.cos(th)];\n    var yEP = py * sys.ebr, xEP = px * sys.ebr;\n    // 從入射瞳平面（z=zEP）上的點往回退到 z = -20 再出發（第一面前方）\n    var z0 = Math.min(zEP, 0) - 20, s = (z0 - zEP) / K[2];\n    var P = [xEP, yEP + s * K[1], z0];\n    return trace(sys.S, P, K, w, sys.imgT);\n  }\n  // 近軸像面上的主光線高度、ray fan（橫向像差）\n  function fan(sys, ang, w, N) {\n    N = N || 21; var ch = ray(sys, 0, 0, ang, 'd'); if (!ch) return null;\n    var Y = [], X = [];\n    for (var i = 0; i < N; i++) {\n      var p = -1 + 2 * i / (N - 1);\n      var r = ray(sys, 0, p, ang, w); Y.push(r ? r.img[1] - ch.img[1] : NaN);\n      var r2 = ray(sys, p, 0, ang, w); X.push(r2 ? r2.img[0] - ch.img[0] : NaN);\n    }\n    return { y: Y, x: X, chief: ch.img[1] };\n  }\n  // 慧差（實際光線）：上下緣光線在像面上的平均高度 − 主光線高度（子午慧差，mm）\n  function coma(sys, ang, frac) {\n    frac = frac || 1;\n    var c = ray(sys, 0, 0, ang, 'd'), a = ray(sys, 0, frac, ang, 'd'), b = ray(sys, 0, -frac, ang, 'd');\n    if (!c || !a || !b) return NaN;\n    return (a.img[1] + b.img[1]) / 2 - c.img[1];\n  }\n  // 球差（實際光線）：邊緣光線在近軸像面上的高度（mm）\n  function sph(sys, frac) {\n    var a = ray(sys, 0, frac || 1, 0, 'd'); return a ? a.img[1] : NaN;\n  }\n  // 讓像面放在近軸焦點：回傳最後一面到像面的距離（= BFL）\n  function withBFL(sys) { var e = efl(sys.S, 'd'); var c = JSON.parse(JSON.stringify(sys)); c.imgT = e.bfl; return c; }\n  // OSLO 的 Solved (S) 孔徑：每面 = |近軸邊緣光線高| + |近軸主光線高|（最後一個元素是像面，用最後一面的 t 走到像面）\n  function apertures(sys) {\n    var S = sys.S, k = sys.stop || 0, th = Math.tan((sys.ang || 0) * Math.PI / 180);\n    var zEP = entrancePupil(sys, 'd');\n    function run(y, u) {\n      var n = 1, out = [];\n      for (var j = 0; j < S.length; j++) { var s = S[j], n2 = idx(s.glass, 'd'), c = curv(s.r); out.push(y); u = (n * u - y * c * (n2 - n)) / n2; n = n2; y = y + s.t * u; }\n      out.push(y); return out;\n    }\n    var m = run(sys.ebr, 0), c = run(-zEP * th, th);\n    return m.map(function (v, i) { return Math.abs(v) + Math.abs(c[i]); });\n  }\n  // 三階（Seidel）像差：Welford 寫法。回傳 SI（球差和）、SII（慧差和）與像面上的橫向像差（mm）。\n  function seidel(sys) {\n    var S = sys.S, th = Math.tan((sys.ang || 0) * Math.PI / 180), zEP = entrancePupil(sys, 'd');\n    var n = 1, y = sys.ebr, u = 0, yb = -zEP * th, ub = th, SI = 0, SII = 0;\n    for (var j = 0; j < S.length; j++) {\n      var s = S[j], n2 = idx(s.glass, 'd'), c = curv(s.r);\n      var A = n * (u + y * c), Ab = n * (ub + yb * c);\n      var u2 = (n * u - y * c * (n2 - n)) / n2, ub2 = (n * ub - yb * c * (n2 - n)) / n2;\n      var d = u2 / n2 - u / n;\n      SI += -A * A * y * d; SII += -A * Ab * y * d;\n      u = u2; ub = ub2; n = n2;\n      if (j < S.length - 1) { y += s.t * u; yb += s.t * ub; }\n    }\n    // 已和講義 TW 輸出逐位比對：SA3 = SI/(2n'u')、CMA3 = SII/(2n'u')（弧矢慧差；子午慧差是它的 3 倍）\n    return { SI: SI, SII: SII, cma3: SII / (2 * n * u), sa3: SI / (2 * n * u), comaT: 3 * SII / (2 * n * u), sa: SI / (2 * n * u) };\n  }\n  return { seidel: seidel, apertures: apertures, GL: GL, idx: idx, parax: parax, efl: efl, trace: trace, ray: ray, fan: fan, coma: coma, sph: sph, entrancePupil: entrancePupil, withBFL: withBFL };\n})();\n\n\nconst $=id=>document.getElementById(id);\nlet rows=[],stop=1,hintOn=false;\nconst fmt=v=>{if(!isFinite(v))return v>0?'1.0000e+20':'—';const a=Math.abs(v);return (a!==0&&(a>=1e7||a<1e-4))?v.toExponential(4).replace('e+','e+').replace(/e([+-])(\\d)$/,'e$10$2'):v.toFixed(6);};\n// ---------- File → New ----------\n$('newok').onclick=()=>{const ft=(document.querySelector('input[name=ft]:checked')||{}).value,ns=+$('ns').value;\n if(!ft){$('newmsg').innerHTML='<span class=\"err\">先選 File type</span>';return;}\n if(ft!=='custom'){$('newmsg').innerHTML='<span class=\"err\">'+(ft==='perfect'?'Perfect lens 是「理想透鏡」，沒有真的曲率和玻璃，不能練建模。':'Catalog lens 是從廠商型錄挑現成鏡片。')+' 這次要自己輸入 → 選 Custom lens。</span>';return;}\n if(ns<3){$('newmsg').innerHTML='<span class=\"err\">'+ns+' 個面不夠：鏡片前後 2 個面，後面還要 1 個面放孔徑光欄 → 要 3 個面。</span>';return;}\n if(ns>3){$('newmsg').innerHTML='<span class=\"err\">'+ns+' 個面太多了：多出來的面會變成空氣中的假面，雖然不影響結果，但這題講義用 3 個面（鏡片 2 面＋光欄 1 面）。</span>';return;}\n $('newdlg').style.display='none';$('main').style.display='block';$('title').textContent='Surface Data — '+($('fn').value||'untitled')+'.len';init();};\nfunction init(){rows=[0,1,2].map(()=>({r:0,t:0,glass:'AIR',tMode:'d',ap:null,apMode:'S',spec:''}));stop=0;$('lens').value='';$('ebr').value='1.000000';$('ang').value='5.7296e-05';render();}\n$('restart').onclick=()=>{$('main').style.display='none';$('newdlg').style.display='block';$('newmsg').textContent='';document.querySelectorAll('input[name=ft]').forEach(r=>r.checked=false);$('ns').value=1;};\n// ---------- 計算 ----------\nfunction sysObj(){const S=rows.map(x=>({r:x.r,t:x.t,glass:OS.GL[x.glass]?x.glass:'AIR'}));return{S,stop,ebr:+$('ebr').value||0,ang:+$('ang').value||0};}\nfunction solve(){rows.forEach((x,i)=>{if(x.tMode==='s'){const S=sysObj().S.slice(0,i+1);S[i].t=0;const p=OS.parax(S,1,0,'d');// 讓邊緣光線在下一面高度 = 0\n  x.t=Math.abs(p.ul)<1e-15?0:(x.sv-p.yl)/p.ul;}});}\n// ---------- 表格 ----------\nfunction render(){solve();const sys=sysObj(),e=OS.efl(sys.S,'d');const ap=OS.apertures(sys);\n let h='<tr><td>OBJ</td><td><input value=\"0.000000\" readonly> <span class=\"bx\"> </span></td><td><input value=\"1.0000e+20\" readonly> <span class=\"bx\"> </span></td><td><input value=\"'+fmt(Math.tan((+$('ang').value||0)*Math.PI/180)*1e20)+'\" readonly></td><td>AIR <span class=\"bx\"> </span></td><td><span class=\"bx\"> </span></td></tr>';\n rows.forEach((x,i)=>{const lab=i===stop?'AST':String(i+1);\n  const apv=x.apMode==='AS'||i===stop?ap[i]:ap[i];\n  h+='<tr data-i=\"'+i+'\"><td>'+lab+'</td>'+\n  '<td><input data-f=\"r\" value=\"'+fmt(x.r)+'\"> <span class=\"bx\" data-m=\"r\">'+(x.rv?'V':' ')+'</span></td>'+\n  '<td><input data-f=\"t\" value=\"'+fmt(x.t)+'\"> <span class=\"bx\" data-m=\"t\">'+(x.tMode==='s'?'S':' ')+'</span></td>'+\n  '<td><input data-f=\"ap\" value=\"'+fmt(apv)+'\" readonly> <span class=\"bx\" data-m=\"ap\">'+(i===stop?'AS':'S')+'</span></td>'+\n  '<td><input data-f=\"g\" value=\"'+x.glass+'\" style=\"width:46px\"> <span class=\"bx\" data-m=\"g\">'+(x.glass!=='AIR'?'C':' ')+'</span></td>'+\n  '<td><span class=\"bx\" data-m=\"sp\">'+(x.spec==='F'?'F':' ')+'</span></td></tr>';});\n h+='<tr><td>IMS</td><td><input value=\"0.000000\" readonly> <span class=\"bx\"> </span></td><td><input value=\"0.000000\" readonly> <span class=\"bx\"> </span></td><td><input value=\"'+fmt(ap[3])+'\" readonly> <span class=\"bx\">S</span></td><td></td><td><span class=\"bx\" data-m=\"spI\">'+(imsSpec?'F':' ')+'</span></td></tr>';\n // 表格已建好就只更新內容（不重建），使用者點下一格時游標才不會被吃掉\n const tmp=document.createElement('tbody');tmp.innerHTML=h;const old=$('tb');\n if(old.rows.length===tmp.rows.length){[...tmp.rows].forEach((tr,ri)=>{const o=old.rows[ri];o.cells[0].textContent=tr.cells[0].textContent;\n   const ni=tr.querySelectorAll('input'),oi=o.querySelectorAll('input');ni.forEach((x,k)=>{if(oi[k])oi[k].value=x.value;});\n   const nb=tr.querySelectorAll('.bx'),ob=o.querySelectorAll('.bx');nb.forEach((x,k)=>{if(ob[k])ob[k].textContent=x.textContent;});});}\n else{old.innerHTML=h;\n  old.querySelectorAll('input[data-f]').forEach(inp=>inp.onchange=()=>edit(+inp.closest('tr').dataset.i,inp.dataset.f,inp.value));\n  old.querySelectorAll('.bx[data-m]').forEach(b=>b.onclick=ev=>openMenu(ev,b));}\n $('efl').textContent=isFinite(e.efl)&&Math.abs(e.efl)<1e13?e.efl.toFixed(6):'1.0000e+14';\n draw(sys,e);check(sys,e);}\nlet imsSpec=false;\nfunction edit(i,f,v){const x=rows[i];v=String(v).trim();\n if(f==='g'){const g=v.toUpperCase().replace(/\\s+/g,'');if(g===''||g==='AIR'){x.glass='AIR';}else if(OS.GL[g]){x.glass=g;}else{say('<span class=\"err\">OSLO 找不到玻璃「'+v+'」。</span>BK7 要連在一起寫（大小寫都可以），不要寫成 BK-7 或 B K 7。');render();return;}}\n else{const n=parseFloat(v);if(!isFinite(n)){say('<span class=\"err\">「'+v+'」不是數字。</span>');render();return;}\n  if(f==='r'){x.r=n;x.rv=false;}if(f==='t'){x.t=n;if(x.tMode==='s')say('你直接打數字，原本的 Solve（S）就被取消了 —— 這一欄變回普通數值，之後改半徑它不會自動跟著動。');x.tMode='d';}}\n render();}\n['lens','ebr','ang'].forEach(id=>$(id).onchange=()=>{if(id!=='lens'){const n=parseFloat($(id).value);if(!isFinite(n)){say('<span class=\"err\">「'+$(id).value+'」不是數字。</span>');$(id).value=id==='ebr'?'1.000000':'5.7296e-05';}}render();});\n// ---------- 小方塊選單（仿 OSLO） ----------\nlet menuEl=null;document.addEventListener('click',e=>{if(menuEl&&!menuEl.contains(e.target)&&!e.target.classList.contains('bx')){menuEl.remove();menuEl=null;}});\nfunction openMenu(ev,b){if(menuEl)menuEl.remove();const tr=b.closest('tr'),i=tr.dataset.i===undefined?null:+tr.dataset.i,m=b.dataset.m;let items=[];\n if(m==='r')items=[['Direct specification',()=>{rows[i].rv=false;}],['Variable (V)',()=>{rows[i].rv=true;say('第 '+(i+1)+' 面半徑設成變數（V）。這是第 4 單元優化才用的；現在建模先不用。');}]];\n if(m==='t')items=[['Direct specification',()=>{rows[i].tMode='d';}],['Solves (S) → Axial ray height…',()=>askSolve(i)],['Solves (S) → Chief ray height…',()=>say('Chief ray height solve 控制「主光線」高度，不是這題要的。要讓像面落在焦點，用 Axial ray height。')]];\n if(m==='ap')items=[['Direct Specification',()=>{if(i===stop)say('這一面是光欄，要保留 Aperture Stop (A)。');}],['Solved (S)',()=>{if(i===stop){stop=-1;say('<span class=\"err\">現在沒有任何面是孔徑光欄（AST）。</span>');}}],['Checked (K)',()=>say('Checked 是「檢查光線有沒有超出孔徑」的選項，跟設定光欄無關。')],['Aperture Stop (A)',()=>{stop=i;}]];\n if(m==='g')items=[['BK7',()=>{rows[i].glass='BK7';}],['AIR',()=>{rows[i].glass='AIR';}]];\n if(m==='sp'||m==='spI')items=[['Surface Control (F) → General → Surface appearance: Drawn',()=>{if(m==='spI')imsSpec=true;else rows[i].spec='F';}],['Surface Control → Automatic',()=>{if(m==='spI')imsSpec=false;else rows[i].spec='';}]];\n if(!items.length)return;\n menuEl=document.createElement('div');menuEl.className='menu';items.forEach(([t,f])=>{const d=document.createElement('div');d.textContent=t;d.onclick=()=>{menuEl.remove();menuEl=null;f();render();};menuEl.appendChild(d);});\n document.body.appendChild(menuEl);const r=b.getBoundingClientRect();let x=r.left+window.scrollX,y=r.bottom+window.scrollY;menuEl.style.left=Math.max(4,Math.min(x,document.documentElement.clientWidth-menuEl.offsetWidth-4))+'px';menuEl.style.top=y+'px';}\n// sandbox iframe 不能用 prompt()，自己做一個「Enter solve value」小視窗\nfunction askSolve(i){const d=document.createElement('div');d.className='menu dlg';d.style.padding='8px';\n d.innerHTML='<b>OSLO EDU</b><div>Enter solve value:</div><input id=\"sval\" value=\"0\" style=\"width:90px\"> <button id=\"sok\">OK</button> <button id=\"sno\">Cancel</button>';\n document.body.appendChild(d);const r=$('tb').getBoundingClientRect();d.style.left='8px';d.style.top=(r.top+window.scrollY+20)+'px';\n $('sno').onclick=()=>d.remove();\n $('sok').onclick=()=>{const n=parseFloat($('sval').value);if(!isFinite(n)){$('sval').value='';$('sval').placeholder='要是數字';return;}d.remove();\n  rows[i].tMode='s';rows[i].sv=n;if(n!==0)say('Solve 值 '+n+'：邊緣光線走到下一面時高度 = '+n+' mm，不是 0，所以下一面不在焦點上。要讓像面在焦點，請輸入 0。');render();};}\n// ---------- 畫光路（真實 Snell 追跡） ----------\nfunction draw(sys,e){const svg=$('sv');let s='';const W=640,H=230,cy=115;\n const zs=[0];sys.S.forEach((x,i)=>zs.push(zs[i]+(x.t||0)));const L=Math.max(20,zs[3]);const sc=Math.min((W-40)/L,1e9);\n const maxH=Math.max(sys.ebr*1.6,5);const ys=Math.min(90/maxH,(W-40)/L*3);const X=z=>20+z*sc,Y=y=>cy-y*ys;\n s+='<line x1=\"0\" y1=\"'+cy+'\" x2=\"'+W+'\" y2=\"'+cy+'\" stroke=\"#bbb\" stroke-dasharray=\"4 4\"/>';\n // 鏡片輪廓（第 1、2 面之間若是玻璃）\n const ap=OS.apertures(sys);\n sys.S.forEach((x,i)=>{const hgt=Math.min(ap[i]||sys.ebr,maxH*1.2),c=x.r?1/x.r:0;let p='';for(let k=-20;k<=20;k++){const y=hgt*k/20;const sag=c?(c*y*y)/(1+Math.sqrt(Math.max(0,1-c*c*y*y))):0;p+=(k===-20?'M':'L')+X(zs[i]+sag).toFixed(1)+','+Y(y).toFixed(1);}\n  const isStop=i===sys.stop;s+='<path d=\"'+p+'\" fill=\"none\" stroke=\"'+(isStop?'#222':'#1f6fb2')+'\" stroke-width=\"'+(isStop?3:1.5)+'\"/>';\n  if(isStop)s+='<text x=\"'+(X(zs[i])-12)+'\" y=\"'+(Y(hgt)-4)+'\" font-size=\"11\">AST</text>';});\n if(sys.S[0].glass==='BK7')s+='<text x=\"'+(X(zs[0])+2)+'\" y=\"'+(cy+4)+'\" font-size=\"10\" fill=\"#1f6fb2\">BK7</text>';\n s+='<line x1=\"'+X(L)+'\" y1=\"'+(cy-100)+'\" x2=\"'+X(L)+'\" y2=\"'+(cy+100)+'\" stroke=\"#888\" stroke-dasharray=\"2 3\"/><text x=\"'+(X(L)-24)+'\" y=\"14\" font-size=\"11\" fill=\"#666\">IMS</text>';\n // 光線：視場 0、0.7、1 各 3 條（pupil −1、0、+1），同講義 Lens Drawing Conditions\n const cols=['#2a9d3a','#1f6fb2','#c0392b'];const ok=sys.stop>=0&&sys.ebr>0;\n if(ok)[0,0.7,1].forEach((fr,k)=>{const ang=Math.atan(fr*Math.tan(sys.ang*Math.PI/180))*180/Math.PI;[-1,0,1].forEach(p=>{const sy=JSON.parse(JSON.stringify(sys));sy.imgT=sys.S[2].t;\n  const r=OS.ray(sy,0,p,ang,'d');if(!r)return;let d='M'+X(-12)+','+Y(r.pts[0][1]-(12+r.pts[0][2])*Math.tan(ang*Math.PI/180));r.pts.forEach((q,j)=>{d+='L'+X(zs[j]+q[2]).toFixed(1)+','+Y(q[1]).toFixed(1);});d+='L'+X(L).toFixed(1)+','+Y(r.img[1]).toFixed(1);\n  s+='<path d=\"'+d+'\" fill=\"none\" stroke=\"'+cols[k]+'\" stroke-width=\"1\" opacity=\"0.85\"/>';});});\n svg.innerHTML=s;}\n// ---------- 逐步檢查 ----------\nconst near=(a,b,t)=>Math.abs(a-b)<=(t||1e-6);\nconst STEPS=[\n ['Lens 欄輸入鏡片名稱',()=>$('lens').value.trim()!=='','點最上面 Lens: 旁邊的格子，打任何名字（例如 PCX）。'],\n ['Ent beam radius 改成 5',()=>near(+$('ebr').value,5),'「入射光束半徑」是光束的半徑（不是直徑）。講義給 5 mm。'],\n ['Field angle 改成 20',()=>near(+$('ang').value,20),'視場角 ±20° → 只輸入 20（OSLO 自動上下對稱）。'],\n ['第 1 面 RADIUS = 50',()=>near(rows[0].r,50),'光先碰到的是凸面 → 填在第 1 列；曲率中心在右邊 → 正的 50。'],\n ['第 1 面 THICKNESS = 4',()=>near(rows[0].t,4),'第 1 面的 THICKNESS 是「第 1 面到第 2 面」的距離＝鏡片中心厚度。'],\n ['第 1 面 GLASS = BK7',()=>rows[0].glass==='BK7','GLASS 填的是「這一面之後」的材料：第 1 面之後進到玻璃。'],\n ['第 3 面設為 Aperture Stop（AST）',()=>stop===2,'點第 3 列 APERTURE RADIUS 旁的小方塊 → Aperture Stop (A)。'],\n ['第 2 面 THICKNESS = 10（光欄在鏡片後 10 mm）',()=>near(rows[1].t,10),'第 2 面的 THICKNESS＝鏡片後表面到光欄的距離。'],\n ['第 3 面 THICKNESS 用 Solve → Axial ray height = 0',()=>rows[2].tMode==='s'&&near(rows[2].sv,0),'點第 3 列 THICKNESS 旁的小方塊 → Solves → Axial ray height，輸入 0。'],\n ['第 3 面與 IMS 的 SPECIAL 設成 Drawn（F）',()=>rows[2].spec==='F'&&imsSpec,'點 SPE 欄小方塊 → Surface Control → General → Drawn。第 3 面和 IMS 都要。'],\n ['Efl = 96.749205',(s,e)=>near(e.efl,96.749205,5e-6),'Efl 不對時先檢查：半徑正負、填在哪一列、BK7 有沒有打對。']];\nfunction check(sys,e){let cur=-1,h='';STEPS.forEach((st,k)=>{const ok=st[1](sys,e);if(!ok&&cur<0)cur=k;h+='<li class=\"'+(ok?'ok':(cur===k?'cur':''))+'\">'+(ok?'✔ ':'')+st[0]+'</li>';});$('steps').innerHTML=h;\n const w=[];\n if(e.efl<0&&isFinite(e.efl))w.push('Efl 是負的 → 這變成「負透鏡」。最常見原因：50 填到第 2 面（講義第 20 頁的截圖就是這樣），或半徑打成 −50。');\n if(rows[1].r!==0)w.push('第 2 面 RADIUS 不是 0：平凸透鏡的平面在後面，第 2 面要是 0（OSLO 的 0 代表平面）。');\n if(rows[1].glass!=='AIR'||rows[2].glass!=='AIR')w.push('第 2、3 面之後是空氣，GLASS 要是 AIR。玻璃只填在第 1 面（第 1 面到第 2 面之間是玻璃）。');\n if(near(+$('ebr').value,10))w.push('Ent beam radius 打成 10？那是直徑。這一欄是半徑 → 5。');\n if(near(+$('ang').value,40))w.push('Field angle 打成 40？±20° 只要打 20。');\n if(rows[2].tMode!=='s'&&Math.abs(rows[2].t-84.112)<0.01)w.push('數字對了，但這是手打的。要用 Solve（小方塊出現 S），之後改半徑或厚度，像面才會自動跟著移到焦點。');\n if(near(rows[0].t,10)&&near(rows[1].t,4))w.push('厚度 4 和 10 填反了：第 1 面的 THICKNESS 才是鏡片厚度 4。');\n if(stop===0&&near(rows[1].t,10))w.push('光欄（AST）還在第 1 面。這題的光欄在鏡片後面 → 要設在第 3 面。');\n const done=cur<0;\n say((w.length?'<span class=\"err\">⚠ '+w.join('<br>⚠ ')+'</span><br>':'')+(done?'<span class=\"okk\">全部完成！Efl = 96.749205，和講義第 23 頁一樣。</span> BFL（第 2 面到焦點）= '+(e.bfl+rows[1].t).toFixed(6)+' mm；光欄到像面 Solve = '+rows[2].t.toFixed(6)+' mm。':'')+(hintOn&&cur>=0?'<br>💡 '+STEPS[cur][2]:''),true);\n hintOn=false;}\nlet lastSay='';function say(t,fromCheck){if(!fromCheck){lastSay=t;return;}$('msg').innerHTML=(lastSay?lastSay+'<br>':'')+t;lastSay='';}\n$('hint').onclick=()=>{hintOn=true;render();};\n</script></body></html>\n"
+    },
+    {
+     "type": "example",
+     "title": "用手算驗證 Efl 和 84.112075",
+     "problem": "不用 OSLO，驗證平凸透鏡（R₁ = 50 mm、平面、厚 4 mm、BK7 n = 1.5168，光欄在後 10 mm）的 Efl = 96.749205 與光欄到像面 84.112075。",
+     "steps": [
+      "平凸透鏡第 2 面是平面，屈光力只來自第 1 面：P = (n − 1)/R₁ = 0.5168/50 mm。",
+      "**有效焦距** f = R₁/(n − 1) = 50/0.5168 = **96.749** mm（OSLO 用 BK7 更多位數的折射率 1.51680011，所以是 96.749205）。",
+      "**後焦距**（BFL，最後一個玻璃面到焦點）= f − t/n = 96.749 − 4/1.5168 = 96.749 − 2.637 = **94.112** mm。",
+      "光欄在第 2 面後 10 mm → 光欄到焦點 = 94.112 − 10 = **84.112** mm，就是 Solve 算出的厚度。",
+      "物在無限遠時像高 = f × tanθ：f × tan20° = 96.749 × 0.36397 = **35.214** mm → IMS 的孔徑 35.213831。"
+     ],
+     "answer": "Efl = R₁/(n−1) ≈ 96.749 mm；BFL ≈ 94.112 mm；光欄到像面 ≈ 84.112 mm，和講義一致。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：建模步驟與除錯",
+     "pick": {
+      "match": [
+       "平凸透鏡",
+       "Axial ray height",
+       "Surface Control",
+       "Drawn",
+       "後焦距",
+       "Efl"
+      ],
+      "n": 4
+     },
+     "checks": [
+      {
+       "kind": "order",
+       "q": "把講義平凸透鏡的建模步驟排好。",
+       "items": [
+        "File → New Lens，Custom lens、3 個面",
+        "Ent beam radius 5、Field angle 20",
+        "第 1 列 RADIUS 50、THICKNESS 4、GLASS BK7",
+        "第 3 列孔徑設 Aperture Stop，第 2 列厚度 10",
+        "第 3 列厚度 Solves → Axial ray height = 0",
+        "核對 Efl 96.749205 後 Save Lens"
+       ],
+       "hint": "Solve 要知道光欄在哪才算得出來。",
+       "explain": "先有表格 → 系統資料 → 鏡片 → 光欄 → solve 像面 → 核對存檔。"
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "New Lens：Custom lens、3 個面（鏡片 2＋光欄 1）。",
+      "第 1 列 50／4／BK7 → Efl 96.749205；負的＝凸面放錯面。",
+      "第 3 列 Aperture Stop、第 2 列厚度 10、第 3 列厚度 Solves → Axial ray height 0 → 84.112075 [S]。",
+      "Efl = R₁/(n−1)；BFL = f − t/n；光欄到像面 = BFL − 10。"
+     ],
+     "flash": [
+      {
+       "front": "平凸透鏡 R₁ = 50、BK7 的 Efl？",
+       "back": "50/0.5168 ≈ 96.749 mm（OSLO：96.749205）。"
+      },
+      {
+       "front": "Axial ray height solve = 0 的意思？",
+       "back": "邊緣光線到下一面高度為 0 → 下一面在焦點上。"
+      }
+     ],
+     "next": "第三單元：把光線畫到像面、更懂 solve，並用 slider-wheel 拖拉觀察。"
+    }
+   ]
+  }
+ ]
+}

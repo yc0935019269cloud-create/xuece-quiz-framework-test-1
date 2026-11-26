@@ -618,3 +618,11 @@
 - 新科目 `law`「視光法規與倫理」（content/project.json）：`content/learn/law/` 10 單元（驗光人員法源起總則附則／執業／開業與驗光所設置標準／公會／罰則、執業登記及繼續教育、醫療器材管理法與醫療法、勞基法、倫理），`content/bank/law/` 國考 390 題（對官方答案 0 不一致）。修法前舊題保留官方答案、詳解註明現行法答案；課外補充題（人事條例、訴願、職安法等）題內標 ⚠️；114 師高 41／45 官方答案與條文不一致，詳解已註明。
 - eye_ans：`lens/`（水晶體與玻璃體 9 課）、`retina/`（視網膜 8 課，11/16 錄音未到，尚無 🧑‍🏫，補錄音後要加）；國考新收 133 題。eye_anat：`s115b/` 三單元（11/17 眼外肌與滑車神經麻痺、骨質眼窩 PBL、11/24 豬眼解剖）。optometry：optom2 u5 散光技巧、u6 色覺、u7 遮蓋測試；兩題答案存疑移到 `content/bank/optometry/optom2/disputed/`（optIn）。physopt：u7 模型眼、u8 屈光狀態、u9 調節老花景深、u10 孔徑與光路，u3、u6 補課（u6 新課 id `l5b`）；`content/bank/physopt/s115b/` 國考 289 題＋老師課堂題 53 題。
 - 標記規則同大二上眼解剖：`🧑‍🏫 老師說會考：…（出處：檔名 時間戳）`、`🧑‍🏫 老師強調：…`，每個會考點至少一題。驗收：`python tools/build.py --strict --index` 通過；`tools/learn-redo/sweep.cjs <新單元 id>` 逐頁（桌機＋390px）。無醫學審稿、未逐句回聽錄音。
+
+## OSLO 光學程式語言設計（2026-11-25，v206）
+
+- 科目 `oslo`：`content/learn/oslo/` 7 單元（`oslo-exam` ★ 期末上機考三題、u1～u6），題庫 `content/bank/oslo/`。**課程原稿在 `tools/oslo-qa/src/`、互動原稿在 `tools/oslo-qa/interactive/`，改完跑 `python tools/oslo-qa/assemble.py` 再 build**（直接改 content 會被覆寫）。
+- 題一、題二老師明講要用最佳化（起始值→設 V→Aberration Operands→Iterate），不可直接填答案；題三老師影片只交 Spot＋Ray Aberration＋分析、沒做最佳化，課程裡的消色差最佳化標「加做」（是否必做待問老師）。本站推薦值為 OSLO EDU 26.10 實測、未依影片重測：題一 間距 50→67.864251；題二 100/-100→60.79/-309.34（老師示範版另列：321/-123、BK7 厚 20、入射**半徑 30**、643.8 nm）；題三 100/-100/-400→104.408/-83.313/-475.464（老師版：BK7＋F2 四面、10°、420／530／640 nm）。
+- 單檔圖文教學：`教學/OSLO期末題1～3.html`。實機截圖 `img/oslo/live/`，課程用裁切圖由 `tools/oslo-qa/crop_live.py` 產生。期末照片與 .len 在 `E:\NEWTEST\oslo_work\exam`。
+- QA：`tools/oslo-qa/test_*.cjs`、`verify_*`、`tools/learn-redo/sweep.cjs`。課程影片 file:// 不播（有截圖）。
+- 2026-11-26 已依老師課堂影片 IMG_6120～6129 補強（合併判讀 `E:\NEWTEST\光學程式期末報告\影片分析\合併判讀.md`，期末報告規範 `E:\NEWTEST\光學程式期末報告\期末報告詳細規範.md`）：標「🧑‍🏫」的卡附影片時間碼，影片截圖在 `img/oslo/video/`。衝突一律以影片為準。題庫 oslo-exam-q 新題從 n36 起（共 49 題），舊題號不動。

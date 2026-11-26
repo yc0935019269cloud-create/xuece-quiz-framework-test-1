@@ -235,3 +235,9 @@
 - 展示頁 `docs/hero-art/preview.html` 可 file://，按職業切換 16 款並試播；快取 v149。驗證與界限見交接文件及 `docs/hero-art/expansion-*-qa.json`。Edge 的 file:// 畫布受來源規則限制，像素讀取在 HTTP 驗證，離線流程另測；沒有實機 iPad 或真實帳號雲端往返驗證。
 
 - 本版正式 QA：88 新圖集／128 atlas、1,024 姿勢、128 購買換裝、8 職業實際答題、640 次動畫、154 項 1000／390px 路線／存檔、32 支 JS 與 strict check 全通過。摘要 `docs/hero-art/expansion-qa-summary.json`；獨立 context 的 localStorage 已還原。
+
+## AI-Brain 知識庫指引
+- 改程式或內容前，先讀 E:\AI-Brain\02-Projects\刷題庫框架\index.md，依「需求 → 去哪裡」只讀需要的檔案片段；細節查同資料夾的 auto-* 索引。
+- 完成修改後：
+  1. 執行 `python E:\AI-Brain\_scripts\gen_quiz_index.py` 重跑索引產生器（約 1 秒）。
+  2. 有實質更新時，更新 E:\AI-Brain\02-Projects\刷題庫框架\status.md（必要時 decisions.md、index.md），並在 E:\AI-Brain\99-Changelog.md 加一行「- 日期 專案：一句話」。

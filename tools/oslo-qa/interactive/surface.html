@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surface Data 練習器</title>
+<style>
+body{margin:0;padding:8px;font:14px system-ui,"Microsoft JhengHei",sans-serif;background:#fbf7ec;color:#2e2116}
+button{font:inherit;padding:3px 8px;border:1px solid #b9a57a;background:#fff3d6;border-radius:6px;cursor:pointer}
+.win{background:#f0f0f0;border:1px solid #8a8a8a;border-radius:4px;overflow:hidden}
+.wt{background:#dfe6ef;padding:3px 6px;font-size:12px;border-bottom:1px solid #aaa}
+.sys{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;padding:4px 6px;font-size:12px;align-items:center}
+.sys input{width:110px;font:12px Consolas,monospace;padding:1px 3px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font:12px Consolas,monospace;background:#fff;min-width:330px;width:100%}
+th{background:#e8e8e8;font-weight:normal;padding:2px;border:1px solid #c8c8c8;font-size:11px}
+td{border:1px solid #d6d6d6;padding:1px 2px;white-space:nowrap}
+th:first-child,td:first-child{position:sticky;left:0;background:#eef2f8;z-index:1;font-weight:bold}
+.swipe{display:none;font-size:12px;color:#7a6a50;padding:2px 6px}
+@media (max-width:520px){.swipe{display:block}}
+td input{width:68px;font:11px Consolas,monospace;border:1px solid transparent;padding:1px 2px;background:transparent}
+td input:focus{border-color:#4a7bd0;background:#fffbe6;outline:none}
+td input[readonly]{color:#555}
+.bx{display:inline-block;min-width:16px;height:16px;line-height:16px;text-align:center;border:1px solid #999;background:#f7f7f7;font-size:10px;cursor:pointer;padding:0 1px;vertical-align:middle;border-radius:2px}
+.bx:hover{background:#e3ecff}
+.menu{position:absolute;z-index:9;background:#fff;border:1px solid #777;box-shadow:2px 2px 6px #0004;font-size:13px;min-width:180px}
+.menu div{padding:4px 10px;cursor:pointer}.menu div:hover{background:#3478d6;color:#fff}
+.menu .sep{border-top:1px solid #ddd;padding:0;cursor:default}
+svg{width:100%;height:auto;background:#fff;border:1px solid #d9c9a3;border-radius:6px;margin-top:6px;display:block}
+.out{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:6px 8px;margin-top:6px;font-size:13px}
+.steps{margin:0;padding-left:20px;font-size:13px}
+.steps li{margin:1px 0}.steps li.ok{color:#1d7a3a}.steps li.cur{font-weight:bold;color:#9a4a00}
+.err{color:#b23a1f;font-weight:bold}.okk{color:#1d7a3a;font-weight:bold}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.dlg{background:#fff;border:1px solid #888;border-radius:6px;padding:8px;max-width:330px}
+.dlg label{display:block;margin:3px 0}
+.hl{outline:2px solid #e04a2f;outline-offset:-1px}
+</style></head><body>
+<div id="newdlg" class="dlg">
+<b>File → New Lens…</b>（File new 視窗）
+<label>New file name <input id="fn" value="Test" style="width:120px"></label>
+<div>File type：</div>
+<label><input type="radio" name="ft" value="custom"> Custom lens</label>
+<label><input type="radio" name="ft" value="catalog"> Catalog lens</label>
+<label><input type="radio" name="ft" value="perfect"> Perfect lens</label>
+<label>Number of surfaces <input id="ns" type="number" value="1" min="1" max="10" style="width:50px"></label>
+<div class="row"><button id="newok">OK</button><span id="newmsg"></span></div>
+</div>
+<div id="main" style="display:none">
+<div class="win">
+<div class="wt" id="title">Surface Data</div>
+<div class="sys">
+<span>Lens:</span><input id="lens" placeholder="No name">
+<span>Efl</span><b id="efl" style="font:12px Consolas,monospace"></b>
+<span>Ent beam radius</span><input id="ebr" value="1.000000">
+<span>Field angle</span><input id="ang" value="5.7296e-05">
+<span>Primary wavln</span><input value="0.587560" readonly>
+</div>
+<div class="swipe">← 表格可以左右滑動，SRF 欄固定在左邊 →</div><div class="tw"><table><thead><tr><th>SRF</th><th>RADIUS</th><th>THICKNESS</th><th>APERTURE RADIUS</th><th>GLASS</th><th>SPE</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+<svg id="sv" viewBox="0 0 640 230"></svg>
+<div class="out" id="msg"></div>
+<div class="out"><b>任務清單</b>（照講義 15～23 頁；做對會自動打勾）<ol class="steps" id="steps"></ol>
+<div class="row"><button id="hint">💡 提示目前這一步</button><button id="restart">↻ 從 File → New 重來</button></div></div>
+</div>
+<script>
+/*ENGINE*/
+const $=id=>document.getElementById(id);
+let rows=[],stop=1,hintOn=false;
+const fmt=v=>{if(!isFinite(v))return v>0?'1.0000e+20':'—';const a=Math.abs(v);return (a!==0&&(a>=1e7||a<1e-4))?v.toExponential(4).replace('e+','e+').replace(/e([+-])(\d)$/,'e$10$2'):v.toFixed(6);};
+// ---------- File → New ----------
+$('newok').onclick=()=>{const ft=(document.querySelector('input[name=ft]:checked')||{}).value,ns=+$('ns').value;
+ if(!ft){$('newmsg').innerHTML='<span class="err">先選 File type</span>';return;}
+ if(ft!=='custom'){$('newmsg').innerHTML='<span class="err">'+(ft==='perfect'?'Perfect lens 是「理想透鏡」，沒有真的曲率和玻璃，不能練建模。':'Catalog lens 是從廠商型錄挑現成鏡片。')+' 這次要自己輸入 → 選 Custom lens。</span>';return;}
+ if(ns<3){$('newmsg').innerHTML='<span class="err">'+ns+' 個面不夠：鏡片前後 2 個面，後面還要 1 個面放孔徑光欄 → 要 3 個面。</span>';return;}
+ if(ns>3){$('newmsg').innerHTML='<span class="err">'+ns+' 個面太多了：多出來的面會變成空氣中的假面，雖然不影響結果，但這題講義用 3 個面（鏡片 2 面＋光欄 1 面）。</span>';return;}
+ $('newdlg').style.display='none';$('main').style.display='block';$('title').textContent='Surface Data — '+($('fn').value||'untitled')+'.len';init();};
+function init(){rows=[0,1,2].map(()=>({r:0,t:0,glass:'AIR',tMode:'d',ap:null,apMode:'S',spec:''}));stop=0;$('lens').value='';$('ebr').value='1.000000';$('ang').value='5.7296e-05';render();}
+$('restart').onclick=()=>{$('main').style.display='none';$('newdlg').style.display='block';$('newmsg').textContent='';document.querySelectorAll('input[name=ft]').forEach(r=>r.checked=false);$('ns').value=1;};
+// ---------- 計算 ----------
+function sysObj(){const S=rows.map(x=>({r:x.r,t:x.t,glass:OS.GL[x.glass]?x.glass:'AIR'}));return{S,stop,ebr:+$('ebr').value||0,ang:+$('ang').value||0};}
+function solve(){rows.forEach((x,i)=>{if(x.tMode==='s'){const S=sysObj().S.slice(0,i+1);S[i].t=0;const p=OS.parax(S,1,0,'d');// 讓邊緣光線在下一面高度 = 0
+  x.t=Math.abs(p.ul)<1e-15?0:(x.sv-p.yl)/p.ul;}});}
+// ---------- 表格 ----------
+function render(){solve();const sys=sysObj(),e=OS.efl(sys.S,'d');const ap=OS.apertures(sys);
+ let h='<tr><td>OBJ</td><td><input value="0.000000" readonly> <span class="bx"> </span></td><td><input value="1.0000e+20" readonly> <span class="bx"> </span></td><td><input value="'+fmt(Math.tan((+$('ang').value||0)*Math.PI/180)*1e20)+'" readonly></td><td>AIR <span class="bx"> </span></td><td><span class="bx"> </span></td></tr>';
+ rows.forEach((x,i)=>{const lab=i===stop?'AST':String(i+1);
+  const apv=x.apMode==='AS'||i===stop?ap[i]:ap[i];
+  h+='<tr data-i="'+i+'"><td>'+lab+'</td>'+
+  '<td><input data-f="r" value="'+fmt(x.r)+'"> <span class="bx" data-m="r">'+(x.rv?'V':' ')+'</span></td>'+
+  '<td><input data-f="t" value="'+fmt(x.t)+'"> <span class="bx" data-m="t">'+(x.tMode==='s'?'S':' ')+'</span></td>'+
+  '<td><input data-f="ap" value="'+fmt(apv)+'" readonly> <span class="bx" data-m="ap">'+(i===stop?'AS':'S')+'</span></td>'+
+  '<td><input data-f="g" value="'+x.glass+'" style="width:46px"> <span class="bx" data-m="g">'+(x.glass!=='AIR'?'C':' ')+'</span></td>'+
+  '<td><span class="bx" data-m="sp">'+(x.spec==='F'?'F':' ')+'</span></td></tr>';});
+ h+='<tr><td>IMS</td><td><input value="0.000000" readonly> <span class="bx"> </span></td><td><input value="0.000000" readonly> <span class="bx"> </span></td><td><input value="'+fmt(ap[3])+'" readonly> <span class="bx">S</span></td><td></td><td><span class="bx" data-m="spI">'+(imsSpec?'F':' ')+'</span></td></tr>';
+ // 表格已建好就只更新內容（不重建），使用者點下一格時游標才不會被吃掉
+ const tmp=document.createElement('tbody');tmp.innerHTML=h;const old=$('tb');
+ if(old.rows.length===tmp.rows.length){[...tmp.rows].forEach((tr,ri)=>{const o=old.rows[ri];o.cells[0].textContent=tr.cells[0].textContent;
+   const ni=tr.querySelectorAll('input'),oi=o.querySelectorAll('input');ni.forEach((x,k)=>{if(oi[k])oi[k].value=x.value;});
+   const nb=tr.querySelectorAll('.bx'),ob=o.querySelectorAll('.bx');nb.forEach((x,k)=>{if(ob[k])ob[k].textContent=x.textContent;});});}
+ else{old.innerHTML=h;
+  old.querySelectorAll('input[data-f]').forEach(inp=>inp.onchange=()=>edit(+inp.closest('tr').dataset.i,inp.dataset.f,inp.value));
+  old.querySelectorAll('.bx[data-m]').forEach(b=>b.onclick=ev=>openMenu(ev,b));}
+ $('efl').textContent=isFinite(e.efl)&&Math.abs(e.efl)<1e13?e.efl.toFixed(6):'1.0000e+14';
+ draw(sys,e);check(sys,e);}
+let imsSpec=false;
+function edit(i,f,v){const x=rows[i];v=String(v).trim();
+ if(f==='g'){const g=v.toUpperCase().replace(/\s+/g,'');if(g===''||g==='AIR'){x.glass='AIR';}else if(OS.GL[g]){x.glass=g;}else{say('<span class="err">OSLO 找不到玻璃「'+v+'」。</span>BK7 要連在一起寫（大小寫都可以），不要寫成 BK-7 或 B K 7。');render();return;}}
+ else{const n=parseFloat(v);if(!isFinite(n)){say('<span class="err">「'+v+'」不是數字。</span>');render();return;}
+  if(f==='r'){x.r=n;x.rv=false;}if(f==='t'){x.t=n;if(x.tMode==='s')say('你直接打數字，原本的 Solve（S）就被取消了 —— 這一欄變回普通數值，之後改半徑它不會自動跟著動。');x.tMode='d';}}
+ render();}
+['lens','ebr','ang'].forEach(id=>$(id).onchange=()=>{if(id!=='lens'){const n=parseFloat($(id).value);if(!isFinite(n)){say('<span class="err">「'+$(id).value+'」不是數字。</span>');$(id).value=id==='ebr'?'1.000000':'5.7296e-05';}}render();});
+// ---------- 小方塊選單（仿 OSLO） ----------
+let menuEl=null;document.addEventListener('click',e=>{if(menuEl&&!menuEl.contains(e.target)&&!e.target.classList.contains('bx')){menuEl.remove();menuEl=null;}});
+function openMenu(ev,b){if(menuEl)menuEl.remove();const tr=b.closest('tr'),i=tr.dataset.i===undefined?null:+tr.dataset.i,m=b.dataset.m;let items=[];
+ if(m==='r')items=[['Direct specification',()=>{rows[i].rv=false;}],['Variable (V)',()=>{rows[i].rv=true;say('第 '+(i+1)+' 面半徑設成變數（V）。這是第 4 單元優化才用的；現在建模先不用。');}]];
+ if(m==='t')items=[['Direct specification',()=>{rows[i].tMode='d';}],['Solves (S) → Axial ray height…',()=>askSolve(i)],['Solves (S) → Chief ray height…',()=>say('Chief ray height solve 控制「主光線」高度，不是這題要的。要讓像面落在焦點，用 Axial ray height。')]];
+ if(m==='ap')items=[['Direct Specification',()=>{if(i===stop)say('這一面是光欄，要保留 Aperture Stop (A)。');}],['Solved (S)',()=>{if(i===stop){stop=-1;say('<span class="err">現在沒有任何面是孔徑光欄（AST）。</span>');}}],['Checked (K)',()=>say('Checked 是「檢查光線有沒有超出孔徑」的選項，跟設定光欄無關。')],['Aperture Stop (A)',()=>{stop=i;}]];
+ if(m==='g')items=[['BK7',()=>{rows[i].glass='BK7';}],['AIR',()=>{rows[i].glass='AIR';}]];
+ if(m==='sp'||m==='spI')items=[['Surface Control (F) → General → Surface appearance: Drawn',()=>{if(m==='spI')imsSpec=true;else rows[i].spec='F';}],['Surface Control → Automatic',()=>{if(m==='spI')imsSpec=false;else rows[i].spec='';}]];
+ if(!items.length)return;
+ menuEl=document.createElement('div');menuEl.className='menu';items.forEach(([t,f])=>{const d=document.createElement('div');d.textContent=t;d.onclick=()=>{menuEl.remove();menuEl=null;f();render();};menuEl.appendChild(d);});
+ document.body.appendChild(menuEl);const r=b.getBoundingClientRect();let x=r.left+window.scrollX,y=r.bottom+window.scrollY;menuEl.style.left=Math.max(4,Math.min(x,document.documentElement.clientWidth-menuEl.offsetWidth-4))+'px';menuEl.style.top=y+'px';}
+// sandbox iframe 不能用 prompt()，自己做一個「Enter solve value」小視窗
+function askSolve(i){const d=document.createElement('div');d.className='menu dlg';d.style.padding='8px';
+ d.innerHTML='<b>OSLO EDU</b><div>Enter solve value:</div><input id="sval" value="0" style="width:90px"> <button id="sok">OK</button> <button id="sno">Cancel</button>';
+ document.body.appendChild(d);const r=$('tb').getBoundingClientRect();d.style.left='8px';d.style.top=(r.top+window.scrollY+20)+'px';
+ $('sno').onclick=()=>d.remove();
+ $('sok').onclick=()=>{const n=parseFloat($('sval').value);if(!isFinite(n)){$('sval').value='';$('sval').placeholder='要是數字';return;}d.remove();
+  rows[i].tMode='s';rows[i].sv=n;if(n!==0)say('Solve 值 '+n+'：邊緣光線走到下一面時高度 = '+n+' mm，不是 0，所以下一面不在焦點上。要讓像面在焦點，請輸入 0。');render();};}
+// ---------- 畫光路（真實 Snell 追跡） ----------
+function draw(sys,e){const svg=$('sv');let s='';const W=640,H=230,cy=115;
+ const zs=[0];sys.S.forEach((x,i)=>zs.push(zs[i]+(x.t||0)));const L=Math.max(20,zs[3]);const sc=Math.min((W-40)/L,1e9);
+ const maxH=Math.max(sys.ebr*1.6,5);const ys=Math.min(90/maxH,(W-40)/L*3);const X=z=>20+z*sc,Y=y=>cy-y*ys;
+ s+='<line x1="0" y1="'+cy+'" x2="'+W+'" y2="'+cy+'" stroke="#bbb" stroke-dasharray="4 4"/>';
+ // 鏡片輪廓（第 1、2 面之間若是玻璃）
+ const ap=OS.apertures(sys);
+ sys.S.forEach((x,i)=>{const hgt=Math.min(ap[i]||sys.ebr,maxH*1.2),c=x.r?1/x.r:0;let p='';for(let k=-20;k<=20;k++){const y=hgt*k/20;const sag=c?(c*y*y)/(1+Math.sqrt(Math.max(0,1-c*c*y*y))):0;p+=(k===-20?'M':'L')+X(zs[i]+sag).toFixed(1)+','+Y(y).toFixed(1);}
+  const isStop=i===sys.stop;s+='<path d="'+p+'" fill="none" stroke="'+(isStop?'#222':'#1f6fb2')+'" stroke-width="'+(isStop?3:1.5)+'"/>';
+  if(isStop)s+='<text x="'+(X(zs[i])-12)+'" y="'+(Y(hgt)-4)+'" font-size="11">AST</text>';});
+ if(sys.S[0].glass==='BK7')s+='<text x="'+(X(zs[0])+2)+'" y="'+(cy+4)+'" font-size="10" fill="#1f6fb2">BK7</text>';
+ s+='<line x1="'+X(L)+'" y1="'+(cy-100)+'" x2="'+X(L)+'" y2="'+(cy+100)+'" stroke="#888" stroke-dasharray="2 3"/><text x="'+(X(L)-24)+'" y="14" font-size="11" fill="#666">IMS</text>';
+ // 光線：視場 0、0.7、1 各 3 條（pupil −1、0、+1），同講義 Lens Drawing Conditions
+ const cols=['#2a9d3a','#1f6fb2','#c0392b'];const ok=sys.stop>=0&&sys.ebr>0;
+ if(ok)[0,0.7,1].forEach((fr,k)=>{const ang=Math.atan(fr*Math.tan(sys.ang*Math.PI/180))*180/Math.PI;[-1,0,1].forEach(p=>{const sy=JSON.parse(JSON.stringify(sys));sy.imgT=sys.S[2].t;
+  const r=OS.ray(sy,0,p,ang,'d');if(!r)return;let d='M'+X(-12)+','+Y(r.pts[0][1]-(12+r.pts[0][2])*Math.tan(ang*Math.PI/180));r.pts.forEach((q,j)=>{d+='L'+X(zs[j]+q[2]).toFixed(1)+','+Y(q[1]).toFixed(1);});d+='L'+X(L).toFixed(1)+','+Y(r.img[1]).toFixed(1);
+  s+='<path d="'+d+'" fill="none" stroke="'+cols[k]+'" stroke-width="1" opacity="0.85"/>';});});
+ svg.innerHTML=s;}
+// ---------- 逐步檢查 ----------
+const near=(a,b,t)=>Math.abs(a-b)<=(t||1e-6);
+const STEPS=[
+ ['Lens 欄輸入鏡片名稱',()=>$('lens').value.trim()!=='','點最上面 Lens: 旁邊的格子，打任何名字（例如 PCX）。'],
+ ['Ent beam radius 改成 5',()=>near(+$('ebr').value,5),'「入射光束半徑」是光束的半徑（不是直徑）。講義給 5 mm。'],
+ ['Field angle 改成 20',()=>near(+$('ang').value,20),'視場角 ±20° → 只輸入 20（OSLO 自動上下對稱）。'],
+ ['第 1 面 RADIUS = 50',()=>near(rows[0].r,50),'光先碰到的是凸面 → 填在第 1 列；曲率中心在右邊 → 正的 50。'],
+ ['第 1 面 THICKNESS = 4',()=>near(rows[0].t,4),'第 1 面的 THICKNESS 是「第 1 面到第 2 面」的距離＝鏡片中心厚度。'],
+ ['第 1 面 GLASS = BK7',()=>rows[0].glass==='BK7','GLASS 填的是「這一面之後」的材料：第 1 面之後進到玻璃。'],
+ ['第 3 面設為 Aperture Stop（AST）',()=>stop===2,'點第 3 列 APERTURE RADIUS 旁的小方塊 → Aperture Stop (A)。'],
+ ['第 2 面 THICKNESS = 10（光欄在鏡片後 10 mm）',()=>near(rows[1].t,10),'第 2 面的 THICKNESS＝鏡片後表面到光欄的距離。'],
+ ['第 3 面 THICKNESS 用 Solve → Axial ray height = 0',()=>rows[2].tMode==='s'&&near(rows[2].sv,0),'點第 3 列 THICKNESS 旁的小方塊 → Solves → Axial ray height，輸入 0。'],
+ ['第 3 面與 IMS 的 SPECIAL 設成 Drawn（F）',()=>rows[2].spec==='F'&&imsSpec,'點 SPE 欄小方塊 → Surface Control → General → Drawn。第 3 面和 IMS 都要。'],
+ ['Efl = 96.749205',(s,e)=>near(e.efl,96.749205,5e-6),'Efl 不對時先檢查：半徑正負、填在哪一列、BK7 有沒有打對。']];
+function check(sys,e){let cur=-1,h='';STEPS.forEach((st,k)=>{const ok=st[1](sys,e);if(!ok&&cur<0)cur=k;h+='<li class="'+(ok?'ok':(cur===k?'cur':''))+'">'+(ok?'✔ ':'')+st[0]+'</li>';});$('steps').innerHTML=h;
+ const w=[];
+ if(e.efl<0&&isFinite(e.efl))w.push('Efl 是負的 → 這變成「負透鏡」。最常見原因：50 填到第 2 面（講義第 20 頁的截圖就是這樣），或半徑打成 −50。');
+ if(rows[1].r!==0)w.push('第 2 面 RADIUS 不是 0：平凸透鏡的平面在後面，第 2 面要是 0（OSLO 的 0 代表平面）。');
+ if(rows[1].glass!=='AIR'||rows[2].glass!=='AIR')w.push('第 2、3 面之後是空氣，GLASS 要是 AIR。玻璃只填在第 1 面（第 1 面到第 2 面之間是玻璃）。');
+ if(near(+$('ebr').value,10))w.push('Ent beam radius 打成 10？那是直徑。這一欄是半徑 → 5。');
+ if(near(+$('ang').value,40))w.push('Field angle 打成 40？±20° 只要打 20。');
+ if(rows[2].tMode!=='s'&&Math.abs(rows[2].t-84.112)<0.01)w.push('數字對了，但這是手打的。要用 Solve（小方塊出現 S），之後改半徑或厚度，像面才會自動跟著移到焦點。');
+ if(near(rows[0].t,10)&&near(rows[1].t,4))w.push('厚度 4 和 10 填反了：第 1 面的 THICKNESS 才是鏡片厚度 4。');
+ if(stop===0&&near(rows[1].t,10))w.push('光欄（AST）還在第 1 面。這題的光欄在鏡片後面 → 要設在第 3 面。');
+ const done=cur<0;
+ say((w.length?'<span class="err">⚠ '+w.join('<br>⚠ ')+'</span><br>':'')+(done?'<span class="okk">全部完成！Efl = 96.749205，和講義第 23 頁一樣。</span> BFL（第 2 面到焦點）= '+(e.bfl+rows[1].t).toFixed(6)+' mm；光欄到像面 Solve = '+rows[2].t.toFixed(6)+' mm。':'')+(hintOn&&cur>=0?'<br>💡 '+STEPS[cur][2]:''),true);
+ hintOn=false;}
+let lastSay='';function say(t,fromCheck){if(!fromCheck){lastSay=t;return;}$('msg').innerHTML=(lastSay?lastSay+'<br>':'')+t;lastSay='';}
+$('hint').onclick=()=>{hintOn=true;render();};
+</script></body></html>

@@ -1,0 +1,481 @@
+{
+ "schema": "xd-learn/1",
+ "id": "oslo-u1-start",
+ "subject": "oslo",
+ "banks": [
+  "oslo-u1-q"
+ ],
+ "unit": "第一單元 安裝與介面",
+ "title": "OSLO EDU 入門：安裝、介面、開範例、存檔",
+ "desc": "從下載安裝（含 1603 錯誤的救法）到認識三大視窗、Tile Windows、命令列與存檔。完全沒碰過 OSLO 也能跟著做。",
+ "level": 1,
+ "minutes": 40,
+ "order": 1,
+ "source": "「六、oslo入門」講義第 1～14、24 頁；「oslo+教學」安裝簡報；實際安裝 OSLO 2026 EDU 的 msi 記錄（Error 1317／1603）",
+ "tags": [
+  "OSLO",
+  "安裝",
+  "介面"
+ ],
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "安裝 OSLO EDU，還有 1603 錯誤怎麼救",
+   "pace": "free",
+   "teaches": [
+    "安裝",
+    "受控資料夾存取",
+    "1603"
+   ],
+   "goals": [
+    "知道 OSLO 是什麼、EDU 版能做什麼",
+    "照著安裝精靈裝好 OSLO EDU",
+    "看到 1603 錯誤時，能自己在 Windows 安全性放行"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "OSLO：在電腦裡做鏡片",
+     "body": [
+      "以前設計一片鏡片，要拿紙筆一條一條算光線。**OSLO** 讓電腦幫你算：輸入半徑、厚度、玻璃，它馬上告訴你焦距、畫出光路、算出像差。",
+      "",
+      "- 全名是 **Optics Software for Layout and Optimization**（光學排版與優化軟體）。",
+      "- 這門課用免費的 **OSLO EDU**（教育版）：功能是付費版的一部分，最多 **10 個面**。",
+      "",
+      "> [!note] 和講義不一樣的地方",
+      "> 講義第 2 頁把全名寫成 Optical Simulation Library and Optimization，官方全名是 Optics Software for Layout and Optimization。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "下載與安裝精靈：一路 Next",
+     "body": [
+      "> [!big] 填表 → 下載 → 安裝精靈按 Next → Finish",
+      "[[img]]",
+      "::: flow",
+      "到 Lambda Research 官網填資料，拿到下載連結",
+      "執行 OSLO_EDU_Installer.exe：先解壓縮（Preparing to Install）",
+      "Welcome 畫面按 Next",
+      "License Agreement：勾 I accept，按 Next",
+      "等進度條跑完（Validating install）",
+      "Finish；開始選單 → OSLO 64bit EDU → OSLO EDU",
+      ":::",
+      "- **安裝精靈**（InstallShield Wizard）＝一步一步帶你安裝的視窗。",
+      "- 授權條款要你自己看過、自己勾。"
+     ],
+     "img": "img/oslo/install-wizard.png",
+     "img_source": "「六、oslo入門」講義第 4 頁（安裝畫面為 OSLO 2023 EDU；現在下載到的是 2026 版，畫面相同）",
+     "keys": [
+      "EDU 版最多 10 個面",
+      "裝好後從開始選單的 OSLO 64bit EDU 資料夾打開"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "OSLO EDU 和付費版最大的限制是什麼？",
+     "choices": [
+      "不能存檔",
+      "最多只能建 10 個面",
+      "不能做優化",
+      "只能用 BK7 玻璃"
+     ],
+     "answer": 1,
+     "hint": "安裝時的授權條款寫了它「restricted to modeling systems with ten or fewer surfaces」。",
+     "explain": "EDU 版最多 **10 個面**（surfaces）。存檔、優化、各種玻璃都可以用；講義的平凸透鏡練習只用 3 個面，綽綽有餘。"
+    },
+    {
+     "type": "card",
+     "title": "安裝失敗 1603：先看是不是被 Windows 擋住",
+     "body": [
+      "> [!big] 1603 是「安裝程式做到一半失敗」的總稱，要往前找真正的原因",
+      "**症狀**：裝到一半跳出錯誤、自動復原，最後顯示 **1603**。",
+      "",
+      "**怎麼看出原因**（用記錄檔）：",
+      "```",
+      "msiexec /i \"OSLO 2026 EDU.msi\" /l*v oslo.log",
+      "```",
+      "打開 oslo.log，搜尋 **Return value 3**，往上看第一個錯誤。我們實際裝的時候看到：",
+      "```",
+      "Error 1317. An error occurred while attempting to create",
+      "the directory C:\\Users\\Public\\Documents\\OSLO 64bit EDU",
+      "CustomAction FindCommonDocsFolder returned actual error code 1603",
+      "```",
+      "意思是：安裝程式要在「公用文件」資料夾建 OSLO 的資料夾，**被拒絕了**。",
+      "",
+      "**兇手**：Windows 安全性的「**受控資料夾存取**」（勒索軟體防護）。它只准白名單裡的程式改「文件」等資料夾，安裝程式 msiexec 不在名單上。",
+      "另一個線索：右下角會跳通知「已封鎖未經授權的變更」，在「保護歷程記錄」裡看得到被擋的程式和資料夾。"
+     ],
+     "keys": [
+      "1603 只是結果；真正原因在記錄檔裡 Return value 3 的前面",
+      "Error 1317 + C:\\Users\\Public\\Documents → 受控資料夾存取擋住"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "自己放行：只允許安裝程式，不要整個關掉",
+     "body": [
+      "> [!big] Windows 安全性 → 勒索軟體防護 → 允許應用程式通過受控資料夾存取",
+      "::: flow",
+      "開始 → 設定 → 隱私權與安全性 → Windows 安全性 → 病毒與威脅防護",
+      "勒索軟體防護 → 管理勒索軟體防護",
+      "「允許應用程式通過受控資料夾存取」→ 新增允許的應用程式",
+      "選「最近封鎖的應用程式」，把被擋的安裝程式（msiexec 或 OSLO 安裝檔）加進去",
+      "重新執行安裝檔",
+      ":::",
+      "> [!warn] 注意",
+      "> - 這是**你自己的電腦**才自己改；學校電腦請找電腦教室管理員。",
+      "> - 只「允許某個程式」，**不要把受控資料夾存取整個關掉**——它是防勒索病毒的。",
+      "> - 會要求系統管理員權限，這是正常的。",
+      "",
+      "裝好後如果 OSLO 存檔到「文件」資料夾又被擋，同樣把 OSLO 的程式加進允許清單。"
+     ],
+     "keys": [
+      "只放行特定程式，保護功能保持開著"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "安裝 OSLO EDU 失敗出現 1603，記錄檔在 Return value 3 前面寫著「Error 1317 … create the directory C:\\Users\\Public\\Documents\\OSLO 64bit EDU」。最可能的原因與正確處理是？",
+     "choices": [
+      "硬碟空間不夠，要刪檔案",
+      "Windows 的受控資料夾存取擋住安裝程式寫入公用文件資料夾；在勒索軟體防護裡把安裝程式加入允許清單",
+      "OSLO 不支援 Windows 11，要換電腦",
+      "把 Windows 安全性整個關閉再安裝"
+     ],
+     "answer": 1,
+     "hint": "C:\\Users\\Public\\Documents 是「文件」類的受保護資料夾，誰會擋程式寫進去？",
+     "explain": "Error 1317＝建立資料夾失敗，位置在受保護的「公用文件」→ **受控資料夾存取**擋住。正解是只**允許這個安裝程式**；D 雖然也能裝，但會讓電腦失去防勒索保護，不建議。"
+    },
+    {
+     "type": "card",
+     "title": "第一次打開：兩個小視窗先處理",
+     "body": [
+      "> [!big] 先關 Tip of the Day，再選啟動方式",
+      "[[img]]",
+      "1. **Tip of the Day**（每日小技巧）：看完按 **Close**。",
+      "2. **Get_startup_option**（啟動選項）會問你要做什麼：",
+      "",
+      "| 選項 | 意思 |",
+      "|---|---|",
+      "| Start a new lens | 開一個全新的空白鏡頭 |",
+      "| Open the current lens | 打開上次的鏡頭 |",
+      "| Open an existing lens | 開你存過的 .len 檔 |",
+      "| Browse the lens library | 逛內建範例庫 |",
+      "",
+      "第一次建議選 **Browse the lens library** 看範例。"
+     ],
+     "img": [
+      "img/oslo/first-start.png",
+      "img/oslo/startup-option.png"
+     ],
+     "img_source": "「oslo+教學」安裝簡報；「六、oslo入門」講義第 7 頁（紅框 1＝Close、紅框 2＝Get_startup_option）",
+     "keys": [
+      "TW 1 出現 No errors detected 代表啟動正常"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "OSLO 剛打開時出現 Get_startup_option 視窗，想先看看內建的範例鏡頭，要選哪一項？",
+     "choices": [
+      "Start a new lens",
+      "Open the current lens",
+      "Open an existing lens",
+      "Browse the lens library"
+     ],
+     "answer": 3,
+     "hint": "library 是「圖書館、庫」。",
+     "explain": "**Browse the lens library**＝瀏覽鏡頭庫（內建範例）。Open an existing lens 是開你自己存過的 .len 檔。"
+    },
+    {
+     "type": "example",
+     "title": "從零到打開 OSLO",
+     "problem": "同學說：「我裝 OSLO 跑到一半說 1603，然後我再按一次還是一樣。」請帶他一步一步處理到看到 OSLO 畫面。",
+     "steps": [
+      "用記錄模式再裝一次：`msiexec /i \"OSLO 2026 EDU.msi\" /l*v oslo.log`。",
+      "在 oslo.log 搜尋 **Return value 3**，往上找第一個 Error：看到 Error 1317、路徑在 C:\\Users\\Public\\Documents。",
+      "判斷：受控資料夾存取擋住安裝程式。打開 Windows 安全性 → 勒索軟體防護 → 允許應用程式通過受控資料夾存取 → 新增「最近封鎖的應用程式」裡的安裝程式。",
+      "重新執行安裝：Next → 勾 I accept → Next → 等進度條 → Finish。",
+      "開始選單 → OSLO 64bit EDU → OSLO EDU；關掉 Tip of the Day；Get_startup_option 選 Browse the lens library。"
+     ],
+     "answer": "重點：先讀記錄檔找真正原因，再只放行安裝程式，不要關掉整個防護。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：安裝與第一次開啟",
+     "pick": {
+      "match": [
+       "安裝",
+       "1603",
+       "受控資料夾存取",
+       "Tip of the Day"
+      ],
+      "n": 3
+     },
+     "checks": [
+      {
+       "kind": "order",
+       "q": "把安裝 OSLO EDU 的步驟排好。",
+       "items": [
+        "在官網填表拿到下載連結",
+        "執行安裝檔、等待解壓縮",
+        "License Agreement 勾 I accept",
+        "等進度條完成後按 Finish",
+        "從開始選單打開 OSLO EDU"
+       ],
+       "hint": "先拿到檔案才能裝；同意條款在安裝中途。",
+       "explain": "下載 → 解壓縮 → 同意授權 → 安裝完成 → 開啟。"
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "OSLO＝Optics Software for Layout and Optimization；EDU 版最多 10 個面。",
+      "1603 是總稱：用 /l*v 記錄檔找 Return value 3 前面的第一個錯誤。",
+      "Error 1317＋C:\\Users\\Public\\Documents → 受控資料夾存取擋住；只把安裝程式加入允許清單。",
+      "第一次打開：關 Tip of the Day，Get_startup_option 選 Browse the lens library 看範例。"
+     ],
+     "flash": [
+      {
+       "front": "OSLO EDU 最多幾個面？",
+       "back": "10 個面。"
+      },
+      {
+       "front": "安裝 1603、記錄檔寫 Error 1317 在 C:\\Users\\Public\\Documents，怎麼處理？",
+       "back": "Windows 安全性 → 勒索軟體防護 → 允許應用程式通過受控資料夾存取 → 加入安裝程式，再重裝。"
+      }
+     ],
+     "next": "下一課：認識 OSLO 的畫面——三大視窗、命令列與存檔。"
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "認識畫面：範例庫、Tile Windows、三大視窗、命令列、存檔",
+   "pace": "free",
+   "teaches": [
+    "範例資料庫",
+    "Tile Windows",
+    "Surface Data",
+    "TW 文字視窗",
+    "GW 圖形視窗",
+    "Command 命令列",
+    "Save Lens"
+   ],
+   "goals": [
+    "打開範例並用 Tile Windows 排好視窗",
+    "說出 Surface Data、TW、GW 各在做什麼",
+    "會用命令列與存檔"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "OSLO 的畫面像一張辦公桌",
+     "body": [
+      "OSLO 一次開很多小視窗：一張**表格**（你輸入的鏡片資料）、一張**文字紙**（算出來的數字）、一張**圖**（光路與分析圖）。",
+      "這一課先學會：打開範例 → 把視窗排整齊 → 知道每塊在做什麼 → 存檔。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "打開範例：Lens Database",
+     "body": [
+      "> [!big] 範例庫是一張清單，點一列就打開那個鏡頭",
+      "[[img]]",
+      "1. 啟動時選 **Browse the lens library**（或 File → Open Database）。",
+      "2. 左邊出現 **Database .\\lib_public_edu.cdb**：每一列是一個範例鏡頭，欄位有名稱（LENS ID）、設計者、面數（IMS）、數值孔徑（NAPER）、視場（FIELD）、類型（CLASS）。",
+      "3. 點一列（例如 Demo Triplet 50mm f/4 20deg），右邊的 **GW 1** 就畫出它的分析圖。",
+      "",
+      "**數值孔徑（NA）**：光錐張得多開，越大越亮、要求越高。**視場**：能看多寬的角度。"
+     ],
+     "img": "img/oslo/database.png",
+     "img_source": "「六、oslo入門」講義第 8 頁（1＝範例清單、2＝分析圖）"
+    },
+    {
+     "type": "card",
+     "title": "視窗亂了：Window → Tile Windows",
+     "body": [
+      "> [!big] Window → Tile Windows＝一鍵排回預設版面",
+      "[[img]]",
+      "預設版面：**左上**表格或資料庫、**左下** TW 1 文字視窗、**右邊** GW 1 圖形視窗。",
+      "視窗被你拖得亂七八糟、或某個視窗找不到時，先按這個。"
+     ],
+     "img": "img/oslo/tile-windows.png",
+     "img_source": "「六、oslo入門」講義第 10 頁"
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "OSLO 的視窗被拖得重疊在一起、找不到文字視窗。最快的辦法是？",
+     "choices": [
+      "重新安裝 OSLO",
+      "Window → Tile Windows",
+      "File → New Lens",
+      "Optimize → Iterate"
+     ],
+     "answer": 1,
+     "hint": "tile 是「鋪磁磚」：把視窗一塊一塊鋪好。",
+     "explain": "**Window → Tile Windows** 把所有子視窗排回預設版面。New Lens 會開新鏡頭，Iterate 是優化，都不對。"
+    },
+    {
+     "type": "card",
+     "title": "三大視窗：表格、文字、圖",
+     "body": [
+      "> [!big] Surface Data 輸入、TW 讀數字、GW 看圖",
+      "[[img]]",
+      "| 編號 | 視窗 | 做什麼 |",
+      "|---|---|---|",
+      "| 1 | **Surface Data**（表面資料表） | 輸入鏡片：每一列是一個面；上面有 Efl（有效焦距）等系統資料 |",
+      "| 2 | **TW 1**（Text Window 文字視窗） | 印出數字結果；上排按鈕是捷徑 |",
+      "| 3 | **GW 1**（Graphics Window 圖形視窗） | 畫鏡片、光線、像差圖 |",
+      "",
+      "TW 上排常用按鈕：**Len** 鏡頭資料、**Pxc** 近軸常數（含焦距）、**Abr** 像差、**Fan** 光線扇形圖、**Spd** 光斑、**Var** 變數、**Ope** 操作數、**Ite** 優化。",
+      "Surface Data 從 **Lens → Surface Data Spreadsheet…** 打開（講義第 12 頁簡寫成 Lens >> Surface Data）。試算表左上角**綠勾**＝接受並關閉、**紅叉**＝取消；每格打完按 Enter 就生效，不用每格按綠勾。"
+     ],
+     "img": "img/oslo/live-crop/pc_06_lens_drawing.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡範例；左上＝1 Surface Data、左下＝2 TW 1、右＝3 GW 1）",
+     "keys": [
+      "改數字在 Surface Data；看數字在 TW；看圖在 GW"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "想看 OSLO 算出來的近軸常數（例如 Effective focal length），應該在哪個視窗、按哪個按鈕？",
+     "choices": [
+      "GW 1 圖形視窗，按 Draw",
+      "Surface Data，按 Wavelength",
+      "TW 1 文字視窗，按 Pxc",
+      "Command 命令列，按 Close"
+     ],
+     "answer": 2,
+     "hint": "數字印在「文字」視窗；Pxc 的 p 是 paraxial（近軸）。",
+     "explain": "**TW 1** 印數字，**Pxc**＝paraxial constants（近軸常數）：有效焦距、F 數、數值孔徑等。"
+    },
+    {
+     "type": "card",
+     "title": "Command 命令列：直接打指令",
+     "body": [
+      "> [!big] 在 Command: 後面打指令、按 Enter",
+      "選單點得到的功能，大多也能打指令：",
+      "",
+      "| 指令 | 作用 |",
+      "|---|---|",
+      "| lse | 打開 Surface Data 表格 |",
+      "| pxc | 印近軸常數 |",
+      "| ite | 執行優化（第 4 單元） |",
+      "",
+      "打完的指令和結果會出現在 TW 1（講義第 13 頁 TW 裡看得到 cancel、accept 這類紀錄）。",
+      "打錯字 → TW 會出現錯誤訊息，不會弄壞鏡頭，重打就好。",
+      "",
+      "**Help → OSLO Online Help** 可以查每個欄位、指令的說明。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "存檔：File → Save Lens",
+     "body": [
+      "> [!big] 存成 .len 檔，存完再打開一次確認",
+      "[[img]]",
+      "- **Save Lens**（Ctrl+S）存檔；第一次會問檔名，例如 Test01.len。",
+      "- 標題列會變成「鏡頭名稱 [檔名.len] - OSLO EDU」：**中括號裡才是檔名**，前面是 Surface Data 的 Lens 欄（鏡頭標題）。",
+      "- 講義提醒：**檔案儲存後再選擇打開**（File → Open Lens），確定真的存到了。",
+      "",
+      "> [!warn] 個資",
+      "> File 選單下方會列出最近開過的檔案路徑，裡面可能有你的名字或電腦帳號。交作業截圖前先把選單收起來。"
+     ],
+     "img": "img/oslo/save-lens.png",
+     "img_source": "「六、oslo入門」講義第 24 頁（最近檔案清單已裁掉）"
+    },
+    {
+     "type": "check",
+     "kind": "tf",
+     "q": "OSLO 標題列顯示「No name [Test01.len] - OSLO EDU」，代表檔案名稱是 No name。",
+     "answer": false,
+     "hint": "哪一部分被中括號包起來？",
+     "explain": "中括號裡的 **Test01.len** 才是檔名；No name 是 Surface Data 的 Lens 欄（鏡頭標題）還沒取名。"
+    },
+    {
+     "type": "card",
+     "title": "線光學模擬（作業）和 OSLO 差在哪",
+     "body": [
+      "> [!big] 線光學作業：自己寫公式畫光線；OSLO：輸入鏡片，軟體幫你追跡與優化",
+      "::: cols b o",
+      "**線光學模擬（第四章作業）**",
+      "- 自己用公式（例如成像公式、矩陣）算光線",
+      "- 多半只算近軸、薄透鏡",
+      "- 看得到每一步算式",
+      "|||",
+      "**OSLO**",
+      "- 輸入半徑、厚度、玻璃",
+      "- 真實光線追跡（Snell 定律逐面折射）",
+      "- 自動算像差、畫報告圖、做優化",
+      ":::",
+      "兩個互補：手算懂原理，OSLO 處理手算做不完的大量光線。"
+     ]
+    },
+    {
+     "type": "interactive",
+     "title": "介面導覽：點點看、找找看、排順序",
+     "body": "仿 OSLO 版面的練習畫面（不是真的 OSLO）。①點任何一塊看說明；②依題目找到要點的地方；③把操作步驟排成正確順序。",
+     "task": "①點 Window 和 Command，各看一次說明。②「找找看」全部找到（點錯會告訴你點到哪裡）。③「第一次開 OSLO」的步驟排對。",
+     "height": 560,
+     "html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>OSLO 介面導覽</title>\n<style>\nbody{margin:0;padding:8px;font:14px system-ui,\"Microsoft JhengHei\",sans-serif;background:#fbf7ec;color:#2e2116}\nbutton{font:inherit;padding:3px 9px;border:1px solid #b9a57a;background:#fff3d6;border-radius:6px;cursor:pointer}\nbutton.on{background:#f1c75b;font-weight:bold}\n.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}\n.app{border:1px solid #777;background:#e9e9e9;font:11px \"Segoe UI\",sans-serif;user-select:none;border-radius:4px;overflow:hidden}\n.tb{background:#3a5a8c;color:#fff;padding:3px 6px}\n.mb{display:flex;flex-wrap:wrap;background:#f4f4f4;border-bottom:1px solid #bbb}\n.mb span{padding:2px 6px}\n.tool{display:flex;gap:2px;padding:2px 4px;background:#f0f0f0;border-bottom:1px solid #ccc}\n.tool i{display:inline-block;width:14px;height:12px;background:#cfd8e3;border:1px solid #9aa}\n.body{display:grid;grid-template-columns:1fr 1.1fr;gap:3px;padding:3px;min-height:240px}\n.pane{background:#fff;border:1px solid #999;position:relative;overflow:hidden}\n.pane .pt{background:#dfe6ef;padding:1px 4px;border-bottom:1px solid #aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.cmd{grid-column:1/3;background:#fff;border:1px solid #999;padding:2px 4px}\n.sb{display:flex;gap:10px;flex-wrap:wrap;background:#f0f0f0;border-top:1px solid #bbb;padding:2px 6px}\n.hot{cursor:pointer;transition:background .15s}\n.hot:hover{background:#fff4c4 !important}\n.hot.flash{outline:3px solid #e04a2f;outline-offset:-2px}\n.hot.good{outline:3px solid #2a9d3a;outline-offset:-2px}\n.mono{font:10px Consolas,monospace;padding:2px 4px;line-height:1.35;color:#333}\n.tw2{display:flex;flex-wrap:wrap;gap:1px;padding:1px 2px;background:#eee;border-bottom:1px solid #ccc}\n.tw2 b{font:9px Consolas,monospace;font-weight:normal;border:1px solid #bbb;padding:0 1px;background:#fafafa}\n.out{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:6px 8px;margin-top:6px;min-height:42px}\n.ok{color:#1d7a3a;font-weight:bold}.bad{color:#b23a1f;font-weight:bold}\n.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}\n.chips button{text-align:left}\nol.pick{margin:6px 0;padding-left:22px}ol.pick li{margin:2px 0}\nol.pick li.wrong{color:#b23a1f}ol.pick li.right{color:#1d7a3a}\n</style></head><body>\n<div class=\"tabs\"><button id=\"t1\" class=\"on\">① 點點看</button><button id=\"t2\">② 找找看</button><button id=\"t3\">③ 操作順序</button></div>\n<div id=\"v12\">\n<div class=\"app\">\n<div class=\"tb hot\" data-k=\"title\">No name [Test.len] - OSLO EDU</div>\n<div class=\"mb\">\n<span class=\"hot\" data-k=\"File\">File</span><span class=\"hot\" data-k=\"Lens\">Lens</span><span class=\"hot\" data-k=\"Evaluate\">Evaluate</span><span class=\"hot\" data-k=\"Optimize\">Optimize</span><span class=\"hot\" data-k=\"Tolerance\">Tolerance</span><span class=\"hot\" data-k=\"Source\">Source</span><span class=\"hot\" data-k=\"Tools\">Tools</span><span class=\"hot\" data-k=\"Window\">Window</span><span class=\"hot\" data-k=\"Help\">Help</span></div>\n<div class=\"tool hot\" data-k=\"toolbar\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>\n<div class=\"body\">\n<div style=\"display:grid;grid-template-rows:auto 1fr;gap:3px\">\n<div class=\"pane hot\" data-k=\"sd\"><div class=\"pt\">Surface Data</div><div class=\"mono\">Lens: PCX　<span class=\"hot\" data-k=\"efl\" style=\"background:#fffbe6\">Efl 96.749205</span><br>Ent beam radius 5.000000<br>Field angle 20.000000<br>SRF RADIUS THICKNESS APERTURE GLASS<br>OBJ 0.0 1.0e+20 … AIR<br>1 50.0 4.0 … BK7<br>…</div></div>\n<div class=\"pane hot\" data-k=\"tw\"><div class=\"pt\">TW 1 *（文字視窗）</div><div class=\"tw2\"><b>Len</b><b>Spe</b><b>Rin</b><b>Ape</b><b>Wav</b><b>Pxc</b><b>Abr</b><b>Fan</b><b>Spd</b><b>Var</b><b>Ope</b><b>Ite</b></div><div class=\"mono\">*PARAXIAL CONSTANTS<br>Effective focal length: 96.749205</div></div>\n</div>\n<div class=\"pane hot\" data-k=\"gw\"><div class=\"pt\">GW 1 / Autodraw（圖形視窗）</div>\n<svg viewBox=\"0 0 200 120\" style=\"width:100%;height:auto\"><line x1=\"5\" y1=\"60\" x2=\"195\" y2=\"60\" stroke=\"#bbb\" stroke-dasharray=\"3 3\"/><path d=\"M30,30 Q24,60 30,90 L34,90 L34,30 Z\" fill=\"#cfe3f5\" stroke=\"#1f6fb2\"/><line x1=\"42\" y1=\"40\" x2=\"42\" y2=\"50\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"42\" y1=\"70\" x2=\"42\" y2=\"80\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M5,48 L30,48 L180,60 M5,72 L30,72 L180,60\" stroke=\"#2a9d3a\" fill=\"none\"/><line x1=\"180\" y1=\"20\" x2=\"180\" y2=\"100\" stroke=\"#888\"/></svg></div>\n<div class=\"cmd hot\" data-k=\"cmd\">Command: <span style=\"color:#999\">（在這裡打指令，例如 lse、ite、pxc）</span></div>\n</div>\n<div class=\"sb hot\" data-k=\"status\"><span>Text output: On</span><span>Page mode: Off</span><span>Graphics autoclear: On</span></div>\n</div>\n<div class=\"out\" id=\"out\">點畫面上任何一塊，看它是做什麼的。</div>\n</div>\n<div id=\"v3\" style=\"display:none\">\n<div class=\"chips\"><button id=\"sq1\" class=\"on\">建平凸透鏡</button><button id=\"sq2\">做優化</button><button id=\"sq3\">第一次開 OSLO</button></div>\n<div class=\"out\">依照正確順序<b>點下面的步驟</b>（點錯可以按「清掉重排」）。</div>\n<div class=\"chips\" id=\"pool\"></div>\n<ol class=\"pick\" id=\"picked\"></ol>\n<div class=\"chips\"><button id=\"chk\">檢查順序</button><button id=\"clr\">清掉重排</button></div>\n<div class=\"out\" id=\"out3\"></div>\n</div>\n<script>\nconst $=id=>document.getElementById(id);\nconst INFO={\n title:['標題列','顯示鏡頭名稱與檔名，例如「No name [Test.len]」：中括號裡才是存檔的檔名，前面是 Lens 欄的鏡頭標題。'],\n File:['File 選單','新建（New Lens）、開檔（Open Lens）、存檔（Save Lens）、開啟範例資料庫（Open Database）。建新鏡頭從這裡開始。'],\n Lens:['Lens 選單','Surface Data（表面資料表）、Lens Drawing Conditions（繪圖條件）、Show Surface Data 等。改鏡片參數從這裡。'],\n Evaluate:['Evaluate 選單','評估成像品質：光線分析圖、光斑圖、波前、MTF 等報告圖（第 5 單元）。'],\n Optimize:['Optimize 選單','建立誤差函數（Generate Error Function）、Operands、Variables、Iterate、Slider-Wheel Design（第 4 單元）。'],\n Tolerance:['Tolerance 選單','公差分析：做出來的鏡片有誤差時影響多大。這門課先不用。'],\n Source:['Source 選單','設定光源與高斯光束。這門課先不用。'],\n Tools:['Tools 選單','附加工具與 CCL 程式。這門課先不用。'],\n Window:['Window 選單','排列子視窗。Window → Tile Windows 把亂掉的視窗排成預設版面（左邊表格與文字、右邊圖）。'],\n Help:['Help 選單','OSLO Online Help：每個欄位、指令的官方說明（例如 Surface Data 的 lse 指令）。'],\n toolbar:['標準工具列','常用功能的小按鈕。滑鼠停在按鈕上會出現提示文字（tooltip）。'],\n sd:['Surface Data 表格','最重要的視窗：上方是系統資料（Lens、Efl、Ent beam radius、Field angle、Primary wavln），下方每一列是一個面。'],\n efl:['Efl（有效焦距）','Effective focal length：OSLO 隨時重算。輸入完平凸透鏡應該是 96.749205；變負的代表你把它做成負透鏡了。'],\n tw:['TW 1 文字視窗','Text Window：印出數字結果。上排小按鈕是快捷鍵：Len 鏡頭資料、Pxc 近軸常數（含 EFL）、Abr 像差、Fan 光線扇形、Spd 光斑、Var 變數、Ope 操作數、Ite 優化。'],\n gw:['GW 1／Autodraw 圖形視窗','Graphics Window：畫鏡片、光線和各種分析圖。Autodraw 會在你改資料時自動重畫。'],\n cmd:['Command 命令列','直接打指令，按 Enter 執行。例如 lse 開 Surface Data、pxc 印近軸常數、ite 優化。打錯字會在 TW 出現錯誤訊息。'],\n status:['狀態列','Text output（文字輸出開/關）、Page mode（分頁）、Graphics autoclear（新圖會不會清掉舊圖）。']};\ndocument.querySelectorAll('.hot').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();const k=el.dataset.k;if(mode===1){const [t,d]=INFO[k];$('out').innerHTML='<b>'+t+'</b>：'+d;flash(el,'flash');}else quizClick(k,el);}));\nfunction flash(el,c){document.querySelectorAll('.hot').forEach(x=>x.classList.remove('flash','good'));el.classList.add(c);}\n// ② 找找看\nconst Q=[['視窗排得亂七八糟，要排回預設版面，要點哪裡？','Window','Window → Tile Windows。'],\n ['想直接打 lse 叫出 Surface Data，要打在哪裡？','cmd','Command 命令列：打指令再按 Enter。'],\n ['想看鏡片和光線畫出來的樣子，要看哪一塊？','gw','圖形視窗（GW／Autodraw）。'],\n ['想建一個新鏡頭（New Lens），從哪個選單開始？','File','File → New Lens…'],\n ['想打開「誤差函數、變數、Iterate」這些功能，要點哪個選單？','Optimize','Optimize 選單。'],\n ['想確認焦距有沒有算對，最快看哪裡？','efl','Surface Data 上方的 Efl 欄位會即時顯示。'],\n ['想印出近軸常數（EFL、F 數），按 TW 上排哪一區的按鈕？','tw','TW 1 文字視窗上排的 Pxc 按鈕。'],\n ['要開 Lens Drawing Conditions（繪圖條件），在哪個選單？','Lens','Lens → Lens Drawing Conditions…']];\nlet mode=1,qi=0,qord=[];\nfunction quizNext(){if(qi>=qord.length){$('out').innerHTML='<span class=\"ok\">全部找到了！</span> 按「② 找找看」可以再玩一次。';return;}$('out').innerHTML='第 '+(qi+1)+'／'+qord.length+' 題：<b>'+Q[qord[qi]][0]+'</b>';}\nfunction quizClick(k,el){if(qi>=qord.length)return;const q=Q[qord[qi]];if(k===q[1]||(q[1]==='tw'&&k==='tw')){flash(el,'good');$('out').innerHTML='<span class=\"ok\">對！</span>'+q[2];qi++;setTimeout(quizNext,1100);}\n else{flash(el,'flash');$('out').innerHTML='<span class=\"bad\">不是這裡（你點的是「'+INFO[k][0]+'」）。</span>再想想：<b>'+q[0]+'</b>';}}\n// ③ 操作順序\nconst SEQ={\n sq1:['File → New Lens…，選 Custom lens、3 個面','Lens 欄打名字；Ent beam radius 5、Field angle 20','第 1 面：RADIUS 50、THICKNESS 4、GLASS BK7','第 3 面 APERTURE 設 Aperture Stop（AST）','第 2 面 THICKNESS 10（鏡片到光欄）','第 3 面 THICKNESS → Solves → Axial ray height = 0','核對 Efl = 96.749205，再 File → Save Lens'],\n sq2:['Optimize → Generate Error Function → Aberration Operands','EFL（OCM21）的 WGT 設 1、DEFINITION 改成 OCM21-100.0','CMA3（OCM10）的 WGT 設 1','第 1 面 RADIUS 小方塊 → Variable (V)；光欄距離也設 V','Variables 視窗確認 CV 的上下限（曲率，不是半徑）','Optimize → Iterate…（Full、10 次）','看 TW：MIN ERROR 變小、EFL = 100、CMA3 ≈ 0'],\n sq3:['開 OSLO EDU，關掉 Tip of the Day','Get_startup_option 選 Open an existing lens 或 Browse the lens library','從資料庫點一個範例（例如 Demo Triplet）','Window → Tile Windows 把視窗排好','在 Surface Data 改一個數字，看 Efl 與圖怎麼變']};\nlet cur='sq1',picked=[];\nfunction shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}\nfunction seq(k){cur=k;picked=[];['sq1','sq2','sq3'].forEach(x=>$(x).classList.toggle('on',x===k));const it=shuffle(SEQ[k].map((t,i)=>i));\n $('pool').innerHTML=it.map(i=>'<button data-i=\"'+i+'\">'+SEQ[k][i]+'</button>').join('');$('out3').innerHTML='';$('picked').innerHTML='';\n $('pool').querySelectorAll('button').forEach(b=>b.onclick=()=>{picked.push(+b.dataset.i);b.disabled=true;b.style.opacity=.4;$('picked').innerHTML=picked.map(i=>'<li>'+SEQ[cur][i]+'</li>').join('');});}\n$('chk').onclick=()=>{const n=SEQ[cur].length;if(picked.length<n){$('out3').innerHTML='<span class=\"bad\">還有 '+(n-picked.length)+' 步沒排。</span>';return;}\n let bad=0;const lis=$('picked').querySelectorAll('li');picked.forEach((v,i)=>{const ok=v===i;lis[i].className=ok?'right':'wrong';if(!ok)bad++;});\n $('out3').innerHTML=bad?'<span class=\"bad\">有 '+bad+' 步位置不對（紅字）。</span>提示：'+(cur==='sq1'?'先有檔案才有表格；光欄要先設好，Solve 才知道要從哪一面算到焦點。':cur==='sq2'?'先有「目標」（operands），再決定「能改什麼」（variables），最後才 Iterate。':'先把啟動視窗關掉，才開得了範例。'):'<span class=\"ok\">完全正確！</span>';};\n$('clr').onclick=()=>seq(cur);['sq1','sq2','sq3'].forEach(k=>$(k).onclick=()=>seq(k));\nfunction tab(m){mode=m;['t1','t2','t3'].forEach((t,i)=>$(t).classList.toggle('on',i+1===m));$('v12').style.display=m===3?'none':'block';$('v3').style.display=m===3?'block':'none';\n document.querySelectorAll('.hot').forEach(x=>x.classList.remove('flash','good'));\n if(m===1)$('out').innerHTML='點畫面上任何一塊，看它是做什麼的。';if(m===2){qord=shuffle(Q.map((q,i)=>i));qi=0;quizNext();}if(m===3)seq(cur);}\n$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);\n</script></body></html>\n"
+    },
+    {
+     "type": "example",
+     "title": "打開 Demo Triplet，看它的焦距",
+     "problem": "請打開內建範例 Demo Triplet 50mm f/4 20deg，把視窗排好，找出它的有效焦距與入射光束半徑。",
+     "steps": [
+      "啟動選 Browse the lens library（或 File → Open Database），在清單點 Demo Triplet 50mm f/4 20deg。",
+      "Window → Tile Windows 把視窗排好。",
+      "Lens → Surface Data（或命令列打 lse）打開表格。",
+      "表格上方讀到：Efl 50.000541、Ent beam radius 6.25、Field angle 20。",
+      "TW 1 按 Pxc，也會印出 Effective focal length。"
+     ],
+     "answer": "有效焦距約 50 mm（f/4 ⇒ 入射光束直徑 50/4 = 12.5 mm，半徑 6.25 mm）。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：介面與存檔",
+     "pick": {
+      "match": [
+       "Tile Windows",
+       "Surface Data",
+       "TW 文字視窗",
+       "GW 圖形視窗",
+       "Command 命令列",
+       "Save Lens",
+       "範例資料庫"
+      ],
+      "n": 4
+     }
+    },
+    {
+     "type": "recap",
+     "points": [
+      "範例庫：Browse the lens library 或 File → Open Database，點一列打開。",
+      "Window → Tile Windows 一鍵排回版面。",
+      "Surface Data 輸入、TW 1 讀數字（Pxc＝近軸常數）、GW 1 看圖。",
+      "Command 命令列可打 lse、pxc、ite。",
+      "File → Save Lens 存 .len；中括號裡是檔名；存完再打開確認。"
+     ],
+     "flash": [
+      {
+       "front": "Surface Data／TW／GW 各做什麼？",
+       "back": "輸入鏡片資料／印數字結果／畫圖。"
+      },
+      {
+       "front": "命令列打什麼可以開 Surface Data？",
+       "back": "lse"
+      }
+     ],
+     "next": "第二單元：Surface Data 每一欄的意思，並親手建一個平凸透鏡。"
+    }
+   ]
+  }
+ ]
+}

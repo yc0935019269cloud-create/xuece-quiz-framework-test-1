@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模擬考場 2：解析球面像差</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:10px;font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif;color:#1d2a33;background:#f4f6f8;max-width:720px}
+h1{font-size:17px;margin:0 0 6px}
+.card{background:#fff;border:1px solid #cfd8de;border-radius:8px;padding:10px;margin:8px 0}
+.q{background:#fff8e1;border-color:#e6c76a;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #cfd8de;padding:3px;text-align:center}
+th{background:#e8eef2;font-weight:600;font-size:13px}
+input[type=text]{width:100%;min-width:0;font:inherit;padding:4px;border:1px solid #98a8b3;border-radius:4px;text-align:center}
+input.ok{background:#e6f5e9;border-color:#2e9b4f}
+input.bad{background:#fdeaea;border-color:#d33}
+input[readonly]{background:#eef1f3}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.row label{flex:1 1 120px;font-size:13px}
+button{font:inherit;padding:6px 10px;border:1px solid #2a6f97;background:#2a6f97;color:#fff;border-radius:6px;cursor:pointer}
+button.sec{background:#fff;color:#2a6f97}
+ul{margin:4px 0;padding-left:0;list-style:none}
+li{padding:2px 0;font-size:13.5px}
+li.ok::before{content:"✔ ";color:#2e9b4f}
+li.bad::before{content:"✘ ";color:#d33}
+li.n::before{content:"○ ";color:#888}
+.out{font-family:Consolas,monospace;font-size:13.5px;line-height:1.6}
+.warn{background:#fdeaea;border:1px solid #d33;padding:6px;border-radius:6px;font-weight:600;margin-top:4px}
+.done{background:#e6f5e9;border:1px solid #2e9b4f;padding:6px;border-radius:6px;font-weight:600}
+.small{font-size:12.5px;color:#556}
+.fans{display:flex;gap:6px}.fans div{flex:1;min-width:0}
+svg{width:100%;height:auto;background:#fff;border:1px solid #cfd8de}
+</style></head><body>
+<h1>模擬考場 2：解析球面像差</h1>
+<div class="card q">題目：單一雙凸透鏡，BK7 厚 20 mm；平行光入射<b>半徑</b> 30 mm（直接填 30），波長 643.8 nm。用 Ray Aberration 圖顯示球差，再優化曲率減少球差，展示前後對比。</div>
+
+<div class="card"><b>Lens 設定</b>
+<div class="row">
+<label>Entrance beam radius<input type="text" id="ebr" autocomplete="off"></label>
+<label>Wavelength（µm）<input type="text" id="wl" autocomplete="off"></label></div>
+<div id="hl" class="small"></div></div>
+
+<div class="card"><b>Surface Data</b>
+<table><thead><tr><th>面</th><th>Radius</th><th>Thickness</th><th>Glass</th></tr></thead><tbody>
+<tr data-i="0"><td>1</td><td><input type="text" data-f="r" id="r1"></td><td><input type="text" data-f="t" id="t1"></td><td><input type="text" data-f="g" id="g1"></td></tr>
+<tr data-i="1"><td>2</td><td><input type="text" data-f="r" id="r2"></td><td><input type="text" data-f="t" id="t2"></td><td><input type="text" data-f="g" id="g2"></td></tr>
+</tbody></table>
+<div class="row"><label style="flex:1 1 100%"><input type="checkbox" id="solve"> 面 2 厚度用 Solve（Axial ray height = 0，像面放在焦點）</label></div>
+<ul id="hints"></ul></div>
+
+<div class="card out" id="res">—</div>
+<div id="edgew"></div>
+
+<div class="card"><b>優化曲率</b>
+<div class="row"><label style="flex:1 1 100%"><input type="checkbox" id="fixefl" checked> 固定 EFL（優化時不讓焦距變動）</label>
+<label style="flex:1 1 100%"><input type="checkbox" id="bic" checked> 保持雙凸（R1>0、R2<0）</label>
+<label style="flex:1 1 100%"><input type="checkbox" id="same" checked> 前後 ray fan 用相同縱軸刻度</label></div>
+<div class="row"><button id="save" class="sec">1. 存成「優化前」</button><button id="opt">2. 優化</button><button id="fill" class="sec">照抄推薦值</button><button id="reset" class="sec">重置</button></div>
+<div id="omsg" class="small"></div></div>
+
+<div class="card"><b>Ray fan（Y，縱軸 = 像面高度）</b><div class="fans"><div><div class="small">優化前</div><svg id="fa" viewBox="0 0 160 130"></svg></div><div><div class="small">目前</div><svg id="fb" viewBox="0 0 160 130"></svg></div></div><div id="fs" class="small"></div></div>
+
+<div class="card"><b>檢核表</b><ul id="chk"></ul><div id="fin"></div></div>
+<div class="small">折射率用 Sellmeier：BK7 在 0.6438 µm ≈ 1.51472。球差用真實光線（Snell）追跡，縱向球差 = 邊緣光線與近軸焦點的距離，負值表示邊緣光線提早交會。本頁優化是直接壓邊緣光線球差，結果約 60.75／-310.6；OSLO EDU 26.10 實測（變數兩個 RADIUS；SA3 WGT 1、EFL WGT 100、OCM21-100.557087）：R1 60.794648、R2 -309.339627、Efl 100.557087 → 100.558385、像距 89.316941、縱向球差 -15.05 → -9.68。ray fan 對話框 Aberration axis graphics scale 填 6，前後同刻度。</div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+function nBK7(w){var l2=w*w,B=[1.03961212,0.231792344,1.01046945],C=[0.00600069867,0.0200179144,103.560653],s=1;for(var i=0;i<3;i++)s+=B[i]*l2/(l2-C[i]);return Math.sqrt(s)}
+function num(v){v=String(v).trim();return v===''?NaN:Number(v)}
+function curv(r){return r?1/r:0}
+function para(S){var n=1,y=1,u=0;for(var j=0;j<S.length;j++){var s=S[j],c=curv(s.r);u=(n*u-y*c*(s.n-n))/s.n;n=s.n;if(j<S.length-1)y+=s.t*u}
+ return Math.abs(u)<1e-12?{efl:Infinity,bfl:Infinity}:{efl:-1/u,bfl:-y/u}}
+function trace(S,y0,imgT){var P=[0,y0,-10],K=[0,0,1],n=1;
+ for(var j=0;j<S.length;j++){var s=S[j],c=curv(s.r),n2=s.n;
+  var B=K[2]-c*(P[0]*K[0]+P[1]*K[1]+P[2]*K[2]),C=c*(P[0]*P[0]+P[1]*P[1]+P[2]*P[2])-2*P[2],D=B*B-c*C;if(D<0)return null;
+  var sd=C/(B+Math.sqrt(D));P=[P[0]+sd*K[0],P[1]+sd*K[1],P[2]+sd*K[2]];
+  var N=[-c*P[0],-c*P[1],1-c*P[2]],ci=N[0]*K[0]+N[1]*K[1]+N[2]*K[2],mu=n/n2,q=1-mu*mu*(1-ci*ci);if(q<0)return null;
+  var g=Math.sqrt(q)-mu*ci;K=[mu*K[0]+g*N[0],mu*K[1]+g*N[1],mu*K[2]+g*N[2]];n=n2;
+  var t=j<S.length-1?s.t:imgT;P=[P[0],P[1],P[2]-t]}
+ var s2=-P[2]/K[2];return{h:P[1]+s2*K[1],slope:K[1]/K[2]}}
+function sag(r,h){return Math.abs(r)<h?NaN:r-(r>0?1:-1)*Math.sqrt(r*r-h*h)}
+function lsa(S,y,bfl){var t=trace(S,y,bfl);if(!t||!t.slope)return NaN;return -t.h/t.slope}
+function sys(r1,r2,T,n){return[{r:r1,t:T,n:n},{r:r2,t:0,n:1}]}
+function mk(ok,msg){return{ok:ok,msg:msg}}
+var snap=null,cur={};
+function compute(r1,r2,T,n,eb){var S=sys(r1,r2,T,n),p=para(S);
+ var e=T+sag(r2,eb)-sag(r1,eb);return{efl:p.efl,bfl:p.bfl,edge:e,lsa:lsa(S,eb,p.bfl),S:S}}
+function fan(r1,r2,T,n,eb,bfl){var S=sys(r1,r2,T,n),a=[];for(var i=0;i<21;i++){var p=-1+i/10,t=trace(S,p*eb,bfl);a.push(t?t.h:NaN)}return a}
+function draw(svg,a,sc,title){var s='<line x1="20" y1="65" x2="155" y2="65" stroke="#999"/><line x1="87" y1="8" x2="87" y2="122" stroke="#999"/>';
+ if(a){var pts=a.map(function(v,i){return isNaN(v)?'':(20+i*6.75).toFixed(1)+','+(65-v/sc*55).toFixed(1)}).filter(Boolean).join(' ');
+  s+='<polyline fill="none" stroke="#c0392b" stroke-width="1.6" points="'+pts+'"/>';
+  s+='<text x="2" y="14" font-size="8">+'+sc.toPrecision(3)+'</text><text x="2" y="126" font-size="8">-'+sc.toPrecision(3)+'</text>'}
+ else s+='<text x="30" y="68" font-size="9">（尚未存）</text>';svg.innerHTML=s}
+function upd(){
+ var eb=num($('#ebr').value),wv=num($('#wl').value),r1=num($('#r1').value),r2=num($('#r2').value),T=num($('#t1').value),g1=$('#g1').value.trim().toUpperCase(),hl=[];
+ var okE=eb===30,okW=Math.abs(wv-0.6438)<1e-9;
+ if($('#ebr').value.trim()!==''&&!okE)hl.push(eb===60?'60 是直徑！這題直接填半徑 30（和第一題相反）':'Entrance beam radius 應是 30（題目給半徑，不要除以 2）');
+ if($('#wl').value.trim()!==''&&!okW)hl.push(wv===643.8?'單位是 µm：643.8 nm 要填 0.6438':'波長應是 0.6438 µm');
+ $('#hl').innerHTML=hl.join('<br>');$('#ebr').className=$('#ebr').value.trim()===''?'':okE?'ok':'bad';$('#wl').className=$('#wl').value.trim()===''?'':okW?'ok':'bad';
+ var h=[],c={};
+ function bad(id,m){$(id).className='bad';return mk(false,m)}function good(id,m){$(id).className='ok';return mk(true,m)}function none(id){$(id).className='';return mk(null,'')}
+ var R1=$('#r1').value.trim()===''?none('#r1'):isNaN(r1)?bad('#r1','不是數字'):r1<=0?bad('#r1',r1===0?'0 是平面，不是雙凸':'雙凸 R1 要正'):(eb>0&&r1<eb)?bad('#r1','半徑比光束半徑 '+eb+' 還小，面放不下'):good('#r1','符號正確');
+ var R2=$('#r2').value.trim()===''?none('#r2'):isNaN(r2)?bad('#r2','不是數字'):r2>=0?bad('#r2',r2===0?'0 是平面，不是雙凸':'雙凸 R2 要負'):(eb>0&&-r2<eb)?bad('#r2','半徑比光束半徑 '+eb+' 還小，面放不下'):good('#r2','符號正確');
+ var T1=$('#t1').value.trim()===''?none('#t1'):isNaN(T)?bad('#t1','不是數字'):T!==20?bad('#t1','厚度 20 mm'):good('#t1','厚度正確');
+ var G1=g1===''?none('#g1'):g1!=='BK7'?bad('#g1','找不到玻璃 '+g1+'（用 BK7）'):good('#g1','玻璃正確');
+ var G2=$('#g2').value.trim()===''||$('#g2').value.trim().toUpperCase()==='AIR'?(($('#g2').className=''),mk(true,'空氣（留空）')):bad('#g2','面 2 之後是空氣，玻璃欄留空');
+ var ok=!isNaN(r1)&&!isNaN(r2)&&!isNaN(T)&&g1==='BK7'&&wv>0&&eb>0;
+ if(ok){c=compute(r1,r2,T,nBK7(wv),eb);cur=c}else{c={};cur={}}
+ if($('#solve').checked){$('#t2').readOnly=true;$('#t2').value=ok&&isFinite(c.bfl)?c.bfl.toFixed(6):''}else $('#t2').readOnly=false;
+ var T2;var t2r=$('#t2').value.trim();
+ if(t2r==='')T2=none('#t2');else if(isNaN(num(t2r)))T2=bad('#t2','不是數字');else if($('#solve').checked)T2=good('#t2','Solve 放在焦點');else T2=ok&&Math.abs(num(t2r)-c.bfl)<0.05?good('#t2','像面在焦點'):bad('#t2','手打像面距離不準，ray fan 會混進離焦；請用 Solve'+(ok?'（應約 '+c.bfl.toFixed(3)+'）':''));
+ var rows=[['面 1',[['半徑',R1],['厚度',T1],['玻璃',G1]]],['面 2',[['半徑',R2],['厚度',T2],['玻璃',G2]]]];
+ $('#hints').innerHTML=rows.map(function(r){var a=r[1],cls=a.some(function(x){return x[1].ok===false})?'bad':a.every(function(x){return x[1].ok===true})?'ok':'n';
+  var p=a.filter(function(x){return x[1].msg}).map(function(x){return x[0]+'：'+x[1].msg});return'<li class="'+cls+'">'+r[0]+'｜'+(p.join('；')||'還沒填')+'</li>'}).join('');
+ var f=ok&&isFinite(c.efl);
+ $('#res').innerHTML='Efl：'+(f?c.efl.toFixed(4):'—')+'<br>Back focal length：'+(f?c.bfl.toFixed(4):'—')+'<br>邊緣厚度（半徑 '+(eb||'?')+' 處）：'+(ok&&!isNaN(c.edge)?c.edge.toFixed(3):'—')+'<br>縱向球差（邊緣光線）：'+(f&&!isNaN(c.lsa)?c.lsa.toFixed(3):'—')+' mm';
+ $('#edgew').innerHTML=ok&&(isNaN(c.edge)||c.edge<=0)?'<div class="warn">警告：邊緣厚度 '+(isNaN(c.edge)?'無法算（半徑小於光圈）':c.edge.toFixed(3))+' ≤ 0，透鏡邊緣穿過去了，這組半徑不能用。請加大半徑或減小厚度。</div>':'';
+ // fan
+ var fa=null,fb=null,sc=1;
+ if(snap)fa=fan(snap.r1,snap.r2,snap.T,snap.n,snap.eb,snap.bfl);
+ if(f&&!isNaN(c.edge)&&c.edge>0)fb=fan(r1,r2,T,nBK7(wv),eb,c.bfl);
+ function mx(a){return a?Math.max.apply(null,a.map(function(v){return isNaN(v)?0:Math.abs(v)})):0}
+ var m1=mx(fa),m2=mx(fb),same=$('#same').checked;
+ var sa=m1||m2||1,sb=same?(m1||m2||1):(m2||1);if(same)sb=sa;
+ draw($('#fa'),fa,sa);draw($('#fb'),fb,sb);
+ $('#fs').textContent=snap&&fb?(same?'同刻度 ±'+sa.toPrecision(3)+' mm：前後可以直接比大小。':'刻度不同！兩張圖各自放大到滿格，看起來一樣大，這樣比較是錯的。'):'';
+ // checklist
+ var A=[['Entrance beam radius = 30（半徑）',okE],['波長 0.6438 µm',okW],['雙凸 R1>0、R2<0，BK7，厚 20',R1.ok===true&&R2.ok===true&&T1.ok===true&&G1.ok===true],
+  ['像面在焦點（Solve）',T2.ok===true],['邊緣厚度為正',ok&&c.edge>0],['已存「優化前」並顯示球差',!!snap],
+  ['優化後 EFL 與優化前相同（±0.5）',!!snap&&f&&Math.abs(c.efl-snap.efl)<=0.5],
+  ['優化後球差明顯變小且仍是雙凸',!!snap&&f&&Math.abs(c.lsa)<Math.abs(snap.lsa)*0.8&&r1>0&&r2<0&&c.edge>0],['前後 ray fan 同刻度',same&&!!snap]];
+ $('#chk').innerHTML=A.map(function(a){return'<li class="'+(a[1]?'ok':'n')+'">'+a[0]+'</li>'}).join('');
+ $('#fin').innerHTML=A.every(function(a){return a[1]})?'<div class="done">全部完成：EFL '+snap.efl.toFixed(2)+' → '+c.efl.toFixed(2)+'；縱向球差 '+snap.lsa.toFixed(2)+' → '+c.lsa.toFixed(2)+' mm。可以截圖交卷。</div>':'';
+}
+$('#save').onclick=function(){if(!cur.S||!isFinite(cur.efl)||!(cur.edge>0)){$('#omsg').textContent='目前設定不完整或邊緣厚度 ≤ 0，不能存為優化前';return}
+ snap={r1:num($('#r1').value),r2:num($('#r2').value),T:num($('#t1').value),n:nBK7(num($('#wl').value)),eb:num($('#ebr').value),bfl:cur.bfl,efl:cur.efl,lsa:cur.lsa};
+ $('#omsg').textContent='已存優化前：R1='+snap.r1+'、R2='+snap.r2+'、球差 '+snap.lsa.toFixed(3)+' mm。接著按「優化」。';upd()};
+$('#opt').onclick=function(){if(!snap){$('#omsg').textContent='先按「存成優化前」，再優化（否則沒有前後可比）';return}
+ var T=snap.T,n=snap.n,eb=snap.eb,fix=$('#fixefl').checked,bic=$('#bic').checked,best=1e9,b1=NaN,b2=NaN,r1,r2;
+ if(fix){for(r1=eb+1;r1<=600;r1+=0.25){var c1=1/r1,k=(n-1)*T/n,c2=(c1-1/(snap.efl*(n-1)))/(1-k*c1);if(!isFinite(c2)||c2===0)continue;r2=1/c2;if(bic&&r2>=0)continue;if(Math.abs(r2)<eb)continue;
+   var o=compute(r1,r2,T,n,eb);if(!(o.edge>0))continue;var a=Math.abs(o.lsa);if(a<best){best=a;b1=r1;b2=r2}}}
+ else{for(r1=eb+1;r1<=5000;r1*=1.03)for(r2=-5000;r2<=-eb;r2*=0.97){var o2=compute(r1,r2,T,n,eb);if(!(o2.edge>0))continue;var a2=Math.abs(o2.lsa);if(a2<best){best=a2;b1=r1;b2=r2}}}
+ if(isNaN(b1)){$('#omsg').textContent='找不到可行解（邊緣厚度或雙凸限制）';return}
+ $('#r1').value=b1.toFixed(3);$('#r2').value=b2.toFixed(3);upd();
+ $('#omsg').innerHTML=fix?'優化完成（EFL 固定 '+snap.efl.toFixed(2)+'）：R1='+b1.toFixed(2)+'、R2='+b2.toFixed(2)+'。單片球面的球差不會歸零，只會變小。OSLO 實測保底：R1 60.794648、R2 -309.339627。':'<b>EFL 沒固定！</b>優化器把焦距變成 '+cur.efl.toFixed(1)+'，等於把鏡片變平來「消」球差，這是錯誤的做法。請勾選固定 EFL。'};
+function setAll(o){$('#ebr').value=o[0];$('#wl').value=o[1];$('#r1').value=o[2];$('#t1').value=o[3];$('#g1').value=o[4];$('#r2').value=o[5];$('#t2').value='';$('#g2').value='';$('#solve').checked=!!o[6];upd()}
+function reset(){snap=null;$('#omsg').textContent='';$('#fixefl').checked=true;$('#bic').checked=true;$('#same').checked=true;setAll(['','','','','','',false])}
+$('#reset').onclick=reset;$('#fill').onclick=function(){setAll(['30','0.6438','100','20','BK7','-100',true])};
+document.addEventListener('input',function(e){if(e.target.id==='g1')e.target.value=e.target.value.toUpperCase();upd()});
+document.addEventListener('change',upd);reset();
+</script></body></html>

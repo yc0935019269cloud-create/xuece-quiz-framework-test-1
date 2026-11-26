@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>優化遊樂場</title>
+<style>
+body{margin:0;padding:8px;font:14px system-ui,"Microsoft JhengHei",sans-serif;background:#fbf7ec;color:#2e2116}
+button{font:inherit;padding:3px 9px;border:1px solid #b9a57a;background:#fff3d6;border-radius:6px;cursor:pointer}
+button.big{background:#f1c75b;font-weight:bold}
+.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}
+label.s{display:flex;align-items:center;gap:6px;flex:1 1 260px}
+label.s span{width:92px;flex:none}
+input[type=range]{flex:1;min-width:80px}
+input.n{width:58px;font:12px Consolas,monospace}
+.box{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:6px 8px;margin-top:6px}
+table{border-collapse:collapse;font:12px Consolas,monospace;width:100%}
+th,td{border:1px solid #ddd;padding:2px 4px;text-align:left}
+th{background:#f3eee0;font-weight:normal}
+.tw{overflow-x:auto}
+svg{width:100%;height:auto;background:#fff;border:1px solid #d9c9a3;border-radius:8px;margin-top:6px;display:block}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.big3 div{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:4px 6px;text-align:center}
+.big3 b{display:block;font:bold 17px Consolas,monospace}
+.ok{color:#1d7a3a;font-weight:bold}.bad{color:#b23a1f;font-weight:bold}.dim{color:#7a6a50;font-size:12px}
+pre{margin:0;font:12px/1.4 Consolas,monospace;white-space:pre-wrap;max-height:16.8em;overflow:auto;padding-bottom:2px}
+@media (max-width:420px){table{font-size:11px}th,td{padding:2px 2px}}
+</style></head><body>
+<div class="row">
+<label class="s"><span>第 1 面半徑 R₁</span><input type="range" id="R" min="30" max="90" step="0.01" value="50"><input class="n" id="Rn" value="50"></label>
+<label class="s"><span>光欄距離 d</span><input type="range" id="D" min="0" max="40" step="0.01" value="10"><input class="n" id="Dn" value="10"></label>
+</div>
+<div class="dim" id="cv"></div>
+<div class="big3"><div>EFL<b id="efl"></b></div><div>CMA3（三階慧差）<b id="cma"></b></div><div>MIN ERROR<b id="err"></b></div></div>
+<svg id="sv" viewBox="0 0 640 180"></svg>
+<div class="dim">綠＝軸上光束　紅＝20° 視場（真實 Snell 追跡；像面在近軸焦點，所以 20° 光束看得到像差）</div>
+<div class="box"><b>① Operands（誤差函數）</b>
+<div class="tw"><table><tr><th>OP</th><th>WGT</th><th>NAME</th><th>DEFINITION</th><th>目前值</th></tr>
+<tr><td>10</td><td><input class="n" id="w10" value="0"></td><td>CMA3</td><td>OCM10</td><td id="v10"></td></tr>
+<tr><td>21</td><td><input class="n" id="w21" value="1"></td><td>EFL</td><td><input class="n" id="d21" value="OCM21-100.0" style="width:92px"></td><td id="v21"></td></tr></table></div></div>
+<div class="box"><b>② Variables（變數）</b>
+<div class="tw"><table><tr><th>用</th><th>Surf</th><th>Type</th><th>Minimum</th><th>Maximum</th><th>Value</th></tr>
+<tr><td><input type="checkbox" id="vR" checked></td><td>1</td><td>CV（曲率）</td><td><input class="n" id="mnR" value="-0.1"></td><td><input class="n" id="mxR" value="0.1"></td><td id="valR"></td></tr>
+<tr><td><input type="checkbox" id="vD"></td><td>2</td><td>TH（厚度）</td><td><input class="n" id="mnD" value="0.1"></td><td><input class="n" id="mxD" value="40"></td><td id="valD"></td></tr></table></div>
+<div class="dim">注意：CV 是曲率 = 1／半徑。R₁ = 50 mm → CV = 0.02 /mm。</div></div>
+<div class="row"><button class="big" id="it10">Iterate（Full, 10 次）</button><button id="it1">只走 1 步</button><button id="reset">回講義起點 R₁=50、d=10</button></div>
+<div class="box"><pre id="log">*ITERATE 的結果會印在這裡（像 OSLO 的 TW 1 文字視窗）</pre></div>
+<div class="box" id="msg"></div>
+<script>
+/*ENGINE*/
+const $=id=>document.getElementById(id);
+function sys(R,d){const S=[{r:R,t:4,glass:'BK7'},{r:0,t:d,glass:'AIR'},{r:0,t:0,glass:'AIR'}];const s={S,stop:2,ebr:5,ang:20};S[2].t=OS.efl(S,'d').bfl;return s;}
+let R=50,D=10;
+function evalAt(R,D){const s=sys(R,D);const e=OS.efl(s.S,'d').efl;const c=OS.seidel(s).cma3;return{s,efl:e,cma:c};}
+function target(){const m=String($('d21').value).replace(/\s/g,'').match(/^OCM21(?:-(\d+(?:\.\d*)?))?$/i);return m?(m[1]?+m[1]:0):NaN;}
+function ops(R,D){const v=evalAt(R,D),w21=+$('w21').value||0,w10=+$('w10').value||0,T=target();
+ const f=[],w=[];if(w21>0){f.push(v.efl-T);w.push(w21);}if(w10>0){f.push(v.cma);w.push(w10);}
+ let sw=w.reduce((a,b)=>a+b,0),e=0;f.forEach((x,i)=>e+=w[i]*x*x);return{v,f:f.map((x,i)=>x*Math.sqrt(w[i])),err:sw?Math.sqrt(e/sw):0,sw};}
+function show(){const o=ops(R,D),v=o.v;$('R').value=R;$('D').value=D;$('Rn').value=R.toFixed(4);$('Dn').value=D.toFixed(4);
+ $('cv').textContent='R₁ = '+R.toFixed(4)+' mm ⇄ CV = 1/R₁ = '+(1/R).toFixed(6)+' /mm　　光欄到像面（Solve）= '+v.s.S[2].t.toFixed(3)+' mm';
+ $('efl').textContent=v.efl.toFixed(4);$('cma').textContent=v.cma.toFixed(6);$('err').textContent=o.err.toExponential(3);
+ $('efl').className=Math.abs(v.efl-100)<1e-3?'ok':'';$('cma').className=Math.abs(v.cma)<1e-7?'ok':'';
+ $('v10').textContent=v.cma.toFixed(6);$('v21').textContent=v.efl.toFixed(6);$('valR').textContent=(1/R).toFixed(6);$('valD').textContent=D.toFixed(4);
+ draw(v.s);}
+function draw(s){let h='';const W=640,cy=90,L=s.S[0].t+s.S[1].t+s.S[2].t,sc=(W-40)/Math.max(L,60),ys=6,X=z=>20+z*sc,Y=y=>cy-y*ys;
+ h+='<line x1="0" y1="'+cy+'" x2="'+W+'" y2="'+cy+'" stroke="#bbb" stroke-dasharray="4 4"/>';
+ const c=1/s.S[0].r,a=11;let p='';for(let k=-20;k<=20;k++){const y=a*k/20,sag=c*y*y/(1+Math.sqrt(1-c*c*y*y));p+=(k===-20?'M':'L')+X(sag)+','+Y(y);}p+='L'+X(4)+','+Y(-a)+'L'+X(4)+','+Y(a)+'Z';
+ h+='<path d="'+p+'" fill="#cfe3f5" stroke="#1f6fb2"/>';
+ const zs=X(4+s.S[1].t);h+='<line x1="'+zs+'" y1="'+Y(9)+'" x2="'+zs+'" y2="'+Y(4.3)+'" stroke="#222" stroke-width="3"/><line x1="'+zs+'" y1="'+Y(-9)+'" x2="'+zs+'" y2="'+Y(-4.3)+'" stroke="#222" stroke-width="3"/><text x="'+(zs-12)+'" y="'+(Y(9)-3)+'" font-size="11">AST</text>';
+ h+='<line x1="'+X(L)+'" y1="10" x2="'+X(L)+'" y2="170" stroke="#888" stroke-dasharray="2 3"/>';
+ const cols=['#2a9d3a','#c0392b'];[0,20].forEach((ang,k)=>[-1,0,1].forEach(pp=>{const sy=JSON.parse(JSON.stringify(s));sy.imgT=s.S[2].t;const r=OS.ray(sy,0,pp,ang,'d');if(!r)return;
+  const t=Math.tan(ang*Math.PI/180);let d='M'+X(-10)+','+Y(r.pts[0][1]-(10+r.pts[0][2])*t);const zz=[0,4,4+s.S[1].t];r.pts.forEach((q,j)=>d+='L'+X(zz[j]+q[2])+','+Y(q[1]));d+='L'+X(L)+','+Y(r.img[1]);
+  h+='<path d="'+d+'" fill="none" stroke="'+cols[k]+'" stroke-width="1"/>';}));
+ $('sv').innerHTML=h;}
+function setR(v){R=Math.min(90,Math.max(30,v));show();}function setD(v){D=Math.min(40,Math.max(0,v));show();}
+$('R').oninput=()=>setR(+$('R').value);$('D').oninput=()=>setD(+$('D').value);
+$('Rn').onchange=()=>{const v=parseFloat($('Rn').value);if(isFinite(v)&&v!==0)setR(v);else show();};$('Dn').onchange=()=>{const v=parseFloat($('Dn').value);if(isFinite(v))setD(v);else show();};
+['w10','w21','d21','vR','vD','mnR','mxR','mnD','mxD'].forEach(id=>$(id).onchange=show);
+$('reset').onclick=()=>{R=50;D=10;$('log').textContent='*ITERATE 的結果會印在這裡';$('msg').innerHTML='';show();};
+// 阻尼最小平方法（damped least squares）
+function iterate(n){const msg=[];const T=target();
+ if(isNaN(T)){$('msg').innerHTML='<span class="bad">DEFINITION 看不懂。</span>EFL 目標要寫成 OCM21-100.0（意思是「EFL 減 100」，讓它變 0）。';return;}
+ const vars=[];if($('vR').checked)vars.push('R');if($('vD').checked)vars.push('D');
+ if(!vars.length){$('msg').innerHTML='<span class="bad">*** No variables.</span> 沒有設任何變數，OSLO 不知道能改什麼。先把 R₁ 設成 Variable (V)。';return;}
+ const o0=ops(R,D);if(o0.sw===0){$('msg').innerHTML='<span class="bad">所有 operand 的 WGT 都是 0。</span>權重 0 等於「不在乎」，誤差函數是空的。把 EFL 的 WGT 設 1。';return;}
+ const bR=[+$('mnR').value,+$('mxR').value],bD=[+$('mnD').value,+$('mxD').value];
+ if(vars.includes('R')){const cv=1/R;if(!(cv>=bR[0]&&cv<=bR[1])){$('msg').innerHTML='<span class="bad">目前 CV = '+cv.toFixed(4)+' 不在 Minimum～Maximum（'+bR[0]+'～'+bR[1]+'）之間。</span>'+(Math.abs(bR[0])>=1||Math.abs(bR[1])>=1?'你填的像是「半徑」。CV 是曲率 = 1／半徑：半徑 50 mm → CV 0.02。講義用 −0.1～0.1（半徑絕對值 ≥ 10 mm）。':'把範圍放寬到包含目前的 CV。');return;}}
+ let x=vars.map(v=>v==='R'?1/R:D),lam=1e-4;const get=x=>{let r=R,d=D;vars.forEach((v,i)=>{if(v==='R')r=1/x[i];else d=x[i];});return[r,d];};
+ const clamp=x=>x.map((v,i)=>vars[i]==='R'?Math.min(bR[1],Math.max(bR[0],v)):Math.min(bD[1],Math.max(bD[0],v)));
+ let lines=['*ITERATE FULL '+n,'NBR  DAMPING     MIN ERROR     PERCENT CHG.'],err=ops(...get(x)).err;lines.push('  0  '+lam.toExponential(4)+'  '+err.toExponential(6)+'   --');
+ for(let k=1;k<=n;k++){const [r,d]=get(x),o=ops(r,d),m=o.f.length,J=[];
+  for(let j=0;j<vars.length;j++){const h=vars[j]==='R'?1e-7:1e-5,xx=x.slice();xx[j]+=h;const o2=ops(...get(xx));J.push(o2.f.map((v,i)=>(v-o.f[i])/h));}
+  // 正規方程 (JᵀJ + λ diag) Δ = −Jᵀ f
+  const nv=vars.length,A=[],g=[];for(let a=0;a<nv;a++){A.push([]);let s=0;for(let i=0;i<m;i++)s+=J[a][i]*o.f[i];g.push(-s);for(let b=0;b<nv;b++){let t=0;for(let i=0;i<m;i++)t+=J[a][i]*J[b][i];A[a].push(t);}}
+  let best=null;for(let tries=0;tries<12;tries++){const M=A.map((row,a)=>row.map((v,b)=>v+(a===b?lam*(v||1):0)));let dx;
+   if(nv===1)dx=[g[0]/M[0][0]];else{const det=M[0][0]*M[1][1]-M[0][1]*M[1][0];dx=[(g[0]*M[1][1]-M[0][1]*g[1])/det,(M[0][0]*g[1]-M[1][0]*g[0])/det];}
+   const xn=clamp(x.map((v,i)=>v+dx[i]));const en=ops(...get(xn)).err;if(isFinite(en)&&en<=err){best={xn,en};lam=Math.max(lam/10,1e-12);break;}lam*=10;}
+  if(!best){lines.push(String(k).padStart(3)+'  '+lam.toExponential(4)+'  '+err.toExponential(6)+'   -- (無法再降)');break;}
+  const pc=err>0?(err-best.en)/err*100:0;x=best.xn;err=best.en;lines.push(String(k).padStart(3)+'  '+lam.toExponential(4)+'  '+err.toExponential(6)+'   '+pc.toFixed(6));if(err<1e-12)break;}
+ [R,D]=get(x);show();const v=evalAt(R,D);
+ lines.push('','*PARAXIAL CONSTANTS','Effective focal length: '+v.efl.toFixed(6),'Working F-number:       '+(v.efl/10).toFixed(6),'CMA3:                   '+v.cma.toFixed(6),'R1 = '+R.toFixed(6)+'  (CV '+(1/R).toFixed(6)+')   d = '+D.toFixed(6));
+ $('log').textContent=lines.join('\n');
+ const w10=+$('w10').value||0;let t='';
+ if(Math.abs(v.efl-T)<1e-4)t+='<span class="ok">EFL 已到 '+T+'。</span>';
+ if(w10>0&&Math.abs(v.cma)>1e-7&&!$('vD').checked)t+=' <span class="bad">慧差還沒歸零：</span>只有 R₁ 一個變數，卻要同時滿足 EFL 和 CMA3 兩個目標 → 變數不夠。把光欄距離 d（第 2 面 TH）也設成變數。';
+ if(w10>0&&Math.abs(v.cma)<=1e-7)t+=' <span class="ok">CMA3 也歸零了！</span>光欄移到鏡片後 '+D.toFixed(2)+' mm。';
+ if(w10===0)t+=' 現在只優化焦距（講義第 31～32 頁）。接著把 CMA3 的 WGT 設 1、勾選 d 當變數，再按一次 Iterate（講義第 28 頁的目標：焦距 100、慧差 0）。';
+ $('msg').innerHTML=t;}
+$('it10').onclick=()=>iterate(10);$('it1').onclick=()=>iterate(1);
+show();
+</script></body></html>

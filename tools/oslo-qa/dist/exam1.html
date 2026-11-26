@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模擬考場 1：雙透鏡系統設計</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:10px;font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif;color:#1d2a33;background:#f4f6f8;max-width:720px}
+h1{font-size:17px;margin:0 0 6px}
+.card{background:#fff;border:1px solid #cfd8de;border-radius:8px;padding:10px;margin:8px 0}
+.q{background:#fff8e1;border-color:#e6c76a;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #cfd8de;padding:3px;text-align:center}
+th{background:#e8eef2;font-weight:600;font-size:13px}
+input[type=text]{width:100%;min-width:0;font:inherit;padding:4px;border:1px solid #98a8b3;border-radius:4px;text-align:center}
+input.ok{background:#e6f5e9;border-color:#2e9b4f}
+input.bad{background:#fdeaea;border-color:#d33}
+input[readonly]{background:#eef1f3}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.row label{flex:1 1 120px;font-size:13px}
+.row input,.row select{width:100%;font:inherit;padding:4px}
+button{font:inherit;padding:6px 10px;border:1px solid #2a6f97;background:#2a6f97;color:#fff;border-radius:6px;cursor:pointer}
+button.sec{background:#fff;color:#2a6f97}
+ul{margin:4px 0;padding-left:0;list-style:none}
+li{padding:2px 0;font-size:13.5px}
+li.ok::before{content:"✔ ";color:#2e9b4f}
+li.bad::before{content:"✘ ";color:#d33}
+li.n::before{content:"○ ";color:#888}
+.out{font-family:Consolas,monospace;font-size:13.5px;line-height:1.6}
+.done{background:#e6f5e9;border:1px solid #2e9b4f;padding:6px;border-radius:6px;font-weight:600}
+.small{font-size:12.5px;color:#556}
+</style></head><body>
+<h1>模擬考場 1：簡單雙透鏡系統設計</h1>
+<div class="card q">題目：用雙透鏡（雙凸 F2 厚 10 mm＋平凸 BK7 厚 5 mm）聚焦平行光。平行光入射<b>直徑</b> 40 mm，波長 630 nm。調整兩透鏡間距，使焦點位於 200 mm（以老師畫面的 EFL=200 為準）。曲率半徑自己定，不會就按「照抄推薦值」。</div>
+
+<div class="card">
+<b>Lens 設定</b>
+<div class="row">
+<label>Entrance beam radius<input type="text" id="ebr" autocomplete="off"></label>
+<label>Wavelength（µm）<input type="text" id="wl" autocomplete="off"></label>
+<label>Field angle（°）<input type="text" id="ang" autocomplete="off"></label>
+</div>
+<div id="hl" class="small"></div>
+</div>
+
+<div class="card">
+<b>Surface Data</b>
+<table><thead><tr><th>面</th><th>Radius</th><th>Thickness</th><th>Glass</th></tr></thead><tbody id="tb">
+<tr data-i="0"><td>1</td><td><input type="text" data-f="r"></td><td><input type="text" data-f="t"></td><td><input type="text" data-f="g"></td></tr>
+<tr data-i="1"><td>2</td><td><input type="text" data-f="r"></td><td><input type="text" data-f="t"></td><td><input type="text" data-f="g"></td></tr>
+<tr data-i="2"><td>3</td><td><input type="text" data-f="r"></td><td><input type="text" data-f="t"></td><td><input type="text" data-f="g"></td></tr>
+<tr data-i="3"><td>4</td><td><input type="text" data-f="r"></td><td><input type="text" data-f="t" id="t4"></td><td><input type="text" data-f="g"></td></tr>
+</tbody></table>
+<div class="row"><label style="flex:1 1 100%"><input type="checkbox" id="solve"> 面 4 厚度用 Solve：Axial ray height = 0（像面放在焦點）</label></div>
+<div class="small">面 2 厚度＝兩片間距，先用起始值 <b>50</b>，不能直接填答案（老師規定一定要用最佳化）。</div>
+<div class="row"><button id="fill" class="sec">照抄起始值</button><button id="reset" class="sec">重置</button></div>
+<ul id="hints"></ul>
+</div>
+
+<div class="card"><b>最佳化（Optimize）</b>
+<div class="row">
+<label>① 設變數（Variable）<select id="var"><option value="">（選一格）</option><option value="r1">面 1 RADIUS</option><option value="t2">面 2 THICKNESS（間距）</option><option value="t4">面 4 THICKNESS（像距）</option></select></label>
+<label>② 操作數（Operands）<select id="op"><option value="">（選一列）</option><option value="efl200">EFL：WGT 1、DEFINITION OCM21-200</option><option value="efl0">EFL：WGT 0、OCM21-200</option><option value="sa3">SA3：WGT 1</option></select></label>
+</div>
+<div class="row"><button id="ite">③ Iterate</button></div>
+<div id="omsg" class="small"></div>
+</div>
+
+<div class="card out" id="res">Efl：—</div>
+<div class="card"><b>檢核表</b><ul id="chk"></ul><div id="fin"></div></div>
+<div class="small">折射率用 Sellmeier 依你填的波長算（OSLO 內部同樣是多位數）。0.63 µm：F2≈1.61675、BK7≈1.51519。OSLO EDU 26.10 實測：間距 50 時 Efl 196.309321；Iterate 後間距 67.864251、Efl 200、像距 138.704830、Petzval -294.706964。</div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var SM={F2:[[1.34533359,0.209073176,0.937357162],[0.00997743871,0.0470450767,111.886764]],BK7:[[1.03961212,0.231792344,1.01046945],[0.00600069867,0.0200179144,103.560653]]};
+function nOf(g,w){if(!g||g==='AIR')return 1;var c=SM[g];if(!c)return NaN;var l2=w*w,s=1;for(var i=0;i<3;i++)s+=c[0][i]*l2/(l2-c[1][i]);return Math.sqrt(s)}
+function num(v){v=String(v).trim();return v===''?NaN:Number(v)}
+function curv(r){return r?1/r:0}
+// 近軸：S=[{r,t,n}]，n 是該面之後的折射率
+function efl(S){var n=1,y=1,u=0,P=0;for(var j=0;j<S.length;j++){var s=S[j],c=curv(s.r);u=(n*u-y*c*(s.n-n))/s.n;P+=c*(s.n-n)/(n*s.n);n=s.n;if(j<S.length-1)y+=s.t*u}
+ if(Math.abs(u)<1e-12)return{efl:Infinity,bfl:Infinity,pet:NaN};return{efl:-1/u,bfl:-y/u,pet:-1/(n*P)}}
+var TF=[10,null,5,null],RS=[1,-1,1,0],GN=['F2','','BK7',''];
+function cell(i,f){return document.querySelector('tr[data-i="'+i+'"] input[data-f="'+f+'"]')}
+function val(i,f){return cell(i,f).value}
+function mk(ok,msg){return{ok:ok,msg:msg}}
+function chkNum(raw){if(raw.trim()==='')return mk(null,'');if(isNaN(num(raw)))return mk(false,'不是數字（平面請填 0，不要填 inf）');return null}
+function chkR(i){var raw=val(i,'r'),b=chkNum(raw);if(b)return b;var v=num(raw),e=num($('#ebr').value);
+ if(i===3)return v===0?mk(true,'平面 0 ✔'):mk(false,'平凸的平面要填 0');
+ if(v===0)return mk(false,'0 是平面，這面不是平面');
+ if(i===0&&v<0)return mk(false,'雙凸第 1 面 R1 要正（凸向光）');
+ if(i===1&&v>0)return mk(false,'雙凸第 2 面 R2 要負');
+ if(i===2&&v<0)return mk(false,'平凸要凸向光：R3 要正，R4=0');
+ if(e>0&&Math.abs(v)<e)return mk(false,'半徑比光束半徑 '+e+' 還小，面放不下');
+ return mk(true,'符號正確')}
+function chkT(i){var raw=val(i,'t'),b=chkNum(raw);if(b)return b;var v=num(raw);
+ if(i===3){if($('#solve').checked)return mk(true,'Solve 會自動放到焦點');var bf=cur.bfl;return(isFinite(bf)&&Math.abs(v-bf)<0.05)?mk(true,'像面在焦點'):mk(false,'手打的像面距離不準；請用 Axial ray height solve'+(isFinite(bf)?'（應約 '+bf.toFixed(3)+'）':''))}
+ if(i===1){if(v<0)return mk(false,'間距不能是負的');if(!optd)return mk(null,'起始值 '+v+'；要用最佳化求間距');if(isFinite(cur.efl)&&Math.abs(cur.efl-200)>0.5)return mk(false,'EFL 目前 '+cur.efl.toFixed(2)+'，要 200±0.5；重新 Iterate');return isFinite(cur.efl)?mk(true,'Iterate 後 EFL 到位'):mk(null,'還缺其他格')}
+ if(v===TF[i])return mk(true,'厚度正確');
+ return mk(false,(i===0?'F2 厚 10 mm':'BK7 厚 5 mm')+(v===(i===0?5:10)?'；你是不是對調了？':''))}
+function chkG(i){var raw=val(i,'g'),g=raw.trim().toUpperCase();
+ if(i===1||i===3){return g===''||g==='AIR'?mk(true,'空氣（留空）'):mk(false,'這面之後是空氣，玻璃欄留空')}
+ if(g==='')return mk(null,'');if(g!=='F2'&&g!=='BK7')return mk(false,'找不到玻璃 '+raw+'（用 F2、BK7）');
+ if(g!==GN[i])return mk(false,i===0?'第 1 片雙凸是 F2':'第 2 片平凸是 BK7');return mk(true,'玻璃正確')}
+var cur={efl:NaN,bfl:NaN},optd=false;
+function build(){var w=num($('#wl').value),S=[],i,ok=true;
+ for(i=0;i<4;i++){var r=num(val(i,'r')),t=i===3?0:num(val(i,'t')),g=val(i,'g').trim().toUpperCase();
+  if(isNaN(r)||isNaN(t)||(i%2===0&&!g)||isNaN(nOf(g,w)))ok=false;S.push({r:r,t:t,n:nOf(g,w)})}
+ return ok&&w>0?S:null}
+function upd(){
+ var S=build(),e={efl:NaN,bfl:NaN,pet:NaN};if(S)e=efl(S);cur=e;
+ if($('#solve').checked){var t4=$('#t4');t4.readOnly=true;t4.value=isFinite(e.bfl)?e.bfl.toFixed(6):''}else $('#t4').readOnly=false;
+ var cs=[];for(var i=0;i<4;i++){var rr=chkR(i),tt=chkT(i),gg=chkG(i);cs.push([rr,tt,gg]);
+  [['r',rr],['t',tt],['g',gg]].forEach(function(p){var el=cell(i,p[0]);el.className=p[1].ok===true?'ok':p[1].ok===false?'bad':''})}
+ var h='';cs.forEach(function(c,i){var cls=c.some(function(x){return x.ok===false})?'bad':c.every(function(x){return x.ok===true})?'ok':'n';
+  var parts=[['半徑',c[0]],['厚度',c[1]],['玻璃',c[2]]].filter(function(p){return p[1].msg}).map(function(p){return p[0]+'：'+p[1].msg});
+  h+='<li class="'+cls+'">面 '+(i+1)+'｜'+(parts.join('；')||'還沒填')+'</li>'});
+ $('#hints').innerHTML=h;
+ // 設定
+ var eb=$('#ebr').value,ev=num(eb),wv=$('#wl').value,wn=num(wv),an=$('#ang').value,av=num(an),hl=[],st={};
+ st.ebr=ev===20;st.wl=Math.abs(wn-0.63)<1e-9;st.ang=an.trim()!==''&&Math.abs(av)<=1;
+ if(eb.trim()!==''&&!st.ebr)hl.push(ev===40?'EBR 40 是直徑！要填半徑 20':'Entrance beam radius 應是 20（直徑 40 的一半）');
+ if(wv.trim()!==''&&!st.wl)hl.push(wn===630?'單位是 µm：630 nm 要填 0.63':'波長應是 0.63 µm，且只留一個波長');
+ if(an.trim()!==''&&!st.ang)hl.push('題目沒給場角：填 0 或很小（如 0.000001）');
+ $('#hl').innerHTML=hl.join('<br>');
+ $('#ebr').className=eb.trim()===''?'':st.ebr?'ok':'bad';$('#wl').className=wv.trim()===''?'':st.wl?'ok':'bad';$('#ang').className=an.trim()===''?'':st.ang?'ok':'bad';
+ var f=isFinite(e.efl)?e.efl:NaN;
+ $('#res').innerHTML='Efl（EFL）：'+(isNaN(f)?'—':f.toFixed(6))+'<br>Back focal length：'+(isNaN(e.bfl)?'—':e.bfl.toFixed(4))+'<br>F-number：'+(isNaN(f)||!st.ebr?'—':(f/(2*ev)).toFixed(4))+'　NA：'+(isNaN(f)||!st.ebr?'—':(ev/f).toFixed(4))+'<br>Petzval radius：'+(isNaN(e.pet)?'—':e.pet.toFixed(3))+'<br>'+(optd?'（已 Iterate）':'（優化前）');
+ var A=[['Entrance beam radius = 20（半徑，不是直徑 40）',st.ebr],['波長 0.63 µm（只留一個）',st.wl],['場角很小（0 或 1e-6）',st.ang],
+  ['面 1、2 是雙凸（R1>0、R2<0），F2 厚 10',cs[0].every(function(x){return x.ok===true})&&cs[1][0].ok===true&&cs[1][2].ok===true&&cs[0][1].ok===true],
+  ['面 3 凸向光（R3>0）、面 4 平面 radius=0、BK7 厚 5',cs[2].every(function(x){return x.ok===true})&&cs[3][0].ok===true&&cs[3][2].ok===true],
+  ['間距設變數＋EFL 操作數 OCM21-200＋Iterate，EFL = 200 ± 0.5',optd&&!!S&&isFinite(f)&&Math.abs(f-200)<=0.5&&num(val(1,'t'))>=0],
+  ['像面用 Axial ray height solve（或等於 BFL）',!!S&&cs[3][1].ok===true]];
+ $('#chk').innerHTML=A.map(function(a){return'<li class="'+(a[1]?'ok':'n')+'">'+a[0]+'</li>'}).join('');
+ var all=A.every(function(a){return a[1]});
+ $('#fin').innerHTML=all?'<div class="done">全部完成：EFL = '+f.toFixed(4)+'，BFL = '+e.bfl.toFixed(2)+' mm。可以截圖交卷。</div>':'';
+}
+function setAll(o){$('#ebr').value=o.ebr;$('#wl').value=o.wl;$('#ang').value=o.ang;
+ o.rows.forEach(function(r,i){cell(i,'r').value=r[0];cell(i,'t').value=r[1];cell(i,'g').value=r[2]});$('#solve').checked=!!o.solve;upd()}
+function reset(){optd=false;$('#var').value='';$('#op').value='';$('#omsg').textContent='';setAll({ebr:'',wl:'',ang:'',rows:[['','',''],['','50',''],['','',''],['','','']],solve:false})}
+$('#reset').onclick=reset;
+$('#fill').onclick=function(){optd=false;setAll({ebr:'20',wl:'0.63',ang:'0.000001',rows:[['300','10','F2'],['-300','50',''],['400','5','BK7'],['0','','']],solve:true});$('#omsg').textContent='已填起始值（間距 50，優化前 Efl 約 196.3）。接著設變數、操作數、Iterate。'};
+$('#ite').onclick=function(){var S=build(),m=$('#omsg');if(!S){m.textContent='先把半徑、厚度、玻璃、波長填好，再最佳化';return}
+ var v=$('#var').value,o=$('#op').value;
+ if(!v||!o){m.textContent='先選①變數和②操作數，再按 Iterate';return}
+ if(v==='r1'){m.textContent='題目只准調間距：半徑不是變數。變數要設在面 2 THICKNESS';return}
+ if(v==='t4'){m.textContent='面 4 是像距，用 Axial ray height solve，不是變數。變數要設在面 2 THICKNESS';return}
+ if(o==='efl0'){m.textContent='WGT 0 的列不算數，Iterate 不會動。EFL 列 WGT 要改成 1';return}
+ if(o==='sa3'){m.textContent='題目要的是焦距 200，不是球差：操作數要用 EFL、OCM21-200';return}
+ var best=1e9,bg=NaN,g;function ef(g){S[1].t=g;return efl(S).efl}
+ for(g=0;g<=150;g+=0.05){var d=Math.abs(ef(g)-200);if(d<best){best=d;bg=g}}
+ var lo=Math.max(0,bg-0.05),hi=Math.min(150,bg+0.05);for(g=lo;g<=hi;g+=0.0005){var d2=Math.abs(ef(g)-200);if(d2<best){best=d2;bg=g}}
+ if(best>0.5){m.innerHTML='Iterate 後誤差降不下來：間距 0–150 mm 內到不了 EFL=200（最接近差 '+best.toFixed(1)+'）。半徑太強或太弱，請改半徑';$('#hl').textContent='間距到不了 200，請改半徑';return}
+ var before=efl(build()).efl;cell(1,'t').value=bg.toFixed(6);optd=true;upd();
+ m.innerHTML='Iterate 完成：間距 '+num(val(1,'t'))+' → 只有 V 的格會動、只有 WGT≠0 的列算數。Efl '+(isFinite(before)?before.toFixed(3):'—')+' → '+cur.efl.toFixed(4)+'。'};
+document.addEventListener('input',function(e){if(e.target.matches('input[data-f="g"]'))e.target.value=e.target.value.toUpperCase();if(e.target.matches('input[data-f="r"],input[data-f="g"]')||e.target.id==='wl')optd=false;upd()});
+document.addEventListener('change',upd);
+cell(1,'t').readOnly=true;cell(1,'t').title='間距由 Iterate 求出，不能直接填';
+reset();
+</script></body></html>

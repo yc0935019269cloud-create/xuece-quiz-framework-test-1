@@ -1,0 +1,32 @@
+{
+ "schema": "xd-bank/1",
+ "set": {"id": "oslo-u1-q", "subject": "oslo", "name": "第一單元 安裝與介面（練習）", "order": 1, "source": "「六、oslo入門」講義第 1～14、24 頁、安裝簡報與實際安裝記錄；自編練習題"},
+ "questions": [
+  {"n": 1, "type": "single", "stem": "安裝 OSLO EDU 時出現 License Agreement 畫面，Next 按鈕是灰的按不下去。要怎麼做才能繼續？", "choices": ["先自己讀過條款，選 I accept the terms in the license agreement，再按 Next", "按 Print 把條款印出來", "按 Cancel 重新開始", "按 < Back 回上一頁"], "answer": "A",
+   "explain": ["授權畫面要先選 **I accept the terms…**，Next 才會亮起來。", "Print 只是列印條款；Cancel 會中止安裝；Back 回上一頁也不會讓 Next 變可按。"], "tags": ["安裝"], "level": 1},
+  {"n": 2, "type": "single", "stem": "安裝程式最後只顯示「錯誤 1603」。這個 1603 代表什麼？", "choices": ["電腦沒有網路", "安裝過程中某一步失敗的總稱，真正原因要去記錄檔找", "OSLO 授權已過期", "安裝檔下載不完整，一定要重新下載"], "answer": "B",
+   "explain": ["1603 是 Windows Installer 的「致命錯誤」總稱：某個步驟失敗、整個安裝被復原。", "要用 `msiexec /i 安裝檔.msi /l*v oslo.log` 留下記錄，找 **Return value 3** 前面的第一個錯誤，才知道真正原因。"], "tags": ["1603"], "level": 2},
+  {"n": 3, "type": "single", "stem": "安裝記錄檔寫著「Error 1317. An error occurred while attempting to create the directory C:\\Users\\Public\\Documents\\OSLO 64bit EDU」。最可能是 Windows 的哪個功能擋住了？", "choices": ["Windows Update", "防火牆", "受控資料夾存取（勒索軟體防護）", "螢幕保護程式"], "answer": "C",
+   "explain": ["C:\\Users\\Public\\Documents 是「文件」類的受保護資料夾。**受控資料夾存取**只准白名單程式改這些資料夾，安裝程式不在名單上就被拒絕。", "防火牆管的是網路連線，跟在硬碟建資料夾無關。"], "tags": ["受控資料夾存取"], "level": 2},
+  {"n": 4, "type": "single", "stem": "確定是受控資料夾存取擋住 OSLO 安裝程式。下列哪個做法最恰當？", "choices": ["把 Windows 安全性的即時保護整個關掉", "把安裝檔改名後再執行", "改裝到隨身碟", "在勒索軟體防護裡「允許應用程式通過受控資料夾存取」，把被擋的安裝程式加進去，再重新安裝"], "answer": "D",
+   "explain": ["只放行**這一個程式**，保護功能保持開啟，是最安全的做法。", "整個關掉保護也許能裝，但電腦會失去防勒索病毒的保護；改名、換隨身碟都沒有解決被擋的原因。學校電腦則請管理員處理。"], "tags": ["受控資料夾存取"], "level": 2},
+  {"n": 5, "type": "tf", "stem": "用 msiexec 的 /l*v 參數留下安裝記錄後，應該搜尋「Return value 3」，再往上找第一個錯誤，才看得出 1603 的真正原因。", "answer": true,
+   "explain": "Return value 3 表示那個動作失敗；它前面最早出現的 Error 才是根本原因（例如 Error 1317 建立資料夾失敗）。", "tags": ["1603"], "level": 2},
+  {"n": 6, "type": "single", "stem": "OSLO 第一次打開，畫面中間跳出 Tip of the Day 小視窗。要繼續操作，應該按哪個按鈕？", "choices": ["Close", "Next Tip", "Help", "Show tips at startup"], "answer": "A",
+   "explain": ["**Close** 關掉小技巧視窗。Next Tip 只會換下一則技巧；Show tips at startup 是勾選「下次還要不要顯示」。"], "tags": ["Tip of the Day"], "level": 1},
+  {"n": 7, "type": "single", "stem": "想打開 OSLO 內建的範例鏡頭清單（Database .\\lib_public_edu.cdb），可以用哪個方法？", "choices": ["Optimize → Iterate", "啟動時選 Browse the lens library，或 File → Open Database", "Window → Tile Windows", "Lens → Lens Drawing Conditions"], "answer": "B",
+   "explain": ["範例庫＝lens library／database。啟動視窗選 **Browse the lens library**，或從 **File → Open Database** 打開。", "Iterate 是優化、Tile Windows 是排視窗、Lens Drawing Conditions 是繪圖設定。"], "tags": ["範例資料庫"], "level": 1},
+  {"n": 8, "type": "single", "stem": "Tile Windows（把子視窗排回預設版面）在 OSLO 的哪個選單？", "choices": ["File", "Lens", "Window", "Evaluate"], "answer": "C",
+   "explain": ["**Window → Tile Windows**。排列視窗的功能都在 Window 選單。"], "tags": ["Tile Windows"], "level": 1},
+  {"n": 9, "type": "single", "stem": "在 TW 1 文字視窗上排按 Pxc，會印出什麼？", "choices": ["光斑圖", "玻璃目錄", "鏡片的 3D 圖", "近軸常數，例如 Effective focal length、F 數、數值孔徑"], "answer": "D",
+   "explain": ["Pxc＝paraxial constants（**近軸常數**）：有效焦距、Working F-number、Numerical aperture、Gaussian image height 等。", "光斑是 Spd、圖要看 GW。"], "tags": ["TW 文字視窗"], "level": 1},
+  {"n": 10, "type": "tf", "stem": "GW 1 圖形視窗是用來輸入每個面的半徑和厚度的地方。", "answer": false,
+   "explain": "輸入半徑、厚度在 **Surface Data** 表格；**GW 圖形視窗**負責畫鏡片、光線與分析圖。", "tags": ["GW 圖形視窗", "Surface Data"], "level": 1},
+  {"n": 11, "type": "fill", "stem": "在 OSLO 的 Command 命令列輸入哪三個字母的指令，可以打開 Surface Data 表格？", "answer": "lse", "accept": ["lse", "LSE"],
+   "explain": "講義第 12 頁的線上說明寫著 Surface Data 對應 **\"lse\" command**；也可以從 Lens 選單打開。", "tags": ["Command 命令列"], "level": 2},
+  {"n": 12, "type": "single", "stem": "OSLO 標題列顯示「PCX [Test01.len] - OSLO EDU」。存在硬碟裡的檔名是？", "choices": ["Test01.len", "PCX", "OSLO EDU", "PCX.len"], "answer": "A",
+   "explain": ["中括號裡的 **Test01.len** 是檔名（Save Lens 存的檔）。PCX 是 Surface Data 的 Lens 欄（鏡頭標題）。"], "tags": ["Save Lens"], "level": 1},
+  {"n": 13, "type": "single", "stem": "要修改某一面的半徑或厚度，要在哪個視窗改？", "choices": ["TW 1 文字視窗", "Surface Data 表格", "GW 1 圖形視窗", "Tip of the Day"], "answer": "B",
+   "explain": ["**Surface Data** 是輸入用的表格：每一列一個面，欄位有 RADIUS、THICKNESS、GLASS 等。TW 只顯示結果、GW 只畫圖。"], "tags": ["Surface Data"], "level": 1}
+ ]
+}

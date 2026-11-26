@@ -1,0 +1,550 @@
+{
+ "schema": "xd-learn/1",
+ "id": "oslo-u4-opt",
+ "subject": "oslo",
+ "banks": [
+  "oslo-u4-q"
+ ],
+ "prior": [
+  "oslo-u1-q",
+  "oslo-u2-q",
+  "oslo-u3-q"
+ ],
+ "unit": "第四單元 優化：焦距 100、慧差 0",
+ "title": "優化：誤差函數、變數、Iterate（焦距 100、慧差 0）",
+ "desc": "講義第 28～35 頁：建立誤差函數（EFL、CMA3）、把半徑和光欄位置設成變數、按 Iterate。看懂 TW 的輸出，並小心 Radius 與 Curvature 互為倒數。",
+ "level": 3,
+ "minutes": 60,
+ "order": 4,
+ "source": "「六、oslo入門」講義第 28～35 頁；優化前後的 EFL、CMA3、SA3、光欄位置 9.135802 皆以 tools/oslo-qa/verify_lecture.cjs 重算，與講義截圖逐位一致",
+ "tags": [
+  "優化",
+  "誤差函數",
+  "CMA3"
+ ],
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "誤差函數：把「想要什麼」寫成數字",
+   "pace": "free",
+   "teaches": [
+    "優化",
+    "誤差函數",
+    "operand",
+    "OCM",
+    "WGT",
+    "DEFINITION",
+    "慧差",
+    "CMA3",
+    "EFL operand"
+   ],
+   "goals": [
+    "說出優化在做什麼",
+    "用 Generate Error Function 產生 operands",
+    "會設 WGT 與 DEFINITION（OCM21-100.0）"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "優化＝電腦幫你試數字",
+     "body": [
+      "講義第 28 頁的題目：把平凸透鏡的**焦距調成 100 mm**，同時讓**慧差 = 0**。",
+      "手動要一直改半徑、看結果、再改。**優化**（optimization）讓電腦自己改：你只要告訴它三件事——",
+      "::: flow",
+      "目標：要什麼（誤差函數）",
+      "變數：准它改哪些數字",
+      "Iterate：開始反覆試",
+      ":::"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "慧差：先用白話認識",
+     "body": [
+      "> [!big] 慧差＝軸外的點，成像像一顆拖尾巴的彗星",
+      "- 正前方（軸上）的點沒有慧差；**斜斜射進來**的光才有。",
+      "- 光束上下兩半落在像面不同高度，疊起來像彗星：一頭亮、一邊拖尾。",
+      "- **三階慧差 CMA3**：用簡化公式（三階、Seidel 像差）估出來的慧差大小，單位 mm。",
+      "- 慧差跟**光欄放在哪裡**很有關：光欄一移，斜光束穿過鏡片的位置就變了。",
+      "",
+      "講義第 28 頁：「光欄的位置直接影響慧差」。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "Generate Error Function → Aberration Operands",
+     "body": [
+      "> [!big] Optimize → Generate Error Function → Aberration Operands…",
+      "[[img]]",
+      "OSLO 一次產生 21 個 **operand**（操作數，誤差函數的一項），都在 **Operands Data Editor** 裡：",
+      "| 欄 | 意思 |",
+      "|---|---|",
+      "| OP | 第幾項 |",
+      "| MODE | Min：要把它壓到最小 |",
+      "| **WGT** | 權重：多在乎這一項；**0 ＝完全不在乎** |",
+      "| NAME | 名稱（EFL、CMA3…） |",
+      "| **DEFINITION** | 算什麼：OCM10、OCM21… |",
+      "",
+      "一開始 21 項的 WGT 全是 0 → 什麼都還沒要求。"
+     ],
+     "img": "img/oslo/gen-error-fn.png",
+     "img_source": "「六、oslo入門」講義第 29 頁（2＝Operands Data Editor）"
+    },
+    {
+     "type": "card",
+     "title": "21 個 OCM：要用的只有兩個",
+     "body": [
+      "> [!big] OCM10＝CMA3（三階慧差）；OCM21＝EFL（有效焦距）",
+      "[[img]]",
+      "| 名稱 | OCM | 白話 |",
+      "|---|---|---|",
+      "| PY／PU | 1／2 | 邊緣光線的高度／斜率 |",
+      "| PYC／PUC | 3／4 | 主光線的高度／斜率 |",
+      "| PAC／PLC | 5／6 | 軸向色差／側向色差 |",
+      "| SA3 | 9 | 三階球差 |",
+      "| **CMA3** | **10** | **三階慧差** |",
+      "| AST3／PTZ3／DIS3 | 11／12／13 | 三階像散／Petzval 場曲／畸變 |",
+      "| **EFL** | **21** | **有效焦距** |",
+      "",
+      "**OCM** 是 Aberration Operands 產生的一組計算結果的編號；DEFINITION 寫 OCM21 就是「拿第 21 號：EFL」。"
+     ],
+     "img": "img/oslo/live-crop/pc_04_operands_efl_cma3.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡：Operands 表，EFL 與 CMA3 兩列）"
+    },
+    {
+     "type": "card",
+     "title": "DEFINITION 怎麼寫：值 − 目標",
+     "body": [
+      "> [!big] 優化會把每一項壓向 0，所以寫成「現在的值 − 想要的值」",
+      "- 焦距要 100：DEFINITION 改成 **OCM21-100.0** → EFL − 100；等於 0 時 EFL = 100。",
+      "- 慧差要 0：**OCM10-0.0**（或直接 OCM10）→ CMA3 − 0。",
+      "- 再把這兩項的 **WGT 設 1**，其他保持 0。",
+      "",
+      "> [!warn] 常見錯誤",
+      "> - 寫成 EFL=100、100、OCM21+100 → 意思不對。",
+      "> - 忘了設 WGT：WGT 0 的項目不算進誤差函數，改了 DEFINITION 也沒用。"
+     ],
+     "keys": [
+      "OCM21-100.0＝EFL − 100",
+      "WGT 0＝不算"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "OSLO 的 Operands Data Editor 中，要讓焦距優化成 80 mm，第 21 項（EFL）應該怎麼設？",
+     "choices": [
+      "WGT 0、DEFINITION 改成 OCM21-80.0",
+      "WGT 1、DEFINITION 改成 OCM21-80.0",
+      "WGT 1、DEFINITION 改成 80",
+      "WGT 80、DEFINITION 保持 OCM21"
+     ],
+     "answer": 1,
+     "hint": "優化會把每一項壓向 0；權重 0 的項目不算。",
+     "explain": "**OCM21-80.0** ＝ EFL − 80，壓到 0 就是 EFL = 80；而且 **WGT 要 1**（不是 0）才會被算進去。D 把權重當成目標值了。"
+    },
+    {
+     "type": "example",
+     "title": "講義第 31 頁的設定",
+     "problem": "請說明講義第 31 頁 Operands Data Editor 第 21 列「Min　1.000000　EFL　OCM21-100.0」各欄的意思。",
+     "steps": [
+      "Min：要把這一項壓到最小。",
+      "1.000000（WGT）：權重 1，這一項會算進誤差函數。",
+      "EFL：名稱，有效焦距。",
+      "OCM21-100.0：算「EFL − 100」。EFL 是 96.749205 時，這一項 = −3.250795。"
+     ],
+     "answer": "這一列要求「EFL − 100 壓到 0」，也就是焦距 100 mm。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：誤差函數",
+     "pick": {
+      "match": [
+       "誤差函數",
+       "operand",
+       "OCM",
+       "WGT",
+       "DEFINITION",
+       "CMA3",
+       "慧差"
+      ],
+      "n": 3
+     }
+    },
+    {
+     "type": "recap",
+     "points": [
+      "優化三件事：目標（誤差函數）、變數、Iterate。",
+      "Optimize → Generate Error Function → Aberration Operands 產生 21 個 operand。",
+      "OCM10＝CMA3（三階慧差）、OCM21＝EFL。",
+      "DEFINITION 寫「值 − 目標」（OCM21-100.0）；WGT 要設 1，0 表示不算。"
+     ],
+     "flash": [
+      {
+       "front": "要焦距 100，EFL operand 的 DEFINITION 怎麼寫？",
+       "back": "OCM21-100.0（並把 WGT 設 1）。"
+      },
+      {
+       "front": "WGT = 0 代表？",
+       "back": "不在乎這一項，不算進誤差函數。"
+      }
+     ],
+     "next": "下一課：設定變數並按 Iterate，先把焦距調到 100。"
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "變數與 Iterate：先把焦距調到 100",
+   "pace": "free",
+   "teaches": [
+    "變數",
+    "Variable",
+    "Variables Data Editor",
+    "CV",
+    "曲率",
+    "Iterate",
+    "MIN ERROR",
+    "阻尼最小平方法"
+   ],
+   "goals": [
+    "把第 1 面半徑設成變數並給對上下限",
+    "會讀 Iterate 的輸出",
+    "記住 Radius 與 Curvature 互為倒數"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "准電腦改什麼？",
+     "body": [
+      "誤差函數只說了「要什麼」。還要告訴 OSLO **准它改哪些數字**——這些叫**變數**（variable）。",
+      "講義：「第一個面的半徑（改變光焦度）」可以拿來控制焦距。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "把半徑設成變數：小方塊 → Variable (V)",
+     "body": [
+      "> [!big] 第 1 列 RADIUS 小方塊 → Variable (V)",
+      "[[img]]",
+      "1. 第 1 列 RADIUS 旁小方塊 → **Variable (V)**，小方塊出現 V。",
+      "2. 打開 **Variables Data Editor**（Surface Data 上方的 Variables 按鈕，或 Optimize → Variables…）：出現一列 Surf 1、Type **CV**。",
+      "3. 設 Minimum **−0.1**、Maximum **0.1**。",
+      "",
+      "| 欄 | 意思 |",
+      "|---|---|",
+      "| Type CV | 變數其實是**曲率**（curvature），不是半徑 |",
+      "| Minimum／Maximum | 允許的範圍（用曲率表示） |",
+      "| Value | 目前的值：0.020000（= 1/50） |"
+     ],
+     "img": "img/oslo/live-crop/pc_03_variables.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡：設好變數後的 Surface Data／Variables）"
+    },
+    {
+     "type": "card",
+     "title": "Radius 與 Curvature 互為倒數",
+     "body": [
+      "> [!big] CV（曲率）= 1 ÷ RADIUS（半徑）",
+      "| RADIUS (mm) | CV (1/mm) |",
+      "|---|---|",
+      "| 50 | 0.02 |",
+      "| 10 | 0.1 |",
+      "| −10 | −0.1 |",
+      "| 0（平面） | 0 |",
+      "",
+      "講義上下限 −0.1～0.1 的意思：半徑絕對值**至少 10 mm**（或平面），不准彎得比 10 mm 更厲害。",
+      "",
+      "> [!warn] 講義紅字：設定大小值時要小心",
+      "> 想著「半徑 40～60」就在 CV 欄填 40、60 → 等於半徑 0.017～0.025 mm，完全不合理，而且目前的 0.02 不在範圍內。",
+      "> 半徑 40～60 要寫成 CV **0.0167～0.025**（1/60～1/40，大小順序會反過來）。"
+     ],
+     "keys": [
+      "CV = 1/R",
+      "半徑越大，曲率越小"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "想限制第 1 面半徑在 25 mm 到 100 mm 之間（都是正的）。Variables Data Editor 的 CV 欄 Minimum、Maximum 應填？",
+     "choices": [
+      "25、100",
+      "0.01、0.04",
+      "0.04、0.01",
+      "−25、100"
+     ],
+     "answer": 1,
+     "hint": "先換成曲率：1/100 和 1/25，再看哪個小、哪個大。",
+     "explain": "CV = 1/R：R = 100 → 0.01；R = 25 → 0.04。Minimum 要填小的 **0.01**、Maximum 填 **0.04**。A 把半徑直接當曲率；C 大小順序反了。"
+    },
+    {
+     "type": "card",
+     "title": "Iterate：開始優化",
+     "body": [
+      "> [!big] Optimize → Iterate… → Full、10 次 → OK",
+      "[[img]]",
+      "對話框（Perform damped-least-squares optimization）：",
+      "- **Full**：每一步自動找最好的阻尼。",
+      "- Number of iterations：**10**。",
+      "- 其他保持預設，按 OK。",
+      "",
+      "**阻尼最小平方法**（damped least squares）：每一步先算「每個變數動一點點，誤差會怎麼變」，再一起調；「阻尼」是剎車，避免一步跳太遠。",
+      "命令列打 **ite** 也可以。"
+     ],
+     "img": [
+      "img/oslo/iterate-efl.png",
+      "img/oslo/iterate-efl-tw.png"
+     ],
+     "img_source": "「六、oslo入門」講義第 32 頁（左：Iterate 對話框；右：TW 優化前後，紅框為老師標註）"
+    },
+    {
+     "type": "card",
+     "title": "讀懂 TW 的優化結果",
+     "body": [
+      "> [!big] MIN ERROR 越小越好；EFL 96.749205 → 100.000000",
+      "```",
+      "NBR  DAMPING     MIN ERROR    PERCENT CHG.",
+      " 0   1.0000e-08  3.250795      --",
+      " 1   1.0000e-08  0.116506      96.416078",
+      " 2   1.0000e-12  1.5140e-05    99.987005",
+      " …",
+      " 6   1.0000e-12  1.4211e-14    --",
+      "```",
+      "- **MIN ERROR**：誤差函數的值。只有 EFL 一項時，起點 3.250795 正好 = |96.749205 − 100|。",
+      "- PERCENT CHG.：這一步誤差降了幾 %。",
+      "- 降到 10⁻¹⁴ 就是電腦算到的 0 了。",
+      "",
+      "優化後近軸常數：EFL **100**、NA 0.05、Working F-number **10**、Gaussian image height 36.397023、Petzval radius −151.680011。",
+      "第 1 面半徑變 **51.680011**（CV 0.019350）——正好 = 100 × (1.5168 − 1)。"
+     ],
+     "keys": [
+      "半徑 51.68 = 100 × 0.5168"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "tf",
+     "q": "OSLO 誤差函數只有 EFL（OCM21-100.0、WGT 1）一項，鏡頭 EFL 為 96.749205 時，Iterate 第 0 行的 MIN ERROR 是 3.250795，等於 |96.749205 − 100|。",
+     "answer": true,
+     "hint": "只有一項時，誤差就是那一項有多偏離。",
+     "explain": "講義第 32 頁 MIN ERROR 起點 3.250795 = 100 − 96.749205。多項時則是把各項（乘上權重）綜合起來的大小。"
+    },
+    {
+     "type": "example",
+     "title": "預測優化後的半徑",
+     "problem": "BK7（n = 1.5168）平凸透鏡要 EFL = 100 mm，只把第 1 面半徑當變數。不按 Iterate，先手算 OSLO 會停在哪個半徑、CV 是多少。",
+     "steps": [
+      "平凸透鏡 f = R/(n − 1) → R = f(n − 1) = 100 × 0.5168 = **51.68 mm**（OSLO：51.680011）。",
+      "CV = 1/51.68 = **0.01935**（OSLO Variables：Value 0.019350）。",
+      "CV 0.01935 在 −0.1～0.1 之間 → 不會被上下限卡住。",
+      "光欄到像面有 solve → 自動變 87.362869（焦點後移 3.25 mm）。"
+     ],
+     "answer": "R₁ = 51.68 mm、CV ≈ 0.01935；和講義 Iterate 結果一致。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：變數與 Iterate",
+     "pick": {
+      "match": [
+       "變數",
+       "Variable",
+       "Variables Data Editor",
+       "CV",
+       "曲率",
+       "Iterate",
+       "MIN ERROR",
+       "阻尼最小平方法"
+      ],
+      "n": 3
+     }
+    },
+    {
+     "type": "recap",
+     "points": [
+      "RADIUS 小方塊 → Variable (V)；Variables Data Editor 裡 Type 是 CV（曲率）。",
+      "CV = 1/R：上下限用曲率寫，大小順序會跟半徑相反。",
+      "Optimize → Iterate…（Full、10 次）；TW 看 MIN ERROR 一路變小。",
+      "只有 EFL 一項時，起點 MIN ERROR = |EFL − 100|；結果 R₁ = 51.680011。"
+     ],
+     "flash": [
+      {
+       "front": "半徑 50 mm 的 CV？",
+       "back": "0.02（1/50）。"
+      },
+      {
+       "front": "講義 CV 上下限 −0.1～0.1 代表半徑？",
+       "back": "絕對值至少 10 mm（或平面）。"
+      }
+     ],
+     "next": "下一課：加上慧差，光欄位置也變成變數。"
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "慧差歸零：把光欄位置也變成變數",
+   "pace": "free",
+   "teaches": [
+    "光欄位置",
+    "TH",
+    "變數數量",
+    "Seidel",
+    "SA3",
+    "AST3",
+    "PTZ3",
+    "DIS3"
+   ],
+   "goals": [
+    "同時優化 EFL = 100 與 CMA3 = 0",
+    "說出為什麼要多一個變數",
+    "會讀優化後的 Seidel 像差"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "兩個目標，需要兩個旋鈕",
+     "body": [
+      "焦距 100 已經達成。現在要再加一個目標：**CMA3 = 0**。",
+      "如果只有半徑一個變數，它已經被「焦距 100」綁死了，沒辦法再顧慧差。講義的做法：把**光欄位置**（第 2 面的厚度）也變成變數。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "設定：CMA3 operand＋第 2 面厚度變數",
+     "body": [
+      "> [!big] OP10 CMA3：WGT 1、OCM10-0.0；第 2 列 THICKNESS → Variable (V)",
+      "[[img]]",
+      "1. Operands Data Editor：第 10 列 **CMA3** 的 WGT 設 **1**，DEFINITION **OCM10-0.0**。",
+      "2. Surface Data：第 2 列 THICKNESS 小方塊 → **Variable (V)**。",
+      "3. Variables Data Editor 出現第 2 個變數：Surf 2、Type **TH**（thickness，厚度）、Minimum 0.1、Maximum 1.0000e+04。",
+      "",
+      "第 2 面的厚度＝鏡片到光欄的距離 → 改它就是**移動光欄**。"
+     ],
+     "img": [
+      "img/oslo/cma3-setup.png",
+      "img/oslo/cma3-vars-zoom.png"
+     ],
+     "img_source": "「六、oslo入門」講義第 33 頁（1＝Operands、2＝THICKNESS 選單、3＝Variables Data Editor）"
+    },
+    {
+     "type": "card",
+     "title": "Iterate 之後：講義第 35 頁",
+     "body": [
+      "> [!big] EFL 100、CMA3 0.001694 → 8.7×10⁻¹⁸（≈ 0）",
+      "[[img]]",
+      "| | 優化前 | 優化後 |",
+      "|---|---|---|",
+      "| 第 1 面半徑 | 50 | 51.680011 |",
+      "| 光欄距離（第 2 面厚） | 10 | **9.135802** |",
+      "| EFL | 96.749205 | 100.000000 |",
+      "| CMA3 | 0.001694 | 8.6736e-18 |",
+      "| SA3（三階球差） | −0.014538 | −0.013612 |",
+      "| AST3（三階像散） | −0.313389 | −0.313405 |",
+      "| PTZ3（Petzval 場曲） | −0.218345 | −0.218345 |",
+      "| DIS3（三階畸變） | 1.201433 | 1.101908 |",
+      "",
+      "光欄從 10 mm 往前移到 **9.135802 mm**，慧差就消失了。"
+     ],
+     "img": [
+      "img/oslo/live-crop/pc_05_after_optimize.png",
+      "img/oslo/live-crop/pc_06_lens_drawing.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡 EFL 100＋CMA3 0 優化後）；數字另以腳本重算，與講義第 35 頁一致"
+    },
+    {
+     "type": "card",
+     "title": "為什麼一個管焦距、一個管慧差",
+     "body": [
+      "> [!big] 這顆鏡頭裡，光欄位置不影響焦距，半徑兩者都影響",
+      "- **焦距**只看鏡片本身（半徑、玻璃）。光欄在空氣中移來移去，焦距不變 → 優化後半徑還是 51.680011。",
+      "- **慧差**和斜光束穿過鏡片哪一部分有關 → 光欄一移就變（stop shift，光欄移位）。",
+      "- 所以兩個變數「分工」：半徑定焦距，光欄位置消慧差。",
+      "",
+      "**原則**：想**同時剛好**達成 N 個目標，通常至少要 N 個有效的變數。變數不夠時，OSLO 只能找「整體誤差最小」的折衷，MIN ERROR 降不到 0。",
+      "",
+      "> [!note] 講義第 33～34 頁只開 CMA3",
+      "> 那時 EFL 的 WGT 是 0，但因為焦距已經是 100、光欄位置又不影響焦距，所以結果一樣。第 35 頁兩項一起開才是完整做法。"
+     ],
+     "keys": [
+      "N 個目標 → 至少 N 個變數"
+     ]
+    },
+    {
+     "type": "check",
+     "kind": "single",
+     "q": "誤差函數同時要求 EFL = 100 與 CMA3 = 0，但變數只有第 1 面半徑。Iterate 後最可能出現什麼？",
+     "choices": [
+      "兩個目標都剛好達成",
+      "OSLO 拒絕執行",
+      "MIN ERROR 降不到 0，只能在兩個目標之間折衷",
+      "焦距變成 0"
+     ],
+     "answer": 2,
+     "hint": "一個旋鈕，兩個要求。",
+     "explain": "只有一個變數無法同時剛好滿足兩個條件 → 找折衷、MIN ERROR 停在某個不為 0 的值。加上光欄位置（第 2 面 TH）當第二個變數就能兩個都達成。"
+    },
+    {
+     "type": "interactive",
+     "title": "優化遊樂場",
+     "body": "仿 OSLO 的 Operands 與 Variables。拉滑桿就是手動調（像 slider-wheel）；按 Iterate 就是讓阻尼最小平方法自動調。EFL、CMA3 用和 OSLO 相同的近軸與三階公式計算（已和講義數字逐位核對），光路用真實 Snell 追跡。",
+     "task": "①直接按 Iterate：EFL 變 100、R₁ 變 51.68。②CMA3 的 WGT 改 1 再按 Iterate，讀提示。③勾選 d 當變數再按：光欄停在 9.1358。④故意把 CV 上下限填成 40 和 60，看會發生什麼。",
+     "height": 900,
+     "html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>優化遊樂場</title>\n<style>\nbody{margin:0;padding:8px;font:14px system-ui,\"Microsoft JhengHei\",sans-serif;background:#fbf7ec;color:#2e2116}\nbutton{font:inherit;padding:3px 9px;border:1px solid #b9a57a;background:#fff3d6;border-radius:6px;cursor:pointer}\nbutton.big{background:#f1c75b;font-weight:bold}\n.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}\nlabel.s{display:flex;align-items:center;gap:6px;flex:1 1 260px}\nlabel.s span{width:92px;flex:none}\ninput[type=range]{flex:1;min-width:80px}\ninput.n{width:58px;font:12px Consolas,monospace}\n.box{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:6px 8px;margin-top:6px}\ntable{border-collapse:collapse;font:12px Consolas,monospace;width:100%}\nth,td{border:1px solid #ddd;padding:2px 4px;text-align:left}\nth{background:#f3eee0;font-weight:normal}\n.tw{overflow-x:auto}\nsvg{width:100%;height:auto;background:#fff;border:1px solid #d9c9a3;border-radius:8px;margin-top:6px;display:block}\n.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}\n.big3 div{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:4px 6px;text-align:center}\n.big3 b{display:block;font:bold 17px Consolas,monospace}\n.ok{color:#1d7a3a;font-weight:bold}.bad{color:#b23a1f;font-weight:bold}.dim{color:#7a6a50;font-size:12px}\npre{margin:0;font:12px/1.4 Consolas,monospace;white-space:pre-wrap;max-height:16.8em;overflow:auto;padding-bottom:2px}\n@media (max-width:420px){table{font-size:11px}th,td{padding:2px 2px}}\n</style></head><body>\n<div class=\"row\">\n<label class=\"s\"><span>第 1 面半徑 R₁</span><input type=\"range\" id=\"R\" min=\"30\" max=\"90\" step=\"0.01\" value=\"50\"><input class=\"n\" id=\"Rn\" value=\"50\"></label>\n<label class=\"s\"><span>光欄距離 d</span><input type=\"range\" id=\"D\" min=\"0\" max=\"40\" step=\"0.01\" value=\"10\"><input class=\"n\" id=\"Dn\" value=\"10\"></label>\n</div>\n<div class=\"dim\" id=\"cv\"></div>\n<div class=\"big3\"><div>EFL<b id=\"efl\"></b></div><div>CMA3（三階慧差）<b id=\"cma\"></b></div><div>MIN ERROR<b id=\"err\"></b></div></div>\n<svg id=\"sv\" viewBox=\"0 0 640 180\"></svg>\n<div class=\"dim\">綠＝軸上光束　紅＝20° 視場（真實 Snell 追跡；像面在近軸焦點，所以 20° 光束看得到像差）</div>\n<div class=\"box\"><b>① Operands（誤差函數）</b>\n<div class=\"tw\"><table><tr><th>OP</th><th>WGT</th><th>NAME</th><th>DEFINITION</th><th>目前值</th></tr>\n<tr><td>10</td><td><input class=\"n\" id=\"w10\" value=\"0\"></td><td>CMA3</td><td>OCM10</td><td id=\"v10\"></td></tr>\n<tr><td>21</td><td><input class=\"n\" id=\"w21\" value=\"1\"></td><td>EFL</td><td><input class=\"n\" id=\"d21\" value=\"OCM21-100.0\" style=\"width:92px\"></td><td id=\"v21\"></td></tr></table></div></div>\n<div class=\"box\"><b>② Variables（變數）</b>\n<div class=\"tw\"><table><tr><th>用</th><th>Surf</th><th>Type</th><th>Minimum</th><th>Maximum</th><th>Value</th></tr>\n<tr><td><input type=\"checkbox\" id=\"vR\" checked></td><td>1</td><td>CV（曲率）</td><td><input class=\"n\" id=\"mnR\" value=\"-0.1\"></td><td><input class=\"n\" id=\"mxR\" value=\"0.1\"></td><td id=\"valR\"></td></tr>\n<tr><td><input type=\"checkbox\" id=\"vD\"></td><td>2</td><td>TH（厚度）</td><td><input class=\"n\" id=\"mnD\" value=\"0.1\"></td><td><input class=\"n\" id=\"mxD\" value=\"40\"></td><td id=\"valD\"></td></tr></table></div>\n<div class=\"dim\">注意：CV 是曲率 = 1／半徑。R₁ = 50 mm → CV = 0.02 /mm。</div></div>\n<div class=\"row\"><button class=\"big\" id=\"it10\">Iterate（Full, 10 次）</button><button id=\"it1\">只走 1 步</button><button id=\"reset\">回講義起點 R₁=50、d=10</button></div>\n<div class=\"box\"><pre id=\"log\">*ITERATE 的結果會印在這裡（像 OSLO 的 TW 1 文字視窗）</pre></div>\n<div class=\"box\" id=\"msg\"></div>\n<script>\n// OSLO 互動共用光線追跡引擎（純 JS，無外部資源）。assemble.py 會把本檔內嵌到每個互動 HTML。\n// 慣例同 OSLO：長度 mm；半徑 r>0 曲率中心在右；r=0 代表平面；每個面的 t 是到下一面的距離；glass 是這個面「之後」的介質。\nvar OS = (function () {\n  var GL = {\n    AIR: { d: 1, F: 1, C: 1 },\n    // Schott N-BK7（Sellmeier，λ = 0.58756／0.48613／0.65627 μm）：nd 四捨五入 = 1.5168；OSLO 內部用的就是這種多位數值，EFL 才會是 96.749205\n    BK7: { d: sm(0.58756), F: sm(0.48613), C: sm(0.65627) }\n  };\n  function sm(l) { var l2 = l * l, B = [1.03961212, 0.231792344, 1.01046945], C = [0.00600069867, 0.0200179144, 103.560653], s = 1; for (var i = 0; i < 3; i++) s += B[i] * l2 / (l2 - C[i]); return Math.sqrt(s); }\n  function idx(g, w) { g = (g || 'AIR').toUpperCase(); var G = GL[g]; if (!G) return NaN; return G[w || 'd']; }\n  function curv(r) { return r ? 1 / r : 0; }\n  // 近軸 y-nu 追跡：回傳每面的 y、n'u'\n  function parax(S, y0, u0, w) {\n    var n = 1, y = y0, u = u0, ys = [], us = [];\n    for (var j = 0; j < S.length; j++) {\n      var s = S[j], n2 = idx(s.glass, w), c = curv(s.r);\n      var nu = n * u - y * c * (n2 - n);\n      u = nu / n2; n = n2; ys.push(y); us.push(u);\n      if (j < S.length - 1) y = y + s.t * u;\n    }\n    return { ys: ys, us: us, yl: y, ul: u, n: n };\n  }\n  // EFL、BFL（物在無限遠）。最後一面之後的距離不算進去。\n  function efl(S, w) {\n    var p = parax(S, 1, 0, w);\n    if (Math.abs(p.ul) < 1e-12) return { efl: Infinity, bfl: Infinity };\n    return { efl: -1 / p.ul, bfl: -p.yl / p.ul };\n  }\n  // 實際光線（3D、向量式 Snell）。P 在上一面頂點座標，K 單位方向。回傳每面交點或 null（沒打到／全反射）。\n  function trace(S, P, K, w, imgT) {\n    var pts = [], n = 1; P = P.slice(); K = K.slice();\n    for (var j = 0; j < S.length; j++) {\n      var s = S[j], c = curv(s.r), n2 = idx(s.glass, w);\n      var B = K[2] - c * (P[0] * K[0] + P[1] * K[1] + P[2] * K[2]);\n      var C = c * (P[0] * P[0] + P[1] * P[1] + P[2] * P[2]) - 2 * P[2];\n      var D = B * B - c * C; if (D < 0) return null;\n      var sd = C / (B + Math.sqrt(D));\n      P = [P[0] + sd * K[0], P[1] + sd * K[1], P[2] + sd * K[2]];\n      if (s.ap && Math.hypot(P[0], P[1]) > s.ap + 1e-9) return null;\n      var N = [-c * P[0], -c * P[1], 1 - c * P[2]];\n      var ci = N[0] * K[0] + N[1] * K[1] + N[2] * K[2], mu = n / n2;\n      var q = 1 - mu * mu * (1 - ci * ci); if (q < 0) return null;\n      var cr = Math.sqrt(q), g = cr - mu * ci;\n      K = [mu * K[0] + g * N[0], mu * K[1] + g * N[1], mu * K[2] + g * N[2]];\n      pts.push(P.slice()); n = n2;\n      var t = (j < S.length - 1) ? s.t : (imgT == null ? s.t : imgT);\n      P = [P[0], P[1], P[2] - t];\n    }\n    // 走到像面（z=0 of image plane）\n    var sd2 = -P[2] / K[2];\n    var I = [P[0] + sd2 * K[0], P[1] + sd2 * K[1], 0];\n    return { pts: pts, img: I, K: K };\n  }\n  // 系統：{ S:[...], stop: 面索引, ebr: 入射光束半徑, ang: 視場角(度) }\n  // 入射瞳：用近軸找主光線瞄準（主光線過光欄中心）。回傳入射瞳位置 zEP（相對第 1 面，左負右正）。\n  function entrancePupil(sys, w) {\n    var S = sys.S, k = sys.stop || 0;\n    if (k === 0) return 0;\n    // 從光欄中心往前追一條近軸光線（反向），求入射瞳位置：用兩條光線線性解\n    function yAtStop(y1, u1) {\n      var n = 1, y = y1, u = u1;\n      for (var j = 0; j < k; j++) { var s = S[j], n2 = idx(s.glass, w), c = curv(s.r); u = (n * u - y * c * (n2 - n)) / n2; n = n2; y = y + s.t * u; }\n      return y;\n    }\n    var a = yAtStop(0, 0.01), b = yAtStop(1, 0);   // y_stop = a*(u/0.01) + b*y1\n    // 主光線：y1 = -zEP*u（從入射瞳中心出發），要 y_stop = 0：a*u/0.01 + b*(-zEP*u) = 0 → zEP = a/(0.01*b)\n    return (a / 0.01) / b;\n  }\n  // 物在無限遠的一條光線：pupil 座標 (px,py) ∈ [-1,1]、視場角 ang（y 方向）\n  function ray(sys, px, py, ang, w) {\n    var zEP = entrancePupil(sys, 'd'), th = ang * Math.PI / 180;\n    var K = [0, Math.sin(th), Math.cos(th)];\n    var yEP = py * sys.ebr, xEP = px * sys.ebr;\n    // 從入射瞳平面（z=zEP）上的點往回退到 z = -20 再出發（第一面前方）\n    var z0 = Math.min(zEP, 0) - 20, s = (z0 - zEP) / K[2];\n    var P = [xEP, yEP + s * K[1], z0];\n    return trace(sys.S, P, K, w, sys.imgT);\n  }\n  // 近軸像面上的主光線高度、ray fan（橫向像差）\n  function fan(sys, ang, w, N) {\n    N = N || 21; var ch = ray(sys, 0, 0, ang, 'd'); if (!ch) return null;\n    var Y = [], X = [];\n    for (var i = 0; i < N; i++) {\n      var p = -1 + 2 * i / (N - 1);\n      var r = ray(sys, 0, p, ang, w); Y.push(r ? r.img[1] - ch.img[1] : NaN);\n      var r2 = ray(sys, p, 0, ang, w); X.push(r2 ? r2.img[0] - ch.img[0] : NaN);\n    }\n    return { y: Y, x: X, chief: ch.img[1] };\n  }\n  // 慧差（實際光線）：上下緣光線在像面上的平均高度 − 主光線高度（子午慧差，mm）\n  function coma(sys, ang, frac) {\n    frac = frac || 1;\n    var c = ray(sys, 0, 0, ang, 'd'), a = ray(sys, 0, frac, ang, 'd'), b = ray(sys, 0, -frac, ang, 'd');\n    if (!c || !a || !b) return NaN;\n    return (a.img[1] + b.img[1]) / 2 - c.img[1];\n  }\n  // 球差（實際光線）：邊緣光線在近軸像面上的高度（mm）\n  function sph(sys, frac) {\n    var a = ray(sys, 0, frac || 1, 0, 'd'); return a ? a.img[1] : NaN;\n  }\n  // 讓像面放在近軸焦點：回傳最後一面到像面的距離（= BFL）\n  function withBFL(sys) { var e = efl(sys.S, 'd'); var c = JSON.parse(JSON.stringify(sys)); c.imgT = e.bfl; return c; }\n  // OSLO 的 Solved (S) 孔徑：每面 = |近軸邊緣光線高| + |近軸主光線高|（最後一個元素是像面，用最後一面的 t 走到像面）\n  function apertures(sys) {\n    var S = sys.S, k = sys.stop || 0, th = Math.tan((sys.ang || 0) * Math.PI / 180);\n    var zEP = entrancePupil(sys, 'd');\n    function run(y, u) {\n      var n = 1, out = [];\n      for (var j = 0; j < S.length; j++) { var s = S[j], n2 = idx(s.glass, 'd'), c = curv(s.r); out.push(y); u = (n * u - y * c * (n2 - n)) / n2; n = n2; y = y + s.t * u; }\n      out.push(y); return out;\n    }\n    var m = run(sys.ebr, 0), c = run(-zEP * th, th);\n    return m.map(function (v, i) { return Math.abs(v) + Math.abs(c[i]); });\n  }\n  // 三階（Seidel）像差：Welford 寫法。回傳 SI（球差和）、SII（慧差和）與像面上的橫向像差（mm）。\n  function seidel(sys) {\n    var S = sys.S, th = Math.tan((sys.ang || 0) * Math.PI / 180), zEP = entrancePupil(sys, 'd');\n    var n = 1, y = sys.ebr, u = 0, yb = -zEP * th, ub = th, SI = 0, SII = 0;\n    for (var j = 0; j < S.length; j++) {\n      var s = S[j], n2 = idx(s.glass, 'd'), c = curv(s.r);\n      var A = n * (u + y * c), Ab = n * (ub + yb * c);\n      var u2 = (n * u - y * c * (n2 - n)) / n2, ub2 = (n * ub - yb * c * (n2 - n)) / n2;\n      var d = u2 / n2 - u / n;\n      SI += -A * A * y * d; SII += -A * Ab * y * d;\n      u = u2; ub = ub2; n = n2;\n      if (j < S.length - 1) { y += s.t * u; yb += s.t * ub; }\n    }\n    // 已和講義 TW 輸出逐位比對：SA3 = SI/(2n'u')、CMA3 = SII/(2n'u')（弧矢慧差；子午慧差是它的 3 倍）\n    return { SI: SI, SII: SII, cma3: SII / (2 * n * u), sa3: SI / (2 * n * u), comaT: 3 * SII / (2 * n * u), sa: SI / (2 * n * u) };\n  }\n  return { seidel: seidel, apertures: apertures, GL: GL, idx: idx, parax: parax, efl: efl, trace: trace, ray: ray, fan: fan, coma: coma, sph: sph, entrancePupil: entrancePupil, withBFL: withBFL };\n})();\n\n\nconst $=id=>document.getElementById(id);\nfunction sys(R,d){const S=[{r:R,t:4,glass:'BK7'},{r:0,t:d,glass:'AIR'},{r:0,t:0,glass:'AIR'}];const s={S,stop:2,ebr:5,ang:20};S[2].t=OS.efl(S,'d').bfl;return s;}\nlet R=50,D=10;\nfunction evalAt(R,D){const s=sys(R,D);const e=OS.efl(s.S,'d').efl;const c=OS.seidel(s).cma3;return{s,efl:e,cma:c};}\nfunction target(){const m=String($('d21').value).replace(/\\s/g,'').match(/^OCM21(?:-(\\d+(?:\\.\\d*)?))?$/i);return m?(m[1]?+m[1]:0):NaN;}\nfunction ops(R,D){const v=evalAt(R,D),w21=+$('w21').value||0,w10=+$('w10').value||0,T=target();\n const f=[],w=[];if(w21>0){f.push(v.efl-T);w.push(w21);}if(w10>0){f.push(v.cma);w.push(w10);}\n let sw=w.reduce((a,b)=>a+b,0),e=0;f.forEach((x,i)=>e+=w[i]*x*x);return{v,f:f.map((x,i)=>x*Math.sqrt(w[i])),err:sw?Math.sqrt(e/sw):0,sw};}\nfunction show(){const o=ops(R,D),v=o.v;$('R').value=R;$('D').value=D;$('Rn').value=R.toFixed(4);$('Dn').value=D.toFixed(4);\n $('cv').textContent='R₁ = '+R.toFixed(4)+' mm ⇄ CV = 1/R₁ = '+(1/R).toFixed(6)+' /mm　　光欄到像面（Solve）= '+v.s.S[2].t.toFixed(3)+' mm';\n $('efl').textContent=v.efl.toFixed(4);$('cma').textContent=v.cma.toFixed(6);$('err').textContent=o.err.toExponential(3);\n $('efl').className=Math.abs(v.efl-100)<1e-3?'ok':'';$('cma').className=Math.abs(v.cma)<1e-7?'ok':'';\n $('v10').textContent=v.cma.toFixed(6);$('v21').textContent=v.efl.toFixed(6);$('valR').textContent=(1/R).toFixed(6);$('valD').textContent=D.toFixed(4);\n draw(v.s);}\nfunction draw(s){let h='';const W=640,cy=90,L=s.S[0].t+s.S[1].t+s.S[2].t,sc=(W-40)/Math.max(L,60),ys=6,X=z=>20+z*sc,Y=y=>cy-y*ys;\n h+='<line x1=\"0\" y1=\"'+cy+'\" x2=\"'+W+'\" y2=\"'+cy+'\" stroke=\"#bbb\" stroke-dasharray=\"4 4\"/>';\n const c=1/s.S[0].r,a=11;let p='';for(let k=-20;k<=20;k++){const y=a*k/20,sag=c*y*y/(1+Math.sqrt(1-c*c*y*y));p+=(k===-20?'M':'L')+X(sag)+','+Y(y);}p+='L'+X(4)+','+Y(-a)+'L'+X(4)+','+Y(a)+'Z';\n h+='<path d=\"'+p+'\" fill=\"#cfe3f5\" stroke=\"#1f6fb2\"/>';\n const zs=X(4+s.S[1].t);h+='<line x1=\"'+zs+'\" y1=\"'+Y(9)+'\" x2=\"'+zs+'\" y2=\"'+Y(4.3)+'\" stroke=\"#222\" stroke-width=\"3\"/><line x1=\"'+zs+'\" y1=\"'+Y(-9)+'\" x2=\"'+zs+'\" y2=\"'+Y(-4.3)+'\" stroke=\"#222\" stroke-width=\"3\"/><text x=\"'+(zs-12)+'\" y=\"'+(Y(9)-3)+'\" font-size=\"11\">AST</text>';\n h+='<line x1=\"'+X(L)+'\" y1=\"10\" x2=\"'+X(L)+'\" y2=\"170\" stroke=\"#888\" stroke-dasharray=\"2 3\"/>';\n const cols=['#2a9d3a','#c0392b'];[0,20].forEach((ang,k)=>[-1,0,1].forEach(pp=>{const sy=JSON.parse(JSON.stringify(s));sy.imgT=s.S[2].t;const r=OS.ray(sy,0,pp,ang,'d');if(!r)return;\n  const t=Math.tan(ang*Math.PI/180);let d='M'+X(-10)+','+Y(r.pts[0][1]-(10+r.pts[0][2])*t);const zz=[0,4,4+s.S[1].t];r.pts.forEach((q,j)=>d+='L'+X(zz[j]+q[2])+','+Y(q[1]));d+='L'+X(L)+','+Y(r.img[1]);\n  h+='<path d=\"'+d+'\" fill=\"none\" stroke=\"'+cols[k]+'\" stroke-width=\"1\"/>';}));\n $('sv').innerHTML=h;}\nfunction setR(v){R=Math.min(90,Math.max(30,v));show();}function setD(v){D=Math.min(40,Math.max(0,v));show();}\n$('R').oninput=()=>setR(+$('R').value);$('D').oninput=()=>setD(+$('D').value);\n$('Rn').onchange=()=>{const v=parseFloat($('Rn').value);if(isFinite(v)&&v!==0)setR(v);else show();};$('Dn').onchange=()=>{const v=parseFloat($('Dn').value);if(isFinite(v))setD(v);else show();};\n['w10','w21','d21','vR','vD','mnR','mxR','mnD','mxD'].forEach(id=>$(id).onchange=show);\n$('reset').onclick=()=>{R=50;D=10;$('log').textContent='*ITERATE 的結果會印在這裡';$('msg').innerHTML='';show();};\n// 阻尼最小平方法（damped least squares）\nfunction iterate(n){const msg=[];const T=target();\n if(isNaN(T)){$('msg').innerHTML='<span class=\"bad\">DEFINITION 看不懂。</span>EFL 目標要寫成 OCM21-100.0（意思是「EFL 減 100」，讓它變 0）。';return;}\n const vars=[];if($('vR').checked)vars.push('R');if($('vD').checked)vars.push('D');\n if(!vars.length){$('msg').innerHTML='<span class=\"bad\">*** No variables.</span> 沒有設任何變數，OSLO 不知道能改什麼。先把 R₁ 設成 Variable (V)。';return;}\n const o0=ops(R,D);if(o0.sw===0){$('msg').innerHTML='<span class=\"bad\">所有 operand 的 WGT 都是 0。</span>權重 0 等於「不在乎」，誤差函數是空的。把 EFL 的 WGT 設 1。';return;}\n const bR=[+$('mnR').value,+$('mxR').value],bD=[+$('mnD').value,+$('mxD').value];\n if(vars.includes('R')){const cv=1/R;if(!(cv>=bR[0]&&cv<=bR[1])){$('msg').innerHTML='<span class=\"bad\">目前 CV = '+cv.toFixed(4)+' 不在 Minimum～Maximum（'+bR[0]+'～'+bR[1]+'）之間。</span>'+(Math.abs(bR[0])>=1||Math.abs(bR[1])>=1?'你填的像是「半徑」。CV 是曲率 = 1／半徑：半徑 50 mm → CV 0.02。講義用 −0.1～0.1（半徑絕對值 ≥ 10 mm）。':'把範圍放寬到包含目前的 CV。');return;}}\n let x=vars.map(v=>v==='R'?1/R:D),lam=1e-4;const get=x=>{let r=R,d=D;vars.forEach((v,i)=>{if(v==='R')r=1/x[i];else d=x[i];});return[r,d];};\n const clamp=x=>x.map((v,i)=>vars[i]==='R'?Math.min(bR[1],Math.max(bR[0],v)):Math.min(bD[1],Math.max(bD[0],v)));\n let lines=['*ITERATE FULL '+n,'NBR  DAMPING     MIN ERROR     PERCENT CHG.'],err=ops(...get(x)).err;lines.push('  0  '+lam.toExponential(4)+'  '+err.toExponential(6)+'   --');\n for(let k=1;k<=n;k++){const [r,d]=get(x),o=ops(r,d),m=o.f.length,J=[];\n  for(let j=0;j<vars.length;j++){const h=vars[j]==='R'?1e-7:1e-5,xx=x.slice();xx[j]+=h;const o2=ops(...get(xx));J.push(o2.f.map((v,i)=>(v-o.f[i])/h));}\n  // 正規方程 (JᵀJ + λ diag) Δ = −Jᵀ f\n  const nv=vars.length,A=[],g=[];for(let a=0;a<nv;a++){A.push([]);let s=0;for(let i=0;i<m;i++)s+=J[a][i]*o.f[i];g.push(-s);for(let b=0;b<nv;b++){let t=0;for(let i=0;i<m;i++)t+=J[a][i]*J[b][i];A[a].push(t);}}\n  let best=null;for(let tries=0;tries<12;tries++){const M=A.map((row,a)=>row.map((v,b)=>v+(a===b?lam*(v||1):0)));let dx;\n   if(nv===1)dx=[g[0]/M[0][0]];else{const det=M[0][0]*M[1][1]-M[0][1]*M[1][0];dx=[(g[0]*M[1][1]-M[0][1]*g[1])/det,(M[0][0]*g[1]-M[1][0]*g[0])/det];}\n   const xn=clamp(x.map((v,i)=>v+dx[i]));const en=ops(...get(xn)).err;if(isFinite(en)&&en<=err){best={xn,en};lam=Math.max(lam/10,1e-12);break;}lam*=10;}\n  if(!best){lines.push(String(k).padStart(3)+'  '+lam.toExponential(4)+'  '+err.toExponential(6)+'   -- (無法再降)');break;}\n  const pc=err>0?(err-best.en)/err*100:0;x=best.xn;err=best.en;lines.push(String(k).padStart(3)+'  '+lam.toExponential(4)+'  '+err.toExponential(6)+'   '+pc.toFixed(6));if(err<1e-12)break;}\n [R,D]=get(x);show();const v=evalAt(R,D);\n lines.push('','*PARAXIAL CONSTANTS','Effective focal length: '+v.efl.toFixed(6),'Working F-number:       '+(v.efl/10).toFixed(6),'CMA3:                   '+v.cma.toFixed(6),'R1 = '+R.toFixed(6)+'  (CV '+(1/R).toFixed(6)+')   d = '+D.toFixed(6));\n $('log').textContent=lines.join('\\n');\n const w10=+$('w10').value||0;let t='';\n if(Math.abs(v.efl-T)<1e-4)t+='<span class=\"ok\">EFL 已到 '+T+'。</span>';\n if(w10>0&&Math.abs(v.cma)>1e-7&&!$('vD').checked)t+=' <span class=\"bad\">慧差還沒歸零：</span>只有 R₁ 一個變數，卻要同時滿足 EFL 和 CMA3 兩個目標 → 變數不夠。把光欄距離 d（第 2 面 TH）也設成變數。';\n if(w10>0&&Math.abs(v.cma)<=1e-7)t+=' <span class=\"ok\">CMA3 也歸零了！</span>光欄移到鏡片後 '+D.toFixed(2)+' mm。';\n if(w10===0)t+=' 現在只優化焦距（講義第 31～32 頁）。接著把 CMA3 的 WGT 設 1、勾選 d 當變數，再按一次 Iterate（講義第 28 頁的目標：焦距 100、慧差 0）。';\n $('msg').innerHTML=t;}\n$('it10').onclick=()=>iterate(10);$('it1').onclick=()=>iterate(1);\nshow();\n</script></body></html>\n"
+    },
+    {
+     "type": "example",
+     "title": "從頭到尾：焦距 100、慧差 0",
+     "problem": "講義平凸透鏡（R₁ = 50、厚 4、BK7、光欄在後 10 mm、像面 solve）。寫出完整的優化步驟與預期結果。",
+     "steps": [
+      "Optimize → Generate Error Function → Aberration Operands。",
+      "OP21 EFL：WGT 1、DEFINITION OCM21-100.0；OP10 CMA3：WGT 1、DEFINITION OCM10-0.0。",
+      "第 1 列 RADIUS → Variable (V)；Variables Data Editor 的 CV 上下限 −0.1～0.1（曲率！）。",
+      "第 2 列 THICKNESS → Variable (V)（光欄位置）。",
+      "Optimize → Iterate…（Full、10 次）。",
+      "TW：MIN ERROR 降到 ~10⁻¹⁷；EFL 100.000000、CMA3 ≈ 0；Surface Data：R₁ 51.680011 [V]、第 2 面 9.135802 [V]、光欄到像面 88.227067 [S]。"
+     ],
+     "answer": "R₁ = 51.680011 mm、光欄距離 9.135802 mm；EFL 100、CMA3 0。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：多目標優化",
+     "pick": {
+      "match": [
+       "光欄位置",
+       "TH",
+       "變數數量",
+       "CMA3",
+       "SA3",
+       "AST3",
+       "PTZ3",
+       "DIS3",
+       "Seidel"
+      ],
+      "n": 3
+     }
+    },
+    {
+     "type": "recap",
+     "points": [
+      "CMA3 operand：WGT 1、OCM10-0.0；第 2 面 THICKNESS 設 V（Type TH）＝移動光欄。",
+      "優化後：R₁ 51.680011、光欄距離 9.135802、EFL 100、CMA3 ≈ 0。",
+      "光欄在空氣中移動不改焦距，但會改慧差 → 兩個變數分工。",
+      "N 個目標通常要 N 個變數；不夠就只能折衷。",
+      "優化後最大的三階像差是 AST3（像散）與 PTZ3（場曲）→ 第 5 單元看圖判讀。"
+     ],
+     "flash": [
+      {
+       "front": "講義優化後光欄距離？",
+       "back": "9.135802 mm（從 10 mm 往鏡片移近）。"
+      },
+      {
+       "front": "為什麼光欄位置能消慧差卻不改焦距？",
+       "back": "焦距只由鏡片決定；光欄位置改變斜光束通過鏡片的部位，因而改變慧差。"
+      }
+     ],
+     "next": "第五單元：看懂 OSLO 的各種報告圖。"
+    }
+   ]
+  }
+ ]
+}
