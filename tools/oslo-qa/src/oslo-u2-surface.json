@@ -2,8 +2,9 @@
  "schema": "xd-learn/1",
  "id": "oslo-u2-surface",
  "subject": "oslo",
- "banks": ["oslo-u2-q"],
- "prior": ["oslo-u1-q"],
+ "style": "atlas",
+ "calm": true,
+ "pace": "free",
  "unit": "第二單元 Surface Data 與平凸透鏡建模",
  "title": "Surface Data 每一欄＋親手建一個平凸透鏡",
  "desc": "先看懂表格的每一欄與小方塊字母，再照講義 15～24 頁一步一步建平凸透鏡：點哪裡、輸入什麼、畫面應該變成什麼、錯了怎麼查。",
@@ -17,7 +18,6 @@
    "id": "l1",
    "title": "Surface Data 每一欄在說什麼",
    "pace": "free",
-   "teaches": ["Ent beam radius", "Field angle", "RADIUS", "THICKNESS", "GLASS", "APERTURE RADIUS", "AST", "IMS", "OBJ", "Efl", "小方塊字母"],
    "goals": ["說出系統資料（Lens、Efl、Ent beam radius、Field angle、Primary wavln）的意思", "知道每一列是一個面、各欄填什麼", "看懂欄位旁小方塊的字母 S、V、P、C、A、K、F"],
    "steps": [
     {"type": "intro", "title": "一張表格就是一顆鏡頭", "body": [
@@ -36,12 +36,15 @@
      "| Primary wavln | 主波長（μm）：0.587560＝黃光 d 線 | 0.587560 |",
      "",
      "**光軸**：穿過所有鏡片中心的那條直線。",
-     "按 **Wavelength** 按鈕可以改波長；預設 3 個：0.5876（d，黃）、0.4861（F，藍）、0.6563（C，紅），用來算色差。"
-    ], "img": "img/oslo/ebr-field.png", "img_source": "「六、oslo入門」講義第 17 頁",
-     "keys": ["Ent beam radius 是半徑", "Field angle 只打正值"]},
-    {"type": "check", "kind": "single", "q": "講義要求「入射光束直徑 10 mm、視場 ±20°」時，Surface Data 的 Ent beam radius 和 Field angle 應該填？", "choices": ["10 和 40", "10 和 20", "5 和 20", "5 和 40"], "answer": 2,
-     "hint": "radius 是半徑；±20° 是上下各 20°。",
-     "explain": "Ent beam radius＝**半徑** = 10 ÷ 2 = **5**；Field angle 只填 **20**，OSLO 自動當成 ±20°。"},
+     "按 **Wavelength** 按鈕可以改波長；預設 3 個：0.5876（d，黃）、0.4861（F，藍）、0.6563（C，紅），用來算色差。",
+     "",
+     "> [!why] 🧭 這步在做什麼",
+     "> 表格上半部是在定義「光」：多粗、多斜、什麼顏色。",
+     ">",
+     "> **為什麼要做**：OSLO 的每個數字都是追這束光算出來的。",
+     ">",
+     "> **做完你應該懂**：先定義光，再定義鏡片。"
+    ], "img": "img/oslo/ebr-field.png", "img_source": "「六、oslo入門」講義第 17 頁", "keys": ["Ent beam radius 是半徑", "Field angle 只打正值"]},
     {"type": "card", "title": "下半部：每一列是一個面", "body": [
      "> [!big] 由上往下＝光走過的順序：OBJ → 1 → 2 → … → IMS",
      "| SRF 欄寫 | 意思 |",
@@ -65,11 +68,15 @@
      "**THICKNESS（厚度）**：這一面到**下一面**的距離。第 1 面的厚度＝鏡片中心厚；第 2 面的厚度＝鏡片到下一個東西的空氣距離。",
      "",
      "**GLASS（玻璃）**：這一面**之後**的材料。第 1 面填 **BK7** ＝ 第 1 面到第 2 面之間是 BK7；第 2 面之後回到空氣（**AIR**）。",
-     "BK7 是最常見的光學玻璃，黃光折射率 n = **1.5168**。"
+     "BK7 是最常見的光學玻璃，黃光折射率 n = **1.5168**。",
+     "",
+     "> [!why] 🧭 這步在做什麼",
+     "> 每一列用三個數字描述一個面：多彎、到下一面多遠、後面是什麼材料。",
+     ">",
+     "> **為什麼要做**：填錯一格焦距就錯，例如半徑填到別列，Efl 會變負。",
+     ">",
+     "> **做完你應該懂**：GLASS 是這一面「後面」的材料，所以 BK7 填在鏡片前表面那一列。"
     ], "keys": ["0 半徑＝平面", "GLASS 填在玻璃「前表面」那一列"]},
-    {"type": "check", "kind": "single", "q": "一片 BK7 平凸透鏡，凸面朝光源、中心厚 4 mm。下列 Surface Data 哪一組正確？（第 1 列、第 2 列依序寫 RADIUS／THICKNESS／GLASS）", "choices": ["第 1 列 0／4／BK7；第 2 列 50／…／AIR", "第 1 列 50／4／BK7；第 2 列 0／…／AIR", "第 1 列 50／4／AIR；第 2 列 0／…／BK7", "第 1 列 −50／4／BK7；第 2 列 0／…／AIR"], "answer": 1,
-     "hint": "光先碰到凸面；凸面的曲率中心在它的右邊；玻璃寫在玻璃前表面那一列。",
-     "explain": "凸面朝光源 → 第 1 面 **+50**（中心在右）；第 2 面是平面 **0**；BK7 寫在第 1 列。A 把凸面放到後面（Efl 會變成 −96.75）；C 玻璃位置錯；D 的負號讓它變成凹面。"},
     {"type": "card", "title": "APERTURE RADIUS 和欄位旁的小方塊", "body": [
      "> [!big] 小方塊裡的字母＝這個數字是「誰決定的」",
      "**APERTURE RADIUS（孔徑半徑）**：每個面要開多大的圓才讓所有光通過。通常讓 OSLO 自己算（S）。",
@@ -84,41 +91,23 @@
      "| K | **Checked**：檢查光線有沒有超出孔徑 | 孔徑 |",
      "| F | 設了 **Special → Surface Control** | SPECIAL 欄 |",
      "",
-     "空白＝你直接打的數字（Direct specification）。點小方塊就會跳出選單。"
+     "空白＝你直接打的數字（Direct specification）。點小方塊就會跳出選單。",
+     "",
+     "> [!why] 🧭 這步在做什麼",
+     "> 小方塊字母告訴你「這個數字是誰決定的」。",
+     ">",
+     "> **為什麼要做**：優化前要看得出哪些是 V（可改）、哪些是 S（自動算）。",
+     ">",
+     "> **做完你應該懂**：空白＝你打的；S＝OSLO 算的；V＝准 OSLO 改。"
     ], "keys": ["S＝OSLO 算的", "V＝可以優化", "AS＝光欄"]},
-    {"type": "check", "kind": "single", "q": "Surface Data 某一列的 THICKNESS 顯示「84.112075 [S]」。這個 S 代表什麼？", "choices": ["Standard：標準值", "Solve：這個數字是 OSLO 依條件算出來的，前面的資料改了它會自動更新", "Stop：這一面是光欄", "Special：有特殊設定"], "answer": 1,
-     "hint": "講義第 23 頁：「S 的含義表示此值是由 solve 確定的」。",
-     "explain": "**S＝solve**。光欄是 AS（A），特殊設定是 F。"},
-    {"type": "example", "title": "讀懂講義第 23 頁的完成表格", "problem": [
-      "```",
-      "SRF  RADIUS       THICKNESS        APERTURE RADIUS  GLASS",
-      "OBJ  0.000000     1.0000e+20       3.6397e+19       AIR",
-      "1    50.000000    4.000000         10.290581 S      BK7 C",
-      "2    0.000000     10.000000        9.050250 S       AIR",
-      "AST  0.000000     84.112075 S      4.346913 AS      AIR",
-      "IMS  0.000000     0.000000         35.213831 S",
-      "```",
-      "Efl 96.749205、Ent beam radius 5、Field angle 20。請用白話描述這是什麼系統。"],
-     "steps": [
-      "OBJ 厚度 10²⁰ → 物在無限遠，進來的是平行光。",
-      "第 1 面 R = +50、之後是 BK7、厚 4 → 凸面朝光源，鏡片中心厚 4 mm。",
-      "第 2 面 R = 0 → 平面；之後是空氣，走 10 mm 碰到 AST。",
-      "AST 半徑 0、空氣 → 一個平的光圈（孔徑光欄），在鏡片後 10 mm。",
-      "AST 的厚度 84.112075 [S] → 由 solve 算出：光欄到像面的距離剛好讓像面落在焦點。",
-      "孔徑都有 S → 由入射光束（半徑 5）和視場角（20°）決定要開多大；IMS 的 35.213831 ≈ Efl × tan20°，就是 20° 那點的像高。"
-     ],
-     "answer": "一片 BK7 平凸透鏡（凸面朝前、厚 4 mm），後面 10 mm 放孔徑光欄，像面放在焦點；焦距 96.749205 mm。"},
-    {"type": "practice", "title": "實戰：Surface Data 的欄位", "pick": {"match": ["OBJ", "Ent beam radius", "Field angle", "RADIUS", "THICKNESS", "GLASS", "APERTURE RADIUS", "小方塊字母", "AST", "IMS"], "n": 4}},
-    {"type": "recap", "points": ["上半部：Lens、Efl（自動算）、Ent beam radius（半徑）、Field angle（只打正值）、Primary wavln。", "每一列是一個面：OBJ → 1 → 2 → … → IMS；AST＝孔徑光欄。", "RADIUS：中心在右為正、0＝平面；THICKNESS：到下一面；GLASS：這一面之後的材料。", "小方塊：S solve、AS 光欄、V 變數、P pickup、C 目錄玻璃、K checked、F special。"],
-     "flash": [{"front": "RADIUS 填 0 代表什麼？", "back": "平面。"}, {"front": "GLASS 欄填的是哪一段的材料？", "back": "這一面之後（到下一面之間）的材料。"}, {"front": "小方塊 S、V、AS 各代表？", "back": "S＝solve（OSLO 算的）；V＝variable（優化變數）；AS＝aperture stop（孔徑光欄）。"}],
-     "next": "下一課：照講義一步一步建出這顆平凸透鏡。"}
+    {"type": "example", "title": "讀懂講義第 23 頁的完成表格", "problem": ["```", "SRF  RADIUS       THICKNESS        APERTURE RADIUS  GLASS", "OBJ  0.000000     1.0000e+20       3.6397e+19       AIR", "1    50.000000    4.000000         10.290581 S      BK7 C", "2    0.000000     10.000000        9.050250 S       AIR", "AST  0.000000     84.112075 S      4.346913 AS      AIR", "IMS  0.000000     0.000000         35.213831 S", "```", "Efl 96.749205、Ent beam radius 5、Field angle 20。請用白話描述這是什麼系統。"], "steps": ["OBJ 厚度 10²⁰ → 物在無限遠，進來的是平行光。", "第 1 面 R = +50、之後是 BK7、厚 4 → 凸面朝光源，鏡片中心厚 4 mm。", "第 2 面 R = 0 → 平面；之後是空氣，走 10 mm 碰到 AST。", "AST 半徑 0、空氣 → 一個平的光圈（孔徑光欄），在鏡片後 10 mm。", "AST 的厚度 84.112075 [S] → 由 solve 算出：光欄到像面的距離剛好讓像面落在焦點。", "孔徑都有 S → 由入射光束（半徑 5）和視場角（20°）決定要開多大；IMS 的 35.213831 ≈ Efl × tan20°，就是 20° 那點的像高。"], "answer": "一片 BK7 平凸透鏡（凸面朝前、厚 4 mm），後面 10 mm 放孔徑光欄，像面放在焦點；焦距 96.749205 mm。"},
+    {"type": "recap", "points": ["上半部：Lens、Efl（自動算）、Ent beam radius（半徑）、Field angle（只打正值）、Primary wavln。", "每一列是一個面：OBJ → 1 → 2 → … → IMS；AST＝孔徑光欄。", "RADIUS：中心在右為正、0＝平面；THICKNESS：到下一面；GLASS：這一面之後的材料。", "小方塊：S solve、AS 光欄、V 變數、P pickup、C 目錄玻璃、K checked、F special。"], "flash": [{"front": "RADIUS 填 0 代表什麼？", "back": "平面。"}, {"front": "GLASS 欄填的是哪一段的材料？", "back": "這一面之後（到下一面之間）的材料。"}, {"front": "小方塊 S、V、AS 各代表？", "back": "S＝solve（OSLO 算的）；V＝variable（優化變數）；AS＝aperture stop（孔徑光欄）。"}], "next": "下一課：照講義一步一步建出這顆平凸透鏡。"}
    ]
   },
   {
    "id": "l2",
    "title": "動手建平凸透鏡（講義 15～24 頁）",
    "pace": "free",
-   "teaches": ["平凸透鏡", "Axial ray height", "Surface Control", "Drawn", "後焦距"],
    "goals": ["從 File → New Lens 建出講義的平凸透鏡", "每一步知道畫面應該變成什麼", "Efl 不對時會自己查"],
    "steps": [
     {"type": "intro", "title": "題目（講義第 15 頁）", "body": [
@@ -138,14 +127,28 @@
      "**輸入什麼**：New file name 打檔名（例如 Test）；File type 選 **Custom lens**；Number of surfaces 填 **3**；OK。",
      "**為什麼是 3**：鏡片前後 2 個面＋光欄 1 個面。",
      "**畫面應該變成**：表格出現 OBJ、AST、2、3、IMS 五列（OSLO 預設先把光欄放在第 1 面，等一下要搬）。",
-     "**錯了怎麼查**：列數不對 → 重新 New Lens；選成 Perfect lens（理想透鏡）會沒有半徑、玻璃可以填。"
+     "**錯了怎麼查**：列數不對 → 重新 New Lens；選成 Perfect lens（理想透鏡）會沒有半徑、玻璃可以填。",
+     "",
+     "> [!why] 🧭 這步在做什麼",
+     "> 開一個空白鏡頭，先留好 3 個面的位置。",
+     ">",
+     "> **為什麼要做**：面數先定好最省事；之後要加面也可以插入。",
+     ">",
+     "> **做完你應該懂**：一片鏡片 2 個面，光欄 1 個面。"
     ], "img": "img/oslo/file-new.png", "img_source": "「六、oslo入門」講義第 16 頁"},
     {"type": "card", "title": "步驟 2：鏡頭名稱、入射光束半徑、視場角", "body": [
      "> [!big] Lens 打名字；Ent beam radius 5；Field angle 20",
      "[[img]]",
      "**點哪裡**：表格上方的 Lens、Ent beam radius、Field angle 格子，打完按 Enter。",
      "**畫面應該變成**：Efl 顯示一個超大的數（例如 1.8199e+60）——**正常**，因為還沒有任何有屈光力的面，平行光永遠不會聚焦。",
-     "**錯了怎麼查**：Ent beam radius 打成 10（直徑）→ 改 5；Field angle 打成 40 → 改 20。"
+     "**錯了怎麼查**：Ent beam radius 打成 10（直徑）→ 改 5；Field angle 打成 40 → 改 20。",
+     "",
+     "> [!why] 🧭 這步在做什麼",
+     "> 定義光：光束半徑 5、最斜 20°。",
+     ">",
+     "> **為什麼要做**：Efl 現在超大是正常的：還沒有鏡片，光不會聚焦。",
+     ">",
+     "> **做完你應該懂**：光先設好，鏡片填上去 Efl 才有意義。"
     ], "img": "img/oslo/ebr-field.png", "img_source": "「六、oslo入門」講義第 17 頁"},
     {"type": "card", "title": "步驟 3：第 1 面 RADIUS 50、THICKNESS 4、GLASS BK7", "body": [
      "> [!big] 填完 BK7 的瞬間，Efl 變成 96.749205",
@@ -155,19 +158,29 @@
      "**錯了怎麼查**",
      "- Efl 是**負的** −96.749205 → 50 填到第 2 列了（講義第 20 頁截圖就是這個狀態），或打成 −50。",
      "- Efl 還是超大 → BK7 沒填上，或填在第 2 列（玻璃要填在第 1 列）。",
-     "- 出現找不到玻璃 → 打成 BK-7、B K7；要連在一起寫 BK7。"
-    ], "img": ["img/oslo/live-crop/pc_01_surface_data.png", "img/oslo/live-crop/pc_02_lens_drawing.png"], "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡 R 50／T 4／BK7；左：Surface Data，右：Autodraw 鏡頭圖）",
-     "keys": ["Efl 負號＝凸面放錯面或半徑正負號錯"]},
-    {"type": "check", "kind": "single", "q": "建平凸透鏡時，同學的 Efl 顯示 −96.749205。最可能的原因是？", "choices": ["Ent beam radius 打錯", "Field angle 打錯", "半徑 50 填在第 2 列（平面填在第 1 列），或半徑打成 −50", "還沒存檔"], "answer": 2,
-     "hint": "焦距只跟半徑、厚度、玻璃有關；光束大小和視場角不影響焦距。",
-     "explain": "Efl 只由半徑、厚度、玻璃決定。變**負的**代表做成了負透鏡：凸面跑到第 2 面（曲率中心在右的第 2 面對光來說是凹面），或半徑正負號錯。"},
+     "- 出現找不到玻璃 → 打成 BK-7、B K7；要連在一起寫 BK7。",
+     "",
+     "> [!why] 🧭 這步在做什麼",
+     "> 填第 1 面＝做出鏡片的凸面和玻璃。",
+     ">",
+     "> **為什麼要做**：這一步鏡片才有屈光力，所以 Efl 從超大變成 96.75。",
+     ">",
+     "> **做完你應該懂**：Efl 跳成正確值，代表鏡片建對了。"
+    ], "img": ["img/oslo/live-crop/pc_01_surface_data.png", "img/oslo/live-crop/pc_02_lens_drawing.png"], "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡 R 50／T 4／BK7；左：Surface Data，右：Autodraw 鏡頭圖）", "keys": ["Efl 負號＝凸面放錯面或半徑正負號錯"]},
     {"type": "card", "title": "步驟 4：把光欄搬到第 3 面，第 2 面厚度 10", "body": [
      "> [!big] 第 3 列孔徑小方塊 → Aperture Stop (A)；第 2 列 THICKNESS 打 10",
      "[[img]]",
      "**點哪裡**：第 3 列 APERTURE RADIUS 旁的小方塊 → 選 **Aperture Stop (A)**。再到第 2 列 THICKNESS 打 **10**。",
      "**為什麼**：光欄在鏡片後面 → 第 3 面；第 2 面的厚度＝鏡片後表面到光欄的距離。",
      "**畫面應該變成**：第 3 列 SRF 變成 **AST**、孔徑旁出現 **AS**；第 1 列改回顯示「1」；孔徑欄變成 10.290581、9.050250、4.346913。",
-     "**錯了怎麼查**：選成 Checked (K) 或 Solved (S) → 那只是孔徑的算法，不會變成光欄；AST 一定要出現在第 3 列。"
+     "**錯了怎麼查**：選成 Checked (K) 或 Solved (S) → 那只是孔徑的算法，不會變成光欄；AST 一定要出現在第 3 列。",
+     "",
+     "> [!why] 🧭 這步在做什麼",
+     "> 指定光欄（限制光束的圈）在鏡片後 10 mm。",
+     ">",
+     "> **為什麼要做**：光欄位置決定斜光束穿過鏡片的哪裡，之後會影響慧差（第 4 單元）。",
+     ">",
+     "> **做完你應該懂**：AST 標在哪一列，光欄就在哪。"
     ], "img": "img/oslo/aperture-stop.png", "img_source": "「六、oslo入門」講義第 19 頁（1＝孔徑下拉選單、2＝Autodraw）"},
     {"type": "card", "title": "步驟 5：光欄的 THICKNESS 用 Solve 求出像面位置", "body": [
      "> [!big] 第 3 列 THICKNESS 小方塊 → Solves → Axial ray height → 0",
@@ -180,18 +193,29 @@
      "- 打的不是 0 → 像面不在焦點上。",
      "- 自己手打 84.112075 → 數字對但沒有 S；之後改半徑，像面不會跟著動。",
      "",
+     "> [!why] 🧭 這步在做什麼",
+     "> 用 solve 讓像面自動停在焦點。",
+     ">",
+     "> **為什麼要做**：之後改半徑或優化，焦點會移動，像面會自己跟上。",
+     ">",
+     "> **做完你應該懂**：S＝OSLO 幫你守住條件。",
+     "",
      "> [!note] 這張講義截圖的 Efl 是 −96.749205",
      "> 截圖當下 50 被填在第 2 列（錯誤狀態）。你的畫面應該是 +96.749205。"
     ], "img": "img/oslo/solve-menu.png", "img_source": "「六、oslo入門」講義第 20 頁（2＝Enter solve value 小視窗）"},
-    {"type": "check", "kind": "single", "q": "第 3 面（AST）的 THICKNESS 設成 Solves → Axial ray height = 0。這樣做的目的是？", "choices": ["讓主光線通過光欄中心", "讓光欄變小", "讓像面自動落在近軸焦點，前面改數字時也會跟著更新", "讓 Efl 變成 100"], "answer": 2,
-     "hint": "Axial ray（邊緣光線）高度 = 0 的地方，就是光線會聚的地方。",
-     "explain": "邊緣光線在像面上高度 0 → 像面在**焦點**。因為是 solve（S），之後改半徑或厚度，這個距離會自動重算。主光線過光欄中心是 OSLO 自動做的，Efl 要靠優化才會變 100。"},
     {"type": "card", "title": "步驟 6：讓光欄和像面畫出來（Special → Drawn）", "body": [
      "> [!big] 第 3 列與 IMS：SPECIAL → Surface Control (F) → General → Drawn",
      "[[img]]",
      "**點哪裡**：第 3 列 SPECIAL 欄小方塊 → **Surface Control (F)** → **General** → 把「Surface appearance in lens drawings」從 Automatic 改成 **Drawn**。IMS 那列也做一次。",
      "**為什麼**：空氣中的平面預設不畫；改成 Drawn，Autodraw 才看得到光欄和像面。",
-     "**畫面應該變成**：兩列 SPECIAL 小方塊出現 **F**；Autodraw 多出光欄和像面的線。"
+     "**畫面應該變成**：兩列 SPECIAL 小方塊出現 **F**；Autodraw 多出光欄和像面的線。",
+     "",
+     "> [!why] 🧭 這步在做什麼",
+     "> 讓光欄和像面出現在圖上。",
+     ">",
+     "> **為什麼要做**：只影響畫圖、不改數字；但看得到像面，才知道光有沒有聚在上面。",
+     ">",
+     "> **做完你應該懂**：Drawn＝畫出來，計算不變。"
     ], "img": "img/oslo/surface-control.png", "img_source": "「六、oslo入門」講義第 21 頁（1＝Special 選單、2＝Surface Control Data）"},
     {"type": "card", "title": "步驟 7：核對答案，然後存檔", "body": [
      "> [!big] Efl 96.749205＋字母都一樣＝成功",
@@ -204,7 +228,14 @@
      "- IMS：35.213831 **S** ／ **F**",
      "",
      "講義：「孔徑按鈕上的 S 表示此孔徑由 solve 決定，**入射光束和視場角會決定孔徑**」。",
-     "最後 **File → Save Lens** 存檔，再 File → Open Lens 打開確認。"
+     "最後 **File → Save Lens** 存檔，再 File → Open Lens 打開確認。",
+     "",
+     "> [!why] 🧭 這步在做什麼",
+     "> 逐項對答案，再存檔。",
+     ">",
+     "> **為什麼要做**：數字和字母都對，代表設定方法也對，不是手打湊出來的。",
+     ">",
+     "> **做完你應該懂**：先核對 Efl，再核對字母。"
     ], "img": "img/oslo/efl-check.png", "img_source": "「六、oslo入門」講義第 23 頁"},
     {"type": "card", "title": "錯了怎麼查：一張對照表", "body": [
      "> [!big] 先看 Efl，再看字母",
@@ -218,23 +249,9 @@
      "| 第 1 列孔徑不是 10.290581 | Ent beam radius 或光欄距離錯 | 5、第 2 列厚度 10 |",
      "| Autodraw 看不到光欄 | 沒設 Drawn | SPECIAL → Surface Control → Drawn |"
     ]},
-    {"type": "interactive", "title": "Surface Data 練習器（仿 OSLO）", "body": "從 File → New 開始，照講義把平凸透鏡填進表格。小方塊點了會跳出選單（Aperture Stop、Solves、Surface Control）。Efl、孔徑、光路圖都是用真實的 Snell 定律與 BK7 折射率即時算出來的。", "task": "①建完整個透鏡，讓任務清單 11 項全打勾、Efl = 96.749205。②故意把 50 填到第 2 列，看 Efl 和提示怎麼變，再改回來。③在第 3 列厚度直接打 84.112075，看它和 Solve 有什麼不同。", "height": 760, "html_src": "surface.html"},
-    {"type": "example", "title": "用手算驗證 Efl 和 84.112075", "problem": "不用 OSLO，驗證平凸透鏡（R₁ = 50 mm、平面、厚 4 mm、BK7 n = 1.5168，光欄在後 10 mm）的 Efl = 96.749205 與光欄到像面 84.112075。",
-     "steps": [
-      "平凸透鏡第 2 面是平面，屈光力只來自第 1 面：P = (n − 1)/R₁ = 0.5168/50 mm。",
-      "**有效焦距** f = R₁/(n − 1) = 50/0.5168 = **96.749** mm（OSLO 用 BK7 更多位數的折射率 1.51680011，所以是 96.749205）。",
-      "**後焦距**（BFL，最後一個玻璃面到焦點）= f − t/n = 96.749 − 4/1.5168 = 96.749 − 2.637 = **94.112** mm。",
-      "光欄在第 2 面後 10 mm → 光欄到焦點 = 94.112 − 10 = **84.112** mm，就是 Solve 算出的厚度。",
-      "物在無限遠時像高 = f × tanθ：f × tan20° = 96.749 × 0.36397 = **35.214** mm → IMS 的孔徑 35.213831。"
-     ],
-     "answer": "Efl = R₁/(n−1) ≈ 96.749 mm；BFL ≈ 94.112 mm；光欄到像面 ≈ 84.112 mm，和講義一致。"},
-    {"type": "practice", "title": "實戰：建模步驟與除錯", "pick": {"match": ["平凸透鏡", "Axial ray height", "Surface Control", "Drawn", "後焦距", "Efl"], "n": 4},
-     "checks": [
-      {"kind": "order", "q": "把講義平凸透鏡的建模步驟排好。", "items": ["File → New Lens，Custom lens、3 個面", "Ent beam radius 5、Field angle 20", "第 1 列 RADIUS 50、THICKNESS 4、GLASS BK7", "第 3 列孔徑設 Aperture Stop，第 2 列厚度 10", "第 3 列厚度 Solves → Axial ray height = 0", "核對 Efl 96.749205 後 Save Lens"], "hint": "Solve 要知道光欄在哪才算得出來。", "explain": "先有表格 → 系統資料 → 鏡片 → 光欄 → solve 像面 → 核對存檔。"}
-     ]},
-    {"type": "recap", "points": ["New Lens：Custom lens、3 個面（鏡片 2＋光欄 1）。", "第 1 列 50／4／BK7 → Efl 96.749205；負的＝凸面放錯面。", "第 3 列 Aperture Stop、第 2 列厚度 10、第 3 列厚度 Solves → Axial ray height 0 → 84.112075 [S]。", "Efl = R₁/(n−1)；BFL = f − t/n；光欄到像面 = BFL − 10。"],
-     "flash": [{"front": "平凸透鏡 R₁ = 50、BK7 的 Efl？", "back": "50/0.5168 ≈ 96.749 mm（OSLO：96.749205）。"}, {"front": "Axial ray height solve = 0 的意思？", "back": "邊緣光線到下一面高度為 0 → 下一面在焦點上。"}],
-     "next": "第三單元：把光線畫到像面、更懂 solve，並用 slider-wheel 拖拉觀察。"}
+    {"type": "interactive", "title": "Surface Data 模擬器（仿 OSLO）", "body": "從 File → New 開始，照講義把平凸透鏡填進表格。小方塊點了會跳出選單（Aperture Stop、Solves、Surface Control）。Efl、孔徑、光路圖都是用真實的 Snell 定律與 BK7 折射率即時算出來的。", "task": "①建完整個透鏡，讓任務清單 11 項全打勾、Efl = 96.749205。②故意把 50 填到第 2 列，看 Efl 和提示怎麼變，再改回來。③在第 3 列厚度直接打 84.112075，看它和 Solve 有什麼不同。", "height": 760, "html_src": "surface.html"},
+    {"type": "example", "title": "用手算驗證 Efl 和 84.112075", "problem": "不用 OSLO，驗證平凸透鏡（R₁ = 50 mm、平面、厚 4 mm、BK7 n = 1.5168，光欄在後 10 mm）的 Efl = 96.749205 與光欄到像面 84.112075。", "steps": ["平凸透鏡第 2 面是平面，屈光力只來自第 1 面：P = (n − 1)/R₁ = 0.5168/50 mm。", "**有效焦距** f = R₁/(n − 1) = 50/0.5168 = **96.749** mm（OSLO 用 BK7 更多位數的折射率 1.51680011，所以是 96.749205）。", "**後焦距**（BFL，最後一個玻璃面到焦點）= f − t/n = 96.749 − 4/1.5168 = 96.749 − 2.637 = **94.112** mm。", "光欄在第 2 面後 10 mm → 光欄到焦點 = 94.112 − 10 = **84.112** mm，就是 Solve 算出的厚度。", "物在無限遠時像高 = f × tanθ：f × tan20° = 96.749 × 0.36397 = **35.214** mm → IMS 的孔徑 35.213831。"], "answer": "Efl = R₁/(n−1) ≈ 96.749 mm；BFL ≈ 94.112 mm；光欄到像面 ≈ 84.112 mm，和講義一致。"},
+    {"type": "recap", "points": ["New Lens：Custom lens、3 個面（鏡片 2＋光欄 1）。", "第 1 列 50／4／BK7 → Efl 96.749205；負的＝凸面放錯面。", "第 3 列 Aperture Stop、第 2 列厚度 10、第 3 列厚度 Solves → Axial ray height 0 → 84.112075 [S]。", "Efl = R₁/(n−1)；BFL = f − t/n；光欄到像面 = BFL − 10。"], "flash": [{"front": "平凸透鏡 R₁ = 50、BK7 的 Efl？", "back": "50/0.5168 ≈ 96.749 mm（OSLO：96.749205）。"}, {"front": "Axial ray height solve = 0 的意思？", "back": "邊緣光線到下一面高度為 0 → 下一面在焦點上。"}], "next": "第三單元：把光線畫到像面、更懂 solve，並用 slider-wheel 拖拉觀察。"}
    ]
   }
  ]

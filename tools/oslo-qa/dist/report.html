@@ -33,8 +33,7 @@ canvas{width:100%;height:auto;display:block}
 <div class="p"><h4>④ PSF／MTF</h4><canvas id="cp" width="300" height="300"></canvas></div>
 </div>
 <div class="out" id="out"></div>
-<div class="row"><button id="qb">🎲 猜猜看：這是哪一種像差？</button></div>
-<div id="quiz" class="out"></div>
+<div id="how" class="out">按上面的像差按鈕，這裡會說明四張圖上怎麼認出它。</div>
 <script>
 const $=id=>document.getElementById(id);
 const K=['sa','cm','as','df','ds'];
@@ -111,15 +110,8 @@ function draw(){K.forEach(k=>$(k+'v').textContent=(+$(k).value).toFixed(1));$('h
  t+= w.rms<=0.0714?'　<span class="ok">（RMS ≤ 0.07 λ：繞射極限等級）</span>':'';
  if(Math.abs(c.ds)>0.05&&Math.abs(c.sa)+Math.abs(c.cm)+Math.abs(c.as)+Math.abs(c.df)<0.05)t+='\n只有畸變：光斑還是一個清楚的點，只是整個搬家（看 ① 的紅十字）；OPD 圖是平的（以主光線落點為參考），波前沒有被「扭曲」，影像也不會變模糊。';
  $('out').innerHTML=t;}
-// 猜猜看
-let ans=null;
-$('qb').onclick=()=>{const ks=['sa','cm','as','df','ds'];ans=ks[Math.floor(Math.random()*ks.length)];const v=(Math.random()<0.5?-1:1)*(1+Math.random());const o={};o[ans]=v;set(o);$('h').value=1;
- document.querySelectorAll('input[type=range]').forEach(r=>{if(r.id!=='h')r.disabled=true;});K.forEach(k=>$(k+'v').style.visibility='hidden');
- $('quiz').style.display='block';$('quiz').innerHTML='只看 ①～④ 四張圖，選出這是哪一種像差：<div class="row">'+ks.map(k=>'<button data-k="'+k+'">'+NAME[k]+'</button>').join('')+'</div><div id="qr"></div>';
- $('quiz').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const why={sa:'球差：軸上（h=0）也有；光斑是對稱的圓盤；ray fan 是 S 形三次曲線。',cm:'慧差：光斑像彗星一邊拖尾巴；子午 ray fan 像 U 形（兩端同向翹）。',as:'像散：光斑拉成橢圓或線；子午、弧矢兩條 fan 斜率不同。',df:'離焦：光斑是均勻圓盤；兩條 fan 都是一樣斜的直線；波前是同心圓。',ds:'畸變：光斑仍是一點，只是整個偏離理想像點（紅十字）；fan 是整條平移；OPD 圖是平的（OSLO 以主光線落點為參考，傾斜被扣掉）。'};
-  if(k===ans){$('qr').innerHTML='<span class="ok">答對！</span>'+why[k]+'<br><button id="qn">再來一題</button>';
-   document.querySelectorAll('input[type=range]').forEach(r=>r.disabled=false);K.forEach(k=>$(k+'v').style.visibility='visible');draw();$('qn').onclick=()=>$('qb').click();}
-  else $('qr').innerHTML='<span class="bad">不是「'+NAME[k]+'」。</span>提示：'+(k==='df'||k==='sa'?'先看光斑是不是左右上下都對稱。':k==='ds'?'畸變的光斑會是一個清楚的小點。':'看子午（紅）和弧矢（藍）兩條 fan 的形狀差在哪。');});
- draw();};
+// 怎麼認：按預設按鈕時說明四張圖上的特徵（純說明，不計分）
+const HOW={'完美':'完美：光斑是一個小點；ray fan 貼著 0 的水平線；OPD 是平的；Strehl ≈ 1。','球差':'球差：軸上（h=0）也有；光斑是對稱的圓盤；ray fan 是 S 形三次曲線。','慧差':'慧差：光斑像彗星一邊拖尾巴；子午 ray fan 像 U 形（兩端同向翹）。','像散':'像散：光斑拉成橢圓或線；子午、弧矢兩條 fan 斜率不同。','離焦':'離焦：光斑是均勻圓盤；兩條 fan 都是一樣斜的直線；波前是同心圓。','畸變':'畸變：光斑仍是一點，只是整個偏離理想像點（紅十字）；fan 是整條平移；OPD 圖是平的（OSLO 以主光線落點為參考，傾斜被扣掉）。','球差＋反向離焦':'球差＋反向離焦：S 形被拉斜、光斑變小、Strehl 變高——移一點像面可以部分抵消球差。'};
+$('pre').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('how').innerHTML='<b>怎麼認</b>　'+(HOW[b.textContent]||'');}));
 draw();
 </script></body></html>

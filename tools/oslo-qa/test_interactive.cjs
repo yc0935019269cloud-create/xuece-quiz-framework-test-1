@@ -90,30 +90,24 @@ async function report(p, tag) {
     if (k === '畸變') ok(o.includes('整個搬家') && /RMS = 0\.000/.test(o), tag + ' 畸變 → 光斑只搬家、波前 RMS 0（只有傾斜）：' + o.split('\n')[0]);
     if (k === '球差') ok(/Strehl ≈ 0\.[0-6]/.test(o), tag + ' 球差 1.5λ → Strehl 下降：' + o.match(/Strehl ≈ [\d.]+/)[0]);
   }
-  await p.click('#qb');
-  const ans = await p.evaluate('ans');
-  const wrong = ['sa', 'cm', 'as', 'df', 'ds'].find(k => k !== ans);
-  await p.click(`#quiz button[data-k="${wrong}"]`);
-  ok((await txt(p, '#qr')).includes('不是'), tag + ' 猜錯 → 提示');
-  await p.click(`#quiz button[data-k="${ans}"]`);
-  ok((await txt(p, '#qr')).includes('答對'), tag + ' 猜對 → 答對');
+  // 2026-11-26 純學習：猜猜看測驗已移除，改成按預設按鈕顯示「怎麼認」說明
+  ok(await p.locator('#qb, #quiz').count() === 0, tag + ' 沒有猜猜看測驗');
+  await p.click('#pre button:has-text("慧差")');
+  ok((await txt(p, '#how')).includes('彗星'), tag + ' 按慧差 → 說明怎麼認（彗星尾巴）');
 }
 async function tour(p, tag) {
   await p.click('.hot[data-k="Window"]');
   ok((await txt(p, '#out')).includes('Tile Windows'), tag + ' 點 Window → 說明 Tile Windows');
-  await p.click('#t2');
-  const q = await txt(p, '#out');
-  await p.click('.hot[data-k="status"]');
-  ok((await txt(p, '#out')).includes('不是這裡'), tag + ' 找找看點錯 → 不是這裡');
+  // 2026-11-26 純學習：找找看、排順序測驗已移除，改成照正確順序列出、點一步看意義
+  ok(await p.locator('#t2, #pool, #chk').count() === 0, tag + ' 沒有找找看／排順序測驗');
   await p.click('#t3');
-  const items = await p.$$eval('#pool button', bs => bs.map(b => +b.dataset.i));
-  for (const i of [...items].reverse()) await p.click(`#pool button[data-i="${i}"]`);
-  await p.click('#chk');
-  ok((await txt(p, '#out3')).includes('位置不對') || items.join() === [...items].reverse().join(), tag + ' 順序亂排 → 指出錯誤');
-  await p.click('#clr');
-  for (let i = 0; i < items.length; i++) await p.click(`#pool button[data-i="${i}"]`);
-  await p.click('#chk');
-  ok((await txt(p, '#out3')).includes('完全正確'), tag + ' 正確順序 → 完全正確');
+  const items = await p.$$eval('#picked li', ls => ls.map(l => l.innerText));
+  ok(items.length === 7 && items[0].includes('New Lens'), tag + ' 操作順序依正確順序列出 7 步');
+  await p.click('#picked li[data-i="5"]');
+  ok((await txt(p, '#out3')).includes('第 6 步在做什麼') && (await txt(p, '#out3')).includes('焦點'), tag + ' 點第 6 步 → 說明 solve 讓像面停在焦點');
+  await p.click('#sq2');
+  await p.click('#picked li[data-i="1"]');
+  ok((await txt(p, '#out3')).includes('EFL − 100'), tag + ' 做優化第 2 步 → 說明操作數是目標');
 }
 (async () => {
   const b = await chromium.launch({ channel: process.env.PW_CHANNEL || 'msedge', headless: true });

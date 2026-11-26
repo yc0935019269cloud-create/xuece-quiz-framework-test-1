@@ -2,15 +2,9 @@
  "schema": "xd-learn/1",
  "id": "oslo-u5-report",
  "subject": "oslo",
- "banks": [
-  "oslo-u5-q"
- ],
- "prior": [
-  "oslo-u1-q",
-  "oslo-u2-q",
-  "oslo-u3-q",
-  "oslo-u4-q"
- ],
+ "style": "atlas",
+ "calm": true,
+ "pace": "free",
  "unit": "第五單元 看懂報告圖",
  "title": "看懂 OSLO 報告圖：ray fan、像散場曲、畸變、色差、OPD、光斑、PSF、MTF",
  "desc": "「oslo數據解讀」整份：每種圖的橫軸、縱軸、好壞長什麼樣。講義過度簡化或寫錯的地方（例如光斑偏離中心＝畸變、畸變讓波前扭曲）以正確光學為準並註明差異。",
@@ -30,22 +24,6 @@
    "id": "l1",
    "title": "光線像差圖：ray fan、像散場曲、球差、色差、畸變",
    "pace": "free",
-   "teaches": [
-    "像差",
-    "ray fan",
-    "Ray Intercept",
-    "像散",
-    "子午",
-    "弧矢",
-    "縱向球差",
-    "色差",
-    "軸向色差",
-    "側向色差",
-    "畸變",
-    "桶狀",
-    "枕狀",
-    "離焦"
-   ],
    "goals": [
     "看懂 ray fan 的橫軸與縱軸，從形狀認出離焦、球差、慧差、像散",
     "讀懂像散場曲圖、縱向球差、色差焦移、畸變、側向色差",
@@ -87,7 +65,14 @@
       "- 整頁：Evaluate → Other Ray Analysis → Report Graphic…",
       "- 單一視場的 ray fan：Evaluate → Ray Fans → Single Field Point…",
       "- 光斑：Evaluate → Spot Diagram → Single Spot Diagram…",
-      "- 圖畫在 GW 視窗；存圖用 File → Save Graphics As…"
+      "- 圖畫在 GW 視窗；存圖用 File → Save Graphics As…",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 一頁把好幾種像差圖排在一起，先認位置。",
+      ">",
+      "> **為什麼要做**：期末報告要附圖；先知道每張圖在哪、叫什麼，才講得出它在比什麼。",
+      ">",
+      "> **做完你應該懂**：看到一張圖，先找它的橫軸、縱軸在比什麼。"
      ],
      "img": "img/oslo/ray-analysis.png",
      "img_source": "「oslo數據解讀」第 4 頁；選單路徑為 OSLO EDU 26.10 實機畫面（同專案 ox 工作線回報）"
@@ -114,20 +99,6 @@
      "keys": [
       "縱軸刻度要看清楚（這張是 ±2 mm）"
      ]
-    },
-    {
-     "type": "check",
-     "kind": "single",
-     "q": "OSLO 某視場的子午 ray fan 是一條通過原點的斜直線，弧矢 ray fan 也是斜率相同的斜直線。最可能是哪一種情況？",
-     "choices": [
-      "球差",
-      "慧差",
-      "離焦：像面不在這個視場的焦點上",
-      "畸變"
-     ],
-     "answer": 2,
-     "hint": "直線表示偏移量和瞳孔位置成正比——光束整個在像面前或後交叉。",
-     "explain": "兩個方向都是一樣斜的直線＝**離焦**。球差是 S 形、慧差是 U 形；若兩條斜率不同才是像散。畸變只讓整條曲線上下平移（不是斜線）。"
     },
     {
      "type": "card",
@@ -185,20 +156,6 @@
      ]
     },
     {
-     "type": "check",
-     "kind": "single",
-     "q": "OSLO 的 DISTORTION 圖顯示 20° 視場為 −3%，其他像差都很小。拍一張方格紙，照片會怎樣？",
-     "choices": [
-      "四周模糊",
-      "方格變成桶狀（邊緣往內縮），但線條仍清楚",
-      "出現彩色鑲邊",
-      "整張變暗"
-     ],
-     "answer": 1,
-     "hint": "畸變改的是「位置」，不是「清晰度」。",
-     "explain": "負畸變＝**桶狀**：越外面的像點越往中心縮。畸變只改像點位置，線條仍然清楚。彩色鑲邊是側向色差；模糊是像散、場曲等。"
-    },
-    {
      "type": "example",
      "title": "讀講義第 4 頁那顆鏡頭",
      "problem": "Ray Analysis：軸上 ray fan 幾乎水平；14.3°、20° 的 ray fan 為明顯斜線；ASTIGMATISM 的 T 曲線在 20° 偏到約 −10 mm、S 貼近 0；DISTORTION 20° 約 −3%；CHROMATIC FOCAL SHIFT 從 −2 到 +0.5 mm。請總結這顆鏡頭的問題。",
@@ -210,25 +167,6 @@
       "色差焦移 2.5 mm：顏色不同焦點前後不同 → 軸向色差明顯。"
      ],
      "answer": "主要問題：軸外像散／場曲（最嚴重）與軸向色差；另有 3% 桶狀畸變。"
-    },
-    {
-     "type": "practice",
-     "title": "實戰：光線像差圖",
-     "pick": {
-      "match": [
-       "ray fan",
-       "像散",
-       "縱向球差",
-       "色差",
-       "軸向色差",
-       "側向色差",
-       "畸變",
-       "離焦",
-       "子午",
-       "弧矢"
-      ],
-      "n": 4
-     }
     },
     {
      "type": "recap",
@@ -256,23 +194,6 @@
    "id": "l2",
    "title": "波前 OPD、光斑、PSF、MTF",
    "pace": "free",
-   "teaches": [
-    "波前",
-    "OPD",
-    "參考球面",
-    "PV",
-    "RMS",
-    "點列圖",
-    "光斑",
-    "艾里斑",
-    "PSF",
-    "Strehl",
-    "FWHM",
-    "MTF",
-    "空間頻率",
-    "繞射極限",
-    "Through-focus"
-   ],
    "goals": [
     "讀懂 OPD 的 P-V、RMS 與形狀",
     "判讀光斑圖的大小、形狀、位置",
@@ -326,20 +247,6 @@
      ]
     },
     {
-     "type": "check",
-     "kind": "single",
-     "q": "OSLO 的 OPD（光程差）圖以主光線落點為參考球心。一顆鏡頭只有畸變、沒有其他像差，它的 OPD 圖會長怎樣？",
-     "choices": [
-      "嚴重扭曲的形狀",
-      "彗星形",
-      "平的（OPD ≈ 0）：畸變只讓整片波前傾斜，參考點跟著主光線移走了",
-      "同心圓"
-     ],
-     "answer": 2,
-     "hint": "畸變只改像點位置，不讓像變模糊。",
-     "explain": "畸變在波前上只是**整片傾斜**；OSLO 以主光線落點為參考，傾斜被扣掉 → OPD ≈ 0。講義說「畸變讓波前扭曲」是錯的。"
-    },
-    {
      "type": "card",
      "title": "光斑圖（點列圖）",
      "body": [
@@ -350,26 +257,19 @@
       "- **形狀**：圓且對稱＝球差或離焦；一邊拖尾＝**慧差**；拉成橢圓或線＝**像散**。",
       "- **位置**：每個視場的光斑是以它自己的參考點（主光線落點或質心）為中心畫的，所以從光斑圖本身看不出畸變。",
       "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 看一個點光源在像面上散成多大一團。",
+      ">",
+      "> **為什麼要做**：光斑越小越集中，像越清楚；期末題三要交這張。",
+      ">",
+      "> **做完你應該懂**：看大小、形狀，多波長時再看各顏色分不分開。",
+      "",
       "> [!note] 和講義不一樣的地方",
       "> - 講義「光斑偏離中心＝畸變」→ 過度簡化。光斑的**質心**偏離主光線，多半是**慧差**（或側向色差）；畸變是主光線本身的落點偏離**理想像高**，要看 DISTORTION 圖。",
       "> - 講義「圓形或橢圓形表示像差較小」→ 橢圓、拉長正是**像散**；要看**大小**而不只看形狀。"
      ],
      "img": "img/oslo/spot.png",
      "img_source": "「oslo數據解讀」第 9 頁"
-    },
-    {
-     "type": "check",
-     "kind": "single",
-     "q": "OSLO 光斑圖中，某個軸外視場的光斑一邊很亮很集中、另一邊拖出一條三角形的尾巴。最可能是哪一種像差？",
-     "choices": [
-      "畸變",
-      "離焦",
-      "慧差",
-      "球差"
-     ],
-     "answer": 2,
-     "hint": "像彗星。",
-     "explain": "一邊集中、一邊拖尾的彗星形＝**慧差**。畸變只移位不變形；離焦與球差的光斑上下左右對稱。"
     },
     {
      "type": "card",
@@ -424,26 +324,12 @@
      "img_source": "「oslo數據解讀」第 15 頁"
     },
     {
-     "type": "check",
-     "kind": "single",
-     "q": "OSLO 的 Through-Frequency MTF 圖中，軸上 MTF 在 20 cycles/mm 為 0.46，繞射極限（Ideal）為 0.88。這代表什麼？",
-     "choices": [
-      "軸上比繞射極限還好",
-      "軸上有像差，細節對比只剩繞射極限的一半左右",
-      "鏡頭有畸變",
-      "空間頻率設定錯誤"
-     ],
-     "answer": 1,
-     "hint": "MTF 越貼近 Ideal 越好。",
-     "explain": "0.46 遠低於 0.88 → 有像差讓對比下降（講義那顆鏡頭軸上有球差與軸向色差）。MTF 看不出畸變。"
-    },
-    {
      "type": "interactive",
      "title": "報告圖判讀器",
      "body": "用波前像差多項式（單位：波長）模擬一個點的成像：同時畫出①光斑 ②ray fan ③OPD ④PSF 與 MTF。拉滑桿加入球差、慧差、像散、離焦、畸變，看四張圖一起怎麼變。",
-     "task": "①按「球差」再按「球差＋反向離焦」：光斑變小、Strehl 變高——離焦可以部分抵消球差。②按「畸變」：光斑只搬家、OPD 是平的、Strehl 仍是 1。③按「猜猜看」連續答對 3 題（答錯會給提示）。",
+     "task": "①按「球差」再按「球差＋反向離焦」：光斑變小、Strehl 變高——離焦可以部分抵消球差。②按「畸變」：光斑只搬家、OPD 是平的、Strehl 仍是 1。③每按一個像差按鈕，下方會說明四張圖上怎麼認出它。",
      "height": 900,
-     "html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>報告圖判讀器</title>\n<style>\nbody{margin:0;padding:8px;font:14px system-ui,\"Microsoft JhengHei\",sans-serif;background:#fbf7ec;color:#2e2116}\n.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}\nlabel.s{display:flex;align-items:center;gap:4px;min-width:150px;flex:1 1 260px}\nlabel.s span{width:58px;flex:none}\ninput[type=range]{flex:1;min-width:60px}\nbutton{font:inherit;padding:3px 8px;border:1px solid #b9a57a;background:#fff3d6;border-radius:6px;cursor:pointer}\nbutton.on{background:#f1c75b}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;margin-top:6px}\n.p{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:4px}\n.p h4{margin:0 0 2px;font-size:13px}\ncanvas{width:100%;height:auto;display:block}\n.out{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:6px 8px;margin-top:6px;font-size:13px;white-space:pre-wrap}\n.ok{color:#1d7a3a;font-weight:bold}.bad{color:#b23a1f;font-weight:bold}.dim{color:#7a6a50;font-size:12px}\n#quiz{display:none}\n</style></head><body>\n<div class=\"row\" id=\"pre\"></div>\n<div class=\"row\">\n<label class=\"s\"><span>球差</span><input type=\"range\" id=\"sa\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\"><b id=\"sav\"></b></label>\n<label class=\"s\"><span>慧差</span><input type=\"range\" id=\"cm\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\"><b id=\"cmv\"></b></label>\n<label class=\"s\"><span>像散</span><input type=\"range\" id=\"as\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\"><b id=\"asv\"></b></label>\n<label class=\"s\"><span>離焦</span><input type=\"range\" id=\"df\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\"><b id=\"dfv\"></b></label>\n<label class=\"s\"><span>畸變</span><input type=\"range\" id=\"ds\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\"><b id=\"dsv\"></b></label>\n<label class=\"s\"><span>視場 h</span><input type=\"range\" id=\"h\" min=\"0\" max=\"1\" step=\"0.05\" value=\"1\"><b id=\"hv\"></b></label>\n</div>\n<div class=\"dim\">數值單位是「波長」（λ）。慧差、像散、畸變會隨視場 h 變大；h = 0 是軸上點。手機上四張圖直排，往下捲動看 ③④。</div>\n<div class=\"grid\">\n<div class=\"p\"><h4>① 光斑 Spot</h4><canvas id=\"cs\" width=\"300\" height=\"300\"></canvas></div>\n<div class=\"p\"><h4>② Ray fan（實線 Y 子午／虛線 X 弧矢）</h4><canvas id=\"cf\" width=\"300\" height=\"300\"></canvas></div>\n<div class=\"p\"><h4>③ 波前 OPD</h4><canvas id=\"cw\" width=\"300\" height=\"300\"></canvas></div>\n<div class=\"p\"><h4>④ PSF／MTF</h4><canvas id=\"cp\" width=\"300\" height=\"300\"></canvas></div>\n</div>\n<div class=\"out\" id=\"out\"></div>\n<div class=\"row\"><button id=\"qb\">🎲 猜猜看：這是哪一種像差？</button></div>\n<div id=\"quiz\" class=\"out\"></div>\n<script>\nconst $=id=>document.getElementById(id);\nconst K=['sa','cm','as','df','ds'];\nconst NAME={sa:'球差',cm:'慧差',as:'像散',df:'離焦',ds:'畸變'};\nconst PRE={'完美':{},'球差':{sa:1.5},'慧差':{cm:1.5},'像散':{as:1.5},'離焦':{df:1.5},'畸變':{ds:2},'球差＋反向離焦':{sa:1.5,df:-1.5}};\nObject.keys(PRE).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{set(PRE[k]);$('h').value=1;draw();};$('pre').appendChild(b);});\nfunction set(o){K.forEach(k=>$(k).value=o[k]||0);}\nK.concat('h').forEach(k=>$(k).oninput=draw);\n// 波前像差 W(x,y)（單位：波長），x,y 為歸一化瞳孔座標，視場沿 y\nfunction coef(){const h=+$('h').value;return{h,sa:+$('sa').value,cm:+$('cm').value*h,as:+$('as').value*h*h,df:+$('df').value,ds:+$('ds').value*h*h*h};}\nfunction W(c,x,y){const r2=x*x+y*y;return c.sa*r2*r2+c.cm*y*r2+c.as*y*y+c.df*r2+c.ds*y;}\n// 橫向像差 ∝ −∂W/∂x、−∂W/∂y（F/5、λ=0.5876 μm → 1 波長梯度 ≈ 5.9 μm）\nconst G=5.876;\nfunction eps(c,x,y){const r2=x*x+y*y;\n const dx=c.sa*4*r2*x+c.cm*2*x*y+c.df*2*x;\n const dy=c.sa*4*r2*y+c.cm*(r2+2*y*y)+c.as*2*y+c.df*2*y+c.ds;\n return[-G*dx,-G*dy];}\nfunction ctx(id){const c=$(id).getContext('2d');c.clearRect(0,0,300,300);c.fillStyle='#fff';c.fillRect(0,0,300,300);return c;}\nfunction axes(g){g.strokeStyle='#ccc';g.beginPath();g.moveTo(0,150);g.lineTo(300,150);g.moveTo(150,0);g.lineTo(150,300);g.stroke();}\nfunction spot(c){const g=ctx('cs');axes(g);const pts=[];\n for(let i=-12;i<=12;i++)for(let j=-12;j<=12;j++){const x=i/12,y=j/12;if(x*x+y*y<=1)pts.push(eps(c,x,y));}\n let m=10;pts.forEach(p=>m=Math.max(m,Math.abs(p[0]),Math.abs(p[1])));m*=1.1;\n const s=140/m;g.fillStyle='#1f6fb2';pts.forEach(p=>{g.fillRect(150+p[0]*s-1,150-p[1]*s-1,2.2,2.2);});\n // 理想像點（十字）與質心\n let cx=0,cy=0;pts.forEach(p=>{cx+=p[0];cy+=p[1];});cx/=pts.length;cy/=pts.length;\n g.strokeStyle='#b23a1f';g.lineWidth=2;g.beginPath();g.moveTo(144,150);g.lineTo(156,150);g.moveTo(150,144);g.lineTo(150,156);g.stroke();g.lineWidth=1;\n let rms=0;pts.forEach(p=>rms+=(p[0]-cx)**2+(p[1]-cy)**2);rms=Math.sqrt(rms/pts.length);\n g.fillStyle='#555';g.font='12px sans-serif';g.fillText('框寬 ±'+m.toFixed(0)+' μm',6,292);g.fillStyle='#b23a1f';g.fillText('＋ 理想像點',200,292);\n return{rms,cx,cy};}\nfunction fan(c){const g=ctx('cf');axes(g);let m=10;const T=[],S=[];\n for(let i=-40;i<=40;i++){const p=i/40;const a=eps(c,0,p)[1],b=eps(c,p,0)[0];T.push([p,a]);S.push([p,b]);m=Math.max(m,Math.abs(a),Math.abs(b));}\n m*=1.1;const s=140/m;\n g.strokeStyle='#b23a1f';g.lineWidth=2;g.beginPath();T.forEach((q,i)=>{const X=150+q[0]*140,Y=150-q[1]*s;i?g.lineTo(X,Y):g.moveTo(X,Y);});g.stroke();\n g.setLineDash([6,4]);g.strokeStyle='#1f6fb2';g.beginPath();S.forEach((q,i)=>{const X=150+q[0]*140,Y=150-q[1]*s;i?g.lineTo(X,Y):g.moveTo(X,Y);});g.stroke();g.setLineDash([]);g.lineWidth=1;\n g.fillStyle='#555';g.font='12px sans-serif';g.fillText('橫軸：瞳孔位置 −1～+1',6,14);g.fillText('縱軸：±'+m.toFixed(0)+' μm',6,292);}\nfunction wave(c){const g=$('cw').getContext('2d');const im=g.createImageData(300,300);let mn=1e9,mx=-1e9,sum=0,sum2=0,n=0;\n const V=[];for(let j=0;j<300;j++)for(let i=0;i<300;i++){const x=(i-150)/140,y=(150-j)/140;if(x*x+y*y<=1){const w=W(c,x,y);V.push(w);mn=Math.min(mn,w);mx=Math.max(mx,w);sum+=w;sum2+=w*w;n++;}else V.push(null);}\n const pv=mx-mn,mean=sum/n,rms=Math.sqrt(Math.max(0,sum2/n-mean*mean));\n for(let k=0;k<V.length;k++){const o=k*4;const w=V[k];if(w===null){im.data[o]=im.data[o+1]=im.data[o+2]=255;im.data[o+3]=255;continue;}\n  const t=pv<1e-9?0.5:(w-mn)/pv;const band=pv>1e-9&&Math.abs(((w-mn)/0.25)%1)<0.06*Math.max(1,pv);\n  im.data[o]=band?40:Math.round(60+190*t);im.data[o+1]=band?40:Math.round(120+80*(1-Math.abs(t-0.5)*2));im.data[o+2]=band?40:Math.round(250-200*t);im.data[o+3]=255;}\n g.putImageData(im,0,0);g.fillStyle='#333';g.font='12px sans-serif';g.fillText('等高線每 0.25 λ',6,292);return{pv,rms};}\n// FFT（基數 2）\nfunction fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}}\n for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const ur=re[i+k],ui=im[i+k],vr=re[i+k+len/2]*cr-im[i+k+len/2]*ci,vi=re[i+k+len/2]*ci+im[i+k+len/2]*cr;re[i+k]=ur+vr;im[i+k]=ui+vi;re[i+k+len/2]=ur-vr;im[i+k+len/2]=ui-vi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t;}}}}\nfunction fft2(R,I,N,inv){const r=new Float64Array(N),i=new Float64Array(N);\n for(let y=0;y<N;y++){for(let x=0;x<N;x++){r[x]=R[y*N+x];i[x]=I[y*N+x];}fft(r,i,inv);for(let x=0;x<N;x++){R[y*N+x]=r[x];I[y*N+x]=i[x];}}\n for(let x=0;x<N;x++){for(let y=0;y<N;y++){r[y]=R[y*N+x];i[y]=I[y*N+x];}fft(r,i,inv);for(let y=0;y<N;y++){R[y*N+x]=r[y];I[y*N+x]=i[y];}}}\nconst N=128,P=32;\nfunction psf(c){const R=new Float64Array(N*N),I=new Float64Array(N*N);\n for(let j=0;j<2*P;j++)for(let i=0;i<2*P;i++){const x=(i-P+0.5)/P,y=(j-P+0.5)/P;if(x*x+y*y<=1){const ph=2*Math.PI*W(c,x,y);R[j*N+i]=Math.cos(ph);I[j*N+i]=Math.sin(ph);}}\n fft2(R,I,N,false);const S=new Float64Array(N*N);for(let k=0;k<N*N;k++)S[k]=R[k]*R[k]+I[k]*I[k];return S;}\nlet PEAK0=0;{const S=psf({sa:0,cm:0,as:0,df:0,ds:0});PEAK0=Math.max(...S);}\nfunction psfmtf(c){const S=psf(c);const peak=Math.max(...S);const g=ctx('cp');\n // 上半：PSF（中心區域放大），下半：MTF\n const im=g.createImageData(150,150);const sh=k=>((k%N)+N)%N;/* FFT 的零頻在索引 0：負座標要繞回陣列尾端 */const zoom=24;\n for(let j=0;j<150;j++)for(let i=0;i<150;i++){const u=Math.round((i-75)*zoom/75),v=Math.round((75-j)*zoom/75);const val=S[sh(v)*N+sh(u)]/PEAK0;const t=Math.pow(Math.min(1,val),0.5);const o=(j*150+i)*4;im.data[o]=Math.round(255*t);im.data[o+1]=Math.round(230*t);im.data[o+2]=Math.round(120*t);im.data[o+3]=255;}\n g.putImageData(im,0,0);\n // MTF：PSF 的傅立葉轉換絕對值\n const R=Float64Array.from(S),I=new Float64Array(N*N);fft2(R,I,N,false);const m0=Math.hypot(R[0],I[0]);\n g.strokeStyle='#ccc';g.strokeRect(155,5,140,140);g.font='11px sans-serif';g.fillStyle='#555';g.fillText('MTF',160,18);g.fillText('頻率 →',245,140);\n const fc=2*P;// 截止頻率在 2P 個取樣\n const line=(fn,col,dash)=>{g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=2;g.beginPath();for(let k=0;k<=fc;k++){const m=fn(k);const X=155+k/fc*140,Y=145-m*135;k?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();g.setLineDash([]);g.lineWidth=1;};\n line(k=>{const nu=k/fc;return nu>=1?0:2/Math.PI*(Math.acos(nu)-nu*Math.sqrt(1-nu*nu));},'#333',[4,3]);\n line(k=>Math.hypot(R[(k%N)*N],I[(k%N)*N])/m0,'#b23a1f');\n line(k=>Math.hypot(R[k%N],I[k%N])/m0,'#1f6fb2',[6,3]);\n g.fillStyle='#333';g.fillText('Strehl = '+(peak/PEAK0).toFixed(2),6,170);\n g.fillStyle='#555';g.fillText('上左：PSF（亮度開根號顯示）',6,190);g.fillText('右：MTF 黑虛線＝繞射極限',6,206);g.fillText('紅＝子午 Y　藍虛線＝弧矢 X',6,222);\n return peak/PEAK0;}\nfunction draw(){K.forEach(k=>$(k+'v').textContent=(+$(k).value).toFixed(1));$('hv').textContent=(+$('h').value).toFixed(2);\n // OPD 跟 OSLO 一樣以「主光線落點」為參考球心：畸變（整片傾斜）在 OPD 圖上看不到\n const c=coef();const s=spot(c);fan(c);const w=wave(Object.assign({},c,{ds:0}));const st=psfmtf(c);\n let t='光斑 RMS 半徑 ≈ '+s.rms.toFixed(1)+' μm　質心偏離理想點 '+Math.hypot(s.cx,s.cy).toFixed(1)+' μm\\n波前 PV = '+w.pv.toFixed(2)+' λ　RMS = '+w.rms.toFixed(3)+' λ　Strehl ≈ '+st.toFixed(2);\n t+= w.rms<=0.0714?'　<span class=\"ok\">（RMS ≤ 0.07 λ：繞射極限等級）</span>':'';\n if(Math.abs(c.ds)>0.05&&Math.abs(c.sa)+Math.abs(c.cm)+Math.abs(c.as)+Math.abs(c.df)<0.05)t+='\\n只有畸變：光斑還是一個清楚的點，只是整個搬家（看 ① 的紅十字）；OPD 圖是平的（以主光線落點為參考），波前沒有被「扭曲」，影像也不會變模糊。';\n $('out').innerHTML=t;}\n// 猜猜看\nlet ans=null;\n$('qb').onclick=()=>{const ks=['sa','cm','as','df','ds'];ans=ks[Math.floor(Math.random()*ks.length)];const v=(Math.random()<0.5?-1:1)*(1+Math.random());const o={};o[ans]=v;set(o);$('h').value=1;\n document.querySelectorAll('input[type=range]').forEach(r=>{if(r.id!=='h')r.disabled=true;});K.forEach(k=>$(k+'v').style.visibility='hidden');\n $('quiz').style.display='block';$('quiz').innerHTML='只看 ①～④ 四張圖，選出這是哪一種像差：<div class=\"row\">'+ks.map(k=>'<button data-k=\"'+k+'\">'+NAME[k]+'</button>').join('')+'</div><div id=\"qr\"></div>';\n $('quiz').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;const why={sa:'球差：軸上（h=0）也有；光斑是對稱的圓盤；ray fan 是 S 形三次曲線。',cm:'慧差：光斑像彗星一邊拖尾巴；子午 ray fan 像 U 形（兩端同向翹）。',as:'像散：光斑拉成橢圓或線；子午、弧矢兩條 fan 斜率不同。',df:'離焦：光斑是均勻圓盤；兩條 fan 都是一樣斜的直線；波前是同心圓。',ds:'畸變：光斑仍是一點，只是整個偏離理想像點（紅十字）；fan 是整條平移；OPD 圖是平的（OSLO 以主光線落點為參考，傾斜被扣掉）。'};\n  if(k===ans){$('qr').innerHTML='<span class=\"ok\">答對！</span>'+why[k]+'<br><button id=\"qn\">再來一題</button>';\n   document.querySelectorAll('input[type=range]').forEach(r=>r.disabled=false);K.forEach(k=>$(k+'v').style.visibility='visible');draw();$('qn').onclick=()=>$('qb').click();}\n  else $('qr').innerHTML='<span class=\"bad\">不是「'+NAME[k]+'」。</span>提示：'+(k==='df'||k==='sa'?'先看光斑是不是左右上下都對稱。':k==='ds'?'畸變的光斑會是一個清楚的小點。':'看子午（紅）和弧矢（藍）兩條 fan 的形狀差在哪。');});\n draw();};\ndraw();\n</script></body></html>\n"
+     "html": "<!doctype html><html lang=\"zh-Hant\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>報告圖判讀器</title>\n<style>\nbody{margin:0;padding:8px;font:14px system-ui,\"Microsoft JhengHei\",sans-serif;background:#fbf7ec;color:#2e2116}\n.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}\nlabel.s{display:flex;align-items:center;gap:4px;min-width:150px;flex:1 1 260px}\nlabel.s span{width:58px;flex:none}\ninput[type=range]{flex:1;min-width:60px}\nbutton{font:inherit;padding:3px 8px;border:1px solid #b9a57a;background:#fff3d6;border-radius:6px;cursor:pointer}\nbutton.on{background:#f1c75b}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;margin-top:6px}\n.p{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:4px}\n.p h4{margin:0 0 2px;font-size:13px}\ncanvas{width:100%;height:auto;display:block}\n.out{background:#fff;border:1px solid #d9c9a3;border-radius:8px;padding:6px 8px;margin-top:6px;font-size:13px;white-space:pre-wrap}\n.ok{color:#1d7a3a;font-weight:bold}.bad{color:#b23a1f;font-weight:bold}.dim{color:#7a6a50;font-size:12px}\n#quiz{display:none}\n</style></head><body>\n<div class=\"row\" id=\"pre\"></div>\n<div class=\"row\">\n<label class=\"s\"><span>球差</span><input type=\"range\" id=\"sa\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\"><b id=\"sav\"></b></label>\n<label class=\"s\"><span>慧差</span><input type=\"range\" id=\"cm\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\"><b id=\"cmv\"></b></label>\n<label class=\"s\"><span>像散</span><input type=\"range\" id=\"as\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\"><b id=\"asv\"></b></label>\n<label class=\"s\"><span>離焦</span><input type=\"range\" id=\"df\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\"><b id=\"dfv\"></b></label>\n<label class=\"s\"><span>畸變</span><input type=\"range\" id=\"ds\" min=\"-2\" max=\"2\" step=\"0.1\" value=\"0\"><b id=\"dsv\"></b></label>\n<label class=\"s\"><span>視場 h</span><input type=\"range\" id=\"h\" min=\"0\" max=\"1\" step=\"0.05\" value=\"1\"><b id=\"hv\"></b></label>\n</div>\n<div class=\"dim\">數值單位是「波長」（λ）。慧差、像散、畸變會隨視場 h 變大；h = 0 是軸上點。手機上四張圖直排，往下捲動看 ③④。</div>\n<div class=\"grid\">\n<div class=\"p\"><h4>① 光斑 Spot</h4><canvas id=\"cs\" width=\"300\" height=\"300\"></canvas></div>\n<div class=\"p\"><h4>② Ray fan（實線 Y 子午／虛線 X 弧矢）</h4><canvas id=\"cf\" width=\"300\" height=\"300\"></canvas></div>\n<div class=\"p\"><h4>③ 波前 OPD</h4><canvas id=\"cw\" width=\"300\" height=\"300\"></canvas></div>\n<div class=\"p\"><h4>④ PSF／MTF</h4><canvas id=\"cp\" width=\"300\" height=\"300\"></canvas></div>\n</div>\n<div class=\"out\" id=\"out\"></div>\n<div id=\"how\" class=\"out\">按上面的像差按鈕，這裡會說明四張圖上怎麼認出它。</div>\n<script>\nconst $=id=>document.getElementById(id);\nconst K=['sa','cm','as','df','ds'];\nconst NAME={sa:'球差',cm:'慧差',as:'像散',df:'離焦',ds:'畸變'};\nconst PRE={'完美':{},'球差':{sa:1.5},'慧差':{cm:1.5},'像散':{as:1.5},'離焦':{df:1.5},'畸變':{ds:2},'球差＋反向離焦':{sa:1.5,df:-1.5}};\nObject.keys(PRE).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{set(PRE[k]);$('h').value=1;draw();};$('pre').appendChild(b);});\nfunction set(o){K.forEach(k=>$(k).value=o[k]||0);}\nK.concat('h').forEach(k=>$(k).oninput=draw);\n// 波前像差 W(x,y)（單位：波長），x,y 為歸一化瞳孔座標，視場沿 y\nfunction coef(){const h=+$('h').value;return{h,sa:+$('sa').value,cm:+$('cm').value*h,as:+$('as').value*h*h,df:+$('df').value,ds:+$('ds').value*h*h*h};}\nfunction W(c,x,y){const r2=x*x+y*y;return c.sa*r2*r2+c.cm*y*r2+c.as*y*y+c.df*r2+c.ds*y;}\n// 橫向像差 ∝ −∂W/∂x、−∂W/∂y（F/5、λ=0.5876 μm → 1 波長梯度 ≈ 5.9 μm）\nconst G=5.876;\nfunction eps(c,x,y){const r2=x*x+y*y;\n const dx=c.sa*4*r2*x+c.cm*2*x*y+c.df*2*x;\n const dy=c.sa*4*r2*y+c.cm*(r2+2*y*y)+c.as*2*y+c.df*2*y+c.ds;\n return[-G*dx,-G*dy];}\nfunction ctx(id){const c=$(id).getContext('2d');c.clearRect(0,0,300,300);c.fillStyle='#fff';c.fillRect(0,0,300,300);return c;}\nfunction axes(g){g.strokeStyle='#ccc';g.beginPath();g.moveTo(0,150);g.lineTo(300,150);g.moveTo(150,0);g.lineTo(150,300);g.stroke();}\nfunction spot(c){const g=ctx('cs');axes(g);const pts=[];\n for(let i=-12;i<=12;i++)for(let j=-12;j<=12;j++){const x=i/12,y=j/12;if(x*x+y*y<=1)pts.push(eps(c,x,y));}\n let m=10;pts.forEach(p=>m=Math.max(m,Math.abs(p[0]),Math.abs(p[1])));m*=1.1;\n const s=140/m;g.fillStyle='#1f6fb2';pts.forEach(p=>{g.fillRect(150+p[0]*s-1,150-p[1]*s-1,2.2,2.2);});\n // 理想像點（十字）與質心\n let cx=0,cy=0;pts.forEach(p=>{cx+=p[0];cy+=p[1];});cx/=pts.length;cy/=pts.length;\n g.strokeStyle='#b23a1f';g.lineWidth=2;g.beginPath();g.moveTo(144,150);g.lineTo(156,150);g.moveTo(150,144);g.lineTo(150,156);g.stroke();g.lineWidth=1;\n let rms=0;pts.forEach(p=>rms+=(p[0]-cx)**2+(p[1]-cy)**2);rms=Math.sqrt(rms/pts.length);\n g.fillStyle='#555';g.font='12px sans-serif';g.fillText('框寬 ±'+m.toFixed(0)+' μm',6,292);g.fillStyle='#b23a1f';g.fillText('＋ 理想像點',200,292);\n return{rms,cx,cy};}\nfunction fan(c){const g=ctx('cf');axes(g);let m=10;const T=[],S=[];\n for(let i=-40;i<=40;i++){const p=i/40;const a=eps(c,0,p)[1],b=eps(c,p,0)[0];T.push([p,a]);S.push([p,b]);m=Math.max(m,Math.abs(a),Math.abs(b));}\n m*=1.1;const s=140/m;\n g.strokeStyle='#b23a1f';g.lineWidth=2;g.beginPath();T.forEach((q,i)=>{const X=150+q[0]*140,Y=150-q[1]*s;i?g.lineTo(X,Y):g.moveTo(X,Y);});g.stroke();\n g.setLineDash([6,4]);g.strokeStyle='#1f6fb2';g.beginPath();S.forEach((q,i)=>{const X=150+q[0]*140,Y=150-q[1]*s;i?g.lineTo(X,Y):g.moveTo(X,Y);});g.stroke();g.setLineDash([]);g.lineWidth=1;\n g.fillStyle='#555';g.font='12px sans-serif';g.fillText('橫軸：瞳孔位置 −1～+1',6,14);g.fillText('縱軸：±'+m.toFixed(0)+' μm',6,292);}\nfunction wave(c){const g=$('cw').getContext('2d');const im=g.createImageData(300,300);let mn=1e9,mx=-1e9,sum=0,sum2=0,n=0;\n const V=[];for(let j=0;j<300;j++)for(let i=0;i<300;i++){const x=(i-150)/140,y=(150-j)/140;if(x*x+y*y<=1){const w=W(c,x,y);V.push(w);mn=Math.min(mn,w);mx=Math.max(mx,w);sum+=w;sum2+=w*w;n++;}else V.push(null);}\n const pv=mx-mn,mean=sum/n,rms=Math.sqrt(Math.max(0,sum2/n-mean*mean));\n for(let k=0;k<V.length;k++){const o=k*4;const w=V[k];if(w===null){im.data[o]=im.data[o+1]=im.data[o+2]=255;im.data[o+3]=255;continue;}\n  const t=pv<1e-9?0.5:(w-mn)/pv;const band=pv>1e-9&&Math.abs(((w-mn)/0.25)%1)<0.06*Math.max(1,pv);\n  im.data[o]=band?40:Math.round(60+190*t);im.data[o+1]=band?40:Math.round(120+80*(1-Math.abs(t-0.5)*2));im.data[o+2]=band?40:Math.round(250-200*t);im.data[o+3]=255;}\n g.putImageData(im,0,0);g.fillStyle='#333';g.font='12px sans-serif';g.fillText('等高線每 0.25 λ',6,292);return{pv,rms};}\n// FFT（基數 2）\nfunction fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}}\n for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const ur=re[i+k],ui=im[i+k],vr=re[i+k+len/2]*cr-im[i+k+len/2]*ci,vi=re[i+k+len/2]*ci+im[i+k+len/2]*cr;re[i+k]=ur+vr;im[i+k]=ui+vi;re[i+k+len/2]=ur-vr;im[i+k+len/2]=ui-vi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t;}}}}\nfunction fft2(R,I,N,inv){const r=new Float64Array(N),i=new Float64Array(N);\n for(let y=0;y<N;y++){for(let x=0;x<N;x++){r[x]=R[y*N+x];i[x]=I[y*N+x];}fft(r,i,inv);for(let x=0;x<N;x++){R[y*N+x]=r[x];I[y*N+x]=i[x];}}\n for(let x=0;x<N;x++){for(let y=0;y<N;y++){r[y]=R[y*N+x];i[y]=I[y*N+x];}fft(r,i,inv);for(let y=0;y<N;y++){R[y*N+x]=r[y];I[y*N+x]=i[y];}}}\nconst N=128,P=32;\nfunction psf(c){const R=new Float64Array(N*N),I=new Float64Array(N*N);\n for(let j=0;j<2*P;j++)for(let i=0;i<2*P;i++){const x=(i-P+0.5)/P,y=(j-P+0.5)/P;if(x*x+y*y<=1){const ph=2*Math.PI*W(c,x,y);R[j*N+i]=Math.cos(ph);I[j*N+i]=Math.sin(ph);}}\n fft2(R,I,N,false);const S=new Float64Array(N*N);for(let k=0;k<N*N;k++)S[k]=R[k]*R[k]+I[k]*I[k];return S;}\nlet PEAK0=0;{const S=psf({sa:0,cm:0,as:0,df:0,ds:0});PEAK0=Math.max(...S);}\nfunction psfmtf(c){const S=psf(c);const peak=Math.max(...S);const g=ctx('cp');\n // 上半：PSF（中心區域放大），下半：MTF\n const im=g.createImageData(150,150);const sh=k=>((k%N)+N)%N;/* FFT 的零頻在索引 0：負座標要繞回陣列尾端 */const zoom=24;\n for(let j=0;j<150;j++)for(let i=0;i<150;i++){const u=Math.round((i-75)*zoom/75),v=Math.round((75-j)*zoom/75);const val=S[sh(v)*N+sh(u)]/PEAK0;const t=Math.pow(Math.min(1,val),0.5);const o=(j*150+i)*4;im.data[o]=Math.round(255*t);im.data[o+1]=Math.round(230*t);im.data[o+2]=Math.round(120*t);im.data[o+3]=255;}\n g.putImageData(im,0,0);\n // MTF：PSF 的傅立葉轉換絕對值\n const R=Float64Array.from(S),I=new Float64Array(N*N);fft2(R,I,N,false);const m0=Math.hypot(R[0],I[0]);\n g.strokeStyle='#ccc';g.strokeRect(155,5,140,140);g.font='11px sans-serif';g.fillStyle='#555';g.fillText('MTF',160,18);g.fillText('頻率 →',245,140);\n const fc=2*P;// 截止頻率在 2P 個取樣\n const line=(fn,col,dash)=>{g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=2;g.beginPath();for(let k=0;k<=fc;k++){const m=fn(k);const X=155+k/fc*140,Y=145-m*135;k?g.lineTo(X,Y):g.moveTo(X,Y);}g.stroke();g.setLineDash([]);g.lineWidth=1;};\n line(k=>{const nu=k/fc;return nu>=1?0:2/Math.PI*(Math.acos(nu)-nu*Math.sqrt(1-nu*nu));},'#333',[4,3]);\n line(k=>Math.hypot(R[(k%N)*N],I[(k%N)*N])/m0,'#b23a1f');\n line(k=>Math.hypot(R[k%N],I[k%N])/m0,'#1f6fb2',[6,3]);\n g.fillStyle='#333';g.fillText('Strehl = '+(peak/PEAK0).toFixed(2),6,170);\n g.fillStyle='#555';g.fillText('上左：PSF（亮度開根號顯示）',6,190);g.fillText('右：MTF 黑虛線＝繞射極限',6,206);g.fillText('紅＝子午 Y　藍虛線＝弧矢 X',6,222);\n return peak/PEAK0;}\nfunction draw(){K.forEach(k=>$(k+'v').textContent=(+$(k).value).toFixed(1));$('hv').textContent=(+$('h').value).toFixed(2);\n // OPD 跟 OSLO 一樣以「主光線落點」為參考球心：畸變（整片傾斜）在 OPD 圖上看不到\n const c=coef();const s=spot(c);fan(c);const w=wave(Object.assign({},c,{ds:0}));const st=psfmtf(c);\n let t='光斑 RMS 半徑 ≈ '+s.rms.toFixed(1)+' μm　質心偏離理想點 '+Math.hypot(s.cx,s.cy).toFixed(1)+' μm\\n波前 PV = '+w.pv.toFixed(2)+' λ　RMS = '+w.rms.toFixed(3)+' λ　Strehl ≈ '+st.toFixed(2);\n t+= w.rms<=0.0714?'　<span class=\"ok\">（RMS ≤ 0.07 λ：繞射極限等級）</span>':'';\n if(Math.abs(c.ds)>0.05&&Math.abs(c.sa)+Math.abs(c.cm)+Math.abs(c.as)+Math.abs(c.df)<0.05)t+='\\n只有畸變：光斑還是一個清楚的點，只是整個搬家（看 ① 的紅十字）；OPD 圖是平的（以主光線落點為參考），波前沒有被「扭曲」，影像也不會變模糊。';\n $('out').innerHTML=t;}\n// 怎麼認：按預設按鈕時說明四張圖上的特徵（純說明，不計分）\nconst HOW={'完美':'完美：光斑是一個小點；ray fan 貼著 0 的水平線；OPD 是平的；Strehl ≈ 1。','球差':'球差：軸上（h=0）也有；光斑是對稱的圓盤；ray fan 是 S 形三次曲線。','慧差':'慧差：光斑像彗星一邊拖尾巴；子午 ray fan 像 U 形（兩端同向翹）。','像散':'像散：光斑拉成橢圓或線；子午、弧矢兩條 fan 斜率不同。','離焦':'離焦：光斑是均勻圓盤；兩條 fan 都是一樣斜的直線；波前是同心圓。','畸變':'畸變：光斑仍是一點，只是整個偏離理想像點（紅十字）；fan 是整條平移；OPD 圖是平的（OSLO 以主光線落點為參考，傾斜被扣掉）。','球差＋反向離焦':'球差＋反向離焦：S 形被拉斜、光斑變小、Strehl 變高——移一點像面可以部分抵消球差。'};\n$('pre').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('how').innerHTML='<b>怎麼認</b>　'+(HOW[b.textContent]||'');}));\ndraw();\n</script></body></html>\n"
     },
     {
      "type": "example",
@@ -457,29 +343,6 @@
       "改善方向：slider-wheel 把像面往 Petzval 方向彎（第三單元），或加更多鏡片。"
      ],
      "answer": "軸上好；軸外主要是像散＋場曲（橢圓光斑、T/S 分開），沒有慧差尾巴，約 3% 畸變。"
-    },
-    {
-     "type": "practice",
-     "title": "實戰：波前、光斑、PSF、MTF",
-     "pick": {
-      "match": [
-       "FWHM",
-       "艾里斑",
-       "OPD",
-       "波前",
-       "PV",
-       "RMS",
-       "光斑",
-       "點列圖",
-       "PSF",
-       "Strehl",
-       "MTF",
-       "空間頻率",
-       "Through-focus",
-       "繞射極限"
-      ],
-      "n": 4
-     }
     },
     {
      "type": "recap",
