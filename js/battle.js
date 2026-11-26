@@ -367,6 +367,7 @@ const RunUI = (() => {
     busy = true;
     SFX.play(res.ok ? 'correct' : 'wrong');
     const ev = R.resolve(q, res);
+    if (res.ok && R.s.combo > 0 && R.s.combo % 5 === 0) window.PFX?.play('spark', {at:'hero', zoom:1.5});
     updateAbyssProgress();
     // 作答當下的衝擊（定格＋閃光＋低頻＋震動）；招式動畫隨後播放
     const hit = ev.find(e => e.t === 'hit'), hurt = ev.find(e => e.t === 'hurt');
@@ -502,6 +503,7 @@ const RunUI = (() => {
           await U.sleep(300); break;
         }
         case 'level':
+          window.PFX?.play('level', {at:'hero', speed:5});
           SFX.play('level'); floatText('hero', 'LEVEL UP!', 'crit');
           U.toast(`升級！Lv.${e.lv}（生命上限 +8、攻擊 +2）`);
           if (e.skills && e.skills.length) setTimeout(() => U.toast(`✨ 解鎖新技能：${e.skills.join('、')}`, 3500), 600);
@@ -742,9 +744,9 @@ const RunUI = (() => {
     b.onclick = () => {
       SFX.play('open');
       const opts = R.relicChoices(R.has('rustkey') ? 4 : 3);
-      if (opts.length) { s.treasureOpts = opts; R.save(); return treasure(); }
+      if (opts.length) { s.treasureOpts = opts; R.save(); treasure(); window.PFX?.play('chest', {host:U.$('#tc'), speed:6}); return; }
       const id = U.pick(['potion_l', 'elixir', 'shield', 'elim', 'bomb', 'skip']); R.addItem(id);
-      finish(`寶箱裡的遺物都被你拿光了……只找到「${C.ITEMS[id].name}」。`);
+      finish(`寶箱裡的遺物都被你拿光了……只找到「${C.ITEMS[id].name}」。`); window.PFX?.play('chest', {host:U.$('#tc'), speed:6});
     };
     tm.appendChild(b);
   }
@@ -816,7 +818,7 @@ const RunUI = (() => {
     if (wl) wrongs.forEach(id => wl.appendChild(Screens.qrow(Store.Q[id])));
     U.$('#home').onclick = () => { window.CUR = null; App.go('hub'); };
     U.$('#again').onclick = () => { window.CUR = null; R.abyss ? App.go('abyss') : Screens.startRun(s.cfg); };
-    if (r.lvUps) U.toast(`帳號升級！目前 Lv.${Store.profile.accLv}`);
+    if (r.lvUps) { U.toast(`帳號升級！目前 Lv.${Store.profile.accLv}`); window.PFX?.play('level', {host:U.$('#screen') || U.$('#home').parentElement, speed:5}); }
   }
 
   return { start, route, stopTimer };

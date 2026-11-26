@@ -943,6 +943,7 @@ const LEARN_UI = (() => {
     function onRightHit(firstOk) {
       const m = monAt(); if (!BON() || !m) return;
       if (firstOk) { B.combo++; B.maxCombo = Math.max(B.maxCombo, B.combo); }
+      if (firstOk && B.combo % 5 === 0) window.PFX?.play('spark', {at:'hero', zoom:1.5});
       const mult = firstOk ? 1 + 0.15 * Math.min(B.combo - 1, 8) : 1;
       const crit = firstOk && Math.random() < 0.08 + 0.03 * Math.min(B.combo, 8) + (clsId === 'ranger' ? 0.1 : clsId === 'assassin' ? 0.08 : 0);
       let dmg = (firstOk ? 10 : 5) * mult * (crit ? 1.6 : 1), tags = [];
@@ -1073,6 +1074,7 @@ const LEARN_UI = (() => {
     }
     function openChest() {
       if (!B.chest) return;
+      window.PFX?.play('chest', {host:lb, at:'mon', speed:6});
       const g = 1 + (Math.random() < 0.35 ? 1 : 0);
       gemFly(g); B.gems += g; B.chests++; B.chest = false;
       anim('#lbChest', 'anim-pop'); SFX.play('open'); banner(`寶箱：魂晶 +${g}`, 'gold');

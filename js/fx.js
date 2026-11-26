@@ -125,6 +125,7 @@ const FX = (() => {
   };
   function impact(kind, opt = {}) {
     const k = IMPACT[kind]; const st = stage(); if (!k || !st) return;
+    if (kind === 'ult') window.PFX?.play('plasma', { at: 'mon', speed: 3, zoom: 2.4 });
     st.classList.add('impact-stop'); setTimeout(() => st.classList.remove('impact-stop'), k.stop);
     add(`<div class="fx flash" style="background:${k.flash}"></div>`, 300);
     if (k.shake) cls(st, k.shake > 1 ? 'shake-big' : 'shake', 420);
@@ -204,6 +205,8 @@ const FX = (() => {
     const color=colors[clsId]||'#ffcf4a';
     const motion=window.HeroAnim ? HeroAnim.play(hero(),'critical') : Promise.resolve();
     await S(300);
+    const effect = {knight:'double',mage:'arcane',ranger:'thrust',cleric:'holy',berserker:'cleave',assassin:'flurry',monk:'shock',bard:'spin'}[clsId] || 'double';
+    window.PFX?.play(effect, {at:'mon', speed:4, palette:['#161525',color,'#ffffff']});
     if(clsId==='knight'){slash(-35,color,130);vslash('#fff',35);}
     else if(clsId==='mage'){bolt();burst(color,155);}
     else if(clsId==='ranger'){await proj('arrow pierce',170);slash(0,color,120);}
@@ -270,22 +273,23 @@ const FX = (() => {
   }
   async function monStrike(style) {
     const m = ent('mon'), caster = () => { cls(m, 'anim-pop', 320); return S(160); };
+    const hitFx = () => { const id = {orb:'arcane',fire:'fire',ink:'plasma',frost:'frost',spore:'spore',needle:'spark',swarm:'flurry',zap:'lightning',slam:'blunt'}[style]; if (id) window.PFX?.play(id, {at:'hero', flip:true, speed:5}); };
     switch (style) {
-      case 'orb': await caster(); await monProj('orb', 340); break;
-      case 'fire': await caster(); await monProj('fireball', 340, 24); break;
-      case 'ink': await caster(); await monProj('ink', 380, 36); break;
-      case 'frost': await caster(); await monProj('shard', 320); break;
-      case 'spore': await caster(); [0, 1, 2].forEach(i => setTimeout(() => monProj('spore', 420, 18 + i * 14, i * 8 - 8), i * 70)); await S(520); break;
-      case 'needle': await caster(); [0, 1, 2].forEach(i => setTimeout(() => monProj('needle', 300, 0, i * 12 - 12), i * 60)); await S(400); break;
-      case 'swarm': await caster(); [0, 1, 2, 3].forEach(i => setTimeout(() => monProj('sting', 380, 10 + i * 8, i * 10 - 15), i * 60)); await S(520); break;
+      case 'orb': await caster(); await monProj('orb', 340); hitFx(); break;
+      case 'fire': await caster(); await monProj('fireball', 340, 24); hitFx(); break;
+      case 'ink': await caster(); await monProj('ink', 380, 36); hitFx(); break;
+      case 'frost': await caster(); await monProj('shard', 320); hitFx(); break;
+      case 'spore': await caster(); [0, 1, 2].forEach(i => setTimeout(() => monProj('spore', 420, 18 + i * 14, i * 8 - 8), i * 70)); setTimeout(hitFx, 420); await S(520); break;
+      case 'needle': await caster(); [0, 1, 2].forEach(i => setTimeout(() => monProj('needle', 300, 0, i * 12 - 12), i * 60)); setTimeout(hitFx, 300); await S(400); break;
+      case 'swarm': await caster(); [0, 1, 2, 3].forEach(i => setTimeout(() => monProj('sting', 380, 10 + i * 8, i * 10 - 15), i * 60)); setTimeout(hitFx, 380); await S(520); break;
       case 'zap': {
         await caster(); const h = pos('hero');
-        add(`<div class="fx bolt" style="left:${h.x - 18}px;top:0;height:${h.y + 10}px"></div>`, 420); flash('rgba(255,248,192,.45)'); await S(240); break;
+        add(`<div class="fx bolt" style="left:${h.x - 18}px;top:0;height:${h.y + 10}px"></div>`, 420); hitFx(); flash('rgba(255,248,192,.45)'); await S(240); break;
       }
       case 'slam': {
         cls(m, 'anim-lunge-l', 400); await S(170); const h = pos('hero');
         for (let i = 0; i < 8; i++) add(`<div class="fx dust" style="left:${h.x + U.rnd(-30, 30)}px;top:${h.bottom - 10}px;--dx:${U.rnd(-70, 70)}px;--dy:${U.rnd(-40, -10)}px"></div>`, 700);
-        shake(); break;
+        hitFx(); shake(); break;
       }
       default: cls(m, 'anim-lunge-l', 400); await S(160);
     }
