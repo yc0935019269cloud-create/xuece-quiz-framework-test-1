@@ -627,3 +627,4 @@
 - QA：`tools/oslo-qa/test_*.cjs`、`verify_*`、`tools/learn-redo/sweep.cjs`。課程影片 file:// 不播（有截圖）。
 - 2026-11-26 已依老師課堂影片 IMG_6120～6129 補強（合併判讀 `E:\NEWTEST\光學程式期末報告\影片分析\合併判讀.md`，期末報告規範 `E:\NEWTEST\光學程式期末報告\期末報告詳細規範.md`）：標「🧑‍🏫」的卡附影片時間碼，影片截圖在 `img/oslo/video/`。衝突一律以影片為準。題庫 oslo-exam-q 新題從 n36 起（共 49 題），舊題號不動。
 - 2026-11-26 學習模式改純學習（使用者要求，見 AI-Brain「定了不做的事」：**不再加練習題**）：7 單元 `calm`＋`pace: "free"`，沒有 check／practice、魔王與戰鬥條；拿掉 banks／prior／teaches，題庫 `content/bank/oslo/` 6 本 121 題獨立給題庫頁與遠征用。單元借用 `style: "atlas"` 只是為了讓 build 跳過「pace free 要有 check」的節奏警告（runtime 不受影響）。操作卡用 `> [!why] 🧭 這步在做什麼`（這步在做什麼／為什麼要做／做完你應該懂）；新課 `oslo-exam/e4-analysis` 看圖寫分析。改版腳本 `.workers/oslo-pure/apply.py`。老師影片同步網頁在 `E:\NEWTEST\光學程式期末報告\老師影片筆記.html`。
+- 2026-11-28 易讀版（cef7ab9）：一頁一步、`[!big]` 先寫「按哪裡→畫面變怎樣」，🧭 框 2～3 句，老師完整示範放在步驟後面獨立成頁，每課先「先認識這幾個詞」，選單名第一次附中文。改寫工具在 `.workers/oslo-read/`（片段→merge.py→verify.py 比對數字／時間碼不缺）。
