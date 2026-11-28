@@ -12,250 +12,579 @@
  "minutes": 60,
  "order": 4,
  "source": "「六、oslo入門」講義第 28～35 頁；優化前後的 EFL、CMA3、SA3、光欄位置 9.135802 皆以 tools/oslo-qa/verify_lecture.cjs 重算，與講義截圖逐位一致",
- "tags": ["優化", "誤差函數", "CMA3"],
+ "tags": [
+  "優化",
+  "誤差函數",
+  "CMA3"
+ ],
  "lessons": [
   {
    "id": "l1",
    "title": "誤差函數：把「想要什麼」寫成數字",
    "pace": "free",
-   "goals": ["說出優化在做什麼", "用 Generate Error Function 產生 operands", "會設 WGT 與 DEFINITION（OCM21-100.0）"],
+   "goals": [
+    "說出優化在做什麼",
+    "用 Generate Error Function 產生 operands",
+    "會設 WGT 與 DEFINITION（OCM21-100.0）"
+   ],
    "steps": [
-    {"type": "intro", "title": "優化＝電腦幫你試數字", "body": [
-     "講義第 28 頁的題目：把平凸透鏡的**焦距調成 100 mm**，同時讓**慧差 = 0**。",
-     "手動要一直改半徑、看結果、再改。**優化**（optimization）讓電腦自己改：你只要告訴它三件事——",
-     "::: flow",
-     "目標：要什麼（誤差函數）",
-     "變數：准它改哪些數字",
-     "Iterate：開始反覆試",
-     ":::"
-    ]},
-    {"type": "card", "title": "慧差：先用白話認識", "body": [
-     "> [!big] 慧差＝軸外的點，成像像一顆拖尾巴的彗星",
-     "- 正前方（軸上）的點沒有慧差；**斜斜射進來**的光才有。",
-     "- 光束上下兩半落在像面不同高度，疊起來像彗星：一頭亮、一邊拖尾。",
-     "- **三階慧差 CMA3**：用簡化公式（三階、Seidel 像差）估出來的慧差大小，單位 mm。",
-     "- 慧差跟**光欄放在哪裡**很有關：光欄一移，斜光束穿過鏡片的位置就變了。",
-     "",
-     "講義第 28 頁：「光欄的位置直接影響慧差」。"
-    ]},
-    {"type": "card", "title": "Generate Error Function → Aberration Operands", "body": [
-     "> [!big] Optimize → Generate Error Function → Aberration Operands…",
-     "[[img]]",
-     "OSLO 一次產生 21 個 **operand**（操作數，誤差函數的一項），都在 **Operands Data Editor** 裡：",
-     "| 欄 | 意思 |",
-     "|---|---|",
-     "| OP | 第幾項 |",
-     "| MODE | Min：要把它壓到最小 |",
-     "| **WGT** | 權重：多在乎這一項；**0 ＝完全不在乎** |",
-     "| NAME | 名稱（EFL、CMA3…） |",
-     "| **DEFINITION** | 算什麼：OCM10、OCM21… |",
-     "",
-     "一開始 21 項的 WGT 全是 0 → 什麼都還沒要求。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 叫出一張「目標清單」（21 個操作數），等你挑要哪幾個。",
-     ">",
-     "> **為什麼要做**：OSLO 要有目標才能優化；剛產生時 WGT 全是 0＝還沒有任何目標。",
-     ">",
-     "> **做完你應該懂**：重按會重設；要檢查用 Optimize → Operands…。"
-    ], "img": "img/oslo/gen-error-fn.png", "img_source": "「六、oslo入門」講義第 29 頁（2＝Operands Data Editor）"},
-    {"type": "card", "title": "21 個 OCM：要用的只有兩個", "body": [
-     "> [!big] OCM10＝CMA3（三階慧差）；OCM21＝EFL（有效焦距）",
-     "[[img]]",
-     "| 名稱 | OCM | 白話 |",
-     "|---|---|---|",
-     "| PY／PU | 1／2 | 邊緣光線的高度／斜率 |",
-     "| PYC／PUC | 3／4 | 主光線的高度／斜率 |",
-     "| PAC／PLC | 5／6 | 軸向色差／側向色差 |",
-     "| SA3 | 9 | 三階球差 |",
-     "| **CMA3** | **10** | **三階慧差** |",
-     "| AST3／PTZ3／DIS3 | 11／12／13 | 三階像散／Petzval 場曲／畸變 |",
-     "| **EFL** | **21** | **有效焦距** |",
-     "",
-     "**OCM** 是 Aberration Operands 產生的一組計算結果的編號；DEFINITION 寫 OCM21 就是「拿第 21 號：EFL」。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 認識清單裡每個號碼代表哪個量。",
-     ">",
-     "> **為什麼要做**：期末三題只會用到 EFL（21）、SA3（9）、PAC（5）這幾個。",
-     ">",
-     "> **做完你應該懂**：OCM 號碼＝OSLO 已經算好的數字。"
-    ], "img": "img/oslo/live-crop/pc_04_operands_efl_cma3.png", "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡：Operands 表，EFL 與 CMA3 兩列）"},
-    {"type": "card", "title": "DEFINITION 怎麼寫：值 − 目標", "body": [
-     "> [!big] 優化會把每一項壓向 0，所以寫成「現在的值 − 想要的值」",
-     "- 焦距要 100：DEFINITION 改成 **OCM21-100.0** → EFL − 100；等於 0 時 EFL = 100。",
-     "- 慧差要 0：**OCM10-0.0**（或直接 OCM10）→ CMA3 − 0。",
-     "- 再把這兩項的 **WGT 設 1**，其他保持 0。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 把目標寫成「現在的值 − 想要的值」。",
-     ">",
-     "> **為什麼要做**：優化會把每一項壓向 0；寫成相減，0 就代表達標。",
-     ">",
-     "> **做完你應該懂**：OCM21-200＝EFL 要 200。",
-     "",
-     "> [!warn] 常見錯誤",
-     "> - 寫成 EFL=100、100、OCM21+100 → 意思不對。",
-     "> - 忘了設 WGT：WGT 0 的項目不算進誤差函數，改了 DEFINITION 也沒用。"
-    ], "keys": ["OCM21-100.0＝EFL − 100", "WGT 0＝不算"]},
-    {"type": "example", "title": "講義第 31 頁的設定", "problem": "請說明講義第 31 頁 Operands Data Editor 第 21 列「Min　1.000000　EFL　OCM21-100.0」各欄的意思。", "steps": ["Min：要把這一項壓到最小。", "1.000000（WGT）：權重 1，這一項會算進誤差函數。", "EFL：名稱，有效焦距。", "OCM21-100.0：算「EFL − 100」。EFL 是 96.749205 時，這一項 = −3.250795。"], "answer": "這一列要求「EFL − 100 壓到 0」，也就是焦距 100 mm。"},
-    {"type": "recap", "points": ["優化三件事：目標（誤差函數）、變數、Iterate。", "Optimize → Generate Error Function → Aberration Operands 產生 21 個 operand。", "OCM10＝CMA3（三階慧差）、OCM21＝EFL。", "DEFINITION 寫「值 − 目標」（OCM21-100.0）；WGT 要設 1，0 表示不算。"], "flash": [{"front": "要焦距 100，EFL operand 的 DEFINITION 怎麼寫？", "back": "OCM21-100.0（並把 WGT 設 1）。"}, {"front": "WGT = 0 代表？", "back": "不在乎這一項，不算進誤差函數。"}], "next": "下一課：設定變數並按 Iterate，先把焦距調到 100。"}
+    {
+     "type": "intro",
+     "title": "優化＝電腦幫你試數字",
+     "body": [
+      "> [!big] 把平凸透鏡的焦距調成 100 mm，同時讓慧差 = 0。",
+      "",
+      "講義第 28 頁的題目就是這樣。",
+      "",
+      "手動要一直改半徑、看結果、再改。",
+      "**優化**（optimization）讓電腦自己改，你只要告訴它三件事：",
+      "",
+      "::: flow",
+      "目標：要什麼（誤差函數）",
+      "變數：准它改哪些數字",
+      "Iterate：開始反覆試",
+      ":::"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "先認識這幾個詞",
+     "body": [
+      "> [!big] 這課會用到 6 個詞，先看一眼就好。",
+      "",
+      "| 畫面上的字 | 意思 |",
+      "|---|---|",
+      "| 誤差函數 | 把「想要什麼」寫成一張清單 |",
+      "| operand | 操作數：清單裡的一項 |",
+      "| WGT | 權重：多在乎這一項，0＝不在乎 |",
+      "| DEFINITION | 這一項要算什麼 |",
+      "| OCM | OSLO 已算好的數字，有編號 |",
+      "| CMA3 | 三階慧差（下一頁說明） |"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "慧差：先用白話認識",
+     "body": [
+      "> [!big] 慧差＝軸外的點，成像像一顆拖尾巴的彗星。",
+      "",
+      "1. 正前方（軸上）的點沒有慧差。",
+      "2. **斜斜射進來**的光才有。",
+      "3. 光束上下兩半落在像面不同高度，疊起來一頭亮、一邊拖尾。",
+      "",
+      "這個量叫 **CMA3**（三階慧差）：用簡化公式（三階、Seidel 像差）估出來，單位 mm。",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 慧差跟**光欄放在哪裡**很有關。光欄一移，斜光束穿過鏡片的位置就變了。講義第 28 頁：「光欄的位置直接影響慧差」。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 1 步：產生誤差函數的清單",
+     "img": "img/oslo/gen-error-fn.png",
+     "img_source": "「六、oslo入門」講義第 29 頁（2＝Operands Data Editor）",
+     "body": [
+      "> [!big] 按 **Optimize → Generate Error Function → Aberration Operands…**（產生誤差函數→像差操作數）→ 跳出 21 列表格。",
+      "",
+      "1. OSLO 一次產生 21 個 **operand**（操作數）。",
+      "2. 它們都在 **Operands Data Editor**（操作數編輯器）裡。",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：21 項的 WGT 全是 0，代表什麼都還沒要求。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 叫出一張「目標清單」，等你挑要哪幾個。OSLO 要有目標才能優化。",
+      "",
+      "> [!warn] 不要重按",
+      "> 再按一次會重設。要檢查請用 Optimize → Operands…。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "表格每欄是什麼",
+     "body": [
+      "> [!big] 5 欄只要記 WGT 和 DEFINITION。",
+      "",
+      "| 欄 | 意思 |",
+      "|---|---|",
+      "| OP | 第幾項 |",
+      "| MODE | Min：壓到最小 |",
+      "| **WGT** | 權重，**0＝完全不在乎** |",
+      "| NAME | 名稱（EFL、CMA3…） |",
+      "| **DEFINITION** | 算什麼：OCM10、OCM21… |"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 2 步：認識 OCM 號碼（要用的只有兩個）",
+     "img": "img/oslo/live-crop/pc_04_operands_efl_cma3.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡：Operands 表，EFL 與 CMA3 兩列）",
+     "body": [
+      "> [!big] {o:OCM10＝CMA3}（三階慧差）；{o:OCM21＝EFL}（有效焦距）。",
+      "",
+      "1. OCM 是 Aberration Operands 產生的一組計算結果的編號。",
+      "2. DEFINITION 寫 OCM21，就是「拿第 21 號：EFL」。",
+      "",
+      "[[img]]",
+      "",
+      "::: cols o b",
+      "**常見編號**",
+      "PY／PU：1／2",
+      "PYC／PUC：3／4",
+      "PAC／PLC：5／6",
+      "SA3：9",
+      "|||",
+      "**其他編號**",
+      "**CMA3：10**",
+      "AST3／PTZ3／DIS3：11／12／13",
+      "**EFL：21**",
+      ":::",
+      "",
+      "白話：PY／PU＝邊緣光線的高度／斜率；PYC／PUC＝主光線的高度／斜率；PAC／PLC＝軸向色差／側向色差；SA3＝三階球差；AST3／PTZ3／DIS3＝三階像散／Petzval 場曲／畸變。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 認識清單裡每個號碼代表哪個量。期末三題只會用到 EFL（21）、SA3（9）、PAC（5）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 3 步：DEFINITION 寫「值 − 目標」",
+     "body": [
+      "> [!big] 優化會把每一項壓向 0，所以寫成「現在的值 − 想要的值」。",
+      "",
+      "1. 焦距要 100：DEFINITION 改成 {b:OCM21-100.0}，等於 EFL − 100。EFL = 100 時這項為 0。",
+      "2. 慧差要 0：{b:OCM10-0.0}（或直接 OCM10），等於 CMA3 − 0。",
+      "3. 這兩項的 **WGT** 設 `1`，其他保持 0。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 寫成相減，0 就代表達標。OCM21-200＝EFL 要 200。",
+      "",
+      "> [!warn] 常見錯誤",
+      "> 寫成 EFL=100、100、OCM21+100，意思不對。忘了設 WGT，改了 DEFINITION 也沒用。"
+     ]
+    },
+    {
+     "type": "example",
+     "title": "講義第 31 頁的設定",
+     "problem": "請說明講義第 31 頁 Operands Data Editor 第 21 列「Min　1.000000　EFL　OCM21-100.0」各欄的意思。",
+     "steps": [
+      "Min：要把這一項壓到最小。",
+      "1.000000（WGT）：權重 1，這一項會算進誤差函數。",
+      "EFL：名稱，有效焦距。",
+      "OCM21-100.0：算「EFL − 100」。EFL 是 96.749205 時，這一項 = −3.250795。"
+     ],
+     "answer": "這一列要求「EFL − 100 壓到 0」，也就是焦距 100 mm。"
+    },
+    {
+     "type": "recap",
+     "points": [
+      "優化三件事：目標（誤差函數）、變數、Iterate。",
+      "Optimize → Generate Error Function → Aberration Operands 產生 21 個 operand。",
+      "OCM10＝CMA3（三階慧差）、OCM21＝EFL。",
+      "DEFINITION 寫「值 − 目標」（OCM21-100.0）；WGT 要設 1，0 表示不算。"
+     ],
+     "flash": [
+      {
+       "front": "要焦距 100，EFL operand 的 DEFINITION 怎麼寫？",
+       "back": "OCM21-100.0（並把 WGT 設 1）。"
+      },
+      {
+       "front": "WGT = 0 代表？",
+       "back": "不在乎這一項，不算進誤差函數。"
+      }
+     ],
+     "next": "下一課：設定變數並按 Iterate，先把焦距調到 100。"
+    }
    ]
   },
   {
    "id": "l2",
    "title": "變數與 Iterate：先把焦距調到 100",
    "pace": "free",
-   "goals": ["把第 1 面半徑設成變數並給對上下限", "會讀 Iterate 的輸出", "記住 Radius 與 Curvature 互為倒數"],
+   "goals": [
+    "把第 1 面半徑設成變數並給對上下限",
+    "會讀 Iterate 的輸出",
+    "記住 Radius 與 Curvature 互為倒數"
+   ],
    "steps": [
-    {"type": "intro", "title": "准電腦改什麼？", "body": [
-     "誤差函數只說了「要什麼」。還要告訴 OSLO **准它改哪些數字**——這些叫**變數**（variable）。",
-     "講義：「第一個面的半徑（改變光焦度）」可以拿來控制焦距。"
-    ]},
-    {"type": "card", "title": "把半徑設成變數：小方塊 → Variable (V)", "body": [
-     "> [!big] 第 1 列 RADIUS 小方塊 → Variable (V)",
-     "[[img]]",
-     "1. 第 1 列 RADIUS 旁小方塊 → **Variable (V)**，小方塊出現 V。",
-     "2. 打開 **Variables Data Editor**（Surface Data 上方的 Variables 按鈕，或 Optimize → Variables…）：出現一列 Surf 1、Type **CV**。",
-     "3. 設 Minimum **−0.1**、Maximum **0.1**。",
-     "",
-     "| 欄 | 意思 |",
-     "|---|---|",
-     "| Type CV | 變數其實是**曲率**（curvature），不是半徑 |",
-     "| Minimum／Maximum | 允許的範圍（用曲率表示） |",
-     "| Value | 目前的值：0.020000（= 1/50） |",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 准 OSLO 改第 1 面的曲率，並設上下限。",
-     ">",
-     "> **為什麼要做**：上下限防止 OSLO 改出做不出來的鏡片；注意填的是曲率，不是半徑。",
-     ">",
-     "> **做完你應該懂**：V＝可以改；上下限＝改的範圍。"
-    ], "img": "img/oslo/live-crop/pc_03_variables.png", "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡：設好變數後的 Surface Data／Variables）"},
-    {"type": "card", "title": "Radius 與 Curvature 互為倒數", "body": [
-     "> [!big] CV（曲率）= 1 ÷ RADIUS（半徑）",
-     "| RADIUS (mm) | CV (1/mm) |",
-     "|---|---|",
-     "| 50 | 0.02 |",
-     "| 10 | 0.1 |",
-     "| −10 | −0.1 |",
-     "| 0（平面） | 0 |",
-     "",
-     "講義上下限 −0.1～0.1 的意思：半徑絕對值**至少 10 mm**（或平面），不准彎得比 10 mm 更厲害。",
-     "",
-     "> [!warn] 講義紅字：設定大小值時要小心",
-     "> 想著「半徑 40～60」就在 CV 欄填 40、60 → 等於半徑 0.017～0.025 mm，完全不合理，而且目前的 0.02 不在範圍內。",
-     "> 半徑 40～60 要寫成 CV **0.0167～0.025**（1/60～1/40，大小順序會反過來）。"
-    ], "keys": ["CV = 1/R", "半徑越大，曲率越小"]},
-    {"type": "card", "title": "Iterate：開始優化", "body": [
-     "> [!big] Optimize → Iterate… → Full、10 次 → OK",
-     "[[img]]",
-     "對話框（Perform damped-least-squares optimization）：",
-     "- **Full**：每一步自動找最好的阻尼。",
-     "- Number of iterations：**10**。",
-     "- 其他保持預設，按 OK。",
-     "",
-     "**阻尼最小平方法**（damped least squares）：每一步先算「每個變數動一點點，誤差會怎麼變」，再一起調；「阻尼」是剎車，避免一步跳太遠。",
-     "命令列打 **ite** 也可以。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 開始優化：OSLO 一小步一小步調變數，每一步看誤差有沒有變小。",
-     ">",
-     "> **為什麼要做**：阻尼像剎車，避免一步跳太遠、找不到答案。",
-     ">",
-     "> **做完你應該懂**：Iterate＝反覆微調，直到誤差最小。"
-    ], "img": ["img/oslo/iterate-efl.png", "img/oslo/iterate-efl-tw.png"], "img_source": "「六、oslo入門」講義第 32 頁（左：Iterate 對話框；右：TW 優化前後，紅框為老師標註）"},
-    {"type": "card", "title": "讀懂 TW 的優化結果", "body": [
-     "> [!big] MIN ERROR 越小越好；EFL 96.749205 → 100.000000",
-     "```",
-     "NBR  DAMPING     MIN ERROR    PERCENT CHG.",
-     " 0   1.0000e-08  3.250795      --",
-     " 1   1.0000e-08  0.116506      96.416078",
-     " 2   1.0000e-12  1.5140e-05    99.987005",
-     " …",
-     " 6   1.0000e-12  1.4211e-14    --",
-     "```",
-     "- **MIN ERROR**：誤差函數的值。只有 EFL 一項時，起點 3.250795 正好 = |96.749205 − 100|。",
-     "- PERCENT CHG.：這一步誤差降了幾 %。",
-     "- 降到 10⁻¹⁴ 就是電腦算到的 0 了。",
-     "",
-     "優化後近軸常數：EFL **100**、NA 0.05、Working F-number **10**、Gaussian image height 36.397023、Petzval radius −151.680011。",
-     "第 1 面半徑變 **51.680011**（CV 0.019350）——正好 = 100 × (1.5168 − 1)。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 讀 TW 的表，看誤差怎麼一步步變小。",
-     ">",
-     "> **為什麼要做**：MIN ERROR 降到接近 0＝目標達成；降不下來，就是目標互相衝突或變數不夠。",
-     ">",
-     "> **做完你應該懂**：交卷時，這張表就是「我有優化」的證據。"
-    ], "keys": ["半徑 51.68 = 100 × 0.5168"]},
-    {"type": "example", "title": "預測優化後的半徑", "problem": "BK7（n = 1.5168）平凸透鏡要 EFL = 100 mm，只把第 1 面半徑當變數。不按 Iterate，先手算 OSLO 會停在哪個半徑、CV 是多少。", "steps": ["平凸透鏡 f = R/(n − 1) → R = f(n − 1) = 100 × 0.5168 = **51.68 mm**（OSLO：51.680011）。", "CV = 1/51.68 = **0.01935**（OSLO Variables：Value 0.019350）。", "CV 0.01935 在 −0.1～0.1 之間 → 不會被上下限卡住。", "光欄到像面有 solve → 自動變 87.362869（焦點後移 3.25 mm）。"], "answer": "R₁ = 51.68 mm、CV ≈ 0.01935；和講義 Iterate 結果一致。"},
-    {"type": "recap", "points": ["RADIUS 小方塊 → Variable (V)；Variables Data Editor 裡 Type 是 CV（曲率）。", "CV = 1/R：上下限用曲率寫，大小順序會跟半徑相反。", "Optimize → Iterate…（Full、10 次）；TW 看 MIN ERROR 一路變小。", "只有 EFL 一項時，起點 MIN ERROR = |EFL − 100|；結果 R₁ = 51.680011。"], "flash": [{"front": "半徑 50 mm 的 CV？", "back": "0.02（1/50）。"}, {"front": "講義 CV 上下限 −0.1～0.1 代表半徑？", "back": "絕對值至少 10 mm（或平面）。"}], "next": "下一課：加上慧差，光欄位置也變成變數。"}
+    {
+     "type": "intro",
+     "title": "准電腦改什麼？",
+     "body": [
+      "> [!big] 誤差函數只說「要什麼」，還要告訴 OSLO 准它改哪些數字。",
+      "",
+      "這些數字叫**變數**（variable）。",
+      "講義：「第一個面的半徑（改變光焦度）」可以拿來控制焦距。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "先認識這幾個詞",
+     "body": [
+      "> [!big] 這課會用到 5 個詞，先看一眼就好。",
+      "",
+      "| 畫面上的字 | 意思 |",
+      "|---|---|",
+      "| V（Variable） | 變數：准 OSLO 改這格 |",
+      "| CV | 曲率：半徑的倒數 |",
+      "| Minimum／Maximum | 變數允許的最小／最大值 |",
+      "| Iterate | 反覆優化：OSLO 一步步試 |",
+      "| MIN ERROR | 目前誤差，越小越好 |"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 1 步：把半徑設成變數",
+     "img": "img/oslo/live-crop/pc_03_variables.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡：設好變數後的 Surface Data／Variables）",
+     "body": [
+      "> [!big] 第 1 列 RADIUS 旁小方塊 → 選 **Variable (V)**（變數）→ 小方塊出現 {g:V}。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 准 OSLO 改第 1 面的半徑。V＝可以改。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 2 步：設上下限",
+     "body": [
+      "> [!big] 打開 **Variables Data Editor**（變數編輯器）→ 出現一列 Surf 1、Type **CV** → Minimum 填 `−0.1`、Maximum 填 `0.1`。",
+      "",
+      "開法有兩種：",
+      "- Surface Data 上方的 Variables 按鈕。",
+      "- Optimize → Variables…。",
+      "",
+      "::: cols o b",
+      "**欄位**",
+      "Type CV",
+      "Minimum／Maximum",
+      "Value",
+      "|||",
+      "**意思**",
+      "變數其實是**曲率**，不是半徑",
+      "允許的範圍（用曲率表示）",
+      "目前的值：0.020000（= 1/50）",
+      ":::",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 上下限防止 OSLO 改出做不出來的鏡片。注意填的是曲率，不是半徑。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "Radius 與 Curvature 互為倒數",
+     "body": [
+      "> [!big] CV（曲率）= 1 ÷ RADIUS（半徑）",
+      "",
+      "| RADIUS (mm) | CV (1/mm) |",
+      "|---|---|",
+      "| 50 | 0.02 |",
+      "| 10 | 0.1 |",
+      "| −10 | −0.1 |",
+      "| 0（平面） | 0 |",
+      "",
+      "講義上下限 −0.1～0.1 的意思：半徑絕對值**至少 10 mm**（或平面）。不准彎得比 10 mm 更厲害。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "上下限最容易填錯",
+     "body": [
+      "> [!big] 上下限要填曲率，不是半徑。",
+      "",
+      "- 想著「半徑 40～60」就在 CV 欄填 40、60，等於半徑 0.017～0.025 mm。完全不合理，而且目前的 0.02 不在範圍內。",
+      "- 半徑 40～60 要寫成 CV {b:0.0167～0.025}（1/60～1/40）。",
+      "- 大小順序會反過來。",
+      "",
+      "> [!warn] 講義紅字：設定大小值時要小心",
+      "> 半徑越大，曲率越小。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 3 步：按 Iterate 開始優化",
+     "img": [
+      "img/oslo/iterate-efl.png",
+      "img/oslo/iterate-efl-tw.png"
+     ],
+     "img_source": "「六、oslo入門」講義第 32 頁（左：Iterate 對話框；右：TW 優化前後，紅框為老師標註）",
+     "body": [
+      "> [!big] 按 **Optimize → Iterate…**（反覆優化）→ 選 **Full**（完整）、次數填 `10` → OK。",
+      "",
+      "1. **Full**：每一步自動找最好的阻尼。",
+      "2. Number of iterations（反覆次數）：**10**。",
+      "3. 其他保持預設，按 OK。命令列打 **ite** 也可以。",
+      "",
+      "[[img]]",
+      "",
+      "對話框標題是 Perform damped-least-squares optimization。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> **阻尼最小平方法**（damped least squares）：每一步先算「每個變數動一點點，誤差會怎麼變」，再一起調。「阻尼」是剎車，避免一步跳太遠。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 4 步：讀 TW 的優化結果",
+     "body": [
+      "> [!big] MIN ERROR 越小越好；EFL 96.749205 → {g:100.000000}。",
+      "",
+      "```",
+      "NBR  DAMPING     MIN ERROR    PERCENT CHG.",
+      " 0   1.0000e-08  3.250795      --",
+      " 1   1.0000e-08  0.116506      96.416078",
+      " 2   1.0000e-12  1.5140e-05    99.987005",
+      " …",
+      " 6   1.0000e-12  1.4211e-14    --",
+      "```",
+      "",
+      "1. **MIN ERROR**：誤差函數的值。只有 EFL 一項時，起點 3.250795 正好 = |96.749205 − 100|。",
+      "2. PERCENT CHG.：這一步誤差降了幾 %。",
+      "3. 降到 10⁻¹⁴ 就是電腦算到的 0 了。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> MIN ERROR 降到接近 0＝目標達成。降不下來，就是目標互相衝突或變數不夠。交卷時這張表就是「我有優化」的證據。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 5 步：看優化後的數字",
+     "body": [
+      "> [!big] 第 1 面半徑變成 {g:51.680011}（CV 0.019350）。",
+      "",
+      "優化後近軸常數：",
+      "- EFL **100**、NA 0.05",
+      "- Working F-number **10**",
+      "- Gaussian image height 36.397023",
+      "- Petzval radius −151.680011",
+      "",
+      "半徑 51.680011 正好 = 100 × (1.5168 − 1)。"
+     ]
+    },
+    {
+     "type": "example",
+     "title": "預測優化後的半徑",
+     "problem": "BK7（n = 1.5168）平凸透鏡要 EFL = 100 mm，只把第 1 面半徑當變數。不按 Iterate，先手算 OSLO 會停在哪個半徑、CV 是多少。",
+     "steps": [
+      "平凸透鏡 f = R/(n − 1) → R = f(n − 1) = 100 × 0.5168 = **51.68 mm**（OSLO：51.680011）。",
+      "CV = 1/51.68 = **0.01935**（OSLO Variables：Value 0.019350）。",
+      "CV 0.01935 在 −0.1～0.1 之間 → 不會被上下限卡住。",
+      "光欄到像面有 solve → 自動變 87.362869（焦點後移 3.25 mm）。"
+     ],
+     "answer": "R₁ = 51.68 mm、CV ≈ 0.01935；和講義 Iterate 結果一致。"
+    },
+    {
+     "type": "recap",
+     "points": [
+      "RADIUS 小方塊 → Variable (V)；Variables Data Editor 裡 Type 是 CV（曲率）。",
+      "CV = 1/R：上下限用曲率寫，大小順序會跟半徑相反。",
+      "Optimize → Iterate…（Full、10 次）；TW 看 MIN ERROR 一路變小。",
+      "只有 EFL 一項時，起點 MIN ERROR = |EFL − 100|；結果 R₁ = 51.680011。"
+     ],
+     "flash": [
+      {
+       "front": "半徑 50 mm 的 CV？",
+       "back": "0.02（1/50）。"
+      },
+      {
+       "front": "講義 CV 上下限 −0.1～0.1 代表半徑？",
+       "back": "絕對值至少 10 mm（或平面）。"
+      }
+     ],
+     "next": "下一課：加上慧差，光欄位置也變成變數。"
+    }
    ]
   },
   {
    "id": "l3",
    "title": "慧差歸零：把光欄位置也變成變數",
    "pace": "free",
-   "goals": ["同時優化 EFL = 100 與 CMA3 = 0", "說出為什麼要多一個變數", "會讀優化後的 Seidel 像差"],
+   "goals": [
+    "同時優化 EFL = 100 與 CMA3 = 0",
+    "說出為什麼要多一個變數",
+    "會讀優化後的 Seidel 像差"
+   ],
    "steps": [
-    {"type": "intro", "title": "兩個目標，需要兩個旋鈕", "body": [
-     "焦距 100 已經達成。現在要再加一個目標：**CMA3 = 0**。",
-     "如果只有半徑一個變數，它已經被「焦距 100」綁死了，沒辦法再顧慧差。講義的做法：把**光欄位置**（第 2 面的厚度）也變成變數。"
-    ]},
-    {"type": "card", "title": "設定：CMA3 operand＋第 2 面厚度變數", "body": [
-     "> [!big] OP10 CMA3：WGT 1、OCM10-0.0；第 2 列 THICKNESS → Variable (V)",
-     "[[img]]",
-     "1. Operands Data Editor：第 10 列 **CMA3** 的 WGT 設 **1**，DEFINITION **OCM10-0.0**。",
-     "2. Surface Data：第 2 列 THICKNESS 小方塊 → **Variable (V)**。",
-     "3. Variables Data Editor 出現第 2 個變數：Surf 2、Type **TH**（thickness，厚度）、Minimum 0.1、Maximum 1.0000e+04。",
-     "",
-     "第 2 面的厚度＝鏡片到光欄的距離 → 改它就是**移動光欄**。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 加第二個目標（慧差 0）和第二個變數（光欄位置）。",
-     ">",
-     "> **為什麼要做**：兩個目標要兩個旋鈕；只有半徑一個變數時，焦距和慧差只能折衷。",
-     ">",
-     "> **做完你應該懂**：目標和變數要配對。"
-    ], "img": ["img/oslo/cma3-setup.png", "img/oslo/cma3-vars-zoom.png"], "img_source": "「六、oslo入門」講義第 33 頁（1＝Operands、2＝THICKNESS 選單、3＝Variables Data Editor）"},
-    {"type": "card", "title": "Iterate 之後：講義第 35 頁", "body": [
-     "> [!big] EFL 100、CMA3 0.001694 → 8.7×10⁻¹⁸（≈ 0）",
-     "[[img]]",
-     "| | 優化前 | 優化後 |",
-     "|---|---|---|",
-     "| 第 1 面半徑 | 50 | 51.680011 |",
-     "| 光欄距離（第 2 面厚） | 10 | **9.135802** |",
-     "| EFL | 96.749205 | 100.000000 |",
-     "| CMA3 | 0.001694 | 8.6736e-18 |",
-     "| SA3（三階球差） | −0.014538 | −0.013612 |",
-     "| AST3（三階像散） | −0.313389 | −0.313405 |",
-     "| PTZ3（Petzval 場曲） | −0.218345 | −0.218345 |",
-     "| DIS3（三階畸變） | 1.201433 | 1.101908 |",
-     "",
-     "光欄從 10 mm 往前移到 **9.135802 mm**，慧差就消失了。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 看優化後每個數字怎麼變。",
-     ">",
-     "> **為什麼要做**：對照表告訴你哪些像差被優化了（CMA3），哪些沒管（AST3、PTZ3）。",
-     ">",
-     "> **做完你應該懂**：寫分析要說「我優化了什麼、沒優化什麼」。"
-    ], "img": ["img/oslo/live-crop/pc_05_after_optimize.png", "img/oslo/live-crop/pc_06_lens_drawing.png"], "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡 EFL 100＋CMA3 0 優化後）；數字另以腳本重算，與講義第 35 頁一致"},
-    {"type": "card", "title": "為什麼一個管焦距、一個管慧差", "body": [
-     "> [!big] 這顆鏡頭裡，光欄位置不影響焦距，半徑兩者都影響",
-     "- **焦距**只看鏡片本身（半徑、玻璃）。光欄在空氣中移來移去，焦距不變 → 優化後半徑還是 51.680011。",
-     "- **慧差**和斜光束穿過鏡片哪一部分有關 → 光欄一移就變（stop shift，光欄移位）。",
-     "- 所以兩個變數「分工」：半徑定焦距，光欄位置消慧差。",
-     "",
-     "**原則**：想**同時剛好**達成 N 個目標，通常至少要 N 個有效的變數。變數不夠時，OSLO 只能找「整體誤差最小」的折衷，MIN ERROR 降不到 0。",
-     "",
-     "> [!note] 講義第 33～34 頁只開 CMA3",
-     "> 那時 EFL 的 WGT 是 0，但因為焦距已經是 100、光欄位置又不影響焦距，所以結果一樣。第 35 頁兩項一起開才是完整做法。"
-    ], "keys": ["N 個目標 → 至少 N 個變數"]},
-    {"type": "interactive", "title": "優化遊樂場", "body": "仿 OSLO 的 Operands 與 Variables。拉滑桿就是手動調（像 slider-wheel）；按 Iterate 就是讓阻尼最小平方法自動調。EFL、CMA3 用和 OSLO 相同的近軸與三階公式計算（已和講義數字逐位核對），光路用真實 Snell 追跡。", "task": "①直接按 Iterate：EFL 變 100、R₁ 變 51.68。②CMA3 的 WGT 改 1 再按 Iterate，讀提示。③勾選 d 當變數再按：光欄停在 9.1358。④故意把 CV 上下限填成 40 和 60，看會發生什麼。", "height": 900, "html_src": "optimize.html"},
-    {"type": "example", "title": "從頭到尾：焦距 100、慧差 0", "problem": "講義平凸透鏡（R₁ = 50、厚 4、BK7、光欄在後 10 mm、像面 solve）。寫出完整的優化步驟與預期結果。", "steps": ["Optimize → Generate Error Function → Aberration Operands。", "OP21 EFL：WGT 1、DEFINITION OCM21-100.0；OP10 CMA3：WGT 1、DEFINITION OCM10-0.0。", "第 1 列 RADIUS → Variable (V)；Variables Data Editor 的 CV 上下限 −0.1～0.1（曲率！）。", "第 2 列 THICKNESS → Variable (V)（光欄位置）。", "Optimize → Iterate…（Full、10 次）。", "TW：MIN ERROR 降到 ~10⁻¹⁷；EFL 100.000000、CMA3 ≈ 0；Surface Data：R₁ 51.680011 [V]、第 2 面 9.135802 [V]、光欄到像面 88.227067 [S]。"], "answer": "R₁ = 51.680011 mm、光欄距離 9.135802 mm；EFL 100、CMA3 0。"},
-    {"type": "recap", "points": ["CMA3 operand：WGT 1、OCM10-0.0；第 2 面 THICKNESS 設 V（Type TH）＝移動光欄。", "優化後：R₁ 51.680011、光欄距離 9.135802、EFL 100、CMA3 ≈ 0。", "光欄在空氣中移動不改焦距，但會改慧差 → 兩個變數分工。", "N 個目標通常要 N 個變數；不夠就只能折衷。", "優化後最大的三階像差是 AST3（像散）與 PTZ3（場曲）→ 第 5 單元看圖判讀。"], "flash": [{"front": "講義優化後光欄距離？", "back": "9.135802 mm（從 10 mm 往鏡片移近）。"}, {"front": "為什麼光欄位置能消慧差卻不改焦距？", "back": "焦距只由鏡片決定；光欄位置改變斜光束通過鏡片的部位，因而改變慧差。"}], "next": "第五單元：看懂 OSLO 的各種報告圖。"}
+    {
+     "type": "intro",
+     "title": "兩個目標，需要兩個旋鈕",
+     "body": [
+      "> [!big] 焦距 100 已達成，現在再加一個目標：{b:CMA3 = 0}。",
+      "",
+      "只有半徑一個變數時，它已經被「焦距 100」綁死了，沒辦法再顧慧差。",
+      "講義的做法：把**光欄位置**（第 2 面的厚度）也變成變數。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "先認識這幾個詞",
+     "body": [
+      "> [!big] 這課會用到 5 個詞，先看一眼就好。",
+      "",
+      "| 畫面上的字 | 意思 |",
+      "|---|---|",
+      "| CMA3 | 三階慧差：斜光的拖尾 |",
+      "| 光欄 | 決定光束大小的孔，位置可移動 |",
+      "| TH（thickness） | 厚度：到下一面的距離 |",
+      "| SA3／AST3／PTZ3／DIS3 | 三階球差／像散／場曲／畸變 |",
+      "| MIN ERROR | 誤差，越小越好 |"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 1 步：加上 CMA3 目標",
+     "body": [
+      "> [!big] 在 Operands Data Editor（操作數編輯器）找第 10 列 **CMA3** → WGT 填 `1` → DEFINITION 填 `OCM10-0.0`。",
+      "",
+      "OP10 CMA3：WGT 1、OCM10-0.0。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 加第二個目標：慧差要 0。焦距那一項（OCM21-100.0）保留。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 2 步：把光欄位置設成變數",
+     "img": [
+      "img/oslo/cma3-setup.png",
+      "img/oslo/cma3-vars-zoom.png"
+     ],
+     "img_source": "「六、oslo入門」講義第 33 頁（1＝Operands、2＝THICKNESS 選單、3＝Variables Data Editor）",
+     "body": [
+      "> [!big] Surface Data 第 2 列 THICKNESS 小方塊 → **Variable (V)**（變數）。",
+      "",
+      "1. Variables Data Editor 出現第 2 個變數：Surf 2、Type **TH**（thickness，厚度）。",
+      "2. Minimum 0.1、Maximum 1.0000e+04。",
+      "",
+      "[[img]]",
+      "",
+      "第 2 面的厚度＝鏡片到光欄的距離。改它就是**移動光欄**。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 加第二個變數（光欄位置）。目標和變數要配對：兩個目標要兩個旋鈕。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 3 步：按 Iterate，看慧差消失",
+     "img": [
+      "img/oslo/live-crop/pc_05_after_optimize.png",
+      "img/oslo/live-crop/pc_06_lens_drawing.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡 EFL 100＋CMA3 0 優化後）；數字另以腳本重算，與講義第 35 頁一致",
+     "body": [
+      "> [!big] Iterate 後 EFL {g:100}、CMA3 0.001694 → {g:8.7×10⁻¹⁸}（≈ 0）。",
+      "",
+      "[[img]]",
+      "",
+      "光欄從 10 mm 往前移到 **9.135802 mm**，慧差就消失了。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 講義第 35 頁。下一頁看優化前後每個數字怎麼變。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "優化前後（1/2）：你優化的三個數",
+     "body": [
+      "> [!big] 半徑、光欄距離、EFL、CMA3 都有變，CMA3 變成 0。",
+      "",
+      "| | 優化前 | 優化後 |",
+      "|---|---|---|",
+      "| 第 1 面半徑 | 50 | 51.680011 |",
+      "| 光欄距離（第 2 面厚） | 10 | **9.135802** |",
+      "| EFL | 96.749205 | 100.000000 |",
+      "| CMA3 | 0.001694 | 8.6736e-18 |"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "優化前後（2/2）：你沒管的像差",
+     "body": [
+      "> [!big] 沒設目標的像差，幾乎沒變。",
+      "",
+      "| | 優化前 | 優化後 |",
+      "|---|---|---|",
+      "| SA3（三階球差） | −0.014538 | −0.013612 |",
+      "| AST3（三階像散） | −0.313389 | −0.313405 |",
+      "| PTZ3（Petzval 場曲） | −0.218345 | −0.218345 |",
+      "| DIS3（三階畸變） | 1.201433 | 1.101908 |",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 對照表告訴你哪些像差被優化了（CMA3），哪些沒管（AST3、PTZ3）。寫分析要說「我優化了什麼、沒優化什麼」。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "為什麼一個管焦距、一個管慧差",
+     "body": [
+      "> [!big] 這顆鏡頭裡，光欄位置不影響焦距，半徑兩者都影響。",
+      "",
+      "1. **焦距**只看鏡片本身（半徑、玻璃）。光欄在空氣中移動，焦距不變，優化後半徑還是 51.680011。",
+      "2. **慧差**和斜光束穿過鏡片哪一部分有關。光欄一移就變（stop shift，光欄移位）。",
+      "3. 所以兩個變數分工：半徑定焦距，光欄位置消慧差。",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> **原則**：想同時剛好達成 N 個目標，通常至少要 N 個有效的變數。變數不夠時，OSLO 只能找「整體誤差最小」的折衷，MIN ERROR 降不到 0。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "補充：講義第 33～34 頁只開 CMA3",
+     "body": [
+      "> [!big] 那時 EFL 的 WGT 是 0，結果一樣。",
+      "",
+      "- 因為焦距已經是 100。",
+      "- 光欄位置又不影響焦距。",
+      "- 第 35 頁兩項一起開才是完整做法。"
+     ]
+    },
+    {
+     "type": "interactive",
+     "title": "優化遊樂場",
+     "body": "仿 OSLO 的 Operands 與 Variables。拉滑桿就是手動調（像 slider-wheel）；按 Iterate 就是讓阻尼最小平方法自動調。EFL、CMA3 用和 OSLO 相同的近軸與三階公式計算（已和講義數字逐位核對），光路用真實 Snell 追跡。",
+     "task": "①直接按 Iterate：EFL 變 100、R₁ 變 51.68。②CMA3 的 WGT 改 1 再按 Iterate，讀提示。③勾選 d 當變數再按：光欄停在 9.1358。④故意把 CV 上下限填成 40 和 60，看會發生什麼。",
+     "height": 900,
+     "html_src": "optimize.html"
+    },
+    {
+     "type": "example",
+     "title": "從頭到尾：焦距 100、慧差 0",
+     "problem": "講義平凸透鏡（R₁ = 50、厚 4、BK7、光欄在後 10 mm、像面 solve）。寫出完整的優化步驟與預期結果。",
+     "steps": [
+      "Optimize → Generate Error Function → Aberration Operands。",
+      "OP21 EFL：WGT 1、DEFINITION OCM21-100.0；OP10 CMA3：WGT 1、DEFINITION OCM10-0.0。",
+      "第 1 列 RADIUS → Variable (V)；Variables Data Editor 的 CV 上下限 −0.1～0.1（曲率！）。",
+      "第 2 列 THICKNESS → Variable (V)（光欄位置）。",
+      "Optimize → Iterate…（Full、10 次）。",
+      "TW：MIN ERROR 降到 ~10⁻¹⁷；EFL 100.000000、CMA3 ≈ 0；Surface Data：R₁ 51.680011 [V]、第 2 面 9.135802 [V]、光欄到像面 88.227067 [S]。"
+     ],
+     "answer": "R₁ = 51.680011 mm、光欄距離 9.135802 mm；EFL 100、CMA3 0。"
+    },
+    {
+     "type": "recap",
+     "points": [
+      "CMA3 operand：WGT 1、OCM10-0.0；第 2 面 THICKNESS 設 V（Type TH）＝移動光欄。",
+      "優化後：R₁ 51.680011、光欄距離 9.135802、EFL 100、CMA3 ≈ 0。",
+      "光欄在空氣中移動不改焦距，但會改慧差 → 兩個變數分工。",
+      "N 個目標通常要 N 個變數；不夠就只能折衷。",
+      "優化後最大的三階像差是 AST3（像散）與 PTZ3（場曲）→ 第 5 單元看圖判讀。"
+     ],
+     "flash": [
+      {
+       "front": "講義優化後光欄距離？",
+       "back": "9.135802 mm（從 10 mm 往鏡片移近）。"
+      },
+      {
+       "front": "為什麼光欄位置能消慧差卻不改焦距？",
+       "back": "焦距只由鏡片決定；光欄位置改變斜光束通過鏡片的部位，因而改變慧差。"
+      }
+     ],
+     "next": "第五單元：看懂 OSLO 的各種報告圖。"
+    }
    ]
   }
  ]

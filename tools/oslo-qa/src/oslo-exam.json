@@ -5,7 +5,9 @@
  "style": "atlas",
  "calm": true,
  "pace": "free",
- "path": ["★ 期末上機考（老師公布題目）"],
+ "path": [
+  "★ 期末上機考（老師公布題目）"
+ ],
  "unit": "★ 期末上機考（老師公布題目）",
  "title": "期末上機考：雙透鏡聚焦（題一）、球差優化（題二）、多波長色差分析（題三）",
  "desc": "老師公布的三題上機考，依 2026-11-25 老師課堂示範影片（IMG_6120～6129）補強。純學習、沒有練習題：每題一課「帶做」（先看老師示範版，再一步一步做到截圖交卷，每一步都說明在做什麼、為什麼），一課「自己做」限時重做，附一頁操作速記；最後一課教怎麼看圖寫分析。題一、題二老師明講要用最佳化（設變數 → 操作數 → Iterate）；題三老師影片只示範出圖與寫分析，最佳化列為加做。",
@@ -13,1039 +15,2155 @@
  "minutes": 120,
  "order": 0,
  "source": "老師公布的期末上機考題目與 2026-11-25 老師課堂影片（IMG_6120、6121、6122、6124、6128；標「🧑‍🏫」的內容附影片時間碼，畫面數字已用近軸腳本重算核對）；本課推薦值與實機截圖為 OSLO EDU 26.10 實機實測（Sellmeier／近軸腳本交叉核對）",
- "tags": ["OSLO", "期末考", "上機考", "雙透鏡", "球差", "消色差", "最佳化"],
+ "tags": [
+  "OSLO",
+  "期末考",
+  "上機考",
+  "雙透鏡",
+  "球差",
+  "消色差",
+  "最佳化"
+ ],
  "lessons": [
   {
    "id": "e1-guided",
    "title": "題一 帶做：雙透鏡用最佳化把 EFL 調到 200",
    "pace": "free",
-   "goals": ["照起始值在 OSLO 建好雙透鏡，存優化前檔", "把間距設成變數、EFL 操作數 OCM21-200、Iterate 到 EFL = 200", "讀懂優化前後的數字，寫出「我優化了什麼」"],
+   "goals": [
+    "照起始值建好兩片透鏡",
+    "會設變數 V、寫 EFL 目標、按 Iterate",
+    "交出優化前、優化後兩組數字"
+   ],
    "steps": [
-    {"type": "intro", "title": "題目一在考什麼", "body": [
-     "> [!big] 一片雙凸（F2）＋一片平凸（BK7），用最佳化調中間的距離，讓平行光聚在 200 mm。",
-     "",
-     "題目原文重點：",
-     "- 平行光入射 **直徑 40 mm**（入射光束），波長 **630 nm**",
-     "- 雙凸透鏡：玻璃 **F2**，厚 **10 mm**",
-     "- 平凸透鏡：玻璃 **BK7**，厚 **5 mm**（折射率與玻璃由 OSLO 目錄給）",
-     "- 只准調 **兩片之間的距離**（間距求解），讓焦點在 **200 mm**",
-     "",
-     "> [!warn] 老師規定：一定要用最佳化",
-     "> 間距不能直接填 67.864。要先填「起始值 50」，再讓 OSLO 用 Iterate 找出來。直接填答案只能拿來對答案（保底）。"
-    ]},
-    {"type": "card", "title": "起始值與 OSLO 實測答案", "body": [
-     "> [!big] 先照「起始值」填；Iterate 之後應該變成「實測答案」。",
-     "",
-     "| 面 | Radius | Thickness（起始 → Iterate 後） | Glass |",
-     "|---|---|---|---|",
-     "| 1 | 300 | 10 | F2 |",
-     "| 2 | -300 | **50**（V）→ **67.864251** | AIR |",
-     "| 3 | 400 | 5 | BK7 |",
-     "| 4 | 0 平面 | solve → 138.704830 | AIR |",
-     "",
-     "優化前 Efl **196.309321** → 優化後 Efl **200**；F-number 5、NA 0.1、Petzval radius **-294.706964**（老師畫面約 -290.56，是因為老師選的半徑不同）。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 這張是整題的地圖：「起始值」是你親手填的，「Iterate 後」是 OSLO 算出來的。",
-     ">",
-     "> **為什麼要做**：起始值只要差不多就好（Efl 196，離 200 不遠），OSLO 才找得到答案。老師要看到這兩組數字不同，才知道你真的有優化。",
-     ">",
-     "> **做完你應該懂**：你填的是起點，答案是 OSLO 找的。"
-    ], "keys": ["Ent beam radius 填 20（直徑 40 的一半）", "波長 0.63 µm，只留一個", "平面的半徑填 0（不是 1e10 這種大數）", "間距先填 50，答案靠 Iterate"]},
-    {"type": "card", "title": "🧑‍🏫 老師示範版（上）：建兩片透鏡（IMG_6120）", "img": "img/oslo/video/q1v_01_slide.jpg", "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6121 00:56 題目投影片；已裁掉同學與個資）", "body": [
-     "> [!big] 老師的半徑和本課不同，流程一樣：先讓 EFL 接近 200，再把間距設 V，用 Iterate 收到 200。",
-     "",
-     "| 時間碼 | 老師做了什麼 | 畫面數字 |",
-     "|---|---|---|",
-     "| IMG_6120 00:28–00:48 | 點 Primary wavln，清單沒有 0.63 就直接打 `0.63` 按 Enter | 0.630000 |",
-     "| IMG_6120 01:02–01:20 | 在 AST 列按右鍵 → Insert After 兩次、Insert Before 兩次 | OBJ、1、2、AST、4、5、IMS |",
-     "| IMG_6120 02:14–02:56 | 第 1 面 200、第 2 面 -250、第 1 面厚 10、Glass 打 F2 | Efl 181.696565 |",
-     "| IMG_6120 03:36–03:54 | 第 4 面 321、厚 5、Glass 打 BK7；第 5 面 0（平面） | Efl 141.282671 |",
-     "| IMG_6121 00:08–00:44 | 第 5 面 Thickness → Solves → Axial ray height 0；IMS 的 Special → Surface Control → Drawn | 像距 135.287958 |",
-     "",
-     "Ent beam radius 在影片開始前就是 20（直徑 40 ÷ 2），Field angle 留預設的極小值。老師說做法每個人不一定一樣，「我只要看最終你們截圖的結果，是不是有在指定位置」（IMG_6120 01:24）。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 老師在把題目「翻成 OSLO 表格」：每片透鏡兩個面，填半徑、厚度、玻璃，再讓像面自動跟著焦點。",
-     ">",
-     "> **為什麼要做**：鏡片建好、Efl 有數字，才有東西可以優化。老師這組貼在一起時 Efl 只有 141，離 200 太遠，所以下一張先改半徑。",
-     ">",
-     "> **做完你應該懂**：建模＝把鏡片的形狀、材料、距離告訴 OSLO。"
-    ]},
-    {"type": "card", "title": "🧑‍🏫 老師示範版（下）：間距設 V、Iterate（IMG_6121）", "img": ["img/oslo/video/q1v_04_pxc_before.jpg", "img/oslo/video/q1v_07_after.jpg"], "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6121 02:58 優化前 Pxc／06:12 Iterate 後；已裁掉同學與個資）", "body": [
-     "| 時間碼 | 老師做了什麼 | 畫面數字 |",
-     "|---|---|---|",
-     "| IMG_6121 01:06–02:04 | 手動改間距 5～1000：間距 200 時 EFL 188 但像距已變負（-25.86），焦點落在最後一面之前 | 失敗示範 |",
-     "| IMG_6121 02:12–02:32 | 第 1 面半徑 200 → 250 → 300 → 350 → 400 → 500，讓 EFL 先接近 200 | Efl 191.744439 |",
-     "| IMG_6121 02:38 | 間距（AST 那一列的 Thickness）→ Variable (V) | 10 [V] |",
-     "| IMG_6121 02:56 | TW 1 按 Pxc，印出優化前 Paraxial constants | EFL 191.744439 |",
-     "| IMG_6121 03:22–04:10 | Optimize → Generate Error Function → Aberration Operands；第 21 列 EFL：WGT `1`、DEFINITION `OCM21-200` | OCM21-200.0 |",
-     "| IMG_6121 05:52–06:04 | Optimize → Iterate → OK | 間距 46.432618、像距 160.984271、Efl 200 |",
-     "| IMG_6121 06:06–06:20 | 再按一次 Pxc，截 Surface Data＋TW 1＋Autodraw 交卷 | EFL 200、F/# 5 |",
-     "",
-     "表中 EFL 與像距已用近軸腳本重算，和畫面相差不到 0.000002。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 老師先手動把 EFL 推到 191（接近 200），再把間距設 V、給 EFL 目標，讓 Iterate 收尾到剛好 200。",
-     ">",
-     "> **為什麼要做**：手動很難試到小數點後全是 0；起點離太遠，優化也可能找不到解（老師把間距拉到 200 時，像距已經變負）。",
-     ">",
-     "> **做完你應該懂**：先手動到附近，再交給優化精準收尾。",
-     "",
-     "> [!note] 老師版和本課推薦值怎麼選",
-     "> 本課 300／-300／400／0（間距 50 → 67.864251）；老師 500／-250／321／0（間距 10 → 46.432618）。兩組都對，**挑一組從頭照做**。老師的間距放在 AST 那一列，本課放第 2 面，都可以。"
-    ]},
-    {"type": "card", "title": "🧑‍🏫 老師強調：怎麼確認設定成功、截圖交什麼", "img": ["img/oslo/video/q1v_05_operands.jpg", "img/oslo/video/q1v_06_variables.jpg"], "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6121 03:50 操作數第 21 列／05:46 Variables 視窗）", "body": [
-     "> [!big] 檢查操作數用 Optimize → Operands…，不要再按 Aberration Operands（會全部重設）。",
-     "",
-     "- 🧑‍🏫 老師強調：WGT 一定要打 1，DEFINITION 的 `OCM21` 不能刪，後面接 `-200`（出處：IMG_6121 03:37–03:52）。",
-     "- 🧑‍🏫 老師強調：再按一次 Generate Error Function → Aberration Operands，表格會 Reset 回 WGT 0、OCM21，要重打（出處：IMG_6121 04:30–04:39，老師當場示範被重設）。",
-     "- 檢查操作數：Optimize 選單第 3 項 **Operands…**，看到第 21 列 WGT 1.000000、OCM21-200.0 就是設好了（IMG_6121 04:45–05:15）。",
-     "- 檢查變數：Surface Data 上方 Draw On 左邊的 **Variables** 按鈕，看到 Surf 3、Type TH（IMG_6121 05:30–05:46）。",
-     "- 🧑‍🏫 老師強調：要有優化前、優化後兩組數字，「我要知道你真的有做一個優化的動作」；手動試到小數點後全是 0 很難，「所以還是要用優化功能」（出處：IMG_6121 02:58–03:12）。",
-     "- 交卷截圖：一張就好，包含 Surface Data、TW 1（優化前 Pxc、ITERATE 表、優化後 Pxc）、Autodraw（FOCAL LENGTH = 200）——「你截圖的部分就是截這樣而已」（IMG_6121 06:05–06:10）。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 這張在講兩件事：怎麼確認自己設對，以及交什麼當證據。",
-     ">",
-     "> **為什麼要做**：操作數、變數設錯時 OSLO 不會跳錯誤，只是 Iterate 不動或亂動；打開 Operands…、Variables 看一眼最快。重按 Aberration Operands 會把你設好的目標清掉。",
-     ">",
-     "> **做完你應該懂**：截圖就是證據：優化前、Iterate 過程、優化後都要看得到。",
-     "",
-     "> [!warn] 做錯常見原因",
-     "> 數字沒動：WGT 還是 0，或剛剛重按 Aberration Operands 被重設。間距不是 V：Variables 視窗是空的。"
-    ]},
-    {"type": "card", "title": "第 1 步：開新檔、設光束與波長", "img": ["img/oslo/live-crop/q1_01_file_new.png", "img/oslo/live-crop/q1_02_new_spreadsheet.png", "img/oslo/live-crop/q1_04_wavelength.png"], "img_source": "OSLO EDU 26.10 實機截圖（題一）", "body": [
-     "> [!big] 先設「光從哪來」：多粗、什麼顏色、什麼角度。",
-     "",
-     "1. **File → New Lens**，面數填 **4**（第 1 張圖）。",
-     "2. Surface Data 上方 **Ent beam radius** 填 `20`（第 2 張圖紅框區）。",
-     "3. **Field angle**（場角）題目沒給，填很小的數，例如 `1e-6`。",
-     "4. 點 **Wavelength**，第一個改成 `0.63`（單位 µm），其他刪掉只留一個（第 3 張圖）。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 先告訴 OSLO「光從哪來」：Ent beam radius＝光束多粗，Field angle＝光從多斜的方向來，Wavelength＝什麼顏色的光。",
-     ">",
-     "> **為什麼要做**：OSLO 的每個結果都是追這束光算出來的。光束填成 40（直徑），邊緣光線打在鏡片的高度變兩倍，F/# 和像差全錯；波長錯，玻璃的折射率就錯。",
-     ">",
-     "> **做完你應該懂**：先定義光，再定義鏡片。",
-     "",
-     "> [!warn] 不對怎麼辦",
-     "> 波長填成 630 → 單位是 µm，630 µm 是遠紅外，要填 0.63。"
-    ]},
-    {"type": "card", "title": "第 2 步：填四個面（間距先填起始值 50）、存優化前", "img": ["img/oslo/live-crop/q1_03_surface_data_start.png"], "img_source": "OSLO EDU 26.10 實機截圖（題一，起始值）", "body": [
-     "> [!big] 一片透鏡＝兩個面；兩片就是四個面。",
-     "",
-     "- 第 1 面：300、10、F2",
-     "- 第 2 面：-300、**50**（起始間距）、AIR",
-     "- 第 3 面：400、5、BK7",
-     "- 第 4 面：**0**（平面）、先隨便、AIR",
-     "",
-     "應該看到：上方 Efl ≈ **196.309321**（還不到 200，正常）。",
-     "",
-     "File → Save As 存成 `q1_before.len`，截這張 Surface Data 當「優化前」。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 一列＝光會穿過的一個面。Radius 決定面多彎（越彎，光折得越多），Thickness 是到下一面的距離，Glass 是這一面後面的材料。四列＝兩片透鏡。",
-     ">",
-     "> **為什麼要做**：間距先填 50，是給 OSLO 一個起點。先存 q1_before.len，交卷才有「優化前」可以比，改壞了也能回來。",
-     ">",
-     "> **做完你應該懂**：Surface Data 就是鏡頭的設計圖；Efl 196 還不是 200，正是等一下要優化的差距。",
-     "",
-     "> [!why] 為什麼第 2 面是負的",
-     "> 曲率中心在右邊是正、在左邊是負。雙凸的後面向右凸，中心在左 → 負。"
-    ]},
-    {"type": "card", "title": "第 3 步：像面用 axial ray height solve", "img": ["img/oslo/solve-menu.png", "img/oslo/video/q1v_02_solve.jpg", "img/oslo/video/q1v_03_drawn.jpg"], "img_source": "「六、oslo入門」講義第 20 頁（2＝Enter solve value 小視窗）；老師影片 IMG_6121 00:12（Solves → Axial ray height）、00:40（Surface Control → Drawn）", "body": [
-     "> [!big] 讓 OSLO 自動把像面放在焦點上。",
-     "",
-     "1. 點第 4 面 Thickness 格右邊的灰色小按鈕。",
-     "2. 選 **Axial ray height solve**，值填 `0`。",
-     "3. 意思是：邊緣光線打到像面時高度 0 → 像面剛好在焦點。",
-     "",
-     "像距是 solve 不是變數：間距一改，它會自己跟著更新。",
-     "",
-     "🧑‍🏫 老師另外做一步：IMS 那一列的 **Special → Surface Control → Surface appearance in lens drawings 改 Drawn**，Autodraw 才會畫出像面和聚焦光線（IMG_6121 00:30–00:46；IMG_6124 03:50、IMG_6128 03:34 每題都做）。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 讓像面「跟著焦點走」。邊緣光線走到像面時高度剛好 0，就是平行光聚成一點的地方，也就是焦點。",
-     ">",
-     "> **為什麼要做**：等一下 Iterate 會改間距，焦點會移動；有 solve，像面自動跟上。沒設的話像面停在舊位置，圖看起來像沒對焦。Drawn 只是讓 Autodraw 畫出像面，不改數字。",
-     ">",
-     "> **做完你應該懂**：solve＝OSLO 幫你守住一個條件；V＝讓 OSLO 去改。兩個不一樣。"
-    ]},
-    {"type": "card", "title": "第 4 步：設變數——只有間距是 V", "img": "img/oslo/live-crop/q1_05_variables.png", "img_source": "OSLO EDU 26.10 實機截圖（題一，第 2 面 THICKNESS 設 V）", "body": [
-     "> [!big] 第 2 面 THICKNESS 的灰色小按鈕 → Variable (V)，按鈕顯示 V。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 設 V＝告訴 OSLO「這一格你可以自己改」。題一只准動間距，所以只有它是 V。",
-     ">",
-     "> **為什麼要做**：Iterate 只會動有 V 的格。沒設 V，Iterate 沒東西可改，數字不會動；多設了半徑，就違反「只調間距」。",
-     ">",
-     "> **做完你應該懂**：V 決定「能改什麼」；下一步的操作數決定「要改到哪裡」。",
-     "",
-     "> [!warn] 不對怎麼辦",
-     "> 半徑不要設 V：題目只准調間距。第 4 面是 solve，也不要設 V。"
-    ]},
-    {"type": "card", "title": "第 5 步：操作數——EFL 那列 WGT 1、OCM21-200", "img": ["img/oslo/live-crop/q1_06a_operands_template.png", "img/oslo/live-crop/q1_06_operands_efl.png"], "img_source": "OSLO EDU 26.10 實機截圖（題一，左：產生的 21 列；右：EFL 列改好）", "body": [
-     "> [!big] Optimize → Generate Error Function → Aberration Operands…",
-     "",
-     "1. 出現 21 列，**WGT 全是 0**（第 1 張圖）。",
-     "2. 第 21 列 EFL：WGT 改 `1`，DEFINITION 改成 `OCM21-200`，按綠勾（第 2 張圖）。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 操作數＝把「焦距要 200」翻成 OSLO 看得懂的目標。OCM21 是 OSLO 算出的 EFL，OCM21-200 就是「EFL 離 200 還差多少」；WGT 1＝這一列要算分。",
-     ">",
-     "> **為什麼要做**：OSLO 看不懂中文題目，它只會把 WGT 不是 0 的列加總成「誤差」，再想辦法壓到最小。WGT 留 0 等於沒給目標，Iterate 不會動。",
-     ">",
-     "> **做完你應該懂**：誤差函數＝離目標還差多少的總分；你寫什麼目標，它就追什麼。"
-    ]},
-    {"type": "card", "title": "第 6 步：Optimize → Iterate，讀前後數字", "img": ["img/oslo/live-crop/q1_07_iterate_dialog.png", "img/oslo/live-crop/q1_08_after_iterate.png"], "img_source": "OSLO EDU 26.10 實機截圖（題一，Iterate 對話框與 Iterate 後文字視窗）", "body": [
-     "> [!big] Optimize → Iterate…，按到誤差函數不再下降。",
-     "",
-     "| | 優化前 | Iterate 後（OSLO 實測） |",
-     "|---|---|---|",
-     "| 間距（第 2 面厚） | 50 | **67.864251** |",
-     "| Efl | 196.309321 | **200** |",
-     "| 像距（第 4 面 solve） | — | **138.704830** |",
-     "| Petzval radius | — | -294.706964 |",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> Iterate＝讓 OSLO 反覆微調有 V 的格（間距），每次看誤差有沒有變小，直到誤差最小（這題可以到 0）。",
-     ">",
-     "> **為什麼要做**：這就是老師要看的「最佳化」。間距 50 → 67.86、Efl 196.31 → 200，這兩組數字證明答案是 OSLO 算出來的，不是你填的。",
-     ">",
-     "> **做完你應該懂**：設 V（能改什麼）＋操作數（目標）＋Iterate（去找），就是 OSLO 最佳化的三件事。",
-     "",
-     "> [!warn] 不對怎麼辦",
-     "> - 數字完全沒動：EFL 那列 WGT 還是 0，或間距沒有 V。",
-     "> - 間距變負的：鏡片太弱，換半徑（看本課後面）。"
-    ]},
-    {"type": "interactive", "title": "模擬器：題一 跟著操作一次（先設變數、操作數再 Iterate）", "body": "仿 Surface Data 填表，自由操作、不計分。間距格不能直接填答案，要選變數與操作數再按 Iterate，和真的 OSLO 一樣。", "task": "照起始值填表 → 變數選「面 2 THICKNESS」、操作數選「EFL WGT 1、OCM21-200」→ 按 Iterate，看間距自己變成 67.86。也可以故意選 WGT 0 或別的變數，看提示說 Iterate 為什麼不動。", "height": 720, "html_src": "exam1.html"},
-    {"type": "interactive", "title": "實機錄影：題一 Iterate 求間距", "body": "OSLO EDU 26.10 實機錄影（無聲）：間距設 V、EFL 操作數、Iterate 後間距變成 67.864251。若播放不了，看上面幾張截圖即可。", "task": "看間距和 Efl 在 Iterate 前後怎麼變。", "height": 420, "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{margin:0;padding:6px;font:14px system-ui,sans-serif}video{width:100%;max-height:380px;background:#000}</style></head><body><video src=\"img/oslo/live/q1_iterate_spacing.mp4\" controls muted playsinline preload=\"metadata\"></video><p id=\"m\"></p><script>document.querySelector('video').onerror=function(){document.getElementById('m').textContent='影片載入失敗：請看截圖。'}</script></body></html>"},
-    {"type": "card", "title": "第 7 步：畫圖、存優化後、寫前後對比", "img": ["img/oslo/live-crop/q1_09a_drawing_conditions.png", "img/oslo/live-crop/q1_10_lens_drawing.png"], "img_source": "OSLO EDU 26.10 實機截圖（題一，Lens Drawing Conditions 與優化後鏡頭圖）", "body": [
-     "> [!big] 圖＋數字＋檔案，三樣都要有。",
-     "",
-     "1. Lens → Lens Drawing Conditions，光線畫到像面；開 2D 鏡頭圖。",
-     "2. 看 Paraxial constants：EFL 200、F/# 5、NA 0.1。",
-     "3. 存 `q1_after.len`；截 Surface Data＋Paraxial constants＋鏡頭圖。",
-     "",
-     "範文（我優化了什麼、為什麼）：",
-     "> 我把兩片透鏡的間距設成變數，用 EFL 操作數（OCM21-200）當目標做最佳化。間距由 50 mm 變成 67.864 mm，EFL 由 196.31 mm 變成 200 mm，達成焦點在 200 mm 的要求。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 把結果留成證據：鏡頭圖看光真的聚在像面，Paraxial constants 看 EFL 200，存 q1_after.len。",
-     ">",
-     "> **為什麼要做**：老師只看截圖評分。沒有前後對照，看不出你做了優化；範文就是「改了什麼 → 為了什麼 → 數字怎麼變」。",
-     ">",
-     "> **做完你應該懂**：一份完整的答案＝圖＋數字＋一句解釋。"
-    ]},
-    {"type": "card", "title": "「焦點在 200 mm」是 EFL 還是 BFL？", "body": [
-     "> [!big] 已確認是 EFL：老師影片用的就是 EFL 操作數 OCM21-200（IMG_6121 03:48–03:52），優化後像距 160.984271 不是 200。",
-     "",
-     "::: cols o b",
-     "**EFL = 200（主推）**",
-     "- 操作數 EFL，OCM21-200",
-     "- 像面仍用 axial ray height solve",
-     "- BFL 算出來 138.704830",
-     "|||",
-     "**BFL = 200（另一種解讀，老師沒有用）**",
-     "- 最後一面厚度固定 200",
-     "- 操作數改成讓像面上的邊緣光線高度 = 0",
-     "- EFL 會比 200 大",
-     ":::",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> EFL 是把整組鏡片看成一片薄透鏡時的焦距；BFL 是最後一面到焦點的實際距離。兩個都叫焦距，起點不同。",
-     ">",
-     "> **為什麼要做**：選錯就會設錯操作數。老師用的是 OCM21（EFL），所以本課以 EFL = 200 為準。",
-     ">",
-     "> **做完你應該懂**：題目的 200 是 EFL；像距 138.7 是 BFL。"
-    ]},
-    {"type": "card", "title": "換別的半徑行不行？", "body": [
-     "> [!big] 透鏡太強就到不了 200；太弱間距會變負。",
-     "",
-     "| 雙凸半徑 | 平凸半徑 | Iterate 出的間距 | 結果 |",
-     "|---|---|---|---|",
-     "| ±300 | 400 | 67.864 | ✅ 推薦（OSLO 實測） |",
-     "| ±300 | 300 | 111.31 | ✅ 可以（腳本） |",
-     "| ±350 | 300 | 33.83 | ✅ 可以（腳本） |",
-     "| ±200 或 ±250 | — | 無解 | ❌ 太強 |",
-     "| 500／-250 | 321 | 46.432618 | ✅ 🧑‍🏫 老師示範（IMG_6121 06:00，腳本重算 EFL 200） |",
-     "| 200／-250 | 321 | — | ❌ 🧑‍🏫 老師也先遇到：EFL 才 141；間距拉到 200 時 EFL 188、像距已變負 -25.86（焦點落在最後一面之前），改 R1 = 500 才行（IMG_6121 01:06–02:32） |",
-     "",
-     "判斷口訣：**拉開間距，EFL 變長**。Iterate 後誤差降不下來 → 鏡片太強，換大一點的半徑；間距變負 → 鏡片太弱，換小一點的半徑。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 這張教你 Iterate 失敗時看哪裡：間距只能把焦距調一個範圍，鏡片本身太強或太弱，怎麼調間距都到不了 200。",
-     ">",
-     "> **為什麼要做**：考場上換了半徑卡住，看懂這張就知道要改半徑，而不是一直按 Iterate。",
-     ">",
-     "> **做完你應該懂**：拉開間距，EFL 變長；鏡片越強（半徑越小），EFL 越短。"
-    ]},
-    {"type": "recap", "points": ["🧑‍🏫 老師版：500／-250（F2 厚 10）＋321／0（BK7 厚 5），間距 V → Iterate 46.432618、EFL 200；檢查用 Optimize → Operands，不要重按 Aberration Operands", "直徑 40 → Ent beam radius 20；波長 0.63 只留一個；場角很小", "四個面：300/-300（F2 厚 10）、間距起始 50、400/0（BK7 厚 5）", "像面 axial ray height solve = 0", "間距設 V → EFL 列 WGT 1、OCM21-200 → Iterate：間距 67.864251、Efl 200、像距 138.704830", "存 q1_before.len／q1_after.len，截 Surface Data、Paraxial constants、鏡頭圖"], "flash": [{"front": "題一 Iterate 後間距與像距", "back": "間距 67.864251 mm；像距 138.704830 mm；EFL 200"}, {"front": "只有哪些格會被 Iterate 改？", "back": "有 V 的格（變數）"}]}
+    {
+     "type": "intro",
+     "title": "題目一在考什麼",
+     "body": [
+      "> [!big] 兩片透鏡，只准調中間的距離，讓平行光聚在 200 mm。",
+      "",
+      "題目給的東西：",
+      "- 光：平行光，**直徑 40 mm**，波長 **630 nm**",
+      "- 第一片：雙凸，玻璃 **F2**，厚 **10 mm**",
+      "- 第二片：平凸，玻璃 **BK7**，厚 **5 mm**",
+      "- 能調的：只有 **兩片之間的距離**",
+      "- 目標：焦點在 **200 mm**",
+      "",
+      "> [!warn] 老師規定：一定要用最佳化",
+      "> 間距不能直接填 67.864。",
+      "> 先填起始值 50，再讓 OSLO 自己找。",
+      "> 直接填答案只能拿來對答案（保底）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "先認識 6 個詞",
+     "body": [
+      "> [!big] 等一下每一步都會用到這 6 個詞，先看一眼就好。",
+      "",
+      "| 畫面上的字 | 意思 |",
+      "|---|---|",
+      "| Surface Data | 面資料表：一列＝一個面 |",
+      "| Ent beam radius | 入射光束半徑：光多粗 |",
+      "| V（Variable） | 變數：准 OSLO 改這格 |",
+      "| solve | 自動求解：OSLO 幫你守住一個條件 |",
+      "| Operands | 操作數：寫給 OSLO 的目標 |",
+      "| Iterate | 反覆優化：OSLO 自己試到最好 |",
+      "",
+      "EFL（有效焦距）就是題目說的「焦距 200」。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "整題路線：先看地圖",
+     "body": [
+      "> [!big] 你填起點，OSLO 找答案。",
+      "",
+      "::: flow",
+      "設光（粗細、波長）",
+      "填四個面",
+      "像面設 solve",
+      "間距設 V",
+      "寫目標 EFL 200",
+      "Iterate",
+      "截圖存檔",
+      ":::",
+      "",
+      "起始值（你親手填）：",
+      "",
+      "| 面 | Radius | Thickness | Glass |",
+      "|---|---|---|---|",
+      "| 1 | 300 | 10 | F2 |",
+      "| 2 | -300 | **50** | AIR |",
+      "| 3 | 400 | 5 | BK7 |",
+      "| 4 | 0 | solve | AIR |",
+      "",
+      "Iterate 後（OSLO 算的）：間距 50 → **67.864251**，Efl 196.309321 → **200**。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 起始值只要差不多就好。Efl 196 離 200 不遠，OSLO 才找得到答案。前後數字不同，老師才知道你真的有優化。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 1 步：開新檔，4 個面",
+     "img": "img/oslo/live-crop/q1_01_file_new.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題一）",
+     "body": [
+      "> [!big] 按 **File → New Lens**（開新鏡頭）→ 面數填 **4** → 出現空白的面資料表。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 一片透鏡有前後兩個面，兩片就是四個面。先把表格開好，後面才有地方填。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 2 步：設光束粗細",
+     "img": "img/oslo/live-crop/q1_02_new_spreadsheet.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題一）",
+     "body": [
+      "> [!big] 表格上方 **Ent beam radius**（入射光束半徑）填 `20`。",
+      "",
+      "1. 題目說直徑 40，半徑就是 20。",
+      "2. 旁邊 **Field angle**（視場角）題目沒給，填很小的數 `1e-6`。",
+      "",
+      "[[img]]",
+      "",
+      "這兩格都在表格最上方那一區。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 先告訴 OSLO 光有多粗、從多斜的方向來。填成 40，光打在鏡片上的高度變兩倍，F/# 和像差全錯。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 3 步：設波長 0.63",
+     "img": "img/oslo/live-crop/q1_04_wavelength.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題一）",
+     "body": [
+      "> [!big] 點 **Wavelength**（波長）→ 第一個改成 `0.63` → 其他刪掉，只留一個。",
+      "",
+      "[[img]]",
+      "",
+      "單位是 µm：630 nm ＝ 0.63 µm。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 波長決定玻璃的折射率。波長錯了，後面每個數字都會跟著錯。",
+      "",
+      "> [!warn] 不對怎麼辦",
+      "> 填成 630 → 那是 630 µm（遠紅外）。要填 0.63。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 4 步：填四個面（間距先填 50）",
+     "img": "img/oslo/live-crop/q1_03_surface_data_start.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題一，起始值）",
+     "body": [
+      "> [!big] 一列一個面，照順序填半徑、厚度、玻璃 → 上方 Efl 變成 **196.309321**。",
+      "",
+      "- 第 1 面：`300`、`10`、`F2`",
+      "- 第 2 面：`-300`、{b:**50**}（起始間距）、AIR",
+      "- 第 3 面：`400`、`5`、`BK7`",
+      "- 第 4 面：`0`（平面）、厚度先不管、AIR",
+      "",
+      "[[img]]",
+      "",
+      "Efl 還不到 200，這是正常的。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> Radius＝面多彎，Thickness＝到下一面的距離，Glass＝這面後面的材料。間距 50 只是起點。",
+      "",
+      "> [!note] 為什麼第 2 面是負的",
+      "> 曲率中心在右邊是正、在左邊是負。雙凸的後面向右凸，中心在左 → 負。平面填 0，不是 1e10 這種大數。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 5 步：存「優化前」",
+     "body": [
+      "> [!big] 按 **File → Save As**（另存新檔）→ 存成 `q1_before.len`。",
+      "",
+      "然後截一張 Surface Data，這張就是「優化前」。",
+      "",
+      "這時畫面上：間距 50、Efl 196.309321。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 交卷要有優化前可以比。改壞了也能打開這個檔重來。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 6 步：像面設 solve，自動跟著焦點",
+     "img": [
+      "img/oslo/solve-menu.png",
+      "img/oslo/video/q1v_02_solve.jpg"
+     ],
+     "img_source": "「六、oslo入門」講義第 20 頁（2＝Enter solve value 小視窗）；老師影片 IMG_6121 00:12（Solves → Axial ray height）",
+     "body": [
+      "> [!big] 點第 4 面 Thickness 右邊的灰色小按鈕 → 選 **Axial ray height solve**（軸上光線高度求解）→ 值填 `0`。",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：第 4 面厚度自己變成一個數字，不用手填。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 邊緣光線到像面時高度 0，就是光聚成一點的地方。等一下間距會變，有 solve 像面才會跟上。",
+      "",
+      "> [!note] solve 和 V 不一樣",
+      "> solve＝OSLO 幫你守住一個條件；V＝讓 OSLO 去改。像距是 solve，不是變數。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師在這步多做一件事：讓像面畫出來",
+     "img": "img/oslo/video/q1v_03_drawn.jpg",
+     "img_source": "老師影片 IMG_6121 00:40（Surface Control → Drawn）",
+     "body": [
+      "> [!big] IMS 那一列 → **Special**（特殊設定）→ **Surface Control**（面的顯示）→ 改成 **Drawn**（畫出來）。",
+      "",
+      "[[img]]",
+      "",
+      "- 做完 Autodraw 才會畫出像面和聚焦的光線。",
+      "- 只影響畫圖，不改任何數字。",
+      "- 老師三題都有做：IMG_6121 00:30–00:46；IMG_6124 03:50、IMG_6128 03:34。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 7 步：只把間距設成 V",
+     "img": "img/oslo/live-crop/q1_05_variables.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題一，第 2 面 THICKNESS 設 V）",
+     "body": [
+      "> [!big] 點第 2 面 THICKNESS 的灰色小按鈕 → 選 **Variable**（變數）→ 按鈕顯示 **V**。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> V＝這一格准 OSLO 改。題目只准調間距，所以只有它是 V。",
+      "",
+      "> [!warn] 不對怎麼辦",
+      "> 半徑不要設 V。第 4 面是 solve，也不要設 V。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 8 步：寫目標 EFL 200（操作數）",
+     "img": [
+      "img/oslo/live-crop/q1_06a_operands_template.png",
+      "img/oslo/live-crop/q1_06_operands_efl.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題一，左：產生的 21 列；右：EFL 列改好）",
+     "body": [
+      "> [!big] 按 **Optimize → Generate Error Function → Aberration Operands**（產生像差操作數）→ 跳出 21 列表格。",
+      "",
+      "1. 21 列的 WGT（權重）全是 0。",
+      "2. 找第 21 列 **EFL**：WGT 改 `1`。",
+      "3. DEFINITION 改成 `OCM21-200`，按綠勾。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> OCM21 是 OSLO 算出的 EFL，OCM21-200＝離 200 還差多少。WGT 1＝這一列要算分，OSLO 會把它壓到 0。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師強調：怎麼確認目標和變數有設好",
+     "img": [
+      "img/oslo/video/q1v_05_operands.jpg",
+      "img/oslo/video/q1v_06_variables.jpg"
+     ],
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6121 03:50 操作數第 21 列／05:46 Variables 視窗）",
+     "body": [
+      "> [!big] 檢查要按 **Optimize → Operands…**，不要再按 Aberration Operands。",
+      "",
+      "- WGT 一定要打 1，`OCM21` 不能刪，後面接 `-200`（IMG_6121 03:37–03:52）。",
+      "- 再按一次 Aberration Operands，表格會重設回 WGT 0，要重打。老師當場被重設過（IMG_6121 04:30–04:39）。",
+      "- 看目標：Optimize 第 3 項 **Operands…**，第 21 列 WGT 1.000000、OCM21-200.0 就對了（IMG_6121 04:45–05:15）。",
+      "- 看變數：Surface Data 上方 Draw On 左邊的 **Variables**，看到 Surf 3、Type TH（IMG_6121 05:30–05:46）。",
+      "",
+      "> [!warn] 數字都不動？",
+      "> WGT 還是 0，或剛剛重按被重設。Variables 是空的 → 間距沒設 V。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 9 步：按 Iterate，看數字自己變",
+     "img": [
+      "img/oslo/live-crop/q1_07_iterate_dialog.png",
+      "img/oslo/live-crop/q1_08_after_iterate.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題一，Iterate 對話框與 Iterate 後文字視窗）",
+     "body": [
+      "> [!big] 按 **Optimize → Iterate…**（反覆優化）→ 間距自己變成 **67.864251**、Efl 變成 **200**。",
+      "",
+      "[[img]]",
+      "",
+      "| | 優化前 | Iterate 後 |",
+      "|---|---|---|",
+      "| 間距 | 50 | **67.864251** |",
+      "| Efl | 196.309321 | **200** |",
+      "| 像距 | — | 138.704830 |",
+      "",
+      "按到誤差不再下降就停。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> OSLO 反覆微調有 V 的格，直到 EFL 剛好 200。V（能改什麼）＋目標＋Iterate，就是最佳化的三件事。",
+      "",
+      "> [!warn] 不對怎麼辦",
+      "> 完全沒動 → WGT 還是 0 或沒設 V。間距變負 → 鏡片太弱，看本課後面「換半徑」。"
+     ]
+    },
+    {
+     "type": "interactive",
+     "title": "模擬器：題一 跟著操作一次（先設變數、操作數再 Iterate）",
+     "body": "仿 Surface Data 填表，自由操作、不計分。間距格不能直接填答案，要選變數與操作數再按 Iterate，和真的 OSLO 一樣。",
+     "task": "照起始值填表 → 變數選「面 2 THICKNESS」、操作數選「EFL WGT 1、OCM21-200」→ 按 Iterate，看間距自己變成 67.86。也可以故意選 WGT 0 或別的變數，看提示說 Iterate 為什麼不動。",
+     "height": 720,
+     "html_src": "exam1.html"
+    },
+    {
+     "type": "interactive",
+     "title": "實機錄影：題一 Iterate 求間距",
+     "body": "OSLO EDU 26.10 實機錄影（無聲）：間距設 V、EFL 操作數、Iterate 後間距變成 67.864251。若播放不了，看上面幾張截圖即可。",
+     "task": "看間距和 Efl 在 Iterate 前後怎麼變。",
+     "height": 420,
+     "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{margin:0;padding:6px;font:14px system-ui,sans-serif}video{width:100%;max-height:380px;background:#000}</style></head><body><video src=\"img/oslo/live/q1_iterate_spacing.mp4\" controls muted playsinline preload=\"metadata\"></video><p id=\"m\"></p><script>document.querySelector('video').onerror=function(){document.getElementById('m').textContent='影片載入失敗：請看截圖。'}</script></body></html>"
+    },
+    {
+     "type": "card",
+     "title": "第 10 步：開鏡頭圖，確認光聚在像面",
+     "img": [
+      "img/oslo/live-crop/q1_09a_drawing_conditions.png",
+      "img/oslo/live-crop/q1_10_lens_drawing.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題一，Lens Drawing Conditions 與優化後鏡頭圖）",
+     "body": [
+      "> [!big] 按 **Lens → Lens Drawing Conditions**（畫圖設定）→ 光線畫到像面 → 開 2D 鏡頭圖。",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：光在最右邊聚成一點。",
+      "",
+      "再看 Paraxial constants（近軸常數）：EFL 200、F/# 5、NA 0.1、Petzval radius -294.706964（老師畫面約 -290.56，因為老師的半徑不同）。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 數字說焦距 200，圖讓你親眼看到光真的聚在像面上。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 11 步：存「優化後」、截圖、寫一句話",
+     "body": [
+      "> [!big] 存成 `q1_after.len` → 截一張圖 → 寫一句前後對比。",
+      "",
+      "截圖一張就好，要包含：",
+      "- Surface Data",
+      "- TW 1 文字視窗：優化前 Pxc、ITERATE 表、優化後 Pxc",
+      "- Autodraw 鏡頭圖（FOCAL LENGTH = 200）",
+      "",
+      "老師：「你截圖的部分就是截這樣而已」（IMG_6121 06:05–06:10）。",
+      "",
+      "範文：",
+      "> 我把兩片透鏡的間距設成變數，用 EFL 操作數（OCM21-200）當目標做最佳化。間距由 50 mm 變成 67.864 mm，EFL 由 196.31 mm 變成 200 mm，達成焦點在 200 mm 的要求。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 老師只看截圖評分。要看得到優化前、過程、優化後，才證明你有做最佳化。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師怎麼做（1/3）：建兩片透鏡",
+     "img": "img/oslo/video/q1v_01_slide.jpg",
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6121 00:56 題目投影片；已裁掉同學與個資）",
+     "body": [
+      "> [!big] 老師用另一組半徑，步驟和你剛剛做的一樣。",
+      "",
+      "[[img]]",
+      "",
+      "影片 IMG_6120，照時間順序：",
+      "1. 00:28–00:48 點 Primary wavln（主波長），清單沒有 0.63 就直接打 `0.63` → 0.630000",
+      "2. 01:02–01:20 在 AST 列按右鍵 → Insert After（往後插入）兩次、Insert Before（往前插入）兩次 → OBJ、1、2、AST、4、5、IMS",
+      "3. 02:14–02:56 第 1 面 200、第 2 面 -250、厚 10、F2 → Efl 181.696565",
+      "4. 03:36–03:54 第 4 面 321、厚 5、BK7；第 5 面 0 → Efl 141.282671",
+      "5. IMG_6121 00:08–00:44 第 5 面設 solve、IMS 設 Drawn → 像距 135.287958",
+      "",
+      "Ent beam radius 開拍前就是 20（直徑 40 ÷ 2）。",
+      "",
+      "老師說做法每個人不一定一樣，「我只要看最終你們截圖的結果，是不是有在指定位置」（IMG_6120 01:24）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師怎麼做（2/3）：先手動推到 200 附近",
+     "img": "img/oslo/video/q1v_04_pxc_before.jpg",
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6121 02:58 優化前 Pxc；已裁掉同學與個資）",
+     "body": [
+      "> [!big] Efl 只有 141，離 200 太遠，老師先改半徑把它推近。",
+      "",
+      "影片 IMG_6121：",
+      "1. 01:06–02:04 先試手動改間距 5～1000：間距 200 時 EFL 188，但像距已變負（-25.86），焦點跑到最後一面前面 → 失敗",
+      "2. 02:12–02:32 改第 1 面半徑：200 → 250 → 300 → 350 → 400 → 500 → Efl 191.744439",
+      "3. 02:38 間距（AST 那一列的 Thickness）設 V → 10 [V]",
+      "4. 02:56 TW 1 按 Pxc，印出優化前數字 → EFL 191.744439",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 起點離太遠，優化也找不到解。老師先手動推到 191，再交給優化收尾。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師怎麼做（3/3）：寫目標、Iterate、交卷",
+     "img": "img/oslo/video/q1v_07_after.jpg",
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6121 06:12 Iterate 後；已裁掉同學與個資）",
+     "body": [
+      "> [!big] 老師的結果：間距 10 → 46.432618，Efl 200。",
+      "",
+      "影片 IMG_6121：",
+      "1. 03:22–04:10 Aberration Operands → 第 21 列 EFL：WGT `1`、`OCM21-200` → OCM21-200.0",
+      "2. 05:52–06:04 Optimize → Iterate → OK → 間距 46.432618、像距 160.984271、Efl 200",
+      "3. 06:06–06:20 再按一次 Pxc，截 Surface Data＋TW 1＋Autodraw → EFL 200、F/# 5",
+      "",
+      "[[img]]",
+      "",
+      "老師強調：要有前後兩組數字，「我要知道你真的有做一個優化的動作」；手動試到小數點後全是 0 很難，「所以還是要用優化功能」（IMG_6121 02:58–03:12）。",
+      "",
+      "::: cols o b",
+      "**本課**",
+      "300／-300／400／0",
+      "間距 50 → 67.864251",
+      "間距放第 2 面",
+      "|||",
+      "**老師**",
+      "500／-250／321／0",
+      "間距 10 → 46.432618",
+      "間距放 AST 那一列",
+      ":::",
+      "",
+      "兩組都對，**挑一組從頭照做**。表中 EFL 與像距已用近軸腳本重算，和畫面相差不到 0.000002。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "「焦點在 200 mm」是 EFL 還是 BFL？",
+     "body": [
+      "> [!big] 是 EFL。老師用的就是 EFL 操作數 OCM21-200（IMG_6121 03:48–03:52）。",
+      "",
+      "- EFL（有效焦距）：把整組鏡片看成一片薄透鏡時的焦距。",
+      "- BFL（後焦距）：最後一面到焦點的實際距離。",
+      "",
+      "::: cols o b",
+      "**EFL = 200（照這個）**",
+      "- 操作數 OCM21-200",
+      "- 像面用 solve",
+      "- BFL 算出來 138.704830",
+      "|||",
+      "**BFL = 200（老師沒用）**",
+      "- 最後一面厚度固定 200",
+      "- 目標改成像面光線高度 = 0",
+      "- EFL 會比 200 大",
+      ":::",
+      "",
+      "老師優化後像距 160.984271，不是 200，也證明是 EFL。",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 兩個都叫焦距，起點不同。題目的 200 是 EFL；像距 138.7 是 BFL。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "Iterate 卡住：換別的半徑行不行？",
+     "body": [
+      "> [!big] 拉開間距，EFL 變長。鏡片太強到不了 200，太弱間距會變負。",
+      "",
+      "| 雙凸 | 平凸 | 間距 | 結果 |",
+      "|---|---|---|---|",
+      "| ±300 | 400 | 67.864 | ✅ 推薦（實測） |",
+      "| ±300 | 300 | 111.31 | ✅（腳本） |",
+      "| ±350 | 300 | 33.83 | ✅（腳本） |",
+      "| ±200、±250 | — | 無解 | ❌ 太強 |",
+      "| 500／-250 | 321 | 46.432618 | ✅ 🧑‍🏫 老師版 |",
+      "",
+      "老師版 IMG_6121 06:00，腳本重算 EFL 200。",
+      "",
+      "🧑‍🏫 老師也先卡過：200／-250＋321 時 EFL 才 141；間距拉到 200，EFL 188、像距已變負 -25.86。改 R1 = 500 才行（IMG_6121 01:06–02:32）。",
+      "",
+      "> [!tip] 怎麼判斷",
+      "> 誤差降不下來 → 鏡片太強，半徑換大一點。",
+      "> 間距變負 → 鏡片太弱，半徑換小一點。"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "🧑‍🏫 老師版：500／-250（F2 厚 10）＋321／0（BK7 厚 5），間距 V → Iterate 46.432618、EFL 200；檢查用 Optimize → Operands，不要重按 Aberration Operands",
+      "直徑 40 → Ent beam radius 20；波長 0.63 只留一個；場角很小",
+      "四個面：300/-300（F2 厚 10）、間距起始 50、400/0（BK7 厚 5）",
+      "像面 axial ray height solve = 0",
+      "間距設 V → EFL 列 WGT 1、OCM21-200 → Iterate：間距 67.864251、Efl 200、像距 138.704830",
+      "存 q1_before.len／q1_after.len，截 Surface Data、Paraxial constants、鏡頭圖"
+     ],
+     "flash": [
+      {
+       "front": "題一 Iterate 後間距與像距",
+       "back": "間距 67.864251 mm；像距 138.704830 mm；EFL 200"
+      },
+      {
+       "front": "只有哪些格會被 Iterate 改？",
+       "back": "有 V 的格（變數）"
+      }
+     ]
+    }
    ]
   },
   {
    "id": "e1-solo",
    "title": "題一 自己做：限時 20 分鐘",
    "pace": "free",
-   "goals": ["不看帶做，獨立在 20 分鐘內用最佳化完成題一", "交卷前用檢核表自己檢查"],
+   "goals": [
+    "不看帶做，20 分鐘內做完題一",
+    "交卷前用檢核表自己檢查"
+   ],
    "steps": [
-    {"type": "intro", "title": "計時開始：20 分鐘", "body": [
-     "> [!big] 不要回去看帶做，卡住才展開下面的提示。",
-     "",
-     "題目：用 OSLO 設計雙透鏡（雙凸 F2 厚 10 mm＋平凸 BK7 厚 5 mm）聚焦平行光；入射直徑 40 mm、波長 630 nm；調整兩透鏡間距使焦點位於 200 mm。**必須用最佳化。**",
-     "",
-     "建議時間：設光束與波長 3 分鐘 → 填面、存優化前 5 分鐘 → 變數＋操作數＋Iterate 7 分鐘 → 截圖存檔 5 分鐘。"
-    ]},
-    {"type": "card", "title": "交卷前檢核表", "body": [
-     "- [ ] Ent beam radius = 20、波長只有 0.63",
-     "- [ ] 第 1 面 F2 厚 10；第 3 面 BK7 厚 5；平面 Radius = 0",
-     "- [ ] 像面厚度是 solve（不是手填）",
-     "- [ ] 有 q1_before.len（間距 50、Efl 196.309321）",
-     "- [ ] 第 2 面 THICKNESS 顯示 V",
-     "- [ ] EFL 列 WGT 1、DEFINITION OCM21-200",
-     "- [ ] Iterate 後 Efl 200、間距 67.864251、像距 138.704830",
-     "- [ ] 有 q1_after.len、截圖、前後對比兩三句",
-     "- [ ] 🧑‍🏫 截圖一張含 Surface Data、TW 1（優化前 Pxc、ITERATE 表、優化後 Pxc 的 EFL 200.000000）、Autodraw"
-    ]},
-    {"type": "card", "title": "卡住時的提示（先想，再看）", "body": [
-     "> [!tip] 提示 1：Iterate 後數字沒動",
-     "> 第 2 面厚度有 V 嗎？EFL 那列 WGT 是不是還是 0？",
-     "",
-     "> [!tip] 提示 2：焦點不在像面上",
-     "> 最後一面厚度改用 Axial ray height solve，值 0。",
-     "",
-     "> [!tip] 提示 3：怎麼 Iterate 都到不了 200",
-     "> 半徑太小（透鏡太強）。回推薦值 300／-300／400／0。"
-    ]},
-    {"type": "card", "title": "題一 一頁操作速記", "body": [
-     "```",
-     "File→New Lens（4 面）",
-     "Ent beam radius 20｜Field 1e-6｜Wavelength 0.63（只留1個）",
-     "S1  300   10      F2",
-     "S2 -300   50 (V)  AIR   ← 起始值，Iterate 後 67.864251",
-     "S3  400    5      BK7",
-     "S4    0   solve: axial ray height 0 → 138.704830",
-     "存 q1_before.len（Efl 196.309321）",
-     "Optimize→Generate Error Function→Aberration Operands",
-     "  第21列 EFL: WGT 1, OCM21-200 → 綠勾",
-     "Optimize→Iterate → Efl 200｜F/# 5｜NA 0.1｜Petzval -294.706964",
-     "存 q1_after.len → 截 Surface Data＋Paraxial＋鏡頭圖",
-     "```",
-     "",
-     "> [!why] 🧭 每一行在做什麼",
-     "> - Ent beam radius／Field／Wavelength：定義光（多粗、多斜、什麼顏色）。",
-     "> - S1～S4：兩片透鏡的四個面；間距 50 只是起點。",
-     "> - solve：讓像面永遠在焦點，間距改了也跟得上。",
-     "> - 存 q1_before：留下優化前的證據。",
-     "> - 間距 V：准 OSLO 改它。",
-     "> - OCM21-200、WGT 1：告訴 OSLO 目標是 EFL 200。",
-     "> - Iterate：OSLO 反覆微調間距，直到 EFL 剛好 200。",
-     "> - 存 q1_after＋截圖：留下優化後的證據。"
-    ]},
-    {"type": "recap", "points": ["20 分鐘內做完才算練成", "檢核表 8 項全勾再交卷", "最佳化是必做：起始值 50 → Iterate"], "flash": [{"front": "題一變數與操作數", "back": "變數：第 2 面 THICKNESS；操作數：EFL WGT 1、OCM21-200"}]}
+    {
+     "type": "intro",
+     "title": "計時開始：20 分鐘",
+     "body": [
+      "> [!big] 不要回去看帶做，卡住才翻下一頁的提示。",
+      "",
+      "題目：",
+      "- 雙凸 F2 厚 10 mm＋平凸 BK7 厚 5 mm",
+      "- 平行光入射直徑 40 mm、波長 630 nm",
+      "- 調兩片的間距，讓焦點在 200 mm",
+      "- **必須用最佳化**",
+      "",
+      "建議時間：",
+      "",
+      "::: flow",
+      "設光束、波長 3 分鐘",
+      "填面、存優化前 5 分鐘",
+      "V＋目標＋Iterate 7 分鐘",
+      "截圖存檔 5 分鐘",
+      ":::"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "交卷前檢核表",
+     "body": [
+      "> [!big] 全部打勾再交。",
+      "",
+      "**設定**",
+      "- [ ] Ent beam radius = 20、波長只有 0.63",
+      "- [ ] 第 1 面 F2 厚 10；第 3 面 BK7 厚 5；平面 Radius = 0",
+      "- [ ] 像面厚度是 solve（不是手填）",
+      "",
+      "**優化**",
+      "- [ ] 有 q1_before.len（間距 50、Efl 196.309321）",
+      "- [ ] 第 2 面 THICKNESS 顯示 V",
+      "- [ ] EFL 列 WGT 1、DEFINITION OCM21-200",
+      "- [ ] Iterate 後 Efl 200、間距 67.864251、像距 138.704830",
+      "",
+      "**交件**",
+      "- [ ] 有 q1_after.len、截圖、前後對比兩三句",
+      "- [ ] 🧑‍🏫 截圖一張：Surface Data＋TW 1（優化前 Pxc、ITERATE 表、優化後 Pxc 的 EFL 200.000000）＋Autodraw"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "卡住時的提示（先想，再看）",
+     "body": [
+      "> [!tip] Iterate 後數字沒動",
+      "> 第 2 面厚度有 V 嗎？EFL 那列 WGT 是不是還是 0？",
+      "",
+      "> [!tip] 焦點不在像面上",
+      "> 最後一面厚度改用 Axial ray height solve，值 0。",
+      "",
+      "> [!tip] 怎麼 Iterate 都到不了 200",
+      "> 半徑太小（透鏡太強）。回推薦值 300／-300／400／0。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "題一 一頁速記",
+     "body": [
+      "> [!big] 定義光 → 填面 → solve → V → 目標 → Iterate → 存證據。",
+      "",
+      "1. **File → New Lens**，4 面",
+      "2. Ent beam radius `20`｜Field `1e-6`｜Wavelength `0.63`（只留 1 個）",
+      "3. 填面：",
+      "   - S1：300、10、F2",
+      "   - S2：-300、{b:50}（V）、AIR → Iterate 後 67.864251",
+      "   - S3：400、5、BK7",
+      "   - S4：0、solve（axial ray height 0）→ 138.704830",
+      "4. 存 q1_before.len（Efl 196.309321）",
+      "5. **Optimize → Generate Error Function → Aberration Operands**：第 21 列 EFL，WGT 1、OCM21-200 → 綠勾",
+      "6. **Optimize → Iterate** → Efl 200｜F/# 5｜NA 0.1｜Petzval -294.706964",
+      "7. 存 q1_after.len → 截 Surface Data＋Paraxial＋鏡頭圖",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 前兩行定義光，S1～S4 是鏡片，solve 讓像面跟著焦點。V 和目標告訴 OSLO 改什麼、改到哪；前後存檔就是證據。"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "20 分鐘內做完才算練成",
+      "檢核表 8 項全勾再交卷",
+      "最佳化是必做：起始值 50 → Iterate"
+     ],
+     "flash": [
+      {
+       "front": "題一變數與操作數",
+       "back": "變數：第 2 面 THICKNESS；操作數：EFL WGT 1、OCM21-200"
+      }
+     ]
+    }
    ]
   },
   {
    "id": "e2-guided",
    "title": "題二 帶做：單片雙凸透鏡的球差與最佳化",
    "pace": "free",
-   "goals": ["做出 R=±100、BK7 厚 20 的雙凸透鏡並看懂 ray fan", "兩個 RADIUS 設 V、SA3 WGT 1、EFL WGT 100，Iterate 做出前後對比", "會檢查邊緣厚度不能是負的"],
+   "goals": [
+    "做出 R=±100、BK7 厚 20 的雙凸透鏡並看懂 ray fan",
+    "兩個 RADIUS 設 V、SA3 WGT 1、EFL WGT 100，Iterate 做出前後對比",
+    "會檢查邊緣厚度不能是負的"
+   ],
    "steps": [
-    {"type": "intro", "title": "題目二在考什麼", "body": [
-     "> [!big] 一片雙凸透鏡，看它的球差，再用最佳化改曲率讓球差變小。",
-     "",
-     "- 平行光入射 **半徑 30 mm**（和題一的「直徑」不同！）",
-     "- 波長 **643.8 nm**",
-     "- 玻璃 **BK7**，厚 **20 mm**",
-     "- 用 **Ray Aberration** 圖截圖，優化前後對比",
-     "",
-     "🧑‍🏫 老師強調：老師上課當場把題二改成「半徑」、波長改成 643.8，「因為我怕你們覺得都只有直徑…所以還是幫我確認一下是直徑還是半徑」（出處：IMG_6124 00:10–00:18；01:27 填 30、01:31 填 0.6438）。早一分鐘的 IMG_6122 畫面還寫「直徑 40mm」，那是改之前的舊版，**以半徑 30 為準**。",
-     "",
-     "> [!warn] 老師規定：一定要用最佳化",
-     "> 不能直接把半徑改成答案。起始 100／-100，靠 Iterate 找出新半徑。"
-    ]},
-    {"type": "card", "title": "🧑‍🏫 老師示範版（上）：建檔與出圖（IMG_6124）", "img": ["img/oslo/video/q2v_01_slide.jpg", "img/oslo/video/q2v_02_abr.jpg", "img/oslo/video/q2v_03_rayfan.jpg"], "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6124 00:18 題目投影片／04:46 TW 1 的 Abr／05:08 Ray Intercept Curves；已裁掉同學與個資）", "body": [
-     "> [!big] 老師的起始半徑是 321／-123；建檔、出圖的流程照抄，優化那段老師卡住了，看下一張卡。",
-     "",
-     "| 時間碼 | 老師做了什麼 | 畫面數字 |",
-     "|---|---|---|",
-     "| IMG_6124 01:00–01:18 | File → New Lens，Custom lens，Number of surfaces 填 2 | OBJ、AST、2、IMS |",
-     "| IMG_6124 01:28–01:54 | Ent beam radius 30；Primary wavln 從清單選 0.6438 C' (Cd) | 0.643847 |",
-     "| IMG_6124 02:08–02:28 | AST 半徑 321、第 2 面 -123、Glass 打 BK7、厚 20 | Efl 175.450975 |",
-     "| IMG_6124 02:48–03:22 | 表格不小心關掉：Lens → Surface Data Spreadsheet 叫回來，不用重開新檔 | — |",
-     "| IMG_6124 03:38–03:56 | 第 2 面 Thickness → Solves → Axial ray height 0；IMS Special → Surface Control → Drawn | 像距 171.736315 |",
-     "| IMG_6124 04:38–04:46 | TW 1 工具列按 **Abr** 看像差數值 | SA3 -2.178654、SA5 -0.227660 |",
-     "| IMG_6124 05:04–05:08 | GW 1 工具列紅色曲線圖示 Plot report graphics ray analysis → Ray Intercept Curves（就是題目的 Ray Aberration 圖） | — |",
-     "| IMG_6124 05:33–05:42 | 優化前截圖：TW 1 的 Abr 和 Ray Analysis 一起截 | — |",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 老師做兩件事：建好單片雙凸透鏡，然後叫出「優化前」的兩個證據——TW 1 的 Abr 數字（SA3 球差多大）和 Ray Intercept 圖（球差長什麼樣子）。",
-     ">",
-     "> **為什麼要做**：題二要比前後，所以優化前一定要先截。老師說要先存再優化，「因為你有可能會一直改」（IMG_6124 10:32）。",
-     ">",
-     "> **做完你應該懂**：Abr 給數字、Ray Intercept 給形狀，兩個一起截。"
-    ]},
-    {"type": "card", "title": "🧑‍🏫 老師示範版（下）：優化過程（IMG_6124）", "img": ["img/oslo/video/q2v_04_operands.jpg", "img/oslo/video/q2v_05_cc_after.jpg"], "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6124 08:14 SA3 操作數／12:12 改用 CC 後的前後 SA3）", "body": [
-     "| 時間碼 | 老師做了什麼 | 畫面數字 |",
-     "|---|---|---|",
-     "| IMG_6124 06:36 | 只把前表面（AST）RADIUS 設 V | 321 [V] |",
-     "| IMG_6124 06:47–07:45 | 講義第 30 頁 OCM 總表：SA3 是第 9 項；SA3 絕對值比 SA5 大，先壓 SA3 | — |",
-     "| IMG_6124 07:52–08:16 | Aberration Operands 第 9 列 SA3：WGT 1、DEFINITION `OCM9-0` | — |",
-     "| IMG_6124 08:30–08:47 | Iterate → 前表面變 -768.343235，「已經不是雙凸透鏡」 | SA3 -2.034344 |",
-     "| IMG_6124 08:58–11:02 | Variables 裡給曲率 CV 設上下限，R1 改 200 再 Iterate，還是跑成負的 | R1 -820.955499 |",
-     "| IMG_6124 11:14–11:36 | R1 改 300；Variables 的 Type 改 Conic constant (CC)，範圍 -1～1 | SA3 -2.193022 |",
-     "| IMG_6124 12:02–12:28 | Iterate → AST 的 Special 出現 A（變成非球面），SA3 變小一點 | SA3 -2.148689 |",
-     "| IMG_6124 12:46–13:18 | 優化後再截一次，貼進簡報，用紅框框出前後 SA3 | — |",
-     "| IMG_6124 13:17–14:02 | 老師猜失敗原因是光欄在變數那一面，插一個空氣面把光欄分開；影片在 Iterate 前結束 | 待確認 |",
-     "",
-     "表中 EFL、像距、SA3 已用近軸＋三階像差腳本重算，和畫面相差不到 0.000002。🧑‍🏫 老師強調：「為什麼要先儲存再優化？因為你有可能會一直改」（IMG_6124 10:32–10:37）。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 老師只把前表面設 V、目標只放 SA3，Iterate 後鏡片變成彎月形；改用非球面係數 CC，SA3 才小一點。",
-     ">",
-     "> **為什麼要做**：只給「球差變小」一個目標，OSLO 會用最省事的方法：把鏡片變弱。這就是本課要用 EFL 鎖住焦距的原因。",
-     ">",
-     "> **做完你應該懂**：目標沒寫清楚，優化會找到你不想要的答案。"
-    ]},
-    {"type": "card", "title": "老師的優化為什麼把雙凸變成彎月形？", "body": [
-     "> [!big] 只動前表面、只壓 SA3、不管焦距 → SA3 最小的地方在 R1 ≈ -760，OSLO 就往那裡走。",
-     "",
-     "腳本掃描（R2 固定 -123、BK7 厚 20、入射半徑 30、0.6438 µm）：|SA3| 最小出現在 R1 ≈ -761、SA3 ≈ -2.0343，和老師畫面 R1 -768.343235、SA3 -2.034344 吻合（最小值附近很平，差幾 mm 幾乎不變）。同時焦距從 175 變成 282——鏡片變弱，球差自然變小。這正是本課「固定 EFL」要防的事。",
-     "",
-     "::: cols o b",
-     "**本課推薦做法（保持雙凸）**",
-     "- 🧑‍🏫 老師說曲率「前後表面都改」也可以（IMG_6124 06:28–06:33）",
-     "- 兩個 RADIUS 都設 V",
-     "- SA3 WGT 1＋EFL WGT 100 固定焦距",
-     "- OSLO 實測：60.79／-309.34，仍是雙凸",
-     "|||",
-     "**老師最後的做法（改 CC）**",
-     "- 變數改成第 1 面 Conic constant，-1～1",
-     "- SA3 -2.193022 → -2.148689",
-     "- 變成非球面（Special 出現 A），不是改曲率",
-     "- 題目寫「優化透鏡曲率」，用 CC 交卷前先問老師",
-     ":::",
-     "",
-     "> [!note] Variables 裡的 CV 是曲率 = 1／R",
-     "> 想讓 R 在 10～100 mm，CV 填 0.01～0.1（老師口誤說 0.001，畫面打的是 0.01，IMG_6124 09:30–09:48）。老師設了上下限，OSLO 仍跑到負值；原因影片沒講完（待確認）。"
-    ]},
-    {"type": "card", "title": "什麼是球差？", "img": "img/oslo/live-crop/q2_03_rayfan_before.png", "img_source": "OSLO EDU 26.10 實機截圖（題二優化前 ray fan）", "body": [
-     "> [!big] 透鏡邊緣的光折得太多，比中間的光早聚焦。",
-     "",
-     "球面透鏡中間和邊緣彎曲方式一樣，但邊緣光線打到的角度比較斜，折得比較厲害，焦點比較近。",
-     "",
-     "在 Ray Aberration（ray fan）圖上：中間平、兩邊翹起來的 S 形 = 有球差。線越平，球差越小。"
-    ]},
-    {"type": "card", "title": "第 1 步：建透鏡（起始值）、檢查邊緣厚度", "img": ["img/oslo/live-crop/q2_01_surface_data.png", "img/oslo/live-crop/q2_02a_edge_dialog.png", "img/oslo/live-crop/q2_02_edge_thickness.png"], "img_source": "OSLO EDU 26.10 實機截圖（題二，起始 Surface Data 與邊緣厚度）", "body": [
-     "> [!big] R1 = 100、R2 = -100、厚 20、BK7、入射半徑 30。",
-     "",
-     "| 面 | Radius | Thickness | Glass |",
-     "|---|---|---|---|",
-     "| 1 | 100 | 20 | BK7 |",
-     "| 2 | -100 | solve（約 93.72） | AIR |",
-     "",
-     "Ent beam radius **30**，波長 **0.6438**（只留一個），場角很小。應該看到 Efl **100.557087**。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 建一片雙凸透鏡當優化的起點，並檢查「邊緣厚度」：鏡片最外圈還剩多厚。",
-     ">",
-     "> **為什麼要做**：優化可能把面改得很彎，邊緣厚度變負＝真實做不出來。先知道起點是 10.79，優化後再查一次。題二給的是半徑 30，直接填 30。",
-     ">",
-     "> **做完你應該懂**：算得出來不等於做得出來，邊緣厚度是底線。",
-     "",
-     "> [!warn] 邊緣厚度不能變負",
-     "> 每一面在高度 30 處凸出的量 sag = R − √(R² − 30²)。R = 100 → sag ≈ 4.61；邊緣厚 = 20 − 4.61 − 4.61 = **10.79 mm** ✅。半徑太小（例如 50）邊緣會變 0 或負 → 做不出來。"
-    ]},
-    {"type": "card", "title": "第 2 步：存優化前、截 ray fan（刻度填 6）", "img": ["img/oslo/live-crop/q2_03a_rayfan_dialog.png", "img/oslo/live-crop/q2_03_rayfan_before.png", "img/oslo/live-crop/q2_04_lsa_before.png"], "img_source": "OSLO EDU 26.10 實機截圖（題二，ray fan 對話框、優化前 ray fan 與縱向球差）", "body": [
-     "> [!big] 先存 q2_before.len，再截圖。",
-     "",
-     "1. File → Save As `q2_before.len`。",
-     "2. 開 ray fan 對話框，**Aberration axis graphics scale 填 `6`**（優化後也用 6，前後同刻度）。",
-     "3. 截 ray fan 與縱向球差圖：邊緣光線縱向球差約 **-15.05 mm**。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> Ray fan 把「從鏡片不同高度進來的光，落在像面偏多少」畫成一條線。整條平貼 0＝所有光聚在同一點。",
-     ">",
-     "> **為什麼要做**：這張是球差的「優化前證據」。刻度固定 6，優化後也用 6，線有沒有變平才比得出來。",
-     ">",
-     "> **做完你應該懂**：兩端翹起的 S 形＝球差；斜直線＝像面放錯（離焦）。",
-     "",
-     "> [!warn] 不對怎麼辦",
-     "> 曲線是一條斜直線 → 像面離焦了，重新做 solve；離焦會混進 ray fan，看不出真正的球差。"
-    ]},
-    {"type": "card", "title": "第 3 步：設變數——兩個 RADIUS 都是 V", "img": "img/oslo/live-crop/q2_05_variables_cv.png", "img_source": "OSLO EDU 26.10 實機截圖（題二，Variables：CV 1、CV 2）", "body": [
-     "> [!big] 第 1、2 面 RADIUS 灰色小按鈕 → Variable (V)。",
-     "",
-     "Variables 表會顯示 **CV 1、CV 2**（曲率 = 1/半徑）。厚度 20 是題目給的，不能設 V。",
-     "",
-     "這是本課推薦做法（老師允許「前後表面都改」）。老師示範只設前表面，結果變成彎月形，見前面「老師的優化為什麼把雙凸變成彎月形？」。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 准 OSLO 改兩個面的彎曲程度。OSLO 內部改的是曲率 CV（＝1／半徑），所以 Variables 顯示 CV 1、CV 2。",
-     ">",
-     "> **為什麼要做**：球差看的是「兩個面怎麼分擔折射」，也就是鏡片形狀。兩面都能動，才能在焦距不變時換形狀。厚度 20 是題目規定，不能動。",
-     ">",
-     "> **做完你應該懂**：題二是在改鏡片的形狀，不是改材料或厚度。"
-    ]},
-    {"type": "card", "title": "第 4 步：操作數——SA3 WGT 1、EFL WGT 100", "img": "img/oslo/live-crop/q2_06_operands_sa_efl.png", "img_source": "OSLO EDU 26.10 實機截圖（題二，Operands：SA3 與 EFL）", "body": [
-     "> [!big] Optimize → Generate Error Function → Aberration Operands…",
-     "",
-     "- 第 9 列 **SA3**（三階球差，OCM9）：WGT `1`",
-     "- 第 21 列 **EFL**：WGT `100`，DEFINITION `OCM21-100.557087`（固定原本焦距）",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 給 OSLO 兩個目標：SA3（三階球差）越小越好；EFL 維持原本的 100.557。WGT 是「多在乎」，EFL 給 100＝焦距絕對不能跑。",
-     ">",
-     "> **為什麼要做**：單片球面的 SA3 壓不到 0。只壓 SA3 的話，OSLO 會把鏡片變平、焦距變長來偷懶（老師示範就變成彎月形）。鎖住 EFL，前後比較才公平。",
-     ">",
-     "> **做完你應該懂**：操作數可以放好幾個目標，WGT 決定誰比較重要。"
-    ]},
-    {"type": "card", "title": "第 5 步：Iterate，讀前後數字", "img": ["img/oslo/live-crop/q2_07_surface_data_after.png", "img/oslo/live-crop/q2_10_edge_after.png"], "img_source": "OSLO EDU 26.10 實機截圖（題二，Iterate 後 Surface Data 與邊緣厚度）", "body": [
-     "> [!big] Optimize → Iterate…，按到誤差函數不再下降。",
-     "",
-     "| | 優化前 | Iterate 後（OSLO 實測） |",
-     "|---|---|---|",
-     "| R1 | 100 | **60.794648** |",
-     "| R2 | -100 | **-309.339627** |",
-     "| Efl | 100.557087 | 100.558385 |",
-     "| 像距 | 約 93.72 | 89.316941 |",
-     "| 縱向球差 | -15.05 | **-9.68** |",
-     "",
-     "仍是雙凸（R1 > 0、R2 < 0），邊緣厚度仍為正。存 `q2_after.len`。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> OSLO 反覆調兩個曲率，在焦距不變的條件下，找球差最小的形狀。",
-     ">",
-     "> **為什麼要做**：單片球面透鏡的球差不會歸零，Iterate 找到的是「最小」。結果前面彎、後面接近平（60.79／-309.34），兩個面分擔折射，邊緣的光就不會折過頭。",
-     ">",
-     "> **做完你應該懂**：最佳化是在條件內找最好，不保證歸零。"
-    ]},
-    {"type": "card", "title": "第 6 步：前後對比（同刻度 6）", "img": ["img/oslo/live-crop/q2_08_rayfan_after.png", "img/oslo/live-crop/q2_09_lsa_after.png", "img/oslo/live-crop/q2_11_rayfan_compare.png"], "img_source": "OSLO EDU 26.10 實機截圖（題二，優化後 ray fan、縱向球差、前後並排）", "body": [
-     "> [!big] 兩張 ray fan 刻度都是 6，才看得出變好。",
-     "",
-     "範文：",
-     "> 我把兩個面的半徑設成變數，用 SA3（WGT 1）降球差，同時用 EFL 操作數（WGT 100、OCM21-100.557087）固定焦距。優化後 R1 60.79、R2 -309.34，仍是雙凸，縱向球差由 -15.05 mm 降到 -9.68 mm。單片球面透鏡的球差無法歸零，只能找到最小的形狀。",
-     "",
-     "🧑‍🏫 老師的交卷樣子（IMG_6124 05:33–06:08、12:46–13:18）：優化前、優化後各截一張，每張都有 TW 1 的 **Abr 數值**＋**Ray Intercept Curves 圖**；貼進簡報後用紅框框出前後的 SA3。「這題你們主要是需要解釋的是我有讓我的球差變更好」（12:30–12:42）。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 把前後兩張同刻度的 ray fan 和 SA3 數字擺在一起，這就是題二的答案。",
-     ">",
-     "> **為什麼要做**：老師說這題要解釋「我讓球差變更好」。刻度不同時兩條線看起來一樣大，就比不出來。",
-     ">",
-     "> **做完你應該懂**：分析句型：改了什麼 → 鎖住什麼 → 哪個數字從多少變多少。"
-    ]},
-    {"type": "interactive", "title": "模擬器：題二 ray fan 前後對照", "body": "自由操作、不計分：填優化前後的半徑，看同刻度 ray fan 怎麼變，以及邊緣厚度警告。頁面優化結果約 60.75／-310.6，OSLO 實測 60.794648／-309.339627。", "task": "先看優化前的 S 形 ray fan → 填入固定 EFL 優化後的半徑，看同刻度下線變平 → 把半徑改小一點，看邊緣厚度什麼時候變負。", "height": 760, "html_src": "exam2.html"},
-    {"type": "interactive", "title": "實機錄影：題二優化與 ray fan", "body": "OSLO EDU 26.10 實機錄影（無聲）：兩個半徑設 V、SA3＋EFL 操作數、Iterate 前後 ray fan。若播放不了，看上面的截圖即可。", "task": "看 ray fan 在 Iterate 前後的變化（刻度 6）。", "height": 420, "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{margin:0;padding:6px;font:14px system-ui,sans-serif}video{width:100%;max-height:380px;background:#000}</style></head><body><video src=\"img/oslo/live/q2_optimize_rayfan.mp4\" controls muted playsinline preload=\"metadata\"></video><p id=\"m\"></p><script>document.querySelector('video').onerror=function(){document.getElementById('m').textContent='影片載入失敗：請看截圖。'}</script></body></html>"},
-    {"type": "recap", "points": ["🧑‍🏫 老師當場改成「半徑 30」、波長 643.8（IMG_6124 00:10–01:31）", "🧑‍🏫 老師版只動前表面 → 變彎月形；本課兩面都 V＋固定 EFL 才保持雙凸；交卷是前後兩張 Abr＋Ray Intercept，紅框標 SA3", "入射半徑 30 直接填 30；波長 0.6438", "R ±100 厚 20：邊緣厚 10.79 > 0", "先存 q2_before.len、ray fan 刻度 6", "兩個 RADIUS 設 V；SA3 WGT 1、EFL WGT 100、OCM21-100.557087 → Iterate", "OSLO 實測 R1 60.794648／R2 -309.339627，球差 -15.05 → -9.68；前後同刻度"], "flash": [{"front": "題二為什麼 EFL 權重要 100？", "back": "SA3 降不到 0，權重小的話優化器會犧牲焦距（把鏡片變平）"}, {"front": "題二 ray fan 刻度", "back": "Aberration axis graphics scale 填 6，前後一樣"}]}
+    {
+     "type": "intro",
+     "title": "題目二在考什麼",
+     "body": [
+      "> [!big] 一片雙凸透鏡，先看球差，再用最佳化改曲率讓球差變小。",
+      "",
+      "題目給的東西：",
+      "- 光：平行光，入射 **半徑 30 mm**（題一是「直徑」，這題是半徑）",
+      "- 波長：**643.8 nm**",
+      "- 鏡片：玻璃 **BK7**，厚 **20 mm**",
+      "- 交卷：**Ray Aberration** 圖，優化前後對比",
+      "",
+      "🧑‍🏫 老師上課當場把題目改成「半徑」、波長改成 643.8（IMG_6124 00:10–00:18；01:27 填 30、01:31 填 0.6438）。",
+      "老師原話：「因為我怕你們覺得都只有直徑…所以還是幫我確認一下是直徑還是半徑」。",
+      "早一分鐘的 IMG_6122 畫面還寫「直徑 40mm」，那是舊版。**以半徑 30 為準**。",
+      "",
+      "> [!warn] 老師規定：一定要用最佳化",
+      "> 不能直接把半徑改成答案。",
+      "> 起始填 100／-100，靠 Iterate 找新半徑。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "先認識 6 個詞",
+     "body": [
+      "> [!big] 等一下每一步都會用到這 6 個詞，先看一眼就好。",
+      "",
+      "| 畫面上的字 | 意思 |",
+      "|---|---|",
+      "| Ray Aberration（ray fan） | 像差曲線圖：每條光偏多少 |",
+      "| SA3 | 三階球差：球差的主要部分 |",
+      "| Abr | 印出像差數字的按鈕 |",
+      "| CV | 曲率＝1／半徑 |",
+      "| WGT | 權重：這個目標多重要 |",
+      "| 邊緣厚度 | 鏡片最外圈還剩多厚 |",
+      "",
+      "OSLO 裡 ray fan 的正式名稱是 Ray Intercept Curves，就是題目說的 Ray Aberration 圖。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "什麼是球差？",
+     "img": "img/oslo/live-crop/q2_03_rayfan_before.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題二優化前 ray fan）",
+     "body": [
+      "> [!big] 透鏡邊緣的光折得太多，比中間的光早聚焦。這叫球差。",
+      "",
+      "1. 球面透鏡中間和邊緣彎的方式一樣。",
+      "2. 但邊緣的光打得比較斜，折得比較厲害。",
+      "3. 所以邊緣的焦點比較近，光在像面散成一團。",
+      "",
+      "[[img]]",
+      "",
+      "看 ray fan：中間平、兩邊翹起來的 S 形＝有球差。線越平，球差越小。",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 題二要讓這條 S 形變平。先認得它的樣子，後面才知道有沒有變好。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "整題路線：先看地圖",
+     "body": [
+      "> [!big] 先截優化前，再讓 OSLO 改形狀，最後同刻度比一比。",
+      "",
+      "::: flow",
+      "設光（半徑 30、波長 0.6438）",
+      "填兩個面（100／-100）",
+      "查邊緣厚度",
+      "存 q2_before.len、截 ray fan",
+      "兩個 RADIUS 設 V",
+      "寫目標 SA3＋EFL",
+      "Iterate",
+      "存 q2_after.len、同刻度對比",
+      ":::",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 題二是改鏡片的形狀，不改材料、不改厚度。焦距要鎖住，前後比較才公平。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 1 步：開新檔、設光",
+     "body": [
+      "> [!big] 按 **File → New Lens**（開新鏡頭）開 2 個面 → 再填光的粗細和波長。",
+      "",
+      "1. **Ent beam radius**（入射光束半徑）填 {b:30}：題目給的就是半徑。",
+      "2. **Wavelength**（波長）填 {b:0.6438}，其他刪掉只留一個。",
+      "3. 場角題目沒給，填很小的數。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 先告訴 OSLO 光多粗、什麼顏色。題一要除以 2，題二不用。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 2 步：填兩個面",
+     "img": "img/oslo/live-crop/q2_01_surface_data.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題二，起始 Surface Data 與邊緣厚度）",
+     "body": [
+      "> [!big] 照表填半徑、厚度、玻璃 → 上方 Efl 變成 **100.557087**。",
+      "",
+      "| 面 | Radius | Thickness | Glass |",
+      "|---|---|---|---|",
+      "| 1 | {b:100} | {b:20} | BK7 |",
+      "| 2 | {b:-100} | solve | AIR |",
+      "",
+      "第 2 面厚度設 Axial ray height solve（軸上光線高度求解）＝0，會自己變成約 93.72。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> R1 = 100、R2 = -100 就是一片對稱的雙凸透鏡，這是優化的起點。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 3 步：檢查邊緣厚度",
+     "img": [
+      "img/oslo/live-crop/q2_02a_edge_dialog.png",
+      "img/oslo/live-crop/q2_02_edge_thickness.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題二，起始 Surface Data 與邊緣厚度）",
+     "body": [
+      "> [!big] 開邊緣厚度視窗 → 應該看到約 **10.79 mm**，是正的。",
+      "",
+      "[[img]]",
+      "",
+      "自己也能算：",
+      "1. 每一面在高度 30 處凸出的量 sag = R − √(R² − 30²)。",
+      "2. R = 100 → sag ≈ 4.61。",
+      "3. 邊緣厚 = 20 − 4.61 − 4.61 = **10.79 mm** ✅",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 優化可能把面改得很彎。邊緣厚度變負＝做不出來。先記住起點 10.79，優化後再查一次。",
+      "",
+      "> [!warn] 邊緣厚度不能變負",
+      "> 半徑太小（例如 50），邊緣會變 0 或負。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 4 步：存「優化前」",
+     "body": [
+      "> [!big] 按 **File → Save As**（另存新檔）→ 存成 `q2_before.len`。",
+      "",
+      "這時畫面上：R1 100、R2 -100、Efl 100.557087。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 題二要比前後，優化前一定要先存。改壞了也能打開這個檔重來。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 5 步：截 ray fan（刻度填 6）",
+     "img": [
+      "img/oslo/live-crop/q2_03a_rayfan_dialog.png",
+      "img/oslo/live-crop/q2_03_rayfan_before.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題二，ray fan 對話框、優化前 ray fan 與縱向球差）",
+     "body": [
+      "> [!big] 開 ray fan 對話框 → **Aberration axis graphics scale**（像差軸刻度）填 `6` → 出現 S 形曲線。",
+      "",
+      "[[img]]",
+      "",
+      "優化後也要用 {b:6}，前後同刻度才比得出來。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> Ray fan 畫的是：不同高度進來的光，落在像面偏多少。整條平貼 0＝全部聚在同一點。",
+      "",
+      "> [!warn] 不對怎麼辦",
+      "> 曲線是一條斜直線 → 像面離焦了，重新做 solve。離焦會混進 ray fan，看不出真正的球差。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 6 步：截縱向球差圖",
+     "img": "img/oslo/live-crop/q2_04_lsa_before.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題二，ray fan 對話框、優化前 ray fan 與縱向球差）",
+     "body": [
+      "> [!big] 再截一張縱向球差圖 → 邊緣光線約 **-15.05 mm**。",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：越外圈的光，焦點離像面越遠。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 這張和上一張 ray fan 就是「優化前證據」。-15.05 是等一下要比的數字。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 7 步：兩個 RADIUS 都設 V",
+     "img": "img/oslo/live-crop/q2_05_variables_cv.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題二，Variables：CV 1、CV 2）",
+     "body": [
+      "> [!big] 第 1、2 面 RADIUS 的灰色小按鈕 → **Variable**（變數）→ Variables 表出現 **CV 1、CV 2**。",
+      "",
+      "[[img]]",
+      "",
+      "1. CV＝曲率＝1／半徑，OSLO 內部改的是它。",
+      "2. 厚度 20 是題目給的，不能設 V。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 球差看的是兩個面怎麼分擔折射。兩面都能動，才能在焦距不變時換形狀。",
+      "",
+      "> [!note] 老師允許兩面都改",
+      "> 🧑‍🏫 老師說曲率「前後表面都改」也可以（IMG_6124 06:28–06:33）。老師示範只設前表面，結果變彎月形，本課後面有說明。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 8 步：寫目標 SA3 和 EFL",
+     "img": "img/oslo/live-crop/q2_06_operands_sa_efl.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題二，Operands：SA3 與 EFL）",
+     "body": [
+      "> [!big] 按 **Optimize → Generate Error Function → Aberration Operands**（產生像差操作數）→ 改兩列。",
+      "",
+      "1. 第 9 列 **SA3**（三階球差，OCM9）：WGT 填 {b:1}。",
+      "2. 第 21 列 **EFL**：WGT 填 {b:100}。",
+      "3. EFL 的 DEFINITION 改成 `OCM21-100.557087`，固定原本焦距。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> SA3 越小越好，EFL 維持 100.557。EFL 給 100＝焦距絕對不能跑。",
+      "",
+      "> [!note] 為什麼一定要鎖 EFL",
+      "> 單片球面的 SA3 壓不到 0。只壓 SA3，OSLO 會把鏡片變平、焦距變長來偷懶。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 9 步：按 Iterate，讀前後數字",
+     "img": "img/oslo/live-crop/q2_07_surface_data_after.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題二，Iterate 後 Surface Data 與邊緣厚度）",
+     "body": [
+      "> [!big] 按 **Optimize → Iterate…**（反覆優化）→ 按到誤差不再下降 → R1 變 **60.794648**、R2 變 **-309.339627**。",
+      "",
+      "[[img]]",
+      "",
+      "| | 優化前 | Iterate 後 |",
+      "|---|---|---|",
+      "| R1 | 100 | **60.794648** |",
+      "| R2 | -100 | **-309.339627** |",
+      "| Efl | 100.557087 | 100.558385 |",
+      "| 像距 | 約 93.72 | 89.316941 |",
+      "| 縱向球差 | -15.05 | **-9.68** |",
+      "",
+      "後面兩欄是 OSLO 實測。R1 > 0、R2 < 0，仍是雙凸。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 焦距不變下，找球差最小的形狀。單片球面的球差不會歸零，只能找到「最小」。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 10 步：再查邊緣厚度、存「優化後」",
+     "img": "img/oslo/live-crop/q2_10_edge_after.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題二，Iterate 後 Surface Data 與邊緣厚度）",
+     "body": [
+      "> [!big] 開邊緣厚度 → 確認還是正的 → 存成 `q2_after.len`。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 前面很彎（60.79）、後面接近平（-309.34），兩面分擔折射，邊緣的光就不會折過頭。邊緣厚度是正的，才做得出來。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 11 步：截優化後的圖（同刻度 6）",
+     "img": [
+      "img/oslo/live-crop/q2_08_rayfan_after.png",
+      "img/oslo/live-crop/q2_09_lsa_after.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題二，優化後 ray fan、縱向球差、前後並排）",
+     "body": [
+      "> [!big] 再開 ray fan，刻度一樣填 `6` → 線比優化前平。",
+      "",
+      "[[img]]",
+      "",
+      "縱向球差圖也再截一張：-15.05 → **-9.68**。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 刻度不同，兩條線看起來一樣大，就比不出來。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 12 步：前後並排，寫一段說明",
+     "img": "img/oslo/live-crop/q2_11_rayfan_compare.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題二，優化後 ray fan、縱向球差、前後並排）",
+     "body": [
+      "> [!big] 把前後兩張 ray fan 擺在一起 → 寫三句說明。",
+      "",
+      "[[img]]",
+      "",
+      "範文：",
+      "> 我把兩個面的半徑設成變數，用 SA3（WGT 1）降球差，同時用 EFL 操作數（WGT 100、OCM21-100.557087）固定焦距。優化後 R1 60.79、R2 -309.34，仍是雙凸，縱向球差由 -15.05 mm 降到 -9.68 mm。單片球面透鏡的球差無法歸零，只能找到最小的形狀。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 句型：改了什麼 → 鎖住什麼 → 哪個數字從多少變多少。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師強調：交卷要長這樣",
+     "body": [
+      "> [!big] 優化前、優化後各截一張，每張都有 Abr 數字＋Ray Intercept 圖。",
+      "",
+      "1. 每張都有 TW 1 的 **Abr 數值**（看 SA3）。",
+      "2. 每張都有 **Ray Intercept Curves 圖**。",
+      "3. 貼進簡報，用紅框框出前後的 SA3。",
+      "",
+      "出處：IMG_6124 05:33–06:08、12:46–13:18。",
+      "",
+      "老師：「這題你們主要是需要解釋的是我有讓我的球差變更好」（12:30–12:42）。"
+     ]
+    },
+    {
+     "type": "interactive",
+     "title": "模擬器：題二 ray fan 前後對照",
+     "body": "自由操作、不計分：填優化前後的半徑，看同刻度 ray fan 怎麼變，以及邊緣厚度警告。頁面優化結果約 60.75／-310.6，OSLO 實測 60.794648／-309.339627。",
+     "task": "先看優化前的 S 形 ray fan → 填入固定 EFL 優化後的半徑，看同刻度下線變平 → 把半徑改小一點，看邊緣厚度什麼時候變負。",
+     "height": 760,
+     "html_src": "exam2.html"
+    },
+    {
+     "type": "interactive",
+     "title": "實機錄影：題二優化與 ray fan",
+     "body": "OSLO EDU 26.10 實機錄影（無聲）：兩個半徑設 V、SA3＋EFL 操作數、Iterate 前後 ray fan。若播放不了，看上面的截圖即可。",
+     "task": "看 ray fan 在 Iterate 前後的變化（刻度 6）。",
+     "height": 420,
+     "html": "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{margin:0;padding:6px;font:14px system-ui,sans-serif}video{width:100%;max-height:380px;background:#000}</style></head><body><video src=\"img/oslo/live/q2_optimize_rayfan.mp4\" controls muted playsinline preload=\"metadata\"></video><p id=\"m\"></p><script>document.querySelector('video').onerror=function(){document.getElementById('m').textContent='影片載入失敗：請看截圖。'}</script></body></html>"
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師怎麼做（1/4）：建檔",
+     "img": "img/oslo/video/q2v_01_slide.jpg",
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6124 00:18 題目投影片／04:46 TW 1 的 Abr／05:08 Ray Intercept Curves；已裁掉同學與個資）",
+     "body": [
+      "> [!big] 老師起始半徑用 321／-123，和本課不同。建檔流程一樣。",
+      "",
+      "[[img]]",
+      "",
+      "影片 IMG_6124，照時間順序：",
+      "1. 01:00–01:18 File → New Lens → Custom lens，面數填 2 → OBJ、AST、2、IMS",
+      "2. 01:28–01:54 Ent beam radius 30；Primary wavln 從清單選 0.6438 C' (Cd) → 0.643847",
+      "3. 02:08–02:28 AST 半徑 321、第 2 面 -123、Glass 打 BK7、厚 20 → Efl 175.450975",
+      "4. 02:48–03:22 表格不小心關掉：Lens → Surface Data Spreadsheet 叫回來，不用重開新檔",
+      "5. 03:38–03:56 第 2 面 Thickness → Solves → Axial ray height 0；IMS Special → Surface Control → Drawn → 像距 171.736315"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師怎麼做（2/4）：截優化前的兩個證據",
+     "img": [
+      "img/oslo/video/q2v_02_abr.jpg",
+      "img/oslo/video/q2v_03_rayfan.jpg"
+     ],
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6124 00:18 題目投影片／04:46 TW 1 的 Abr／05:08 Ray Intercept Curves；已裁掉同學與個資）",
+     "body": [
+      "> [!big] Abr 給數字，Ray Intercept 給形狀，兩個一起截。",
+      "",
+      "影片 IMG_6124：",
+      "1. 04:38–04:46 TW 1 工具列按 **Abr** → SA3 -2.178654、SA5 -0.227660",
+      "2. 05:04–05:08 GW 1 工具列紅色曲線圖示 Plot report graphics ray analysis → Ray Intercept Curves（就是題目的 Ray Aberration 圖）",
+      "3. 05:33–05:42 優化前截圖：TW 1 的 Abr 和 Ray Analysis 一起截",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 題二要比前後，所以優化前一定要先截。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師怎麼做（3/4）：只動前表面，變成彎月形",
+     "img": "img/oslo/video/q2v_04_operands.jpg",
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6124 08:14 SA3 操作數／12:12 改用 CC 後的前後 SA3）",
+     "body": [
+      "> [!big] 老師只把前表面設 V、目標只放 SA3 → Iterate 後不再是雙凸。",
+      "",
+      "影片 IMG_6124：",
+      "1. 06:36 只把前表面（AST）RADIUS 設 V → 321 [V]",
+      "2. 06:47–07:45 講義第 30 頁 OCM 總表：SA3 是第 9 項；SA3 絕對值比 SA5 大，先壓 SA3",
+      "3. 07:52–08:16 Aberration Operands 第 9 列 SA3：WGT 1、DEFINITION `OCM9-0`",
+      "4. 08:30–08:47 Iterate → 前表面變 -768.343235，「已經不是雙凸透鏡」→ SA3 -2.034344",
+      "5. 08:58–11:02 Variables 裡給曲率 CV 設上下限，R1 改 200 再 Iterate，還是跑成負的 → R1 -820.955499",
+      "",
+      "[[img]]",
+      "",
+      "老師：「為什麼要先儲存再優化？因為你有可能會一直改」（10:32–10:37）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師怎麼做（4/4）：改用 CC 非球面",
+     "img": "img/oslo/video/q2v_05_cc_after.jpg",
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6124 08:14 SA3 操作數／12:12 改用 CC 後的前後 SA3）",
+     "body": [
+      "> [!big] 老師改讓 CC 當變數，SA3 才小一點，但鏡片變成非球面。",
+      "",
+      "影片 IMG_6124：",
+      "1. 11:14–11:36 R1 改 300；Variables 的 Type 改 Conic constant (CC)，範圍 -1～1 → SA3 -2.193022",
+      "2. 12:02–12:28 Iterate → AST 的 Special 出現 A（變成非球面）→ SA3 -2.148689",
+      "3. 12:46–13:18 優化後再截一次，貼進簡報，用紅框框出前後 SA3",
+      "4. 13:17–14:02 老師猜失敗原因是光欄在變數那一面，插一個空氣面把光欄分開；影片在 Iterate 前結束（待確認）",
+      "",
+      "[[img]]",
+      "",
+      "EFL、像距、SA3 已用近軸＋三階像差腳本重算，和畫面相差不到 0.000002。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "老師的優化為什麼把雙凸變成彎月形？",
+     "body": [
+      "> [!big] 只動前表面、只壓 SA3、不管焦距 → SA3 最小的地方在 R1 ≈ -760，OSLO 就往那裡走。",
+      "",
+      "1. 腳本掃描條件：R2 固定 -123、BK7 厚 20、入射半徑 30、0.6438 µm。",
+      "2. |SA3| 最小在 R1 ≈ -761、SA3 ≈ -2.0343。",
+      "3. 和老師畫面 R1 -768.343235、SA3 -2.034344 吻合。最小值附近很平，差幾 mm 幾乎不變。",
+      "4. 同時焦距從 175 變成 282：鏡片變弱，球差自然變小。",
+      "",
+      "這正是本課「固定 EFL」要防的事。",
+      "",
+      "::: cols o b",
+      "**本課做法（保持雙凸）**",
+      "- 兩個 RADIUS 都設 V",
+      "- SA3 WGT 1＋EFL WGT 100",
+      "- 實測 60.79／-309.34",
+      "|||",
+      "**老師最後做法（改 CC）**",
+      "- 第 1 面 CC，-1～1",
+      "- SA3 -2.193022 → -2.148689",
+      "- 變非球面，不是改曲率",
+      ":::",
+      "",
+      "題目寫「優化透鏡曲率」，想用 CC 交卷要先問老師。",
+      "",
+      "> [!note] CV 上下限怎麼填",
+      "> CV＝1／R。想讓 R 在 10～100 mm，CV 填 0.01～0.1。老師口誤說 0.001，畫面打的是 0.01（IMG_6124 09:30–09:48）。設了上下限 OSLO 仍跑到負值，原因影片沒講完（待確認）。"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "🧑‍🏫 老師當場改成「半徑 30」、波長 643.8（IMG_6124 00:10–01:31）",
+      "🧑‍🏫 老師版只動前表面 → 變彎月形；本課兩面都 V＋固定 EFL 才保持雙凸；交卷是前後兩張 Abr＋Ray Intercept，紅框標 SA3",
+      "入射半徑 30 直接填 30；波長 0.6438",
+      "R ±100 厚 20：邊緣厚 10.79 > 0",
+      "先存 q2_before.len、ray fan 刻度 6",
+      "兩個 RADIUS 設 V；SA3 WGT 1、EFL WGT 100、OCM21-100.557087 → Iterate",
+      "OSLO 實測 R1 60.794648／R2 -309.339627，球差 -15.05 → -9.68；前後同刻度"
+     ],
+     "flash": [
+      {
+       "front": "題二為什麼 EFL 權重要 100？",
+       "back": "SA3 降不到 0，權重小的話優化器會犧牲焦距（把鏡片變平）"
+      },
+      {
+       "front": "題二 ray fan 刻度",
+       "back": "Aberration axis graphics scale 填 6，前後一樣"
+      }
+     ]
+    }
    ]
   },
   {
    "id": "e2-solo",
    "title": "題二 自己做：限時 25 分鐘",
    "pace": "free",
-   "goals": ["不看帶做，獨立在 25 分鐘內用最佳化完成題二", "交出優化前後兩張同刻度 ray fan"],
+   "goals": [
+    "不看帶做，獨立在 25 分鐘內用最佳化完成題二",
+    "交出優化前後兩張同刻度 ray fan"
+   ],
    "steps": [
-    {"type": "intro", "title": "計時開始：25 分鐘", "body": [
-     "題目：單一雙凸透鏡分析球差；平行光入射半徑 30 mm、波長 643.8 nm；BK7 厚 20 mm；用 Ray Aberration 截圖；優化曲率減少球差，展示前後對比。**必須用最佳化。**",
-     "",
-     "時間分配：建透鏡 5 分鐘 → 存檔截前圖 5 分鐘 → 變數＋操作數＋Iterate 10 分鐘 → 截後圖對比 5 分鐘。"
-    ]},
-    {"type": "card", "title": "交卷前檢核表", "body": [
-     "- [ ] Ent beam radius = 30（不是 15）、波長只有 0.6438",
-     "- [ ] 邊緣厚度是正的",
-     "- [ ] 有 q2_before.len 和前圖（刻度 6）",
-     "- [ ] 兩個 RADIUS 顯示 V",
-     "- [ ] SA3 WGT 1；EFL WGT 100、OCM21-100.557087",
-     "- [ ] Iterate 後仍雙凸（R1 > 0、R2 < 0）",
-     "- [ ] 有 q2_after.len、後圖同刻度 6",
-     "- [ ] 前後對比兩三句",
-     "- [ ] 🧑‍🏫 前後兩張圖都有 TW 1 的 Abr（SA3 數字）＋Ray Intercept Curves，紅框標出 SA3 前後"
-    ]},
-    {"type": "card", "title": "卡住時的提示", "body": [
-     "> [!tip] 提示 1：優化後鏡片變平、焦距跑掉",
-     "> EFL 那列 WGT 太小或沒設。改 100。",
-     "",
-     "> [!tip] 提示 2：ray fan 是斜線",
-     "> 像面離焦，重新 solve。",
-     "",
-     "> [!tip] 提示 3：邊緣厚度變負",
-     "> 半徑太小，加大半徑（題目厚度固定 20）。"
-    ]},
-    {"type": "card", "title": "題二 一頁操作速記", "body": [
-     "```",
-     "File→New Lens（2 面）",
-     "Ent beam radius 30｜Field 1e-6｜Wavelength 0.6438（只留1個）",
-     "S1  100 (V)  20    BK7",
-     "S2 -100 (V)  solve: axial ray height 0",
-     "檢查: Efl 100.557087｜邊緣厚 ≈ 10.79",
-     "存 q2_before.len → ray fan（scale 6）球差 ≈ -15.05",
-     "Aberration Operands: 第9列 SA3 WGT 1",
-     "                     第21列 EFL WGT 100, OCM21-100.557087",
-     "Iterate → R1 60.794648｜R2 -309.339627｜Efl 100.558385",
-     "         像距 89.316941｜球差 ≈ -9.68",
-     "存 q2_after.len → 同刻度 6 截圖對比",
-     "```",
-     "",
-     "> [!why] 🧭 每一行在做什麼",
-     "> - Ent beam radius 30：題二給的就是半徑。",
-     "> - S1、S2：一片 BK7 雙凸厚 20；邊緣厚 10.79 確認做得出來。",
-     "> - solve：像面放在焦點，ray fan 才不會混進離焦。",
-     "> - 存 q2_before＋ray fan（刻度 6）：優化前的證據。",
-     "> - 兩個 RADIUS 設 V：准 OSLO 改鏡片形狀。",
-     "> - SA3 WGT 1：目標是球差變小；EFL WGT 100：焦距不准跑。",
-     "> - Iterate：在焦距不變下，找球差最小的形狀。",
-     "> - 存 q2_after＋同刻度截圖：優化後的證據。"
-    ]},
-    {"type": "recap", "points": ["25 分鐘內完成前後兩張同刻度 ray fan", "檢核表 8 項全勾再交卷"], "flash": [{"front": "題二最佳形狀（OSLO 實測）", "back": "R1 60.794648、R2 -309.339627，仍雙凸"}]}
+    {
+     "type": "intro",
+     "title": "計時開始：25 分鐘",
+     "body": [
+      "> [!big] 不看帶做，25 分鐘內用最佳化做完題二。",
+      "",
+      "題目：",
+      "- 單一雙凸透鏡，分析球差",
+      "- 平行光入射 **半徑 30 mm**、波長 **643.8 nm**",
+      "- 玻璃 BK7，厚 20 mm",
+      "- 用 Ray Aberration 截圖，優化曲率減少球差，展示前後對比",
+      "",
+      "> [!warn] 必須用最佳化",
+      "> 不能直接把半徑改成答案。",
+      "",
+      "時間分配：",
+      "1. 建透鏡：5 分鐘",
+      "2. 存檔、截前圖：5 分鐘",
+      "3. 變數＋操作數＋Iterate：10 分鐘",
+      "4. 截後圖、對比：5 分鐘"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "交卷前檢核表",
+     "body": [
+      "> [!big] 全部打勾再交卷。",
+      "",
+      "- [ ] Ent beam radius = 30（不是 15）、波長只有 0.6438",
+      "- [ ] 邊緣厚度是正的",
+      "- [ ] 有 q2_before.len 和前圖（刻度 6）",
+      "- [ ] 兩個 RADIUS 顯示 V",
+      "- [ ] SA3 WGT 1；EFL WGT 100、OCM21-100.557087",
+      "- [ ] Iterate 後仍雙凸（R1 > 0、R2 < 0）",
+      "- [ ] 有 q2_after.len、後圖同刻度 6",
+      "- [ ] 前後對比兩三句",
+      "- [ ] 🧑‍🏫 前後兩張圖都有 TW 1 的 Abr（SA3 數字）＋Ray Intercept Curves，紅框標出 SA3 前後"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "卡住時的提示",
+     "body": [
+      "> [!big] 先找你的狀況，再看那一條。",
+      "",
+      "1. **優化後鏡片變平、焦距跑掉** → EFL 那列 WGT 太小或沒設，改 100。",
+      "2. **ray fan 是斜線** → 像面離焦，重新 solve。",
+      "3. **邊緣厚度變負** → 半徑太小，加大半徑（題目厚度固定 20）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "題二 一頁操作速記",
+     "body": [
+      "> [!big] 照這條路線由上往下做。",
+      "",
+      "::: flow",
+      "File → New Lens（2 面）",
+      "Ent beam radius 30、Field 1e-6",
+      "Wavelength 0.6438（只留 1 個）",
+      "S1：100 (V)、厚 20、BK7",
+      "S2：-100 (V)、solve：axial ray height 0",
+      "檢查：Efl 100.557087、邊緣厚 ≈ 10.79",
+      "存 q2_before.len → ray fan（scale 6），球差 ≈ -15.05",
+      "第 9 列 SA3：WGT 1",
+      "第 21 列 EFL：WGT 100、OCM21-100.557087",
+      "Iterate → R1 60.794648、R2 -309.339627",
+      "Efl 100.558385、像距 89.316941、球差 ≈ -9.68",
+      "存 q2_after.len → 同刻度 6 截圖對比",
+      ":::",
+      "",
+      "操作數在 Aberration Operands（產生像差操作數）裡改。",
+      "",
+      "> [!why] 🧭 每一行在做什麼",
+      "> 前半段建鏡片、存優化前證據；solve 讓像面在焦點，ray fan 才不混進離焦。後半段兩面設 V、SA3 壓球差、EFL 鎖焦距，Iterate 找球差最小的形狀。"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "25 分鐘內完成前後兩張同刻度 ray fan",
+      "檢核表 8 項全勾再交卷"
+     ],
+     "flash": [
+      {
+       "front": "題二最佳形狀（OSLO 實測）",
+       "back": "R1 60.794648、R2 -309.339627，仍雙凸"
+      }
+     ]
+    }
    ]
   },
   {
    "id": "e3-guided",
    "title": "題三 帶做：BK7＋F2 多波長色差分析（老師版出圖＋加做消色差最佳化）",
    "pace": "free",
-   "goals": ["照老師版建好 BK7＋F2 雙透鏡、場角 10°、三個波長，交 Spot Diagram＋Ray Aberration＋分析結論", "看懂 OSLO 圖上的波長顏色，寫出不同波長的聚焦比較", "加做（本站自訂）：三個 RADIUS 設 V，PAC、SA3、EFL 操作數 Iterate，和單片 BK7 對照"],
+   "goals": [
+    "照老師版建好 BK7＋F2 雙透鏡、場角 10°、三個波長，交 Spot Diagram＋Ray Aberration＋分析結論",
+    "看懂 OSLO 圖上的波長顏色，寫出不同波長的聚焦比較",
+    "加做（本站自訂）：三個 RADIUS 設 V，PAC、SA3、EFL 操作數 Iterate，和單片 BK7 對照"
+   ],
    "steps": [
-    {"type": "intro", "title": "題目三在考什麼", "body": [
-     "> [!big] BK7、F2 兩塊材料做雙透鏡，平行光直徑 40、入射角 10°，用三個波長出 Spot Diagram 和 Ray Aberration 圖，寫分析結論。",
-     "",
-     "題目原文（IMG_6128 00:56 投影片）：",
-     "1. 設計一個由兩塊不同材料（如 BK7 和 F2）製成的雙透鏡系統。",
-     "2. 設定光源為平行光入射直徑40mm，入射角度10度，分析該系統在不同波長（420 nm、530 nm 和 640 nm）下的成像質量。",
-     "提交系統的 Spot Diagram 圖與 Ray Aberration 圖和你的分析結論。",
-     "",
-     "- Ent beam radius **20**（直徑 40 ÷ 2）、Field angle **10**",
-     "- 波長 0.42／0.53／0.64 µm 三個",
-     "- 透鏡形狀、厚度、間距題目都沒指定：🧑‍🏫「大家自有心證」（IMG_6128 02:18–03:03）",
-     "",
-     "> [!warn] 最佳化：老師題三影片沒有示範",
-     "> 使用者轉述「三題都必須用最佳化」，但老師在 IMG_6128 只做到出圖＋寫分析就說「這樣就結束了」（07:05）。本課後半段的消色差最佳化（PAC、SA3、EFL 200，BK7 厚 10＋F2 厚 5 貼合）是**本站加做**，EFL 200 和厚度都是本站自訂、不是題目條件。考前問老師題三要不要附最佳化；保險做法是兩樣都交。"
-    ]},
-    {"type": "card", "title": "🧑‍🏫 老師示範版（上）：建雙透鏡、三個波長（IMG_6128）", "img": ["img/oslo/video/q3v_01_slide.jpg", "img/oslo/video/q3v_02_wavelength.jpg"], "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 00:56 題目／02:08 波長表；已裁掉同學與個資）", "body": [
-     "> [!big] 老師的做法：隨便選一組雙透鏡，設好場角和三個波長，叫出兩張圖，對著圖寫觀察。",
-     "",
-     "| 時間碼 | 老師做了什麼 | 畫面數字 |",
-     "|---|---|---|",
-     "| IMG_6128 00:02–00:18 | File → New Lens，Custom lens，Number of surfaces 填 4 | OBJ、AST、2、3、4、IMS |",
-     "| IMG_6128 00:40–00:52 | Ent beam radius 20；Field angle 10 | — |",
-     "| IMG_6128 01:04–02:10 | Surface Data 上方 **Wavelength** 按鈕 → 三列改 0.42、0.53、0.64（權重 1）；Current 選哪列當主波長自己決定，老師說一般選中間 0.53，影片最後停在 0.42 | Primary wavln 0.420000 |",
-     "| IMG_6128 02:30–02:42 | 半徑自己選：AST 500、第 2 面 -500、第 3 面 100、第 4 面 -100 | — |",
-     "| IMG_6128 02:46–02:54 | Glass：AST 打 BK7、第 3 面打 F2 | — |",
-     "| IMG_6128 02:56–03:08 | 厚度：5（BK7）、10（兩片間距）、5（F2） | Efl 68.731644 |",
-     "| IMG_6128 03:10–03:22 | 第 4 面 Thickness → Solves → Axial ray height | 65.287644 |",
-     "| IMG_6128 03:24–03:40 | Draw On；IMS Special → Surface Control → Drawn | FOCAL LENGTH 68.73、NA 0.291 |",
-     "",
-     "EFL 與像距已用近軸腳本重算（主波長 0.42），和畫面相差不到 0.000002。數字只對老師這組鏡片有效，你選別的半徑就會不同。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 設三個波長＝讓 OSLO 同時追三種顏色的光；場角 10°＝也看斜斜射進來的光。半徑、厚度老師自己挑一組。",
-     ">",
-     "> **為什麼要做**：題三問的是「不同顏色成像差多少」（色差）。只有一個波長就看不到色差；沒有場角就只看得到正中央。",
-     ">",
-     "> **做完你應該懂**：波長和場角決定你「要看什麼」，鏡片決定「看到的結果」。"
-    ]},
-    {"type": "card", "title": "🧑‍🏫 老師示範版（下）：出圖（IMG_6128）", "img": ["img/oslo/video/q3v_03_spot.jpg", "img/oslo/video/q3v_04_rayfan.jpg"], "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 04:20 Spot Diagram／06:28 Ray Intercept Curves）", "body": [
-     "| 時間碼 | 老師做了什麼 | 畫面數字 |",
-     "|---|---|---|",
-     "| IMG_6128 04:00–04:10 | GW 1 工具列「中間綠色、外圍彩虹」圖示 = Plot report graphics spot diagram analysis | Spot Diagram |",
-     "| IMG_6128 05:06–05:10 | TW 1 按 Abr 看數值輔助判讀 | PAC -0.275478、SA3 -1.752217、CMA3 0.404133 |",
-     "| IMG_6128 06:08–06:16 | GW 1 工具列 Plot report graphics ray analysis → Ray Intercept Curves | Ray Aberration 圖 |",
-     "| IMG_6128 05:44–07:48 | 兩張圖截下來並排貼進簡報，對著圖講分析 | — |",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> Spot Diagram＝一個點光源在像面上散成的一團點；Ray Intercept＝每條光偏多少的曲線。兩張圖從不同角度看同一個像差。",
-     ">",
-     "> **為什麼要做**：題目要交這兩張圖。Abr 的數字可以拿來佐證你在圖上看到的現象。",
-     ">",
-     "> **做完你應該懂**：Spot 看「整團多大、什麼形狀」，ray fan 看「哪裡的光偏多少」。"
-    ]},
-    {"type": "card", "title": "🧑‍🏫 分析結論怎麼寫（老師示範說法）", "img": "img/oslo/video/q3v_05_final.jpg", "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 08:50 交卷版面：題目＋Spot＋Ray Aberration 並排）", "body": [
-     "> [!big] 先比「哪個波長最聚焦」，再用 Ray Aberration 曲線離水平線多遠來佐證。",
-     "",
-     "> [!warn] OSLO 圖上的顏色不是光的顏色",
-     "> 圖例照列順序上色：WV1 綠、WV2 藍、WV3 紅。老師的 WV1 = 0.42（藍紫光）卻畫成**綠色**，WV2 = 0.53（綠光）畫成**藍色**。寫分析前先看左下角圖例（IMG_6128 04:12–05:40，老師還上網查 420／640 nm 是什麼顏色）。",
-     "",
-     "老師示範的寫法（IMG_6128 04:17–08:27）：",
-     "1. Spot Diagram：先看有沒有某個波長特別聚成一點。老師的系統 0.64 紅光最集中 →「這個系統在紅光的聚焦效果最好」。",
-     "2. 0.42（圖上綠色）比較散 →「在藍光的時候像差會更多」。",
-     "3. Ray Aberration：曲線越偏離水平線、越外圍越翹，像差（色像差）越明顯；0.42 的線比 0.64 更遠離水平線，佐證第 1、2 點。",
-     "4. 離軸（7.04°、10°）光斑拉長 → 可補一句有彗差（coma）。不會判讀就回去看講義「光斑大小、形狀、分布」那幾頁（07:50–08:02）。",
-     "",
-     "🧑‍🏫 老師說這題「比較像是開放的問題」，每個人的系統不同、答案也不同（08:28–09:00）；也說期末報告有做的話，這兩張圖的解釋應該還可以（07:42–07:47）。",
-     "",
-     "範文（換成你自己畫面的觀察）：",
-     "> 我用 BK7（R 500／-500，厚 5）和 F2（R 100／-100，厚 5）、間距 10 做雙透鏡，入射直徑 40 mm、入射角 10°，波長 0.42／0.53／0.64 µm。Spot Diagram 中 0.64 µm 的光斑最集中，0.42 µm 最分散；Ray Aberration 圖中 0.42 µm 的曲線離水平線最遠，表示這個系統對短波長的色像差最大，紅光的成像品質最好。10° 視場的光斑拉長，代表離軸還有彗差。"
-    ]},
-    {"type": "card", "title": "加做：用最佳化消色差（本站自訂，非老師示範）", "body": [
-     "> [!big] 想加碼證明「會用最佳化」：把 BK7 和 F2 貼在一起，用 PAC、SA3、EFL 三個操作數把色差和球差壓下來。",
-     "",
-     "以下步驟都是本站自訂條件（老師題三沒有規定）：",
-     "- 入射半徑 **20**、場角 **10°**（和題目相同）",
-     "- 波長順序改成 **0.53／0.42／0.64 µm**（主波長放第 1 列，PAC 才是量 0.42 對 0.64）",
-     "- 第 1 片 BK7 厚 10、第 2 片 F2 厚 5 貼合；光欄在第 1 面",
-     "- 起始半徑 R1 100、R2 -100、R3 -400；像距用 solve；目標 EFL 200",
-     "",
-     "直接填最終半徑只能對答案，要看得到 V、操作數和 Iterate 前後的誤差函數。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 加做的目標：用最佳化讓藍光、紅光聚在同一個地方（消色差），證明你會用最佳化。",
-     ">",
-     "> **為什麼要做**：老師題三沒要求優化；這段是保險，考前問老師要不要交。",
-     ">",
-     "> **做完你應該懂**：消色差＝把不同顏色的焦點拉到一起。"
-    ]},
-    {"type": "card", "title": "為什麼雙膠合能消色差？", "body": [
-     "> [!big] 一片正（BK7，色散小）＋一片負（F2，色散大）：焦度大多留下，色差互相抵消。",
-     "",
-     "單片透鏡：藍光（0.42）折得多、焦點近；紅光（0.64）折得少、焦點遠——這就是**色差**。",
-     "雙膠合：F2 的負焦度把色差拉回來，但因為 F2 色散大，只要一點點負焦度就夠，整體仍是正透鏡。",
-     "",
-     "**PAC**＝主軸向色差：波長 2（0.42）和波長 3（0.64）焦點差。把 PAC 壓到 0，兩端顏色就同焦。"
-    ]},
-    {"type": "card", "title": "加做第 1 步：開新檔、填波長", "img": ["img/oslo/live-crop/q3_01_file_new.png", "img/oslo/live-crop/q3_03_wavelength.png"], "img_source": "OSLO EDU 26.10 實機截圖（題三，File→New Lens 與波長表；右半上一題殘留已裁掉）", "body": [
-     "1. **File → New Lens**：檔名 q3、Custom lens、Number of surfaces **3**。",
-     "2. Ent beam radius `20`、Field angle `10`。",
-     "3. Wavelength：`0.53`、`0.42`、`0.64`，權重都 1。",
-     "",
-     "命令列捷徑（考場可用）：`ebr 20`、`ang 10`、`wv 0.53 0.42 0.64`。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 設好光（入射半徑 20、場角 10°），波長照 0.53／0.42／0.64 的順序填。",
-     ">",
-     "> **為什麼要做**：PAC 量的是「第 2 個和第 3 個波長」的焦點差。0.53 放第 1 列當主波長，PAC 才剛好量 0.42 對 0.64（藍對紅）。順序錯，優化的就不是你要的色差。",
-     ">",
-     "> **做完你應該懂**：波長的順序也是設定的一部分。"
-    ]},
-    {"type": "card", "title": "加做第 2 步：填三個面（起始值）、像距 solve", "img": "img/oslo/live-crop/q3_02_surface_data_before.png", "img_source": "OSLO EDU 26.10 實機截圖（題三，優化前 Surface Data）", "body": [
-     "| 面 | Radius | Thickness | Glass |",
-     "|---|---|---|---|",
-     "| 1（AST 光欄） | 100 | 10 | BK7 |",
-     "| 2 | -100 | 5 | F2 |",
-     "| 3 | -400 | solve（axial ray height 0） | AIR |",
-     "",
-     "應該看到：Efl **176.678718**、像距 168.372694、F/# 4.416968。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 建一片正透鏡 BK7 貼一片負透鏡 F2（中間沒有空氣），像距用 solve 讓像面在焦點。",
-     ">",
-     "> **為什麼要做**：BK7 色散小、F2 色散大，一正一負搭配才能互相抵消色差。起始值只要合理（Efl 176），Iterate 就有起點。",
-     ">",
-     "> **做完你應該懂**：雙膠合只要三個面：BK7 前面、兩片貼合的面、F2 後面。",
-     "",
-     "> [!note] BK7 OSLO 會從 OBSOLETE001 目錄取（0.53 µm 時 n = 1.519584），F2 從 SCHOTT（1.625931）。"
-    ]},
-    {"type": "card", "title": "加做第 3 步：存優化前，截鏡頭圖、Spot、ray fan、色差", "img": ["img/oslo/live-crop/q3_05_lens_drawing_before.png", "img/oslo/live-crop/q3_07_spot_before.png", "img/oslo/live-crop/q3_08_rayfan_before.png", "img/oslo/live-crop/q3_09_chromatic_before.png"], "img_source": "OSLO EDU 26.10 實機截圖（題三，優化前）", "body": [
-     "> [!big] 先存 q3_before.len，再截四張圖。",
-     "",
-     "- 鏡頭圖：Lens → Lens Drawing（比例尺 25）",
-     "- Spot：Evaluate → Spot Diagram，**Scale 2.0**",
-     "- ray fan：Evaluate → Ray Fans，**User aberration scale 1.0**",
-     "- 色差：Chromatic Focal Shift，最短 0.42、最長 0.64",
-     "",
-     "優化前：0.42／0.64 相對 0.53 焦移 -0.813／+0.661 mm（差約 1.47 mm）；軸上 RMS 光斑 0.093 mm。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 存 q3_before.len，把鏡頭圖、Spot、ray fan、色焦移四張圖截下來當「優化前」。",
-     ">",
-     "> **為什麼要做**：每張圖回答一個問題：光有沒有聚到像面、光斑多大、哪種像差、各顏色焦點差多少。優化後用同樣四張來比。",
-     ">",
-     "> **做完你應該懂**：優化前的圖是對照組，沒有它就證明不了變好。"
-    ]},
-    {"type": "card", "title": "對話框設定（前後與單片都用同一組）", "img": ["img/oslo/live-crop/q3_04a_drawing_dialog.png", "img/oslo/live-crop/q3_07a_spot_dialog.png", "img/oslo/live-crop/q3_08a_rayfan_dialog.png", "img/oslo/live-crop/q3_09a_chromatic_dialog.png"], "img_source": "OSLO EDU 26.10 實機截圖（題三，鏡頭圖、Spot、ray fan、色焦移對話框）", "body": [
-     "> [!big] 刻度固定：Spot 2.0、ray fan 1.0、鏡頭圖比例尺 25。",
-     "",
-     "自動刻度會把每張圖放大到滿格，看起來一樣大，就比不出好壞。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 把每張圖的刻度固定下來（Spot 2.0、ray fan 1.0、鏡頭圖 25）。",
-     ">",
-     "> **為什麼要做**：自動刻度會把每張圖都放大到滿格，壞的圖和好的圖看起來一樣大。",
-     ">",
-     "> **做完你應該懂**：同刻度才能比大小。"
-    ]},
-    {"type": "card", "title": "加做第 4 步：設變數——三個 RADIUS", "img": "img/oslo/live-crop/q3_06_variables.png", "img_source": "OSLO EDU 26.10 實機截圖（題三，Variables：CV 1、CV 2、CV 3）", "body": [
-     "> [!big] 第 1、2、3 面 RADIUS 灰色小按鈕 → Variable (V)。",
-     "",
-     "三個目標（PAC、SA3、EFL）配三個變數，剛好有解。厚度 10、5 是本站自訂的固定值，不設 V。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 准 OSLO 改三個面的半徑。",
-     ">",
-     "> **為什麼要做**：這次有三個目標（PAC、SA3、EFL），一般要三個變數才能同時剛好達成。厚度 10、5 是本站自訂的固定值，不動。",
-     ">",
-     "> **做完你應該懂**：有幾個目標，變數至少要幾個。"
-    ]},
-    {"type": "card", "title": "加做第 5 步：操作數——PAC、SA3、EFL", "img": ["img/oslo/live-crop/q3_06a_aberration_operands_template.png", "img/oslo/live-crop/q3_06b_operands.png"], "img_source": "OSLO EDU 26.10 實機截圖（題三，21 列模板與改好的操作數）", "body": [
-     "> [!big] Optimize → Generate Error Function → Aberration Operands…（21 列，WGT 全 0）",
-     "",
-     "| 列 | 名稱 | WGT | DEFINITION |",
-     "|---|---|---|---|",
-     "| 5 | PAC（主軸向色差） | 1 | OCM5 |",
-     "| 9 | SA3（三階球差） | 1 | OCM9 |",
-     "| 21 | EFL | 1 | **OCM21-200** |",
-     "",
-     "OCM 列號：PY1 PU2 PYC3 PUC4 **PAC5** PLC6 SAC7 SLC8 **SA3 9** CMA3 10 … **EFL21**。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 給三個目標：PAC＝藍紅焦點差要 0（消色差）；SA3＝球差要 0；EFL＝焦距要 200。",
-     ">",
-     "> **為什麼要做**：只給 PAC，OSLO 可能犧牲球差或焦距；三個一起寫，結果才是一顆能用的消色差鏡。",
-     ">",
-     "> **做完你應該懂**：操作數就是你的設計規格。"
-    ]},
-    {"type": "card", "title": "加做第 6 步：Iterate，讀前後數字", "img": ["img/oslo/live-crop/q3_06c_after_iterate_operands.png", "img/oslo/live-crop/q3_02b_surface_data_after.png"], "img_source": "OSLO EDU 26.10 實機截圖（題三，Iterate 後操作數與 Surface Data）", "body": [
-     "> [!big] Optimize → Iterate…（第一次就收斂，再按不會變）。",
-     "",
-     "| | 優化前 | Iterate 後（OSLO 實測） |",
-     "|---|---|---|",
-     "| R1／R2／R3 | 100／-100／-400 | **104.408／-83.312774／-475.46397** |",
-     "| Efl | 176.678718 | **200** |",
-     "| 像距 | 168.372694 | 191.148887 |",
-     "| PAC | -0.166889 | ≈ 0 |",
-     "| SA3 | -0.155424 | ≈ 0 |",
-     "| 誤差函數 | 13.465192 | ≈ 4.5e-17 |",
-     "",
-     "邊緣厚度（高度 20）：第 1 片 5.63、第 2 片 7.02，都是正的。存 `q3_after.len`。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> OSLO 同時調三個半徑，讓 PAC、SA3 歸零、EFL 剛好 200。誤差函數從 13.47 降到幾乎 0。",
-     ">",
-     "> **為什麼要做**：誤差幾乎 0＝三個目標都達成；接著檢查邊緣厚度為正，才是做得出來的鏡片。",
-     ">",
-     "> **做完你應該懂**：誤差函數降到 0＝規格全部達成。",
-     "",
-     "> [!note] 大腦腳本估 104.10／-83.47／-481.88，與 OSLO 差一點，推測來自 BK7 用 OBSOLETE001 目錄。以 OSLO 為準；舊的 120／-76／-297 只當備用答案。"
-    ]},
-    {"type": "card", "title": "加做第 7 步：優化後的圖（同刻度）", "img": ["img/oslo/live-crop/q3_05_lens_drawing_after.png", "img/oslo/live-crop/q3_07_spot_after.png", "img/oslo/live-crop/q3_08_rayfan_after.png", "img/oslo/live-crop/q3_09_chromatic_after.png"], "img_source": "OSLO EDU 26.10 實機截圖（題三，優化後）", "body": [
-     "> [!big] 色焦移變成 U 形：0.42 和 0.64 同焦（+0.239／+0.240 mm）＝消色差。",
-     "",
-     "| RMS 光斑（mm） | 優化前 | 優化後 |",
-     "|---|---|---|",
-     "| 軸上 | 0.093 | **0.026** |",
-     "| 0.7 視場 7.04° | 0.383 | 0.295 |",
-     "| 全視場 10° | 0.702 | 0.620 |",
-     "",
-     "軸上大幅變好，軸外只小幅變好。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 用同樣刻度重截四張圖，和優化前並排。",
-     ">",
-     "> **為什麼要做**：色焦移圖變成 U 形、0.42 和 0.64 同焦，就是消色差成功的證據；軸上光斑從 0.093 降到 0.026。",
-     ">",
-     "> **做完你應該懂**：優化有沒有用，要看同刻度的前後圖。"
-    ]},
-    {"type": "card", "title": "軸外判讀：為什麼 10° 還是大？", "body": [
-     "> [!big] PAC、SA3 都是軸上像差；軸外剩下的是像散與場曲。",
-     "",
-     "10° 的 ray fan 切向（Y）和弧矢（X）彎法不同 → **像散**（AST3 -0.302）；整個像面是彎的 → **Petzval 場曲**（PTZ3 -0.222）。",
-     "這不是優化失敗：操作數沒管軸外，三個半徑也不夠同時消掉。交卷時寫清楚「我優化了什麼、沒優化什麼」。"
-    ]},
-    {"type": "card", "title": "對照組：單片 BK7（同焦距約 200）", "img": ["img/oslo/live-crop/q3_10_singlet_surface_data.png", "img/oslo/live-crop/q3_05_lens_drawing_singlet.png", "img/oslo/live-crop/q3_07_spot_singlet.png", "img/oslo/live-crop/q3_08_rayfan_singlet.png", "img/oslo/live-crop/q3_09_chromatic_singlet.png"], "img_source": "OSLO EDU 26.10 實機截圖（對照單片 BK7 R ±207 厚 6）", "body": [
-     "> [!big] 單片 BK7 R1 207、R2 -207、厚 6：EFL 200.189865。",
-     "",
-     "| | 單片 | 雙膠合優化後 |",
-     "|---|---|---|",
-     "| 0.42／0.64 焦移（mm） | -3.312／+1.830（單調，約 5.1） | +0.239／+0.240（U 形） |",
-     "| PAC | -0.517694 | ≈ 0 |",
-     "| 軸上 RMS（mm） | 0.257 | 0.026 |",
-     "",
-     "範文：",
-     "> 我把三個面的半徑設成變數，用 PAC、SA3 和 EFL（OCM21-200）三個操作數做最佳化。優化後 EFL 200，主軸向色差與三階球差幾乎為 0，0.42 與 0.64 µm 同焦；軸上光斑由 0.093 降到 0.026 mm。10° 視場仍有像散與場曲，這次沒有優化。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 做一片同焦距（約 200）的單片 BK7，用同樣刻度出圖，當作「沒有消色差」的對照。",
-     ">",
-     "> **為什麼要做**：有對照組，才看得出雙膠合真的把色差變小（焦移約 5.1 mm → 幾乎 0）。",
-     ">",
-     "> **做完你應該懂**：比較要有基準：同焦距、同刻度、同波長。"
-    ]},
-    {"type": "recap", "points": ["🧑‍🏫 老師版：BK7＋F2 雙透鏡自選形狀，Ent beam radius 20、Field angle 10、Wavelength 0.42／0.53／0.64 → Spot Diagram＋Ray Intercept Curves 並排 → 寫哪個波長最聚焦、哪個像差最多（IMG_6128）", "OSLO 圖例 WV1 綠、WV2 藍、WV3 紅，不是光的顏色", "以下為加做（本站自訂）：", "Ent beam radius 20、場角 10、波長 0.53／0.42／0.64（順序不改）", "BK7 厚 10（光欄第 1 面）＋F2 厚 5，起始 100／-100／-400，像距 solve", "存 q3_before.len，截鏡頭圖、Spot 2.0、ray fan 1.0、色焦移", "三個 RADIUS 設 V；PAC（5）、SA3（9）、EFL（21，OCM21-200）WGT 1 → Iterate", "OSLO 實測 104.408／-83.312774／-475.46397，EFL 200，PAC、SA3 ≈ 0；軸外仍有像散"], "flash": [{"front": "題三三個操作數", "back": "PAC（第 5 列）、SA3（第 9 列）、EFL（第 21 列 OCM21-200），WGT 都 1"}, {"front": "消色差在色焦移圖上長怎樣？", "back": "U 形，0.42 與 0.64 同焦"}]}
+    {
+     "type": "intro",
+     "title": "題目三在考什麼",
+     "img": "img/oslo/video/q3v_01_slide.jpg",
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 00:56 題目；已裁掉同學與個資）",
+     "body": [
+      "> [!big] BK7＋F2 做雙透鏡，用三個波長出兩張圖，寫分析。",
+      "",
+      "題目原文（IMG_6128 00:56 投影片）：",
+      "1. 設計一個由兩塊不同材料（如 BK7 和 F2）製成的雙透鏡系統。",
+      "2. 設定光源為平行光入射直徑40mm，入射角度10度，分析該系統在不同波長（420 nm、530 nm 和 640 nm）下的成像質量。",
+      "提交系統的 Spot Diagram 圖與 Ray Aberration 圖和你的分析結論。",
+      "",
+      "[[img]]",
+      "",
+      "- 光束半徑 **20**（直徑 40 ÷ 2）、場角 **10**",
+      "- 波長三個：0.42／0.53／0.64 µm",
+      "- 形狀、厚度、間距都沒指定：🧑‍🏫「大家自有心證」（IMG_6128 02:18–03:03）",
+      "",
+      "> [!warn] 老師題三沒有示範最佳化",
+      "> 老師只做到出圖＋寫分析，就說「這樣就結束了」（07:05）。",
+      "> 本課後半的消色差最佳化是**本站加做**。要不要交，考前問老師。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "先認識 6 個詞",
+     "body": [
+      "> [!big] 題三全在講「不同顏色的光聚得一不一樣」，先看這 6 個詞。",
+      "",
+      "| 畫面上的字 | 意思 |",
+      "|---|---|",
+      "| 多波長 | Wavelength 填三列＝同時追三種顏色的光 |",
+      "| Field angle | 場角：光斜著進來幾度 |",
+      "| 色差 | 不同顏色聚在不同地方 |",
+      "| 消色差 | 把不同顏色拉到同一個焦點 |",
+      "| Spot Diagram | 光斑圖：一個點散成多大一團 |",
+      "| Ray Aberration | ray fan：每條光偏多少的曲線 |",
+      "",
+      "OSLO 選單裡 Ray Aberration 那張圖叫 **Ray Intercept Curves**（光線截距曲線）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "整題路線：老師版必做，加做另算",
+     "body": [
+      "> [!big] 先做老師版交卷；有時間再做加做。",
+      "",
+      "::: flow",
+      "開檔、設光（半徑 20、場角 10）",
+      "填三個波長",
+      "自選雙透鏡、像面 solve",
+      "出 Spot＋Ray Aberration",
+      "寫分析結論（老師版到這裡結束）",
+      "加做：消色差最佳化＋單片對照",
+      ":::",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 老師版不比優化前後，而是比三種顏色。加做才有 V、操作數、Iterate。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師版做法（1/4）：開檔、設光",
+     "body": [
+      "> [!big] 開 4 個面的新檔，光束半徑 20、場角 10。",
+      "",
+      "影片 IMG_6128：",
+      "1. 00:02–00:18 **File → New Lens**（開新鏡頭）→ Custom lens（自訂鏡頭）→ Number of surfaces（面數）填 4 → 出現 OBJ、AST、2、3、4、IMS",
+      "2. 00:40–00:52 **Ent beam radius**（入射光束半徑）填 20；**Field angle**（場角）填 10",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 場角 10°＝也看斜著進來的光。沒有場角，就只看得到正中央。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師版做法（2/4）：填三個波長",
+     "img": "img/oslo/video/q3v_02_wavelength.jpg",
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 02:08 波長表；已裁掉同學與個資）",
+     "body": [
+      "> [!big] 按 **Wavelength**（波長）→ 三列改成 0.42、0.53、0.64，權重都 1。",
+      "",
+      "1. IMG_6128 01:04–02:10 在 Surface Data 上方按 Wavelength 按鈕，填三列。",
+      "2. Current（目前主波長）選哪列自己決定。老師說一般選中間 0.53。",
+      "3. 影片最後停在 0.42 → 畫面 Primary wavln 0.420000。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 題三問的是不同顏色成像差多少。只有一個波長，就看不到色差。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師版做法（3/4）：自選雙透鏡、像面 solve",
+     "body": [
+      "> [!big] 半徑、厚度老師自己挑一組，再讓像面跟著焦點。",
+      "",
+      "影片 IMG_6128：",
+      "1. 02:30–02:42 半徑：AST 500、第 2 面 -500、第 3 面 100、第 4 面 -100",
+      "2. 02:46–02:54 Glass（玻璃）：AST 打 BK7、第 3 面打 F2",
+      "3. 02:56–03:08 厚度：5（BK7）、10（兩片間距）、5（F2）→ Efl 68.731644",
+      "4. 03:10–03:22 第 4 面 Thickness → **Solves** → **Axial ray height**（軸上光線高度）→ 65.287644",
+      "5. 03:24–03:40 Draw On；IMS Special → Surface Control → Drawn → FOCAL LENGTH 68.73、NA 0.291",
+      "",
+      "> [!note] 數字只對老師這組有效",
+      "> EFL 與像距已用近軸腳本重算（主波長 0.42），和畫面相差不到 0.000002。你選別的半徑，數字就不同。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師版做法（4/4）：叫出兩張圖",
+     "img": [
+      "img/oslo/video/q3v_03_spot.jpg",
+      "img/oslo/video/q3v_04_rayfan.jpg"
+     ],
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 04:20 Spot Diagram／06:28 Ray Intercept Curves）",
+     "body": [
+      "> [!big] GW 1 工具列按兩個圖示 → 出 Spot Diagram 和 Ray Aberration 圖。",
+      "",
+      "影片 IMG_6128：",
+      "1. 04:00–04:10 GW 1 工具列「中間綠色、外圍彩虹」圖示＝Plot report graphics spot diagram analysis → Spot Diagram",
+      "2. 05:06–05:10 TW 1 按 **Abr**（像差數值）輔助判讀 → PAC -0.275478、SA3 -1.752217、CMA3 0.404133",
+      "3. 06:08–06:16 GW 1 工具列 Plot report graphics ray analysis → Ray Intercept Curves",
+      "4. 05:44–07:48 兩張圖截下來並排貼進簡報，對著圖講分析",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> Spot 看整團多大、什麼形狀；ray fan 看哪裡的光偏多少。Abr 的數字拿來佐證。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師強調：圖上的顏色不是光的顏色",
+     "body": [
+      "> [!big] 先看左下角圖例，再寫哪個波長好。",
+      "",
+      "1. 圖例照列的順序上色：WV1 綠、WV2 藍、WV3 紅。",
+      "2. 老師的 WV1 = 0.42（藍紫光），圖上卻畫成**綠色**。",
+      "3. WV2 = 0.53（綠光），圖上畫成**藍色**。",
+      "",
+      "老師在 IMG_6128 04:12–05:40 對過圖例，還上網查 420／640 nm 是什麼顏色。",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 用圖上的顏色猜波長會寫反。一律對圖例。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 分析結論怎麼寫（老師示範說法）",
+     "img": "img/oslo/video/q3v_05_final.jpg",
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 08:50 交卷版面：題目＋Spot＋Ray Aberration 並排）",
+     "body": [
+      "> [!big] 先比哪個波長最聚焦，再用 Ray Aberration 佐證。",
+      "",
+      "老師示範的寫法（IMG_6128 04:17–08:27）：",
+      "1. Spot：先看哪個波長特別聚成一點。老師的 0.64 紅光最集中 →「這個系統在紅光的聚焦效果最好」。",
+      "2. 0.42（圖上綠色）比較散 →「在藍光的時候像差會更多」。",
+      "3. Ray Aberration：曲線越偏離水平線、越外圍越翹，色像差越明顯。0.42 比 0.64 更遠離水平線，佐證 1、2。",
+      "4. 離軸（7.04°、10°）光斑拉長 → 補一句有彗差（coma）。不會判讀，就回去看講義「光斑大小、形狀、分布」那幾頁（07:50–08:02）。",
+      "",
+      "[[img]]",
+      "",
+      "🧑‍🏫 老師說這題「比較像是開放的問題」，每個人系統不同、答案也不同（08:28–09:00）。期末報告有做的話，這兩張圖的解釋應該還可以（07:42–07:47）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師版範文（換成你自己的觀察）",
+     "body": [
+      "> [!big] 寫三件事：系統是什麼、哪個波長最好、離軸怎樣。",
+      "",
+      "範文：",
+      "> 我用 BK7（R 500／-500，厚 5）和 F2（R 100／-100，厚 5）、間距 10 做雙透鏡，入射直徑 40 mm、入射角 10°，波長 0.42／0.53／0.64 µm。Spot Diagram 中 0.64 µm 的光斑最集中，0.42 µm 最分散；Ray Aberration 圖中 0.42 µm 的曲線離水平線最遠，表示這個系統對短波長的色像差最大，紅光的成像品質最好。10° 視場的光斑拉長，代表離軸還有彗差。",
+      "",
+      "> [!tip] 你的系統不同",
+      "> 半徑不同，最好的波長可能不是 0.64。照你畫面寫。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做開始：消色差最佳化（本站自訂，非老師示範）",
+     "body": [
+      "> [!big] 以下是加做：老師題三沒要求，是否必做待問老師。",
+      "",
+      "想加碼證明會用最佳化：把 BK7 和 F2 貼在一起，用 PAC、SA3、EFL 三個操作數壓下色差和球差。",
+      "",
+      "本站自訂的條件：",
+      "- 光束半徑 **20**、場角 **10°**（和題目相同）",
+      "- 波長順序改成 **0.53／0.42／0.64 µm**",
+      "- BK7 厚 10＋F2 厚 5 貼合；光欄在第 1 面",
+      "- 起始半徑 R1 100、R2 -100、R3 -400；像距 solve；目標 EFL 200",
+      "",
+      "EFL 200 和厚度都不是題目條件。直接填最終半徑只能對答案，要看得到 V、操作數和 Iterate 前後的誤差函數。",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 保險做法是老師版、加做兩樣都交。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做：為什麼雙膠合能消色差？",
+     "body": [
+      "> [!big] 一片正（BK7，色散小）＋一片負（F2，色散大）：焦度大多留下，色差互相抵消。",
+      "",
+      "1. 單片：藍光（0.42）折得多、焦點近；紅光（0.64）折得少、焦點遠。這就是**色差**。",
+      "2. 雙膠合：F2 的負焦度把色差拉回來。",
+      "3. F2 色散大，一點點負焦度就夠，整體仍是正透鏡。",
+      "",
+      "**PAC**（主軸向色差）＝波長 2（0.42）和波長 3（0.64）的焦點差。PAC 壓到 0，兩端顏色就同焦。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 1 步：開新檔，3 個面",
+     "img": "img/oslo/live-crop/q3_01_file_new.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題三，File→New Lens；右半上一題殘留已裁掉）",
+     "body": [
+      "> [!big] **File → New Lens** → 檔名 q3、Custom lens、面數 **3**。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 雙膠合只要三個面：BK7 前面、兩片貼合的面、F2 後面。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 2 步：設光束半徑和場角",
+     "body": [
+      "> [!big] Ent beam radius 填 `20`、Field angle 填 `10`。",
+      "",
+      "命令列捷徑（考場可用）：`ebr 20`、`ang 10`。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 光的粗細和斜度跟題目一樣，加做才能和老師版放在一起看。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 3 步：波長照 0.53／0.42／0.64 填",
+     "img": "img/oslo/live-crop/q3_03_wavelength.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題三，波長表）",
+     "body": [
+      "> [!big] Wavelength 三列依序填 `0.53`、`0.42`、`0.64`，權重都 1。",
+      "",
+      "命令列捷徑：`wv 0.53 0.42 0.64`。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> PAC 量的是第 2、第 3 個波長的焦點差。0.53 放第 1 列，PAC 才剛好量藍對紅。",
+      "",
+      "> [!warn] 順序不要改",
+      "> 順序錯，優化的就不是你要的色差。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 4 步：填三個面（起始值）、像距 solve",
+     "img": "img/oslo/live-crop/q3_02_surface_data_before.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題三，優化前 Surface Data）",
+     "body": [
+      "> [!big] 照下面填三列 → Efl 變成 **176.678718**。",
+      "",
+      "- 第 1 面（AST 光欄）：`100`、`10`、`BK7`",
+      "- 第 2 面：`-100`、`5`、`F2`",
+      "- 第 3 面：`-400`、厚度設 solve（axial ray height 0）、AIR",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：Efl 176.678718、像距 168.372694、F/# 4.416968。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 正的 BK7 貼負的 F2，中間沒有空氣。起始值合理（Efl 176），Iterate 才有起點。",
+      "",
+      "> [!note] 玻璃從哪個目錄取",
+      "> BK7 OSLO 會從 OBSOLETE001 目錄取（0.53 µm 時 n = 1.519584），F2 從 SCHOTT（1.625931）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 5 步：存「優化前」",
+     "body": [
+      "> [!big] **File → Save As** → 存成 `q3_before.len`。",
+      "",
+      "這時畫面上：R1／R2／R3 100／-100／-400、Efl 176.678718。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 優化前的檔是對照組。沒有它，就證明不了變好。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 6 步：把四張圖的刻度固定",
+     "img": [
+      "img/oslo/live-crop/q3_04a_drawing_dialog.png",
+      "img/oslo/live-crop/q3_07a_spot_dialog.png",
+      "img/oslo/live-crop/q3_08a_rayfan_dialog.png",
+      "img/oslo/live-crop/q3_09a_chromatic_dialog.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題三，鏡頭圖、Spot、ray fan、色焦移對話框）",
+     "body": [
+      "> [!big] 每張圖的對話框都手動填刻度：Spot 2.0、ray fan 1.0、鏡頭圖比例尺 25。",
+      "",
+      "1. 鏡頭圖：**Lens → Lens Drawing**（鏡頭圖），比例尺 25",
+      "2. Spot：**Evaluate → Spot Diagram**，**Scale 2.0**",
+      "3. ray fan：**Evaluate → Ray Fans**，**User aberration scale 1.0**",
+      "4. 色差：**Chromatic Focal Shift**（色焦移），最短 0.42、最長 0.64",
+      "",
+      "[[img]]",
+      "",
+      "優化前、優化後、單片對照，都用這同一組。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 自動刻度會把每張圖放大到滿格，好壞看起來一樣大。同刻度才能比大小。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 7 步：截優化前四張圖",
+     "img": [
+      "img/oslo/live-crop/q3_05_lens_drawing_before.png",
+      "img/oslo/live-crop/q3_07_spot_before.png",
+      "img/oslo/live-crop/q3_08_rayfan_before.png",
+      "img/oslo/live-crop/q3_09_chromatic_before.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題三，優化前）",
+     "body": [
+      "> [!big] 鏡頭圖、Spot、ray fan、色焦移各截一張 → 這是「優化前」。",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：0.42／0.64 相對 0.53 焦移 -0.813／+0.661 mm（差約 1.47 mm）；軸上 RMS 光斑 0.093 mm。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 四張圖各回答一個問題：有沒有聚到像面、光斑多大、哪種像差、各顏色焦點差多少。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 8 步：三個 RADIUS 設 V",
+     "img": "img/oslo/live-crop/q3_06_variables.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題三，Variables：CV 1、CV 2、CV 3）",
+     "body": [
+      "> [!big] 第 1、2、3 面 RADIUS 的灰色小按鈕 → **Variable**（變數）→ 顯示 V。",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：Variables 視窗列出 CV 1、CV 2、CV 3。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 三個目標（PAC、SA3、EFL）配三個變數，剛好有解。",
+      "",
+      "> [!warn] 厚度不要設 V",
+      "> 厚度 10、5 是本站自訂的固定值。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 9 步：寫操作數 PAC、SA3、EFL",
+     "img": [
+      "img/oslo/live-crop/q3_06a_aberration_operands_template.png",
+      "img/oslo/live-crop/q3_06b_operands.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題三，21 列模板與改好的操作數）",
+     "body": [
+      "> [!big] **Optimize → Generate Error Function → Aberration Operands…** → 21 列，WGT 全 0 → 改三列。",
+      "",
+      "1. 第 5 列 PAC（主軸向色差）：WGT `1`、`OCM5`",
+      "2. 第 9 列 SA3（三階球差）：WGT `1`、`OCM9`",
+      "3. 第 21 列 EFL：WGT `1`、**`OCM21-200`**",
+      "",
+      "[[img]]",
+      "",
+      "OCM 列號：PY1 PU2 PYC3 PUC4 **PAC5** PLC6 SAC7 SLC8 **SA3 9** CMA3 10 … **EFL21**。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> PAC 0＝消色差，SA3 0＝沒球差，EFL＝焦距 200。只給 PAC，OSLO 可能犧牲球差或焦距。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 10 步：按 Iterate，讀前後數字",
+     "img": [
+      "img/oslo/live-crop/q3_06c_after_iterate_operands.png",
+      "img/oslo/live-crop/q3_02b_surface_data_after.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題三，Iterate 後操作數與 Surface Data）",
+     "body": [
+      "> [!big] **Optimize → Iterate…** → 三個半徑自己變，Efl 變成 **200**。",
+      "",
+      "第一次就收斂，再按不會變。",
+      "",
+      "[[img]]",
+      "",
+      "優化前 → Iterate 後（OSLO 實測）：",
+      "1. R1／R2／R3：100／-100／-400 → **104.408／-83.312774／-475.46397**",
+      "2. Efl：176.678718 → **200**",
+      "3. 像距：168.372694 → 191.148887",
+      "4. PAC：-0.166889 → ≈ 0",
+      "5. SA3：-0.155424 → ≈ 0",
+      "6. 誤差函數：13.465192 → ≈ 4.5e-17",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 誤差函數從 13.47 降到幾乎 0＝三個目標都達成。",
+      "",
+      "> [!note] 腳本估的不太一樣",
+      "> 大腦腳本估 104.10／-83.47／-481.88，與 OSLO 差一點，推測來自 BK7 用 OBSOLETE001 目錄。以 OSLO 為準；舊的 120／-76／-297 只當備用答案。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 11 步：查邊緣厚度，存「優化後」",
+     "body": [
+      "> [!big] 看高度 20 的邊緣厚度都是正的 → 存成 `q3_after.len`。",
+      "",
+      "應該看到：第 1 片 5.63、第 2 片 7.02。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 邊緣厚度是負的，鏡片就做不出來。正的才算數。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做第 12 步：同刻度重截四張圖",
+     "img": [
+      "img/oslo/live-crop/q3_05_lens_drawing_after.png",
+      "img/oslo/live-crop/q3_07_spot_after.png",
+      "img/oslo/live-crop/q3_08_rayfan_after.png",
+      "img/oslo/live-crop/q3_09_chromatic_after.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題三，優化後）",
+     "body": [
+      "> [!big] 用第 6 步的刻度再截四張 → 色焦移變成 U 形。",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：0.42 和 0.64 同焦（+0.239／+0.240 mm）＝消色差。",
+      "",
+      "| RMS 光斑（mm） | 前 | 後 |",
+      "|---|---|---|",
+      "| 軸上 | 0.093 | **0.026** |",
+      "| 0.7 視場 7.04° | 0.383 | 0.295 |",
+      "| 全視場 10° | 0.702 | 0.620 |",
+      "",
+      "軸上大幅變好，軸外只小幅變好。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 和優化前並排。U 形、兩端同焦，就是消色差成功的證據。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做：軸外為什麼 10° 還是大？",
+     "body": [
+      "> [!big] PAC、SA3 都是軸上像差；軸外剩下像散和場曲。",
+      "",
+      "1. 10° 的 ray fan 切向（Y）和弧矢（X）彎法不同 → **像散**（AST3 -0.302）。",
+      "2. 整個像面是彎的 → **Petzval 場曲**（PTZ3 -0.222）。",
+      "",
+      "這不是優化失敗：操作數沒管軸外，三個半徑也不夠同時消掉。",
+      "",
+      "> [!tip] 交卷時",
+      "> 寫清楚「我優化了什麼、沒優化什麼」。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做對照組：單片 BK7（同焦距約 200）",
+     "img": [
+      "img/oslo/live-crop/q3_10_singlet_surface_data.png",
+      "img/oslo/live-crop/q3_05_lens_drawing_singlet.png",
+      "img/oslo/live-crop/q3_07_spot_singlet.png",
+      "img/oslo/live-crop/q3_08_rayfan_singlet.png",
+      "img/oslo/live-crop/q3_09_chromatic_singlet.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（對照單片 BK7 R ±207 厚 6）",
+     "body": [
+      "> [!big] 單片 BK7：R1 207、R2 -207、厚 6 → EFL 200.189865，用同刻度出圖。",
+      "",
+      "[[img]]",
+      "",
+      "::: cols g r",
+      "**雙膠合優化後**",
+      "焦移 +0.239／+0.240",
+      "U 形",
+      "PAC ≈ 0",
+      "軸上 RMS 0.026",
+      "|||",
+      "**單片**",
+      "焦移 -3.312／+1.830",
+      "單調，差約 5.1",
+      "PAC -0.517694",
+      "軸上 RMS 0.257",
+      ":::",
+      "",
+      "焦移、RMS 單位都是 mm。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 同焦距、同刻度、同波長，才看得出雙膠合真的把色差變小（約 5.1 mm → 幾乎 0）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "加做的結論怎麼寫",
+     "body": [
+      "> [!big] 寫：優化了什麼 → 數字怎麼變 → 還剩什麼沒優化。",
+      "",
+      "範文：",
+      "> 我把三個面的半徑設成變數，用 PAC、SA3 和 EFL（OCM21-200）三個操作數做最佳化。優化後 EFL 200，主軸向色差與三階球差幾乎為 0，0.42 與 0.64 µm 同焦；軸上光斑由 0.093 降到 0.026 mm。10° 視場仍有像散與場曲，這次沒有優化。"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "🧑‍🏫 老師版：BK7＋F2 雙透鏡自選形狀，Ent beam radius 20、Field angle 10、Wavelength 0.42／0.53／0.64 → Spot Diagram＋Ray Intercept Curves 並排 → 寫哪個波長最聚焦、哪個像差最多（IMG_6128）",
+      "OSLO 圖例 WV1 綠、WV2 藍、WV3 紅，不是光的顏色",
+      "以下為加做（本站自訂）：",
+      "Ent beam radius 20、場角 10、波長 0.53／0.42／0.64（順序不改）",
+      "BK7 厚 10（光欄第 1 面）＋F2 厚 5，起始 100／-100／-400，像距 solve",
+      "存 q3_before.len，截鏡頭圖、Spot 2.0、ray fan 1.0、色焦移",
+      "三個 RADIUS 設 V；PAC（5）、SA3（9）、EFL（21，OCM21-200）WGT 1 → Iterate",
+      "OSLO 實測 104.408／-83.312774／-475.46397，EFL 200，PAC、SA3 ≈ 0；軸外仍有像散"
+     ],
+     "flash": [
+      {
+       "front": "題三三個操作數",
+       "back": "PAC（第 5 列）、SA3（第 9 列）、EFL（第 21 列 OCM21-200），WGT 都 1"
+      },
+      {
+       "front": "消色差在色焦移圖上長怎樣？",
+       "back": "U 形，0.42 與 0.64 同焦"
+      }
+     ]
+    }
    ]
   },
   {
    "id": "e3-solo",
    "title": "題三 自己做：限時 30 分鐘",
    "pace": "free",
-   "goals": ["不看帶做，獨立在 30 分鐘內用最佳化完成題三", "交出優化前、後與單片同刻度的 Spot、ray fan、色差圖"],
+   "goals": [
+    "不看帶做，獨立在 30 分鐘內用最佳化完成題三",
+    "交出優化前、後與單片同刻度的 Spot、ray fan、色差圖"
+   ],
    "steps": [
-    {"type": "intro", "title": "計時開始：30 分鐘", "body": [
-     "題目（老師版，IMG_6128）：BK7 和 F2 兩塊材料的雙透鏡，平行光入射直徑 40 mm、入射角 10°，分析 420、530、640 nm 的成像質量；交 Spot Diagram、Ray Aberration 圖和分析結論。",
-     "",
-     "加做（本站自訂，老師影片沒有示範）：BK7（厚 10）＋F2（厚 5）雙膠合，波長順序 0.53／0.42／0.64，最佳化消主軸向色差與球差、EFL 200，和單片比較。考前問老師要不要附最佳化。",
-     "",
-     "時間分配：建鏡 6 分鐘 → 存檔截前圖 8 分鐘 → 變數＋操作數＋Iterate 6 分鐘 → 截後圖與單片 10 分鐘。"
-    ]},
-    {"type": "card", "title": "交卷前檢核表", "body": [
-     "- [ ] 🧑‍🏫 老師版：Spot Diagram 與 Ray Intercept Curves 兩張圖並排，加上分析結論（哪個波長最聚焦、哪個像差最多，顏色照圖例判斷）",
-     "- [ ] Ent beam radius 20、場角 10、波長順序 0.53／0.42／0.64",
-     "- [ ] 第 1 面 AST、BK7 厚 10；第 2 面 F2 厚 5；像距 solve",
-     "- [ ] 有 q3_before.len（Efl 176.678718）",
-     "- [ ] 三個 RADIUS 顯示 V",
-     "- [ ] PAC、SA3 WGT 1；EFL WGT 1、OCM21-200",
-     "- [ ] Iterate 後 Efl 200、邊緣厚度為正",
-     "- [ ] Spot 2.0、ray fan 1.0，前後與單片同刻度",
-     "- [ ] 有 q3_after.len、範文（含軸外沒優化）"
-    ]},
-    {"type": "card", "title": "卡住時的提示", "body": [
-     "> [!tip] 提示 1：Iterate 後 EFL 不是 200",
-     "> EFL 列 DEFINITION 有沒有改成 OCM21-200？WGT 是 1 嗎？",
-     "",
-     "> [!tip] 提示 2：色差沒變小",
-     "> PAC 是第 5 列，不是 PLC（第 6 列）。波長順序不能改。",
-     "",
-     "> [!tip] 提示 3：半徑跑到很怪的值",
-     "> 起始值回到 100／-100／-400 再 Iterate；備用答案 120／-76／-297 可拿來檢查方向。"
-    ]},
-    {"type": "card", "title": "題三 一頁操作速記", "body": [
-     "```",
-     "File→New Lens：q3｜Custom lens｜3 面",
-     "ebr 20｜ang 10｜wv 0.53 0.42 0.64（順序不改）",
-     "S1 AST  100 (V)  10  BK7",
-     "S2     -100 (V)   5  F2",
-     "S3     -400 (V)  solve: axial ray height 0",
-     "存 q3_before.len（Efl 176.678718）",
-     "截 鏡頭圖(25)｜Spot(2.0)｜ray fan(1.0)｜Chromatic 0.42~0.64",
-     "Aberration Operands: 5 PAC WGT1｜9 SA3 WGT1｜21 EFL OCM21-200 WGT1",
-     "Iterate → 104.408｜-83.312774｜-475.46397｜Efl 200",
-     "存 q3_after.len → 同刻度截圖 → 單片 BK7 ±207 厚 6 對照",
-     "```",
-     "",
-     "> [!why] 🧭 每一行在做什麼",
-     "> - 老師版只要：設光和三個波長 → 建鏡 → 出 Spot 和 Ray Aberration → 寫分析。下面是加做。",
-     "> - ebr 20、ang 10：入射直徑 40、斜 10°。",
-     "> - wv 0.53 0.42 0.64：三種顏色；這個順序讓 PAC 量藍對紅。",
-     "> - S1～S3：BK7 正片貼 F2 負片，靠色散不同互相抵消色差。",
-     "> - solve：像面放在焦點。",
-     "> - 存 q3_before＋四張圖：優化前的證據。",
-     "> - 三個 RADIUS 設 V：三個目標配三個變數。",
-     "> - PAC、SA3、EFL：消色差、消球差、焦距 200。",
-     "> - Iterate → 同刻度截圖 → 單片對照：證明真的變好。"
-    ]},
-    {"type": "recap", "points": ["先交老師版：Spot＋Ray Aberration＋分析結論", "加做：30 分鐘內完成三組同刻度圖", "檢核表全勾再交卷"], "flash": [{"front": "題三最佳化（OSLO 實測）", "back": "R 104.408／-83.312774／-475.46397，EFL 200，PAC、SA3 ≈ 0"}]}
+    {
+     "type": "intro",
+     "title": "計時開始：30 分鐘",
+     "body": [
+      "> [!big] 先交老師版，有時間再做加做。",
+      "",
+      "**老師版題目**（IMG_6128）：",
+      "- BK7 和 F2 兩塊材料的雙透鏡",
+      "- 平行光入射直徑 40 mm、入射角 10°",
+      "- 分析 420、530、640 nm 的成像質量",
+      "- 交 Spot Diagram、Ray Aberration 圖和分析結論",
+      "",
+      "**加做**（本站自訂，老師影片沒有示範）：",
+      "- BK7（厚 10）＋F2（厚 5）雙膠合",
+      "- 波長順序 0.53／0.42／0.64",
+      "- 最佳化消主軸向色差與球差、EFL 200，和單片比較",
+      "",
+      "> [!note] 考前先問",
+      "> 問老師要不要附最佳化。",
+      "",
+      "時間分配：",
+      "1. 建鏡：6 分鐘",
+      "2. 存檔、截前圖：8 分鐘",
+      "3. 變數＋操作數＋Iterate：6 分鐘",
+      "4. 截後圖與單片：10 分鐘"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "交卷前檢核表",
+     "body": [
+      "> [!big] 第一項是老師版，其餘是加做。全部打勾再交卷。",
+      "",
+      "- [ ] 🧑‍🏫 老師版：Spot Diagram 與 Ray Intercept Curves 兩張圖並排，加上分析結論（哪個波長最聚焦、哪個像差最多，顏色照圖例判斷）",
+      "- [ ] Ent beam radius 20、場角 10、波長順序 0.53／0.42／0.64",
+      "- [ ] 第 1 面 AST、BK7 厚 10；第 2 面 F2 厚 5；像距 solve",
+      "- [ ] 有 q3_before.len（Efl 176.678718）",
+      "- [ ] 三個 RADIUS 顯示 V",
+      "- [ ] PAC、SA3 WGT 1；EFL WGT 1、OCM21-200",
+      "- [ ] Iterate 後 Efl 200、邊緣厚度為正",
+      "- [ ] Spot 2.0、ray fan 1.0，前後與單片同刻度",
+      "- [ ] 有 q3_after.len、範文（含軸外沒優化）"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "卡住時的提示",
+     "body": [
+      "> [!big] 先找你的狀況，再看那一條。",
+      "",
+      "1. **Iterate 後 EFL 不是 200** → EFL 列 DEFINITION 有沒有改成 OCM21-200？WGT 是 1 嗎？",
+      "2. **色差沒變小** → PAC 是第 5 列，不是 PLC（第 6 列）。波長順序不能改。",
+      "3. **半徑跑到很怪的值** → 起始值回到 100／-100／-400 再 Iterate。備用答案 120／-76／-297 可拿來檢查方向。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "題三 一頁操作速記",
+     "body": [
+      "> [!big] 老師版只要前 4 站；後面是加做。",
+      "",
+      "**老師版**",
+      "::: flow",
+      "設光和三個波長",
+      "建鏡",
+      "出 Spot 和 Ray Aberration",
+      "寫分析",
+      ":::",
+      "",
+      "**加做**",
+      "::: flow",
+      "File → New Lens：q3、Custom lens、3 面",
+      "ebr 20、ang 10",
+      "wv 0.53 0.42 0.64（順序不改）",
+      "S1 AST：100 (V)、厚 10、BK7",
+      "S2：-100 (V)、厚 5、F2",
+      "S3：-400 (V)、solve：axial ray height 0",
+      "存 q3_before.len（Efl 176.678718）",
+      "截 鏡頭圖(25)、Spot(2.0)、ray fan(1.0)、Chromatic 0.42~0.64",
+      "第 5 列 PAC WGT 1、第 9 列 SA3 WGT 1",
+      "第 21 列 EFL：OCM21-200、WGT 1",
+      "Iterate → 104.408／-83.312774／-475.46397、Efl 200",
+      "存 q3_after.len → 同刻度截圖",
+      "單片 BK7 ±207 厚 6 對照",
+      ":::",
+      "",
+      "ebr＝入射光束半徑（直徑 40 的一半），ang＝場角 10°。",
+      "",
+      "> [!why] 🧭 每一行在做什麼",
+      "> BK7 正片貼 F2 負片，靠色散不同互相抵消色差。這個波長順序讓 PAC 量藍對紅。三個 RADIUS 配 PAC、SA3、EFL 三個目標，最後同刻度和單片比，證明真的變好。"
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "先交老師版：Spot＋Ray Aberration＋分析結論",
+      "加做：30 分鐘內完成三組同刻度圖",
+      "檢核表全勾再交卷"
+     ],
+     "flash": [
+      {
+       "front": "題三最佳化（OSLO 實測）",
+       "back": "R 104.408／-83.312774／-475.46397，EFL 200，PAC、SA3 ≈ 0"
+      }
+     ]
+    }
    ]
   },
   {
    "id": "e4-analysis",
    "title": "看圖寫分析：鏡頭圖、Spot、Ray Aberration、像差數據",
    "pace": "free",
-   "goals": ["知道四種圖各在回答什麼問題", "優化前後會挑對的東西比（同刻度、同波長、同視場）", "把觀察寫成一兩句分析結論"],
+   "goals": [
+    "知道四種圖各在回答什麼問題",
+    "優化前後會挑對的東西比（同刻度、同波長、同視場）",
+    "把觀察寫成一兩句分析結論"
+   ],
    "steps": [
-    {"type": "intro", "title": "老師要的不是圖，是你從圖看到什麼", "body": [
-     "> [!big] 圖只是證據；分數在你「看到什麼、為什麼」那一兩句。",
-     "",
-     "- 🧑‍🏫 題三：「兩張圖結合起來，說明一下你們發現了什麼」（IMG_6128 07:06–07:37）。",
-     "- 🧑‍🏫 題二：「主要是需要解釋的是，我有讓我的球差變更好」（IMG_6124 12:30–12:42）。",
-     "- 🧑‍🏫 期末報告：圖上要「多放一點解釋」，說明「兩個圖前後之間的關係」，不然老師會一直問你想分析什麼（IMG_6129 01:35–01:48）。",
-     "",
-     "這一課照順序走：四種圖各看什麼 → 優化前後比什麼 → 怎麼寫成一兩句。"
-    ]},
-    {"type": "card", "title": "四種圖，各回答一個問題", "body": [
-     "> [!big] 先知道每張圖在回答什麼，就不會亂看。",
-     "",
-     "| 圖 | 在哪裡叫出來 | 它回答的問題 |",
-     "|---|---|---|",
-     "| Lens Drawing（鏡頭圖） | Autodraw，或 Lens → Lens Drawing | 光有沒有聚到像面？鏡片長什麼樣？ |",
-     "| Spot Diagram（光斑圖） | GW 1 工具列「中間綠、外圍彩虹」圖示 | 一個點成像後變成多大、什麼形狀？ |",
-     "| Ray Aberration（ray fan） | GW 1 工具列 ray analysis → Ray Intercept Curves | 從鏡片不同位置進來的光，各偏多少？ |",
-     "| 像差數據 | TW 1 的 Abr、Pxc | 用數字說：球差、色差、焦距是多少？ |",
-     "",
-     "圖看「樣子」，數字給「證據」。寫分析時兩個一起用。"
-    ]},
-    {"type": "card", "title": "Lens Drawing：光有沒有聚到像面", "img": ["img/oslo/live-crop/q1_10_lens_drawing.png", "img/oslo/live-crop/q3_05_lens_drawing_after.png"], "img_source": "OSLO EDU 26.10 實機截圖（題一優化後鏡頭圖；題三加做優化後鏡頭圖）", "body": [
-     "> [!big] 看光線最後是不是在像面上交成一點。",
-     "",
-     "[[img]]",
-     "1. **光線交點**：軸上的光有沒有在像面交成一點。交在像面前面或後面＝離焦，回去檢查 solve。",
-     "2. **鏡片形狀**：優化後變成什麼樣（例：題二從等凸變成前面彎、後面接近平）；鏡片邊緣不能交叉。",
-     "3. **圖上的字**：FOCAL LENGTH、NA 直接印在圖上，可以順便證明 EFL。",
-     "",
-     "> [!warn] 鏡頭圖看不出細節",
-     "> 光斑差 0.1 mm，鏡頭圖上看不出來。成像好不好，要看 Spot 和 ray fan。"
-    ]},
-    {"type": "card", "title": "Spot Diagram：一個點變成多大一團", "img": ["img/oslo/video/q3v_03_spot.jpg", "img/oslo/live-crop/q3_07_spot_before.png"], "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 04:20 Spot Diagram）；OSLO EDU 26.10 實機截圖（題三加做優化前 Spot）", "body": [
-     "> [!big] 每個點＝一條光線打在像面的位置；越小、越集中越好。",
-     "",
-     "[[img]]",
-     "- **大小**：整團越小越清楚。OSLO 會印 RMS 半徑（平均散多開），前後比這個數字。",
-     "- **形狀**：圓而對稱＝球差或離焦；一邊拖尾巴＝慧差；拉長成橢圓或線＝像散。",
-     "- **顏色**：多波長時一個波長一種顏色。哪一色最集中，系統對那個顏色最好；各色分開＝色差。",
-     "- **視場**：軸上、0.7 視場（題三是 7.04°）、全視場各一團，軸外通常比較散。",
-     "",
-     "🧑‍🏫 老師說最簡單的看法：先看有沒有某個波長特別聚成一點（IMG_6128 05:20–05:29）；也可以看光斑大小、形狀、分布，有拉長的趨勢就可能有像差（07:57–08:12）。",
-     "",
-     "> [!warn] 顏色看圖例，不是光的顏色",
-     "> OSLO 照波長表的順序上色：WV1 綠、WV2 藍、WV3 紅。老師題三的 WV1 是 0.42（藍紫光），圖上卻是綠色（IMG_6128 05:31–05:40）。"
-    ]},
-    {"type": "card", "title": "Ray Aberration（ray fan）：每條光偏多少", "img": ["img/oslo/live-crop/q2_03_rayfan_before.png", "img/oslo/video/q3v_04_rayfan.jpg"], "img_source": "OSLO EDU 26.10 實機截圖（題二優化前 ray fan）；老師 2026-11-25 課堂影片截圖（IMG_6128 06:28 Ray Intercept Curves）", "body": [
-     "> [!big] 線越貼近水平的 0，像越好；離水平線越遠，像差越大。",
-     "",
-     "[[img]]",
-     "- **橫軸**：光從鏡片哪個高度進來（−1 下緣、0 中心、+1 上緣）。",
-     "- **縱軸**：這條光打在像面上，偏離理想點多少（mm）。",
-     "- **左右兩張**：子午（上下方向的光）和弧矢（左右方向的光）。",
-     "",
-     "| 線的樣子 | 代表 |",
-     "|---|---|",
-     "| 平貼 0 | 沒有像差 |",
-     "| 斜直線 | 離焦（像面放錯） |",
-     "| S 形，兩端翹 | 球差 |",
-     "| 幾種顏色的線分開 | 色差 |",
-     "| 子午、弧矢斜率不同 | 像散 |",
-     "",
-     "🧑‍🏫 老師說：曲線越偏離直線、越外圍越翹，像差越明顯；拿它來佐證 Spot 的觀察（IMG_6128 06:17–06:58）。"
-    ]},
-    {"type": "card", "title": "像差數據：用數字當證據", "img": ["img/oslo/video/q2v_02_abr.jpg", "img/oslo/video/q1v_07_after.jpg"], "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6124 04:46 TW 1 的 Abr；IMG_6121 06:12 Iterate 後 Pxc）", "body": [
-     "> [!big] 圖讓人看懂，數字讓人相信。",
-     "",
-     "[[img]]",
-     "| 按哪裡 | 看哪個數字 | 意思 |",
-     "|---|---|---|",
-     "| TW 1 → Pxc | EFL、F/#、NA | 焦距多長、光錐多開 |",
-     "| TW 1 → Abr | SA3 | 三階球差 |",
-     "| TW 1 → Abr | CMA3 | 慧差 |",
-     "| TW 1 → Abr | AST3、PTZ3 | 像散、場曲 |",
-     "| TW 1 → Abr | PAC | 主軸向色差（兩個波長的焦點差） |",
-     "",
-     "數字越接近 0，那種像差越小。正負號只是方向，比大小看絕對值。",
-     "",
-     "🧑‍🏫 老師題二的交卷樣子：優化前、後各截一張 Abr＋Ray Intercept，貼進簡報用紅框框出前後的 SA3（IMG_6124 12:46–13:18）。往年期末報告也是紅框標出 SA3（IMG_6129 02:40）。"
-    ]},
-    {"type": "card", "title": "優化前後要比什麼", "img": "img/oslo/live-crop/q2_11_rayfan_compare.png", "img_source": "OSLO EDU 26.10 實機截圖（題二優化前後 ray fan 並排，刻度都是 6）", "body": [
-     "> [!big] 同刻度、同波長、同視場，只改你優化的那個東西。",
-     "",
-     "[[img]]",
-     "比之前先確認三件事：",
-     "1. **同刻度**：ray fan、Spot 的刻度手動填同一個數（題二 ray fan 填 6）。自動刻度會把每張都放大到滿格。",
-     "2. **同條件**：波長、視場、入射光束都不改。",
-     "3. **先存再改**：優化前的 .len 留著，才截得到「前」。",
-     "",
-     "| 題目 | 圖要比 | 數字要比 |",
-     "|---|---|---|",
-     "| 題一 | 鏡頭圖：光聚在 200 | 間距 50 → 67.86；EFL 196.31 → 200 |",
-     "| 題二 | ray fan 變平 | SA3；縱向球差 -15.05 → -9.68 |",
-     "| 題三（老師版） | Spot、ray fan 裡各波長互相比 | 不比前後，比不同顏色 |",
-     "| 題三（加做） | 色焦移變 U 形、光斑變小 | PAC ≈ 0；軸上 RMS 0.093 → 0.026 |"
-    ]},
-    {"type": "card", "title": "寫成一兩句分析結論", "img": "img/oslo/video/q3v_05_final.jpg", "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 08:50 交卷版面：題目＋Spot＋Ray Aberration 並排）", "body": [
-     "> [!big] 句型：哪張圖看到什麼 → 代表什麼像差 → 數字從多少變多少。",
-     "",
-     "[[img]]",
-     "```",
-     "［圖］顯示［觀察］，表示［像差／原因］。",
-     "我把［變數］設成變數、以［目標］優化後，［數字］由 A 變 B。",
-     "```",
-     "",
-     "- **題一**：我把間距設成變數、以 EFL 200 為目標優化，間距 50 → 67.864 mm，EFL 196.31 → 200 mm。",
-     "- **題二**：Ray Aberration 是 S 形，表示有球差。兩面半徑設成變數、固定 EFL 優化後，ray fan 變平，縱向球差 -15.05 → -9.68 mm。",
-     "- **題三**：Spot 中 0.64 µm 最集中、0.42 µm 最散；Ray Aberration 中 0.42 µm 離水平線最遠，表示這個系統對藍光的色差最大。",
-     "",
-     "> [!warn] 不要只放圖",
-     "> 🧑‍🏫 老師說只放圖，會一直被問「你想分析什麼」；每張前後圖旁邊寫一句「前後差在哪、為什麼」（IMG_6129 01:35–01:48）。期末報告還要說「為什麼想改、想改善什麼」（02:34–02:41）。"
-    ]},
-    {"type": "example", "title": "一步一步寫題三的分析（老師示範）", "problem": "老師版題三：BK7（R 500／-500，厚 5）、間距 10、F2（R 100／-100，厚 5）；入射直徑 40、10°；波長 0.42／0.53／0.64 µm。手上有 Spot Diagram 和 Ray Intercept Curves 兩張圖，要寫分析結論。", "steps": ["看圖例：WV1 0.42 是綠、WV2 0.53 是藍、WV3 0.64 是紅。先把顏色對好，不要用光的顏色猜。", "看 Spot：紅色（0.64）的點最集中，綠色（0.42）最散 →「這個系統對紅光的聚焦效果最好」（IMG_6128 04:24–04:55）。", "看 Ray Aberration：0.42 的線比 0.64 離水平線更遠，越外圍越翹 → 佐證藍光的像差（色差）比較大（06:17–06:58）。", "看軸外：7.04°、10° 的光斑拉長 → 補一句離軸還有像差（例如彗差）（08:00–08:12）。", "需要時按 TW 1 的 Abr，看數字和圖的觀察一不一致（05:05–05:16）。"], "answer": "這個雙透鏡在 0.64 µm（紅光）聚焦最好；0.42 µm（藍光）光斑最散、ray fan 離水平線最遠，表示短波長的色差最大；10° 視場的光斑拉長，離軸還有像差。"},
-    {"type": "recap", "points": ["Lens Drawing 看光有沒有聚到像面；Spot 看一個點變多大、什麼形狀、哪個顏色最集中；ray fan 看線離水平 0 多遠；Abr、Pxc 給數字證據", "OSLO 圖例 WV1 綠、WV2 藍、WV3 紅，不是光的顏色", "前後比較：同刻度、同波長、同視場，先存再改", "句型：圖看到什麼 → 代表什麼像差 → 數字從 A 變 B", "🧑‍🏫 不要只放圖，每張前後圖旁寫一句兩者的關係（IMG_6129）"]}
+    {
+     "type": "intro",
+     "title": "老師要的不是圖，是你從圖看到什麼",
+     "body": [
+      "> [!big] 圖只是證據；分數在你「看到什麼、為什麼」那一兩句。",
+      "",
+      "🧑‍🏫 老師三次都這樣說：",
+      "1. 題三：「兩張圖結合起來，說明一下你們發現了什麼」（IMG_6128 07:06–07:37）。",
+      "2. 題二：「主要是需要解釋的是，我有讓我的球差變更好」（IMG_6124 12:30–12:42）。",
+      "3. 期末報告：圖上要「多放一點解釋」，說明「兩個圖前後之間的關係」。不然老師會一直問你想分析什麼（IMG_6129 01:35–01:48）。",
+      "",
+      "這一課照順序走：四種圖各看什麼 → 優化前後比什麼 → 怎麼寫成一兩句。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "四種圖，各回答一個問題",
+     "body": [
+      "> [!big] 先知道每張圖在回答什麼，就不會亂看。",
+      "",
+      "| 圖 | 它回答的問題 |",
+      "|---|---|",
+      "| Lens Drawing（鏡頭圖） | 光有沒有聚到像面？ |",
+      "| Spot Diagram（光斑圖） | 一個點變多大、什麼形狀？ |",
+      "| Ray Aberration（ray fan） | 每條光各偏多少？ |",
+      "| 像差數據 | 用數字說像差多少？ |",
+      "",
+      "圖看「樣子」，數字給「證據」。寫分析時兩個一起用。",
+      "",
+      "每種圖在哪裡叫出來，下面一頁一張說。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "Lens Drawing：光有沒有聚到像面",
+     "img": [
+      "img/oslo/live-crop/q1_10_lens_drawing.png",
+      "img/oslo/live-crop/q3_05_lens_drawing_after.png"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題一優化後鏡頭圖；題三加做優化後鏡頭圖）",
+     "body": [
+      "> [!big] 這張圖回答：光最後有沒有在像面上交成一點？",
+      "",
+      "叫出來：Autodraw，或 **Lens → Lens Drawing**（鏡頭圖）。",
+      "",
+      "[[img]]",
+      "",
+      "怎麼看：",
+      "1. 看軸上的光在哪裡交成一點。",
+      "2. 看優化後鏡片變成什麼形狀。",
+      "3. 圖上印的 FOCAL LENGTH、NA，可以順便證明 EFL。",
+      "",
+      "::: cols g r",
+      "**好**",
+      "- 光剛好交在像面",
+      "- 鏡片邊緣沒有交叉",
+      "|||",
+      "**壞**",
+      "- 交在像面前或後＝離焦",
+      "- 回去檢查 solve",
+      ":::",
+      "",
+      "例：題二優化後，從等凸變成前面彎、後面接近平。",
+      "",
+      "> [!warn] 鏡頭圖看不出細節",
+      "> 光斑差 0.1 mm，鏡頭圖上看不出來。成像好不好，要看 Spot 和 ray fan。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "Spot Diagram：一個點變成多大一團",
+     "img": [
+      "img/oslo/video/q3v_03_spot.jpg",
+      "img/oslo/live-crop/q3_07_spot_before.png"
+     ],
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 04:20 Spot Diagram）；OSLO EDU 26.10 實機截圖（題三加做優化前 Spot）",
+     "body": [
+      "> [!big] 這張圖回答：一個點成像後，散成多大、什麼形狀的一團？",
+      "",
+      "叫出來：GW 1 工具列「中間綠、外圍彩虹」圖示。",
+      "",
+      "[[img]]",
+      "",
+      "怎麼看：",
+      "1. 每個點＝一條光線打在像面的位置。",
+      "2. 整團越小越清楚。OSLO 印的 RMS 半徑＝平均散多開，前後比這個數。",
+      "3. 軸上、0.7 視場（題三是 7.04°）、全視場各一團。軸外通常比較散。",
+      "",
+      "::: cols g r",
+      "**好**",
+      "- 一小團、很集中",
+      "- 各顏色疊在一起",
+      "|||",
+      "**壞**",
+      "- 一大團、很散",
+      "- 各顏色分開＝色差",
+      ":::",
+      "",
+      "多波長時一個波長一種顏色。哪一色最集中，系統對那個顏色最好。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "Spot 的形狀：看出是哪種像差",
+     "body": [
+      "> [!big] 形狀告訴你是哪一種像差。",
+      "",
+      "| Spot 長這樣 | 代表 |",
+      "|---|---|",
+      "| 圓而對稱 | 球差或離焦 |",
+      "| 一邊拖尾巴 | 慧差 |",
+      "| 拉長成橢圓或線 | 像散 |",
+      "| 各色分開 | 色差 |",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 大小說好不好，形狀說是什麼像差。分析兩個都寫。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "🧑‍🏫 老師強調：Spot 先看哪個顏色最聚",
+     "body": [
+      "> [!big] 最簡單的看法：有沒有某個波長特別聚成一點。",
+      "",
+      "1. 老師說先看有沒有某個波長特別聚成一點（IMG_6128 05:20–05:29）。",
+      "2. 也可以看光斑大小、形狀、分布，有拉長的趨勢就可能有像差（07:57–08:12）。",
+      "",
+      "> [!warn] 顏色看圖例，不是光的顏色",
+      "> OSLO 照波長表的順序上色：WV1 綠、WV2 藍、WV3 紅。老師題三的 WV1 是 0.42（藍紫光），圖上卻是綠色（IMG_6128 05:31–05:40）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "Ray Aberration（ray fan）：每條光偏多少",
+     "img": [
+      "img/oslo/live-crop/q2_03_rayfan_before.png",
+      "img/oslo/video/q3v_04_rayfan.jpg"
+     ],
+     "img_source": "OSLO EDU 26.10 實機截圖（題二優化前 ray fan）；老師 2026-11-25 課堂影片截圖（IMG_6128 06:28 Ray Intercept Curves）",
+     "body": [
+      "> [!big] 這張圖回答：從鏡片不同高度進來的光，各偏離理想點多少？",
+      "",
+      "叫出來：GW 1 工具列 ray analysis → **Ray Intercept Curves**（光線截距曲線）。",
+      "",
+      "[[img]]",
+      "",
+      "怎麼看：",
+      "1. 橫軸：光從哪個高度進來（−1 下緣、0 中心、+1 上緣）。",
+      "2. 縱軸：打在像面上偏多少（mm）。",
+      "3. 左右兩張：子午（上下方向的光）、弧矢（左右方向的光）。",
+      "",
+      "::: cols g r",
+      "**好**",
+      "- 線平貼水平的 0",
+      "|||",
+      "**壞**",
+      "- 線離水平線很遠",
+      "- 越外圍越翹",
+      ":::"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "ray fan 線的樣子：看出是哪種像差",
+     "body": [
+      "> [!big] 線的形狀對應一種像差。",
+      "",
+      "| 線的樣子 | 代表 |",
+      "|---|---|",
+      "| 平貼 0 | 沒有像差 |",
+      "| 斜直線 | 離焦（像面放錯） |",
+      "| S 形，兩端翹 | 球差 |",
+      "| 幾種顏色的線分開 | 色差 |",
+      "| 子午、弧矢斜率不同 | 像散 |",
+      "",
+      "🧑‍🏫 老師說：曲線越偏離直線、越外圍越翹，像差越明顯；拿它來佐證 Spot 的觀察（IMG_6128 06:17–06:58）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "像差數據：用數字當證據",
+     "img": [
+      "img/oslo/video/q2v_02_abr.jpg",
+      "img/oslo/video/q1v_07_after.jpg"
+     ],
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6124 04:46 TW 1 的 Abr；IMG_6121 06:12 Iterate 後 Pxc）",
+     "body": [
+      "> [!big] 這組數字回答：每種像差到底多大？圖讓人看懂，數字讓人相信。",
+      "",
+      "[[img]]",
+      "",
+      "TW 1 按 **Pxc**（近軸常數）：",
+      "1. EFL、F/#、NA → 焦距多長、光錐多開",
+      "",
+      "TW 1 按 **Abr**（像差數值）：",
+      "1. SA3 → 三階球差",
+      "2. CMA3 → 慧差",
+      "3. AST3、PTZ3 → 像散、場曲",
+      "4. PAC → 主軸向色差（兩個波長的焦點差）",
+      "",
+      "怎麼看：越接近 0，那種像差越小。正負號只是方向，比大小看絕對值。",
+      "",
+      "> [!note] 🧑‍🏫 老師題二的交卷樣子",
+      "> 優化前、後各截一張 Abr＋Ray Intercept，貼進簡報用紅框框出前後的 SA3（IMG_6124 12:46–13:18）。往年期末報告也是紅框標出 SA3（IMG_6129 02:40）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "優化前後：先對齊三件事",
+     "img": "img/oslo/live-crop/q2_11_rayfan_compare.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（題二優化前後 ray fan 並排，刻度都是 6）",
+     "body": [
+      "> [!big] 同刻度、同波長、同視場，只改你優化的那個東西。",
+      "",
+      "1. **同刻度**：ray fan、Spot 的刻度手動填同一個數（題二 ray fan 填 6）。自動刻度會把每張都放大到滿格。",
+      "2. **同條件**：波長、視場、入射光束都不改。",
+      "3. **先存再改**：優化前的 .len 留著，才截得到「前」。",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：兩張刻度一樣，才看得出哪張比較平。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "每一題要比什麼",
+     "body": [
+      "> [!big] 每題比的東西不一樣，題三老師版甚至不比前後。",
+      "",
+      "1. **題一**：鏡頭圖光聚在 200；間距 50 → 67.86，EFL 196.31 → 200。",
+      "2. **題二**：ray fan 變平；比 SA3，縱向球差 -15.05 → -9.68。",
+      "3. **題三（老師版）**：Spot、ray fan 裡各波長互相比。不比前後，比不同顏色。",
+      "4. **題三（加做）**：色焦移變 U 形、光斑變小；PAC ≈ 0，軸上 RMS 0.093 → 0.026。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "寫成一兩句分析結論",
+     "img": "img/oslo/video/q3v_05_final.jpg",
+     "img_source": "老師 2026-11-25 課堂影片截圖（IMG_6128 08:50 交卷版面：題目＋Spot＋Ray Aberration 並排）",
+     "body": [
+      "> [!big] 句型：哪張圖看到什麼 → 代表什麼像差 → 數字從多少變多少。",
+      "",
+      "```",
+      "［圖］顯示［觀察］，表示［像差／原因］。",
+      "我把［變數］設成變數、以［目標］優化後，［數字］由 A 變 B。",
+      "```",
+      "",
+      "[[img]]",
+      "",
+      "- **題一**：我把間距設成變數、以 EFL 200 為目標優化，間距 50 → 67.864 mm，EFL 196.31 → 200 mm。",
+      "- **題二**：Ray Aberration 是 S 形，表示有球差。兩面半徑設成變數、固定 EFL 優化後，ray fan 變平，縱向球差 -15.05 → -9.68 mm。",
+      "- **題三**：Spot 中 0.64 µm 最集中、0.42 µm 最散；Ray Aberration 中 0.42 µm 離水平線最遠，表示這個系統對藍光的色差最大。",
+      "",
+      "> [!warn] 不要只放圖",
+      "> 🧑‍🏫 只放圖，會一直被問「你想分析什麼」；每張前後圖旁寫一句「前後差在哪、為什麼」（IMG_6129 01:35–01:48）。期末報告還要說「為什麼想改、想改善什麼」（02:34–02:41）。"
+     ]
+    },
+    {
+     "type": "example",
+     "title": "一步一步寫題三的分析（老師示範）",
+     "problem": "老師版題三：BK7（R 500／-500，厚 5）、間距 10、F2（R 100／-100，厚 5）；入射直徑 40、10°；波長 0.42／0.53／0.64 µm。手上有 Spot Diagram 和 Ray Intercept Curves 兩張圖，要寫分析結論。",
+     "steps": [
+      "看圖例：WV1 0.42 是綠、WV2 0.53 是藍、WV3 0.64 是紅。先把顏色對好，不要用光的顏色猜。",
+      "看 Spot：紅色（0.64）的點最集中，綠色（0.42）最散 →「這個系統對紅光的聚焦效果最好」（IMG_6128 04:24–04:55）。",
+      "看 Ray Aberration：0.42 的線比 0.64 離水平線更遠，越外圍越翹 → 佐證藍光的像差（色差）比較大（06:17–06:58）。",
+      "看軸外：7.04°、10° 的光斑拉長 → 補一句離軸還有像差（例如彗差）（08:00–08:12）。",
+      "需要時按 TW 1 的 Abr，看數字和圖的觀察一不一致（05:05–05:16）。"
+     ],
+     "answer": "這個雙透鏡在 0.64 µm（紅光）聚焦最好；0.42 µm（藍光）光斑最散、ray fan 離水平線最遠，表示短波長的色差最大；10° 視場的光斑拉長，離軸還有像差。"
+    },
+    {
+     "type": "recap",
+     "points": [
+      "Lens Drawing 看光有沒有聚到像面；Spot 看一個點變多大、什麼形狀、哪個顏色最集中；ray fan 看線離水平 0 多遠；Abr、Pxc 給數字證據",
+      "OSLO 圖例 WV1 綠、WV2 藍、WV3 紅，不是光的顏色",
+      "前後比較：同刻度、同波長、同視場，先存再改",
+      "句型：圖看到什麼 → 代表什麼像差 → 數字從 A 變 B",
+      "🧑‍🏫 不要只放圖，每張前後圖旁寫一句兩者的關係（IMG_6129）"
+     ]
+    }
    ]
   }
  ]

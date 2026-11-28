@@ -12,215 +12,518 @@
  "minutes": 45,
  "order": 3,
  "source": "「六、oslo入門」講義第 25～27、36～37 頁；「oslo數據解讀」第 3 頁；solve 數字以 tools/oslo-qa/verify_lecture.cjs 驗算",
- "tags": ["Lens Drawing Conditions", "solve", "slider-wheel"],
+ "tags": [
+  "Lens Drawing Conditions",
+  "solve",
+  "slider-wheel"
+ ],
  "lessons": [
   {
    "id": "l1",
    "title": "把光線畫到像面：Lens Drawing Conditions",
    "pace": "free",
-   "goals": ["打開 Lens Drawing Conditions 並看懂主要欄位", "讓光線畫到像面", "知道 2D／3D 繪圖怎麼切換"],
+   "goals": [
+    "打開 Lens Drawing Conditions 並看懂主要欄位",
+    "讓光線畫到像面",
+    "知道 2D／3D 繪圖怎麼切換"
+   ],
    "steps": [
-    {"type": "intro", "title": "圖畫得對，才看得出光去哪裡", "body": [
-     "Autodraw 會自動畫鏡片和幾條光線。可是預設不一定畫到像面，也不一定畫你想看的視場。",
-     "這一課學 **Lens Drawing Conditions**（透鏡繪圖條件）：決定畫哪些光線、畫到哪裡。"
-    ]},
-    {"type": "card", "title": "打開繪圖條件：Lens → Lens Drawing Conditions", "body": [
-     "> [!big] Lens 選單 → Lens Drawing Conditions… → 跳出一張試算表",
-     "[[img]]",
-     "講義寫「Lens → Lens Drawing → Conditions」，實際選單上是**同一層的兩個項目**：Lens Drawing…（畫圖）和 **Lens Drawing Conditions…**（設定）。點後者。",
-     "",
-     "常用欄位：",
-     "| 欄位 | 意思 |",
-     "|---|---|",
-     "| **Image space rays** | 像空間的光線畫到哪：選 **Draw to image surface**（顯示 Image srf）＝畫到像面 |",
-     "| Number of ray fans | 畫幾組光束（講義 3 組） |",
-     "| Draw aperture stop | 要不要畫光欄 |",
-     "| Autodraw | 畫哪個剖面（YZ＝側視） |",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 設定 Autodraw 要畫哪些光、畫到哪裡。",
-     ">",
-     "> **為什麼要做**：預設的圖不一定畫到像面，看不出光有沒有聚焦。",
-     ">",
-     "> **做完你應該懂**：圖上畫什麼，由 Drawing Conditions 決定。"
-    ], "img": "img/oslo/drawing-conditions.png", "img_source": "「六、oslo入門」講義第 26 頁（1＝Lens 選單、2＝繪圖條件試算表）"},
-    {"type": "card", "title": "下面那張小表：畫哪幾束光", "body": [
-     "> [!big] 每一列＝一束光：從哪個視場、畫幾條、從瞳孔哪裡到哪裡",
-     "| Frac Y Obj | Rays | Min Pupil | Max Pupil |",
-     "|---|---|---|---|",
-     "| 0 | 3 | −1 | 1 |",
-     "| 0.7 | 0 | 0 | 0 |",
-     "| 1.0 | 3 | −1 | 1 |",
-     "",
-     "- **視場分數**（Frac Y Obj）：0＝軸上（正前方的點），1＝最邊緣（20°），0.7＝七成視場（14°左右）。",
-     "- **Rays**：這一束畫幾條。上表第 2 列是 0 → 不畫。",
-     "- **瞳孔座標**（Min／Max Pupil）：−1 到 +1＝從光束下緣畫到上緣。",
-     "",
-     "想看 0.7 視場，把第 2 列 Rays 改成 3、Pupil 改成 −1 到 1。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 每一列決定一束光：從哪個視場來、畫幾條。",
-     ">",
-     "> **為什麼要做**：想看軸外的光聚得好不好，就要把那個視場打開。",
-     ">",
-     "> **做完你應該懂**：0＝正中央，1＝最邊緣。"
-    ]},
-    {"type": "card", "title": "Image space rays 改成畫到像面", "body": [
-     "> [!big] Image space rays：Draw to image surface",
-     "[[img]]",
-     "改完後 Autodraw 的光線會一路畫到像面（IMS），你就看得到：",
-     "- 軸上光束有沒有聚在一點（焦點）",
-     "- 邊緣視場的光束落在像面哪裡、有沒有散開",
-     "",
-     "如果光欄和像面看不到，回第二單元：SPECIAL → Surface Control → **Drawn**。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 讓光線一路畫到像面。",
-     ">",
-     "> **為什麼要做**：這樣才看得到每一束光有沒有在像面聚成一點，這就是鏡頭圖要看的重點。",
-     ">",
-     "> **做完你應該懂**：光線在像面交在一起＝聚焦好。"
-    ], "img": "img/oslo/live-crop/pc_02_lens_drawing.png", "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡，光線畫到像面）"},
-    {"type": "card", "title": "GW 工具列：2D 和 3D 圖", "body": [
-     "> [!big] Plan view＝2D 側視；Wire frame／Shaded solid＝3D",
-     "[[img]]",
-     "- 2D：**Plan view**（平面圖），可以選 No rays 只畫鏡片。",
-     "- 3D：**Wire frame**（線框）、Solid facets、**Shaded solid**（上色實體）。",
-     "- 3D 適合交報告看外形；分析光路用 2D。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 換成 2D 或 3D 的畫法。",
-     ">",
-     "> **為什麼要做**：分析光路看 2D；報告要看外形用 3D。",
-     ">",
-     "> **做完你應該懂**：2D 看光路，3D 看外形。"
-    ], "img": "img/oslo/draw-2d3d.png", "img_source": "「oslo數據解讀」第 3 頁（另一顆鏡頭的 2D 與 3D 圖）"},
-    {"type": "example", "title": "讓 Autodraw 畫出三個視場", "problem": "講義的平凸透鏡（視場 20°）只畫了軸上和全視場兩束光。請也把 0.7 視場畫出來，而且都畫到像面。", "steps": ["Lens → Lens Drawing Conditions…", "Image space rays 選 Draw to image surface。", "光束表第 2 列（Frac Y Obj 0.7）：Rays 改 3、Min Pupil −1、Max Pupil 1。", "關掉試算表，Autodraw 重畫：三束光（0、0.7、1.0 視場）都畫到像面。"], "answer": "改第 2 列的 Rays 和 Pupil 範圍，再把 Image space rays 設為畫到像面。"},
-    {"type": "recap", "points": ["Lens → Lens Drawing Conditions… 設定要畫哪些光線。", "Image space rays → Draw to image surface，光線畫到像面。", "光束表：Frac Y Obj＝視場分數（0 軸上、1 全視場）；Rays＝條數；Pupil −1～1＝整束光。", "GW 工具列可切換 2D（Plan view）和 3D（Wire frame、Shaded solid）。"], "flash": [{"front": "Frac Y Obj = 0.7 是什麼意思？", "back": "七成的視場（例如 20° 視場的 0.7 倍左右）。"}], "next": "下一課：solve 為什麼會自己動？"}
+    {
+     "type": "intro",
+     "title": "圖畫得對，才看得出光去哪裡",
+     "body": [
+      "> [!big] 預設的圖不一定畫到像面，也不一定畫你想看的視場。",
+      "",
+      "- **Autodraw** 會自動畫鏡片和幾條光線。",
+      "- 這一課學 **Lens Drawing Conditions**（透鏡繪圖條件）。",
+      "- 它決定：畫哪些光線、畫到哪裡。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "先認識這幾個詞",
+     "body": [
+      "> [!big] 這一課會看到 6 個詞，先看一眼就好。",
+      "",
+      "| 畫面上的字 | 意思 |",
+      "|---|---|",
+      "| Autodraw | 自動畫鏡片和光線 |",
+      "| Image space rays | 像空間的光線畫到哪 |",
+      "| Frac Y Obj | 視場分數：0 正中央、1 最邊緣 |",
+      "| Rays | 這一束畫幾條 |",
+      "| Pupil | 瞳孔座標：−1 到 +1 ＝整束光 |",
+      "| Plan view | 2D 側視圖 |"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 1 步：打開繪圖條件",
+     "img": "img/oslo/drawing-conditions.png",
+     "img_source": "「六、oslo入門」講義第 26 頁（1＝Lens 選單、2＝繪圖條件試算表）",
+     "body": [
+      "> [!big] 按 **Lens → Lens Drawing Conditions…**（透鏡繪圖條件）→ 跳出一張試算表。",
+      "",
+      "[[img]]",
+      "",
+      "講義寫「Lens → Lens Drawing → Conditions」，實際選單上是**同一層的兩個項目**：Lens Drawing…（畫圖）和 **Lens Drawing Conditions…**（設定）。點後者。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 打開設定畫面。圖上畫什麼，由這裡決定。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "試算表上面的常用欄位",
+     "body": [
+      "> [!big] 這頁只記：**Image space rays** 決定光線畫到哪。",
+      "",
+      "| 欄位 | 意思 |",
+      "|---|---|",
+      "| **Image space rays** | 像空間的光線畫到哪 |",
+      "| Number of ray fans | 畫幾組光束（講義 3 組） |",
+      "| Draw aperture stop | 要不要畫光欄 |",
+      "| Autodraw | 畫哪個剖面（YZ＝側視） |",
+      "",
+      "選 **Draw to image surface**（顯示 Image srf）＝畫到像面。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 2 步：Image space rays 改成畫到像面",
+     "img": "img/oslo/live-crop/pc_02_lens_drawing.png",
+     "img_source": "OSLO EDU 26.10 實機截圖（講義平凸透鏡，光線畫到像面）",
+     "body": [
+      "> [!big] **Image space rays** 選 **Draw to image surface** → Autodraw 的光線一路畫到像面（IMS）。",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：{g:光線畫到最右邊的像面}。你就看得到：",
+      "- 軸上光束有沒有聚在一點（焦點）",
+      "- 邊緣視場的光束落在像面哪裡、有沒有散開",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 光線在像面交在一起＝聚焦好。這就是鏡頭圖要看的重點。",
+      "",
+      "> [!warn] 不對怎麼辦",
+      "> 光欄和像面看不到 → 回第二單元：SPECIAL → Surface Control → **Drawn**。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "下面那張小表：畫哪幾束光",
+     "body": [
+      "> [!big] 每一列＝一束光：從哪個視場、畫幾條、從瞳孔哪裡到哪裡。",
+      "",
+      "| Frac Y Obj | Rays | Min Pupil | Max Pupil |",
+      "|---|---|---|---|",
+      "| 0 | 3 | −1 | 1 |",
+      "| 0.7 | 0 | 0 | 0 |",
+      "| 1.0 | 3 | −1 | 1 |",
+      "",
+      "- **視場分數**（Frac Y Obj）：0＝軸上（正前方的點），1＝最邊緣（20°），0.7＝七成視場（14°左右）。",
+      "- **Rays**：這一束畫幾條。上表第 2 列是 0 → 不畫。",
+      "- **瞳孔座標**（Min／Max Pupil）：−1 到 +1＝從光束下緣畫到上緣。",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 0＝正中央，1＝最邊緣。想看軸外的光聚得好不好，就要把那個視場打開。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 3 步：想看 0.7 視場，打開第 2 列",
+     "body": [
+      "> [!big] 第 2 列 Rays 改 `3`、Pupil 改 `−1` 到 `1` → Autodraw 多畫一束 0.7 視場的光。",
+      "",
+      "1. 找到 Frac Y Obj 是 0.7 的那一列。",
+      "2. Rays 改成 3。",
+      "3. Min Pupil 填 −1，Max Pupil 填 1。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> Rays 是 0 就不畫。改成 3 才會畫出來。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 4 步：GW 工具列切換 2D 和 3D",
+     "img": "img/oslo/draw-2d3d.png",
+     "img_source": "「oslo數據解讀」第 3 頁（另一顆鏡頭的 2D 與 3D 圖）",
+     "body": [
+      "> [!big] 點 GW 工具列：**Plan view**＝2D 側視；**Wire frame**／**Shaded solid**＝3D。",
+      "",
+      "- 2D：**Plan view**（平面圖），可以選 No rays 只畫鏡片。",
+      "- 3D：**Wire frame**（線框）、Solid facets、**Shaded solid**（上色實體）。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 分析光路看 2D；報告要看外形用 3D。"
+     ]
+    },
+    {
+     "type": "example",
+     "title": "讓 Autodraw 畫出三個視場",
+     "problem": "講義的平凸透鏡（視場 20°）只畫了軸上和全視場兩束光。請也把 0.7 視場畫出來，而且都畫到像面。",
+     "steps": [
+      "Lens → Lens Drawing Conditions…",
+      "Image space rays 選 Draw to image surface。",
+      "光束表第 2 列（Frac Y Obj 0.7）：Rays 改 3、Min Pupil −1、Max Pupil 1。",
+      "關掉試算表，Autodraw 重畫：三束光（0、0.7、1.0 視場）都畫到像面。"
+     ],
+     "answer": "改第 2 列的 Rays 和 Pupil 範圍，再把 Image space rays 設為畫到像面。"
+    },
+    {
+     "type": "recap",
+     "points": [
+      "Lens → Lens Drawing Conditions… 設定要畫哪些光線。",
+      "Image space rays → Draw to image surface，光線畫到像面。",
+      "光束表：Frac Y Obj＝視場分數（0 軸上、1 全視場）；Rays＝條數；Pupil −1～1＝整束光。",
+      "GW 工具列可切換 2D（Plan view）和 3D（Wire frame、Shaded solid）。"
+     ],
+     "flash": [
+      {
+       "front": "Frac Y Obj = 0.7 是什麼意思？",
+       "back": "七成的視場（例如 20° 視場的 0.7 倍左右）。"
+      }
+     ],
+     "next": "下一課：solve 為什麼會自己動？"
+    }
    ]
   },
   {
    "id": "l2",
    "title": "Solve：讓 OSLO 幫你守住一個條件",
    "pace": "free",
-   "goals": ["說出 solve 和直接輸入的差別", "預測改半徑後 solve 的厚度怎麼變", "知道孔徑的 S 也是 solve"],
+   "goals": [
+    "說出 solve 和直接輸入的差別",
+    "預測改半徑後 solve 的厚度怎麼變",
+    "知道孔徑的 S 也是 solve"
+   ],
    "steps": [
-    {"type": "intro", "title": "你改一個數字，另一個數字自己跟著動", "body": [
-     "第二單元的光欄厚度 84.112075 有個 **S**。把第 1 面半徑從 50 改成 51.68，你會看到它自己變成 87.362869。",
-     "這就是 **solve**：你給 OSLO 一個**條件**，它負責每次都把數字算到滿足條件。"
-    ]},
-    {"type": "card", "title": "直接輸入 vs Solve", "body": [
-     "> [!big] 直接輸入＝數字固定；Solve＝條件固定，數字跟著變",
-     "::: cols b o",
-     "**直接輸入**（Direct specification）",
-     "- 你打 84.112075，它就永遠是 84.112075",
-     "- 改了半徑，像面就不在焦點了",
-     "|||",
-     "**Solve（S）**",
-     "- 條件：「邊緣光線到下一面高度 = 0」",
-     "- 改了半徑，OSLO 重算距離，像面一直在焦點",
-     ":::",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 兩種填數字的方式：固定數字，或固定條件。",
-     ">",
-     "> **為什麼要做**：優化時鏡片會變，用 solve 的格才會自動保持正確。",
-     ">",
-     "> **做完你應該懂**：想要「永遠在焦點」，就用 solve。",
-     "",
-     "> [!warn] 一打數字，solve 就沒了",
-     "> 在有 S 的格子直接打數字，會變回直接輸入（S 消失）。要再點小方塊重新設 solve。"
-    ], "keys": ["S 消失＝變回固定數字"]},
-    {"type": "card", "title": "兩種光線：邊緣光線與主光線", "body": [
-     "> [!big] Axial ray 管「焦點在哪」；Chief ray 管「像有多高」",
-     "| 光線 | OSLO 名稱 | 白話 | 對應的 solve |",
-     "|---|---|---|---|",
-     "| 邊緣光線 | Axial ray（marginal） | 軸上物點出發、擦過光欄邊緣 | Axial ray height：高度 0 → 焦點 |",
-     "| 主光線 | Chief ray | 邊緣視場出發、穿過光欄**中心** | Chief ray height |",
-     "",
-     "**近軸**（paraxial）：假設光線非常靠近光軸、角度很小（sinθ ≈ θ），公式變得很簡單。OSLO 的 solve、Efl 都用近軸光線算；真實光線（實際追跡）會有一點差，那個差就是**像差**（第 5 單元）。"
-    ]},
-    {"type": "card", "title": "改半徑，solve 會怎麼動？", "body": [
-     "> [!big] 半徑變大 → 焦距變長 → solve 的距離變長",
-     "| 第 1 面半徑 | Efl | 光欄到像面（solve） |",
-     "|---|---|---|",
-     "| 50 | 96.749205 | 84.112075 |",
-     "| 51.680011 | 100.000000 | 87.362869 |",
-     "",
-     "多出來的 3.25 mm 正好是焦距增加的量（光欄位置、厚度都沒動）。",
-     "**孔徑的 S 也是 solve**：入射光束半徑或視場角一改，每面需要開多大也重算。例如半徑改成 51.68 後，IMS 孔徑從 35.213831 變 36.397023（＝100 × tan20°）。"
-    ]},
-    {"type": "example", "title": "為什麼優化前一定要先設 solve", "problem": "第四單元要讓 OSLO 自動改半徑把焦距調到 100。如果光欄到像面是手打的 84.112075（沒有 S），優化後會發生什麼？", "steps": ["優化改了半徑 → 焦距變 100 → 焦點往後移到光欄後 87.36 mm。", "像面卻固定在 84.11 mm → 像面不在焦點上 → 光斑變大、像模糊。", "如果有 solve，像面會自己跟到 87.36 mm。", "講義第 36 頁也提醒：做 slider-wheel 時要記得在孔徑光欄面上放一個 thickness solve。"], "answer": "先設 solve，優化或拖拉滑桿改了鏡片時，像面才會一直留在焦點。"},
-    {"type": "recap", "points": ["Solve＝給條件、OSLO 每次重算數字；小方塊顯示 S。", "直接打數字會取消 solve。", "Axial ray（邊緣光線）height = 0 → 像面在近軸焦點；Chief ray（主光線）穿過光欄中心。", "R₁ 50 → 51.68：Efl 96.75 → 100，solve 距離 84.11 → 87.36。"], "flash": [{"front": "在 S 格子直接打數字會怎樣？", "back": "solve 被取消，變成固定的直接輸入。"}, {"front": "主光線（chief ray）的定義？", "back": "從物點出發、穿過孔徑光欄中心的光線。"}], "next": "下一課：slider-wheel，拖拉滑桿看系統平衡。"}
+    {
+     "type": "intro",
+     "title": "你改一個數字，另一個數字自己跟著動",
+     "body": [
+      "> [!big] 給 OSLO 一個**條件**，它每次都把數字算到滿足條件。這就是 **solve**。",
+      "",
+      "第二單元的光欄厚度 84.112075 有個 **S**。",
+      "",
+      "把第 1 面半徑從 50 改成 51.68，你會看到它自己變成 87.362869。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "先認識這幾個詞",
+     "body": [
+      "> [!big] 這一課會看到 5 個詞，先看一眼就好。",
+      "",
+      "| 畫面上的字 | 意思 |",
+      "|---|---|",
+      "| solve／S | 自動求解：OSLO 幫你守住條件 |",
+      "| Axial ray | 邊緣光線：管「焦點在哪」 |",
+      "| Chief ray | 主光線：管「像有多高」 |",
+      "| 近軸 | 光線很靠近光軸、角度很小 |",
+      "| 像差 | 真實光線和近軸光線的差（第 5 單元） |"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "直接輸入 vs Solve",
+     "body": [
+      "> [!big] 直接輸入＝數字固定；Solve＝條件固定，數字跟著變。",
+      "",
+      "::: cols b o",
+      "**直接輸入**（Direct specification）",
+      "- 你打 84.112075，它就永遠是 84.112075",
+      "- 改了半徑，像面就不在焦點了",
+      "|||",
+      "**Solve（S）**",
+      "- 條件：「邊緣光線到下一面高度 = 0」",
+      "- 改了半徑，OSLO 重算距離，像面一直在焦點",
+      ":::",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 優化時鏡片會變，用 solve 的格才會自動保持正確。想要「永遠在焦點」，就用 solve。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "小心：一打數字，solve 就沒了",
+     "body": [
+      "> [!big] 在有 S 的格子直接打數字 → S 消失，變回固定數字。",
+      "",
+      "- 要再設回 solve：點小方塊重新選。",
+      "- 看小方塊還有沒有 S，就知道 solve 在不在。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "兩種光線：邊緣光線與主光線",
+     "body": [
+      "> [!big] **Axial ray**（邊緣光線）管「焦點在哪」；**Chief ray**（主光線）管「像有多高」。",
+      "",
+      "::: cols o b",
+      "**邊緣光線 Axial ray（marginal）**",
+      "- 軸上物點出發、擦過光欄邊緣",
+      "- 對應的 solve：Axial ray height",
+      "- 高度 0 → 焦點",
+      "|||",
+      "**主光線 Chief ray**",
+      "- 邊緣視場出發、穿過光欄**中心**",
+      "- 對應的 solve：Chief ray height",
+      ":::"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "近軸是什麼？",
+     "body": [
+      "> [!big] 近軸＝假設光線很靠近光軸、角度很小，公式變簡單。",
+      "",
+      "- **近軸**（paraxial）：sinθ ≈ θ。",
+      "- OSLO 的 solve、Efl 都用近軸光線算。",
+      "- 真實光線（實際追跡）會有一點差，那個差就是**像差**（第 5 單元）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "改半徑，solve 會怎麼動？",
+     "body": [
+      "> [!big] 半徑變大 → 焦距變長 → solve 的距離變長。",
+      "",
+      "| 第 1 面半徑 | Efl | 光欄到像面 |",
+      "|---|---|---|",
+      "| 50 | 96.749205 | 84.112075 |",
+      "| 51.680011 | 100.000000 | 87.362869 |",
+      "",
+      "多出來的 3.25 mm 正好是焦距增加的量（光欄位置、厚度都沒動）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "孔徑的 S 也是 solve",
+     "body": [
+      "> [!big] 入射光束半徑或視場角一改，每面要開多大也跟著重算。",
+      "",
+      "例如半徑改成 51.68 後，IMS 孔徑從 35.213831 變 36.397023（＝100 × tan20°）。",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> S 不只出現在厚度，孔徑也是 OSLO 算的。"
+     ]
+    },
+    {
+     "type": "example",
+     "title": "為什麼優化前一定要先設 solve",
+     "problem": "第四單元要讓 OSLO 自動改半徑把焦距調到 100。如果光欄到像面是手打的 84.112075（沒有 S），優化後會發生什麼？",
+     "steps": [
+      "優化改了半徑 → 焦距變 100 → 焦點往後移到光欄後 87.36 mm。",
+      "像面卻固定在 84.11 mm → 像面不在焦點上 → 光斑變大、像模糊。",
+      "如果有 solve，像面會自己跟到 87.36 mm。",
+      "講義第 36 頁也提醒：做 slider-wheel 時要記得在孔徑光欄面上放一個 thickness solve。"
+     ],
+     "answer": "先設 solve，優化或拖拉滑桿改了鏡片時，像面才會一直留在焦點。"
+    },
+    {
+     "type": "recap",
+     "points": [
+      "Solve＝給條件、OSLO 每次重算數字；小方塊顯示 S。",
+      "直接打數字會取消 solve。",
+      "Axial ray（邊緣光線）height = 0 → 像面在近軸焦點；Chief ray（主光線）穿過光欄中心。",
+      "R₁ 50 → 51.68：Efl 96.75 → 100，solve 距離 84.11 → 87.36。"
+     ],
+     "flash": [
+      {
+       "front": "在 S 格子直接打數字會怎樣？",
+       "back": "solve 被取消，變成固定的直接輸入。"
+      },
+      {
+       "front": "主光線（chief ray）的定義？",
+       "back": "從物點出發、穿過孔徑光欄中心的光線。"
+      }
+     ],
+     "next": "下一課：slider-wheel，拖拉滑桿看系統平衡。"
+    }
    ]
   },
   {
    "id": "l3",
    "title": "Slider-wheel：拖拉滑桿看光斑怎麼變",
    "pace": "free",
-   "goals": ["設定 slider-wheel 綁定兩個曲率", "說出拖拉後要觀察什麼", "知道像面彎曲為什麼能讓軸外光斑變小"],
+   "goals": [
+    "設定 slider-wheel 綁定兩個曲率",
+    "說出拖拉後要觀察什麼",
+    "知道像面彎曲為什麼能讓軸外光斑變小"
+   ],
    "steps": [
-    {"type": "intro", "title": "邊拉邊看：比一個一個打數字快", "body": [
-     "**Slider-wheel**（滑桿設計）把滑桿綁在參數上：拖一下，鏡片和圖馬上重畫。用來感受「改這個數字，像會怎麼變」。",
-     "講義第 36 頁的題目：",
-     "- 一個滑桿綁**透鏡第 2 面的曲率**，另一個綁**像面的曲率**。",
-     "- 拖拉時看軸上和軸外的**點列圖**（spot diagram，也叫光斑圖：每條光線打在像面上的點）。",
-     "- 記得光欄面要有 thickness solve，像面才會跟著焦點走。"
-    ]},
-    {"type": "card", "title": "設定：Optimize → Slider-Wheel Design…", "body": [
-     "> [!big] 選 Spot diagram、2 個滑桿、綁 Surf 2 和 Surf 4 的 Curvature (CV)",
-     "[[img]]",
-     "1. **Optimize → Slider-Wheel Design…**（講義拼成 Silder，是錯字）。",
-     "2. 評估方式選 **Spot diagram**；Graphics scale 1；All points。",
-     "3. Number of sliders：**2**。",
-     "4. 表格第 1 列：Surf **2**、Item **Curvature (CV)**；第 2 列：Surf **4**（就是 IMS 像面）、Curvature (CV)。",
-     "5. 出現 **Slider Window**：每個滑桿顯示目前值和 Step（每格 0.001）。",
-     "",
-     "**曲率 CV** ＝ 1／半徑。CV 0 ＝ 平面。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 把兩個曲率綁到滑桿上，拉一下就看到光斑怎麼變。",
-     ">",
-     "> **為什麼要做**：比一個一個打數字快，能直接看出「改這個會怎樣」。",
-     ">",
-     "> **做完你應該懂**：slider-wheel 是手動版的優化。"
-    ], "img": ["img/oslo/slider-wheel.png", "img/oslo/slider-zoom.png"], "img_source": "「六、oslo入門」講義第 37 頁（1＝初始設定、2＝綁定後設定、3＝光路、點列圖與 Slider Window）"},
-    {"type": "card", "title": "拉像面曲率：場曲", "body": [
-     "> [!big] 軸外的焦點不在平面上，而在一個彎曲的面上",
-     "**場曲**（field curvature）：不同視場的最佳焦點連起來是一個**彎的面**。像面如果是平的，中央清楚、邊緣就模糊。",
-     "",
-     "- 講義 TW 印出的 **Petzval radius**（佩茲伐半徑）= −151.680011 mm：只看鏡片屈光力與折射率時，像面該有的彎曲半徑。",
-     "- 對應的曲率 ≈ 1/(−151.68) ≈ **−0.0066**；講義截圖把像面滑桿拉到 **−0.005**，就是往這個方向彎。",
-     "- 拉的時候看**軸外**點列圖：位置與大小跟著變；軸上的點幾乎不受影響。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 把像面彎一點，去貼合軸外焦點所在的彎面。",
-     ">",
-     "> **為什麼要做**：像面是平的、焦點卻在彎面上，就會中央清楚、邊緣模糊。",
-     ">",
-     "> **做完你應該懂**：場曲＝最佳焦點落在一個彎面上。",
-     "",
-     "> [!note] 為什麼不一定剛好在 −0.0066",
-     "> 這顆透鏡還有**像散**（第 5 單元）：子午、弧矢方向的焦點不同，最小光斑落在兩者之間，所以最佳像面曲率不一定等於 Petzval 值。"
-    ], "keys": ["像面曲率只影響軸外"]},
-    {"type": "card", "title": "拉第 2 面曲率：彎曲鏡片（bending）", "body": [
-     "> [!big] 改第 2 面曲率＝把平凸變成雙凸或彎月，焦距也跟著變",
-     "- CV 2 從 0 往負拉 → 第 2 面變凸 → 變成雙凸，屈光力變大、焦距變短。",
-     "- 往正拉 → 變成彎月形。",
-     "- 因為光欄厚度有 solve，像面自動跟到新焦點，你看的光斑永遠是「在焦點上」的光斑。",
-     "- 觀察重點：軸上光斑（球差）和軸外光斑（慧差、像散）分別怎麼變。",
-     "",
-     "這就是講義說的「分析系統的**平衡**」：一個參數改善某種像差，常常讓另一種變差。",
-     "",
-     "> [!why] 🧭 這步在做什麼",
-     "> 改變鏡片的彎法（bending）。",
-     ">",
-     "> **為什麼要做**：同一片玻璃換形狀，球差、慧差會跟著變；期末題二的優化就是在做這件事。",
-     ">",
-     "> **做完你應該懂**：一個參數會同時影響好幾種像差。"
-    ]},
-    {"type": "example", "title": "讀講義第 37 頁的 Slider Window", "problem": "Slider Window 顯示：CV 2 = 0.000000（Step 0.001），CV 4 = −0.005000（Step 0.001）。這代表什麼狀態？", "steps": ["CV 2 = 0 → 第 2 面還是平面，鏡片仍是平凸。", "CV 4 = −0.005 → 像面曲率 −0.005，半徑 = 1/(−0.005) = −200 mm，向左彎（曲率中心在像面左邊）。", "Step 0.001 → 每點一下箭頭，曲率改 0.001。", "對照 Petzval radius −151.68 mm（曲率 −0.0066）：像面已往場曲的方向彎了一部分。"], "answer": "鏡片沒變，只把像面彎成半徑 −200 mm，用來觀察軸外光斑的位置與大小。"},
-    {"type": "recap", "points": ["Optimize → Slider-Wheel Design…：選 Spot diagram、2 個滑桿、綁 Surf 2 與 Surf 4（IMS）的 Curvature (CV)。", "光欄面要有 thickness solve，像面才會跟著焦點。", "像面曲率影響軸外光斑（場曲）；Petzval radius −151.68 mm 是參考方向。", "第 2 面曲率＝鏡片彎曲，焦距與各種像差一起變。"], "flash": [{"front": "CV 和半徑的關係？", "back": "CV = 1/半徑；CV 0 是平面。"}, {"front": "場曲是什麼？", "back": "各視場的最佳焦點連成一個彎曲的面，平的像面會讓邊緣模糊。"}], "next": "第四單元：讓 OSLO 自動優化——焦距 100、慧差 0。"}
+    {
+     "type": "intro",
+     "title": "邊拉邊看：比一個一個打數字快",
+     "body": [
+      "> [!big] 拖一下滑桿，鏡片和圖馬上重畫。",
+      "",
+      "**Slider-wheel**（滑桿設計）把滑桿綁在參數上，用來感受「改這個數字，像會怎麼變」。",
+      "",
+      "講義第 36 頁的題目：",
+      "- 一個滑桿綁**透鏡第 2 面的曲率**，另一個綁**像面的曲率**。",
+      "- 拖拉時看軸上和軸外的**點列圖**。",
+      "- 記得光欄面要有 thickness solve，像面才會跟著焦點走。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "先認識這幾個詞",
+     "body": [
+      "> [!big] 這一課會看到 6 個詞，先看一眼就好。",
+      "",
+      "| 畫面上的字 | 意思 |",
+      "|---|---|",
+      "| Slider-wheel | 滑桿設計：拖滑桿即時看變化 |",
+      "| Spot diagram | 點列圖（光斑圖）：光線打在像面的點 |",
+      "| CV（Curvature） | 曲率 ＝ 1／半徑；CV 0 ＝ 平面 |",
+      "| Surf | 第幾面 |",
+      "| Petzval radius | 佩茲伐半徑：像面該有的彎曲半徑 |",
+      "| 場曲 | 最佳焦點連成一個彎的面 |"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 1 步：打開 Slider-Wheel Design",
+     "img": "img/oslo/slider-wheel.png",
+     "img_source": "「六、oslo入門」講義第 37 頁（1＝初始設定、2＝綁定後設定、3＝光路、點列圖與 Slider Window）",
+     "body": [
+      "> [!big] 按 **Optimize → Slider-Wheel Design…**（滑桿設計）→ 跳出設定表。",
+      "",
+      "1. 選單：**Optimize → Slider-Wheel Design…**（講義拼成 Silder，是錯字）。",
+      "2. 評估方式選 **Spot diagram**（點列圖）。",
+      "3. Graphics scale 填 1；選 All points。",
+      "",
+      "[[img]]",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 先選好「看什麼」：看點列圖，光斑變大變小一目了然。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 2 步：2 個滑桿，綁 Surf 2 和 Surf 4",
+     "body": [
+      "> [!big] Number of sliders 填 **2** → 第 1 列綁 Surf **2**、第 2 列綁 Surf **4**，Item 都選 **Curvature (CV)**（曲率）。",
+      "",
+      "1. Number of sliders（滑桿數）：**2**。",
+      "2. 表格第 1 列：Surf **2**、Item **Curvature (CV)**。",
+      "3. 表格第 2 列：Surf **4**（就是 IMS 像面）、Curvature (CV)。",
+      "",
+      "**曲率 CV** ＝ 1／半徑。CV 0 ＝ 平面。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 把兩個曲率綁到滑桿上，之後拉一下就看到光斑怎麼變。slider-wheel 是手動版的優化。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 3 步：看 Slider Window",
+     "img": "img/oslo/slider-zoom.png",
+     "img_source": "「六、oslo入門」講義第 37 頁（Slider Window 放大）",
+     "body": [
+      "> [!big] 出現 **Slider Window** → 每個滑桿顯示目前值和 Step（每格 0.001）。",
+      "",
+      "[[img]]",
+      "",
+      "應該看到：{g:兩個滑桿，各有目前值和 Step}。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 點一下箭頭，曲率就改一個 Step。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "場曲：軸外的焦點在彎面上",
+     "body": [
+      "> [!big] 這頁只記：像面如果是平的，中央清楚、邊緣就模糊。",
+      "",
+      "**場曲**（field curvature）：不同視場的最佳焦點連起來是一個**彎的面**。",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 場曲＝最佳焦點落在一個彎面上。所以要把像面也彎一點，去貼合它。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 4 步：拉像面的曲率",
+     "body": [
+      "> [!big] 拉 Surf 4 的滑桿 → 看**軸外**點列圖：位置與大小跟著變，軸上的點幾乎不動。",
+      "",
+      "- 講義 TW 印出的 **Petzval radius**（佩茲伐半徑）= −151.680011 mm。",
+      "- 對應的曲率 ≈ 1/(−151.68) ≈ **−0.0066**。",
+      "- 講義截圖把像面滑桿拉到 **−0.005**，就是往這個方向彎。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 把像面彎一點，去貼合軸外焦點所在的彎面。像面曲率只影響軸外。",
+      "",
+      "> [!note] 為什麼不一定剛好在 −0.0066",
+      "> 這顆透鏡還有**像散**（第 5 單元）：子午、弧矢方向的焦點不同，最小光斑落在兩者之間，所以最佳像面曲率不一定等於 Petzval 值。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "第 5 步：拉第 2 面的曲率（彎曲鏡片）",
+     "body": [
+      "> [!big] 拉 Surf 2 的滑桿 → 平凸變成雙凸或彎月，焦距也跟著變。",
+      "",
+      "- CV 2 從 0 往負拉 → 第 2 面變凸 → 變成雙凸，屈光力變大、焦距變短。",
+      "- 往正拉 → 變成彎月形。",
+      "- 光欄厚度有 solve，像面自動跟到新焦點，光斑永遠是「在焦點上」的光斑。",
+      "",
+      "> [!why] 🧭 這步在做什麼",
+      "> 改變鏡片的彎法（bending）。期末題二的優化就是在做這件事。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "拉的時候看什麼：平衡",
+     "body": [
+      "> [!big] 一個參數改善某種像差，常常讓另一種變差。",
+      "",
+      "- 軸上光斑：看球差。",
+      "- 軸外光斑：看慧差、像散。",
+      "",
+      "這就是講義說的「分析系統的**平衡**」。",
+      "",
+      "> [!why] 🧭 這頁在說什麼",
+      "> 同一片玻璃換形狀，球差、慧差會跟著變。一個參數會同時影響好幾種像差。"
+     ]
+    },
+    {
+     "type": "example",
+     "title": "讀講義第 37 頁的 Slider Window",
+     "problem": "Slider Window 顯示：CV 2 = 0.000000（Step 0.001），CV 4 = −0.005000（Step 0.001）。這代表什麼狀態？",
+     "steps": [
+      "CV 2 = 0 → 第 2 面還是平面，鏡片仍是平凸。",
+      "CV 4 = −0.005 → 像面曲率 −0.005，半徑 = 1/(−0.005) = −200 mm，向左彎（曲率中心在像面左邊）。",
+      "Step 0.001 → 每點一下箭頭，曲率改 0.001。",
+      "對照 Petzval radius −151.68 mm（曲率 −0.0066）：像面已往場曲的方向彎了一部分。"
+     ],
+     "answer": "鏡片沒變，只把像面彎成半徑 −200 mm，用來觀察軸外光斑的位置與大小。"
+    },
+    {
+     "type": "recap",
+     "points": [
+      "Optimize → Slider-Wheel Design…：選 Spot diagram、2 個滑桿、綁 Surf 2 與 Surf 4（IMS）的 Curvature (CV)。",
+      "光欄面要有 thickness solve，像面才會跟著焦點。",
+      "像面曲率影響軸外光斑（場曲）；Petzval radius −151.68 mm 是參考方向。",
+      "第 2 面曲率＝鏡片彎曲，焦距與各種像差一起變。"
+     ],
+     "flash": [
+      {
+       "front": "CV 和半徑的關係？",
+       "back": "CV = 1/半徑；CV 0 是平面。"
+      },
+      {
+       "front": "場曲是什麼？",
+       "back": "各視場的最佳焦點連成一個彎曲的面，平的像面會讓邊緣模糊。"
+      }
+     ],
+     "next": "第四單元：讓 OSLO 自動優化——焦距 100、慧差 0。"
+    }
    ]
   }
  ]
