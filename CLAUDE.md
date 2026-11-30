@@ -619,6 +619,13 @@
 - eye_ans：`lens/`（水晶體與玻璃體 9 課）、`retina/`（視網膜 8 課，11/16 錄音未到，尚無 🧑‍🏫，補錄音後要加）；國考新收 133 題。eye_anat：`s115b/` 三單元（11/17 眼外肌與滑車神經麻痺、骨質眼窩 PBL、11/24 豬眼解剖）。optometry：optom2 u5 散光技巧、u6 色覺、u7 遮蓋測試；兩題答案存疑移到 `content/bank/optometry/optom2/disputed/`（optIn）。physopt：u7 模型眼、u8 屈光狀態、u9 調節老花景深、u10 孔徑與光路，u3、u6 補課（u6 新課 id `l5b`）；`content/bank/physopt/s115b/` 國考 289 題＋老師課堂題 53 題。
 - 標記規則同大二上眼解剖：`🧑‍🏫 老師說會考：…（出處：檔名 時間戳）`、`🧑‍🏫 老師強調：…`，每個會考點至少一題。驗收：`python tools/build.py --strict --index` 通過；`tools/learn-redo/sweep.cjs <新單元 id>` 逐頁（桌機＋390px）。無醫學審稿、未逐句回聽錄音。
 
+## 生理光學第 6～10 單元好懂版（2026-11-30，v207）
+
+- 使用者覺得 u6～u10 太難，要求「用高中或第 1～5 單元學過的知識理解新東西，接不上就算了」，深度不變。改寫成「先接舊知識 → 一句話 → 一步一步 → 易錯」；可接的卡開頭有 `> [!note] 🔗 接上你學過的`（共 78 個，高中物理／生物／數學或第 1～5 單元），接不上的不放。概念卡 91→133（太密的拆開），新增 14 題暖身 check；拆卡的課加 `pace: "free"`。
+- 保留：課 id／順序、頂層欄位、notes、practice／interactive、所有 check 的 q／choices／answer、flash front、數字＋單位、國考出處、🧑‍🏫 行。檢查器 `.workers/physopt-easy/verify.py`（比對原版，基準 0d9cd64）。之後要改直接改 content JSON。
+- 更正：u8 l4 矯正公式改成帶正負號 Fs = 1/(1/Uc + d)；u8 l6 遠點改成 u = 1/Fs − d（原式代入 110 師高 15 會算錯）。待確認 6 項（u6 反射率 0.35／0.36%、111 師高 8 的 n、反射率表單雙面口徑、109 師特 38、u10 房水 1.333、u9 δU 符號定義）見 `.workers/report/physopt-easy.md`。
+- 驗收：verify 0 缺漏、build --strict／--coverage 通過、sweep 5 單元 748 步 0 問題（桌機＋390px）。無專業審稿、無實機 iPad、無真人理解測試。
+
 ## OSLO 光學程式語言設計（2026-11-25，v206）
 
 - 科目 `oslo`：`content/learn/oslo/` 7 單元（`oslo-exam` ★ 期末上機考三題、u1～u6），題庫 `content/bank/oslo/`。**課程原稿在 `tools/oslo-qa/src/`、互動原稿在 `tools/oslo-qa/interactive/`，改完跑 `python tools/oslo-qa/assemble.py` 再 build**（直接改 content 會被覆寫）。
