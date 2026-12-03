@@ -1,0 +1,5682 @@
+{
+ "schema": "xd-learn/1",
+ "id": "eyelab-s115b-brainstem",
+ "subject": "eye_anat",
+ "style": "atlas",
+ "path": [
+  "眼解剖實驗",
+  "實驗課（依老師講義）",
+  "腦幹、腦神經與神經核（11/30）"
+ ],
+ "unit": "腦幹、腦神經與神經核（11/30）",
+ "title": "11/30 腦幹、腦神經與神經核：看標本、看切片、找神經核",
+ "desc": "圖鑑式：大腦底面與腦幹前後面標本、腦神經核分布圖、中腦髓鞘染色切片、視覺路徑與瞳孔光反射；每課幾張可點的圖＋看紅圈寫中英文，最後是總圖總表。",
+ "level": 2,
+ "minutes": 60,
+ "order": 7,
+ "source": "老師講義《brainstem cranial nerve and nuclei .pptx》（11/30 上傳，共 23 頁；標本照、髓鞘染色切片與線條圖取自講義，Haines 神經解剖圖譜）；11/30 錄音（原檔名誤標為生理光學1130 1／2，Turbo 原始稿未校訂），🧑‍🏫 標記出處寫作「眼解剖實驗1130 1／2 時間戳」；另引用 11/17 錄音（ecfa7eeaffb8、0dfd7c6d2761 時間戳.txt）中老師談腦幹與滑車神經的片段。",
+ "tags": [
+  "腦幹",
+  "腦神經",
+  "神經核",
+  "跑台"
+ ],
+ "lessons": [
+  {
+   "id": "l1",
+   "title": "腦的底面：腦神經從哪裡出來",
+   "goals": [
+    "找到並寫出：嗅球、嗅徑、視神經、視交叉、視束、頸內動脈、後交通動脈、動眼神經、鉤回、小腦上動脈、基底動脈、橋腦、外展神經、顏面神經、前庭耳蝸神經、延腦、中小腦腳、小腦"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "腦的底面：腦神經從哪裡出來",
+     "body": [
+      "> [!big] 把腦翻過來看底面：前面是嗅覺、中間是視覺，再往後是腦幹和一排腦神經。",
+      "",
+      "由前往後：嗅球 → 視神經、視交叉 → 動眼神經 → 橋腦（外展、顏面、前庭耳蝸）→ 延腦、小腦。",
+      "",
+      "> [!key] 🧑‍🏫 老師強調：腦幹標本要「確認腦神經出腦的位置，跟神經核的位置」；11/17 先看眼窩模型，腦幹留到下一次（本單元）。（出處：ecfa7eeaffb8／時間戳.txt 00:08:28–00:08:52）"
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "大腦底面標本（Cerebrum）",
+     "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
+     "img": "img/learn/eye_anat/s115b/brainstem/base.jpg",
+     "source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端",
+     "mode": "explore",
+     "points": [
+      {
+       "name": "嗅球 olfactory bulb",
+       "desc": "額葉底面最前端的小膨大；第 I 對的終點",
+       "x": 46.67,
+       "y": 27.52
+      },
+      {
+       "name": "嗅徑 olfactory tract",
+       "desc": "嗅球往後延伸的細帶，貼著直回走",
+       "x": 45.28,
+       "y": 31.99
+      },
+      {
+       "name": "視神經 optic nerve",
+       "desc": "視交叉前方左右各一條（第 II 對）",
+       "x": 45.88,
+       "y": 41.39
+      },
+      {
+       "name": "視交叉 optic chiasm",
+       "desc": "腦下垂體柄正前方的 X 形會合",
+       "x": 48.16,
+       "y": 44.85
+      },
+      {
+       "name": "視束 optic tract",
+       "desc": "視交叉往後外側繞過大腦腳",
+       "x": 46.18,
+       "y": 46.2
+      },
+      {
+       "name": "頸內動脈 internal carotid artery",
+       "desc": "視交叉外側的斷端，大腦動脈環的入口",
+       "x": 43.99,
+       "y": 44.97
+      },
+      {
+       "name": "後交通動脈 posterior communicating artery",
+       "desc": "頸內動脈往後接到大腦後動脈的細支",
+       "x": 45.78,
+       "y": 49.33
+      },
+      {
+       "name": "動眼神經 oculomotor nerve",
+       "desc": "腳間窩、大腦後動脈與小腦上動脈之間鑽出（第 III 對）",
+       "x": 52.14,
+       "y": 49.11
+      },
+      {
+       "name": "鉤回 uncus",
+       "desc": "顳葉內側往內勾的突起，緊貼動眼神經",
+       "x": 54.62,
+       "y": 51.23
+      },
+      {
+       "name": "小腦上動脈 superior cerebellar artery",
+       "desc": "基底動脈最上端往外的分支，在動眼神經下方",
+       "x": 44.19,
+       "y": 54.14
+      },
+      {
+       "name": "基底動脈 basilar artery",
+       "desc": "橋腦腹側正中線上的大動脈",
+       "x": 49.45,
+       "y": 54.59
+      },
+      {
+       "name": "橋腦 pons",
+       "desc": "腦幹中段鼓起的一大塊",
+       "x": 53.92,
+       "y": 59.96
+      },
+      {
+       "name": "外展神經 abducens nerve",
+       "desc": "橋延溝靠中線處出腦（第 VI 對）",
+       "x": 52.93,
+       "y": 63.65
+      },
+      {
+       "name": "顏面神經 facial nerve",
+       "desc": "橋延溝外側、小腦橋腦角出腦（第 VII 對）",
+       "x": 57.99,
+       "y": 67.11
+      },
+      {
+       "name": "前庭耳蝸神經 vestibulocochlear nerve",
+       "desc": "緊貼顏面神經的外側（第 VIII 對）",
+       "x": 58.79,
+       "y": 69.02
+      },
+      {
+       "name": "延腦 medulla oblongata",
+       "desc": "橋腦下方、往下接脊髓的一段",
+       "x": 48.46,
+       "y": 72.26
+      },
+      {
+       "name": "中小腦腳 middle cerebellar peduncle",
+       "desc": "橋腦兩側往後進入小腦的粗纖維",
+       "x": 39.92,
+       "y": 64.65
+      },
+      {
+       "name": "小腦 cerebellum",
+       "desc": "腦的最後下方、有細密橫紋的兩個半球",
+       "x": 65.14,
+       "y": 82.1
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": "看圖寫名稱",
+     "checks": [
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "嗅球"
+       ],
+       "en": [
+        "olfactory bulb"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… b…",
+       "explain": "嗅球 olfactory bulb：額葉底面最前端的小膨大；第 I 對的終點"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "嗅徑",
+        "嗅束"
+       ],
+       "en": [
+        "olfactory tract"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… t…",
+       "explain": "嗅徑 olfactory tract：嗅球往後延伸的細帶，貼著直回走"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視神經"
+       ],
+       "en": [
+        "optic nerve",
+        "CN II",
+        "cranial nerve II"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "視神經 optic nerve：視交叉前方左右各一條（第 II 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視交叉",
+        "視神經交叉"
+       ],
+       "en": [
+        "optic chiasm",
+        "optic chiasma",
+        "chiasm"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… c…",
+       "explain": "視交叉 optic chiasm：腦下垂體柄正前方的 X 形會合"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視束",
+        "視徑"
+       ],
+       "en": [
+        "optic tract"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… t…",
+       "explain": "視束 optic tract：視交叉往後外側繞過大腦腳"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "頸內動脈",
+        "內頸動脈"
+       ],
+       "en": [
+        "internal carotid artery",
+        "ICA"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：i… c… a…",
+       "explain": "頸內動脈 internal carotid artery：視交叉外側的斷端，大腦動脈環的入口"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "後交通動脈"
+       ],
+       "en": [
+        "posterior communicating artery",
+        "PCoA",
+        "PComA"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p… c… a…",
+       "explain": "後交通動脈 posterior communicating artery：頸內動脈往後接到大腦後動脈的細支"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經"
+       ],
+       "en": [
+        "oculomotor nerve",
+        "CN III",
+        "cranial nerve III"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經 oculomotor nerve：腳間窩、大腦後動脈與小腦上動脈之間鑽出（第 III 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "鉤回",
+        "鉤"
+       ],
+       "en": [
+        "uncus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：u…",
+       "explain": "鉤回 uncus：顳葉內側往內勾的突起，緊貼動眼神經"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "小腦上動脈",
+        "上小腦動脈"
+       ],
+       "en": [
+        "superior cerebellar artery",
+        "SCA"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… c… a…",
+       "explain": "小腦上動脈 superior cerebellar artery：基底動脈最上端往外的分支，在動眼神經下方"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "基底動脈"
+       ],
+       "en": [
+        "basilar artery"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-11.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：b… a…",
+       "explain": "基底動脈 basilar artery：橋腦腹側正中線上的大動脈"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "橋腦",
+        "腦橋"
+       ],
+       "en": [
+        "pons"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-12.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p…",
+       "explain": "橋腦 pons：腦幹中段鼓起的一大塊"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "外展神經",
+        "外旋神經"
+       ],
+       "en": [
+        "abducens nerve",
+        "abducent nerve",
+        "CN VI",
+        "cranial nerve VI"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-13.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：a… n…",
+       "explain": "外展神經 abducens nerve：橋延溝靠中線處出腦（第 VI 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "顏面神經",
+        "面神經"
+       ],
+       "en": [
+        "facial nerve",
+        "CN VII",
+        "cranial nerve VII"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-14.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：f… n…",
+       "explain": "顏面神經 facial nerve：橋延溝外側、小腦橋腦角出腦（第 VII 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "前庭耳蝸神經",
+        "位聽神經",
+        "聽神經"
+       ],
+       "en": [
+        "vestibulocochlear nerve",
+        "CN VIII",
+        "cranial nerve VIII",
+        "statoacoustic nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-15.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：v… n…",
+       "explain": "前庭耳蝸神經 vestibulocochlear nerve：緊貼顏面神經的外側（第 VIII 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "延腦",
+        "延髓"
+       ],
+       "en": [
+        "medulla oblongata",
+        "medulla"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-16.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… o…",
+       "explain": "延腦 medulla oblongata：橋腦下方、往下接脊髓的一段"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "中小腦腳",
+        "橋臂"
+       ],
+       "en": [
+        "middle cerebellar peduncle",
+        "brachium pontis",
+        "MCP"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-17.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… c… p…",
+       "explain": "中小腦腳 middle cerebellar peduncle：橋腦兩側往後進入小腦的粗纖維"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "小腦"
+       ],
+       "en": [
+        "cerebellum"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-18.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：c…",
+       "explain": "小腦 cerebellum：腦的最後下方、有細密橫紋的兩個半球"
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "嗅球、嗅徑、視神經、視交叉、視束、頸內動脈、後交通動脈、動眼神經",
+      "鉤回、小腦上動脈、基底動脈、橋腦、外展神經、顏面神經、前庭耳蝸神經、延腦、中小腦腳、小腦",
+      "由前往後：I 嗅 → II 視 → III 動眼（腳間窩）→ VI 外展、VII 顏面、VIII 前庭耳蝸（橋延溝）。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "title": "腦幹前面觀",
+   "goals": [
+    "找到並寫出：紅核、黑質、大腦腳、腳間窩、橋腦基底部、中小腦腳、錐體、橄欖、滑車神經、三叉神經、外展神經、顏面神經、前庭耳蝸神經、舌咽神經、迷走神經、副神經、舌下神經"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "腦幹前面觀",
+     "body": [
+      "> [!big] 腦幹從上到下＝中腦 → 橋腦 → 延腦；12 對腦神經裡 III～XII 都從這裡出來。",
+      "",
+      "- 中腦：兩根大腦腳，中間的腳間窩出動眼神經（III）。",
+      "- 橋腦：外側最粗的是三叉神經（V）；下緣的橋延溝由內到外出 VI、VII、VIII。",
+      "- 延腦：錐體、橄欖；橄欖後面出 IX、X、XI，錐體和橄欖之間出 XII。",
+      "- 滑車神經（IV）在前面只看得到它「繞過來」的一段，它其實是從背側出腦。"
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "腦幹前面觀（Brainstem, anterior）",
+     "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
+     "img": "img/learn/eye_anat/s115b/brainstem/ant.jpg",
+     "source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端",
+     "mode": "explore",
+     "points": [
+      {
+       "name": "紅核 red nucleus",
+       "desc": "中腦切面中央偏背側的圓形核",
+       "x": 48.27,
+       "y": 13.27
+      },
+      {
+       "name": "黑質 substantia nigra",
+       "desc": "切面上紅核與大腦腳之間的深色帶",
+       "x": 46.9,
+       "y": 15.19
+      },
+      {
+       "name": "大腦腳 crus cerebri",
+       "desc": "中腦腹側左右兩根粗柱",
+       "x": 44.7,
+       "y": 17.21
+      },
+      {
+       "name": "腳間窩 interpeduncular fossa",
+       "desc": "兩側大腦腳之間的凹窩；動眼神經從這裡出來",
+       "x": 53.41,
+       "y": 21.93
+      },
+      {
+       "name": "橋腦基底部 basilar pons",
+       "desc": "橋腦腹側鼓起、有橫向纖維的部分",
+       "x": 51.84,
+       "y": 37.23
+      },
+      {
+       "name": "中小腦腳 middle cerebellar peduncle",
+       "desc": "橋腦兩側往後連到小腦的粗臂",
+       "x": 34.52,
+       "y": 44.32
+      },
+      {
+       "name": "錐體 pyramid",
+       "desc": "延腦前正中裂兩旁的縱向隆起",
+       "x": 48.58,
+       "y": 59.51
+      },
+      {
+       "name": "橄欖 olive",
+       "desc": "錐體外側的橢圓形隆起",
+       "x": 44.7,
+       "y": 64.45
+      },
+      {
+       "name": "滑車神經 trochlear nerve",
+       "desc": "大腦腳外側繞過來的細神經（從背側出腦）",
+       "x": 67.26,
+       "y": 32.51
+      },
+      {
+       "name": "三叉神經 trigeminal nerve",
+       "desc": "橋腦外側中段最粗的神經根（第 V 對）",
+       "x": 70.3,
+       "y": 40.94
+      },
+      {
+       "name": "外展神經 abducens nerve",
+       "desc": "橋延溝、錐體上端出腦（第 VI 對）",
+       "x": 60.44,
+       "y": 52.31
+      },
+      {
+       "name": "顏面神經 facial nerve",
+       "desc": "橋延溝外側、小腦橋腦角（第 VII 對）",
+       "x": 70.09,
+       "y": 51.29
+      },
+      {
+       "name": "前庭耳蝸神經 vestibulocochlear nerve",
+       "desc": "顏面神經再外側一點（第 VIII 對）",
+       "x": 72.72,
+       "y": 53.54
+      },
+      {
+       "name": "舌咽神經 glossopharyngeal nerve",
+       "desc": "橄欖後方最上面的一排根絲（第 IX 對）",
+       "x": 68.31,
+       "y": 58.16
+      },
+      {
+       "name": "迷走神經 vagus nerve",
+       "desc": "舌咽神經下方的一排根絲（第 X 對）",
+       "x": 66.11,
+       "y": 61.98
+      },
+      {
+       "name": "副神經 accessory nerve",
+       "desc": "迷走神經下方、沿延腦外側往下的根絲（第 XI 對）",
+       "x": 64.22,
+       "y": 70.3
+      },
+      {
+       "name": "舌下神經 hypoglossal nerve",
+       "desc": "錐體與橄欖之間的溝出腦（第 XII 對）",
+       "x": 58.24,
+       "y": 64.45
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": "看圖寫名稱",
+     "checks": [
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "紅核"
+       ],
+       "en": [
+        "red nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：r… n…",
+       "explain": "紅核 red nucleus：中腦切面中央偏背側的圓形核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "黑質"
+       ],
+       "en": [
+        "substantia nigra"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… n…",
+       "explain": "黑質 substantia nigra：切面上紅核與大腦腳之間的深色帶"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦腳",
+        "大腦腳底",
+        "大腦腳腳底"
+       ],
+       "en": [
+        "crus cerebri",
+        "cerebral crus",
+        "basis pedunculi"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：c… c…",
+       "explain": "大腦腳 crus cerebri：中腦腹側左右兩根粗柱"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "腳間窩"
+       ],
+       "en": [
+        "interpeduncular fossa"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：i… f…",
+       "explain": "腳間窩 interpeduncular fossa：兩側大腦腳之間的凹窩；動眼神經從這裡出來"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "橋腦基底部",
+        "腦橋基底部"
+       ],
+       "en": [
+        "basilar pons",
+        "basilar part of pons",
+        "basis pontis"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：b… p…",
+       "explain": "橋腦基底部 basilar pons：橋腦腹側鼓起、有橫向纖維的部分"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "中小腦腳",
+        "橋臂"
+       ],
+       "en": [
+        "middle cerebellar peduncle",
+        "brachium pontis",
+        "MCP"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… c… p…",
+       "explain": "中小腦腳 middle cerebellar peduncle：橋腦兩側往後連到小腦的粗臂"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "錐體",
+        "延腦錐體"
+       ],
+       "en": [
+        "pyramid",
+        "medullary pyramid"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p…",
+       "explain": "錐體 pyramid：延腦前正中裂兩旁的縱向隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "橄欖",
+        "橄欖體",
+        "下橄欖"
+       ],
+       "en": [
+        "olive",
+        "inferior olive"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o…",
+       "explain": "橄欖 olive：錐體外側的橢圓形隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "滑車神經"
+       ],
+       "en": [
+        "trochlear nerve",
+        "CN IV",
+        "cranial nerve IV"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：t… n…",
+       "explain": "滑車神經 trochlear nerve：大腦腳外側繞過來的細神經（從背側出腦）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "三叉神經"
+       ],
+       "en": [
+        "trigeminal nerve",
+        "CN V",
+        "cranial nerve V"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：t… n…",
+       "explain": "三叉神經 trigeminal nerve：橋腦外側中段最粗的神經根（第 V 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "外展神經",
+        "外旋神經"
+       ],
+       "en": [
+        "abducens nerve",
+        "abducent nerve",
+        "CN VI",
+        "cranial nerve VI"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-11.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：a… n…",
+       "explain": "外展神經 abducens nerve：橋延溝、錐體上端出腦（第 VI 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "顏面神經",
+        "面神經"
+       ],
+       "en": [
+        "facial nerve",
+        "CN VII",
+        "cranial nerve VII"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-12.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：f… n…",
+       "explain": "顏面神經 facial nerve：橋延溝外側、小腦橋腦角（第 VII 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "前庭耳蝸神經",
+        "位聽神經",
+        "聽神經"
+       ],
+       "en": [
+        "vestibulocochlear nerve",
+        "CN VIII",
+        "cranial nerve VIII",
+        "statoacoustic nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-13.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：v… n…",
+       "explain": "前庭耳蝸神經 vestibulocochlear nerve：顏面神經再外側一點（第 VIII 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "舌咽神經"
+       ],
+       "en": [
+        "glossopharyngeal nerve",
+        "CN IX",
+        "cranial nerve IX"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-14.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：g… n…",
+       "explain": "舌咽神經 glossopharyngeal nerve：橄欖後方最上面的一排根絲（第 IX 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "迷走神經"
+       ],
+       "en": [
+        "vagus nerve",
+        "CN X",
+        "cranial nerve X"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-15.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：v… n…",
+       "explain": "迷走神經 vagus nerve：舌咽神經下方的一排根絲（第 X 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "副神經",
+        "脊副神經"
+       ],
+       "en": [
+        "accessory nerve",
+        "spinal accessory nerve",
+        "CN XI",
+        "cranial nerve XI"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-16.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：a… n…",
+       "explain": "副神經 accessory nerve：迷走神經下方、沿延腦外側往下的根絲（第 XI 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "舌下神經"
+       ],
+       "en": [
+        "hypoglossal nerve",
+        "CN XII",
+        "cranial nerve XII"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-17.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：h… n…",
+       "explain": "舌下神經 hypoglossal nerve：錐體與橄欖之間的溝出腦（第 XII 對）"
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "紅核、黑質、大腦腳、腳間窩、橋腦基底部、中小腦腳、錐體、橄欖",
+      "滑車神經、三叉神經、外展神經、顏面神經、前庭耳蝸神經、舌咽神經、迷走神經、副神經、舌下神經",
+      "III 腳間窩；IV 背側繞過來；V 橋腦外側；VI 橋延溝內側；VII、VIII 小腦橋腦角；IX、X、XI 橄欖後；XII 錐體與橄欖之間。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "title": "腦幹背面觀",
+   "goals": [
+    "找到並寫出：松果體、上丘、下丘、滑車神經、上小腦腳、中小腦腳、下小腦腳、上丘臂、內側膝狀體、顏面丘、舌下神經三角、迷走神經三角、閂"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "腦幹背面觀",
+     "body": [
+      "> [!big] 背面最上面是松果體和上丘、下丘（四疊體）；下丘正下方就是滑車神經出腦的地方。",
+      "",
+      "- 中間的凹陷是第四腦室底，顏面丘、舌下神經三角、迷走神經三角都在這面「地板」上。",
+      "- 三對小腦腳：上（連中腦）、中（連橋腦，最粗）、下（連延腦）。",
+      "",
+      "> [!key] 🧑‍🏫 老師說會考：滑車神經從中腦**下丘的下方**、腦幹**背側**繞出來——老師說「你應該要會，因為國考就是這樣子」。（出處：ecfa7eeaffb8／時間戳.txt 00:11:32–00:11:54）",
+      "",
+      "> [!note] 🧑‍🏫 老師強調：滑車神經是唯一從腦幹後面發出來的，要繞到前面再往前走，距離最長，所以臨床上受傷機率比較大。（出處：0dfd7c6d2761／時間戳.txt 00:29:08–00:30:22）"
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "腦幹背面觀（Brainstem, posterior）",
+     "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
+     "img": "img/learn/eye_anat/s115b/brainstem/post.jpg",
+     "source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端",
+     "mode": "explore",
+     "points": [
+      {
+       "name": "松果體 pineal gland",
+       "desc": "上丘正上方、正中線的小圓錐",
+       "x": 45.67,
+       "y": 13.27
+      },
+      {
+       "name": "上丘 superior colliculus",
+       "desc": "中腦背面上面那一對小丘（視覺反射）",
+       "x": 42.81,
+       "y": 19.84
+      },
+      {
+       "name": "下丘 inferior colliculus",
+       "desc": "中腦背面下面那一對小丘（聽覺）",
+       "x": 42.98,
+       "y": 26.53
+      },
+      {
+       "name": "滑車神經 trochlear nerve",
+       "desc": "下丘正下方、從腦幹背側出腦的細神經",
+       "x": 41.85,
+       "y": 31.44
+      },
+      {
+       "name": "上小腦腳 superior cerebellar peduncle",
+       "desc": "第四腦室上外側壁，往上連到中腦",
+       "x": 43.15,
+       "y": 39.69
+      },
+      {
+       "name": "中小腦腳 middle cerebellar peduncle",
+       "desc": "最外側、最粗的小腦腳",
+       "x": 38.73,
+       "y": 45.93
+      },
+      {
+       "name": "下小腦腳 inferior cerebellar peduncle",
+       "desc": "第四腦室下外側壁，往下接延腦",
+       "x": 41.77,
+       "y": 49.72
+      },
+      {
+       "name": "上丘臂 brachium of superior colliculus",
+       "desc": "上丘往外上方延伸到外側膝狀體的帶子",
+       "x": 55.29,
+       "y": 14.6
+      },
+      {
+       "name": "內側膝狀體 medial geniculate body",
+       "desc": "下丘臂末端、視丘後下方的小隆起",
+       "x": 58.41,
+       "y": 17.95
+      },
+      {
+       "name": "顏面丘 facial colliculus",
+       "desc": "第四腦室底、正中溝旁的小隆起（下面是外展神經核）",
+       "x": 47.66,
+       "y": 51.73
+      },
+      {
+       "name": "舌下神經三角 hypoglossal trigone",
+       "desc": "第四腦室底下半部、正中溝旁的三角",
+       "x": 48.79,
+       "y": 62.76
+      },
+      {
+       "name": "迷走神經三角 vagal trigone",
+       "desc": "舌下神經三角外側的三角",
+       "x": 47.92,
+       "y": 64.77
+      },
+      {
+       "name": "閂 obex",
+       "desc": "第四腦室下角的尖端",
+       "x": 48.53,
+       "y": 72.58
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": "看圖寫名稱",
+     "checks": [
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "松果體",
+        "松果腺"
+       ],
+       "en": [
+        "pineal gland",
+        "pineal body"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p… g…",
+       "explain": "松果體 pineal gland：上丘正上方、正中線的小圓錐"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘"
+       ],
+       "en": [
+        "superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… c…",
+       "explain": "上丘 superior colliculus：中腦背面上面那一對小丘（視覺反射）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "下丘"
+       ],
+       "en": [
+        "inferior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：i… c…",
+       "explain": "下丘 inferior colliculus：中腦背面下面那一對小丘（聽覺）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "滑車神經"
+       ],
+       "en": [
+        "trochlear nerve",
+        "CN IV",
+        "cranial nerve IV"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：t… n…",
+       "explain": "滑車神經 trochlear nerve：下丘正下方、從腦幹背側出腦的細神經"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上小腦腳",
+        "結合臂"
+       ],
+       "en": [
+        "superior cerebellar peduncle",
+        "brachium conjunctivum",
+        "SCP"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… c… p…",
+       "explain": "上小腦腳 superior cerebellar peduncle：第四腦室上外側壁，往上連到中腦"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "中小腦腳",
+        "橋臂"
+       ],
+       "en": [
+        "middle cerebellar peduncle",
+        "brachium pontis",
+        "MCP"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… c… p…",
+       "explain": "中小腦腳 middle cerebellar peduncle：最外側、最粗的小腦腳"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "下小腦腳",
+        "繩狀體"
+       ],
+       "en": [
+        "inferior cerebellar peduncle",
+        "restiform body",
+        "ICP"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：i… c… p…",
+       "explain": "下小腦腳 inferior cerebellar peduncle：第四腦室下外側壁，往下接延腦"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘臂"
+       ],
+       "en": [
+        "brachium of superior colliculus",
+        "superior brachium",
+        "brachium of the superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：b… o… s… c…",
+       "explain": "上丘臂 brachium of superior colliculus：上丘往外上方延伸到外側膝狀體的帶子"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "內側膝狀體",
+        "內側膝狀核"
+       ],
+       "en": [
+        "medial geniculate body",
+        "medial geniculate nucleus",
+        "MGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… g… b…",
+       "explain": "內側膝狀體 medial geniculate body：下丘臂末端、視丘後下方的小隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "顏面丘",
+        "面神經丘"
+       ],
+       "en": [
+        "facial colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：f… c…",
+       "explain": "顏面丘 facial colliculus：第四腦室底、正中溝旁的小隆起（下面是外展神經核）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "舌下神經三角"
+       ],
+       "en": [
+        "hypoglossal trigone"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-11.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：h… t…",
+       "explain": "舌下神經三角 hypoglossal trigone：第四腦室底下半部、正中溝旁的三角"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "迷走神經三角"
+       ],
+       "en": [
+        "vagal trigone"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-12.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：v… t…",
+       "explain": "迷走神經三角 vagal trigone：舌下神經三角外側的三角"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "閂"
+       ],
+       "en": [
+        "obex"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-13.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o…",
+       "explain": "閂 obex：第四腦室下角的尖端"
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "松果體、上丘、下丘、滑車神經、上小腦腳、中小腦腳、下小腦腳、上丘臂",
+      "內側膝狀體、顏面丘、舌下神經三角、迷走神經三角、閂",
+      "滑車神經：唯一背側出腦（下丘下方）、繞最遠、最容易受頭部外傷影響。",
+      "顏面丘底下是外展神經核，外面繞著顏面神經內膝。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "title": "腦神經核在腦幹的位置",
+   "goals": [
+    "找到並寫出：動眼神經核、E-W 核、滑車神經核、三叉神經中腦核、外展神經核、上唾液核、三叉神經運動核、顏面神經核、三叉神經主感覺核、三叉神經脊髓核、舌下神經核、迷走神經背側運動核、下唾液核、疑核、孤束核、前庭神經核、耳蝸神經核"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "腦神經核在腦幹的位置",
+     "body": [
+      "> [!big] 運動核靠中線、感覺核在外側；中腦 III、IV，橋腦 V、VI、VII，延腦 IX～XII。",
+      "",
+      "講義第 8 頁把每個核排成一欄一欄：最內側是軀體運動（GSE），往外是內臟運動（GVE）、鰓弓運動（SVE），再往外是感覺核。",
+      "",
+      "> [!key] 🧑‍🏫 老師說會考：腦幹神經核的位置國考每年都考——動眼神經核、E-W 核、滑車神經核在**中腦**，外展神經核在**橋腦**；VI＋VII 一起麻痺＝橋腦。（出處：眼解剖實驗1130 2 00:02:01–00:03:32、00:05:03–00:05:51、00:06:37–00:07:23）",
+      "",
+      "> [!tip] 和眼睛最有關的四個：動眼神經核、E-W 核（縮瞳、調節）、滑車神經核、外展神經核；淚腺分泌靠上唾液核（顏面神經的副交感核）。"
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "腦神經核柱狀分布圖（中腦／橋腦／延腦）",
+     "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
+     "img": "img/learn/eye_anat/s115b/brainstem/nuclei.jpg",
+     "source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）",
+     "mode": "explore",
+     "points": [
+      {
+       "name": "動眼神經核 oculomotor nucleus",
+       "desc": "中腦、最內側那一欄的上端（講義 1）",
+       "x": 21.43,
+       "y": 20.39
+      },
+      {
+       "name": "E-W 核 Edinger-Westphal nucleus",
+       "desc": "動眼神經核的背側上方（講義 2）；副交感、縮瞳",
+       "x": 26.43,
+       "y": 16.45
+      },
+      {
+       "name": "滑車神經核 trochlear nucleus",
+       "desc": "中腦、動眼神經核正下方（講義 3）",
+       "x": 21.43,
+       "y": 28.95
+      },
+      {
+       "name": "三叉神經中腦核 mesencephalic nucleus of trigeminal nerve",
+       "desc": "中腦最外側的細長條（講義 4）",
+       "x": 68.39,
+       "y": 25.66
+      },
+      {
+       "name": "外展神經核 abducens nucleus",
+       "desc": "橋腦、最內側那一欄（講義 5）",
+       "x": 21.07,
+       "y": 59.47
+      },
+      {
+       "name": "上唾液核 superior salivatory nucleus",
+       "desc": "橋腦、外展神經核外側的深色小核（講義 6）；淚腺、唾液腺",
+       "x": 35.18,
+       "y": 57.89
+      },
+      {
+       "name": "三叉神經運動核 motor nucleus of trigeminal nerve",
+       "desc": "橋腦上部、SVE 欄（講義 7）",
+       "x": 48.57,
+       "y": 45.13
+      },
+      {
+       "name": "顏面神經核 facial nucleus",
+       "desc": "橋腦下部、SVE 欄的大橢圓（講義 8）",
+       "x": 50.54,
+       "y": 57.24
+      },
+      {
+       "name": "三叉神經主感覺核 principal sensory nucleus of trigeminal nerve",
+       "desc": "橋腦外側、三叉神經感覺柱的圓形段（講義 9）",
+       "x": 78.04,
+       "y": 44.74
+      },
+      {
+       "name": "三叉神經脊髓核 spinal trigeminal nucleus",
+       "desc": "主感覺核往下延伸的長柱（講義 10、18）",
+       "x": 81.25,
+       "y": 51.97
+      },
+      {
+       "name": "舌下神經核 hypoglossal nucleus",
+       "desc": "延腦、最內側那一欄（講義 11）",
+       "x": 21.25,
+       "y": 86.05
+      },
+      {
+       "name": "迷走神經背側運動核 dorsal motor nucleus of vagus",
+       "desc": "延腦、舌下神經核外側的深色長條（講義 12）",
+       "x": 29.64,
+       "y": 93.03
+      },
+      {
+       "name": "下唾液核 inferior salivatory nucleus",
+       "desc": "延腦上端、GVE 欄的小核（講義 13）",
+       "x": 35.36,
+       "y": 70.13
+      },
+      {
+       "name": "疑核 nucleus ambiguus",
+       "desc": "延腦、SVE 欄彎彎曲曲的長條（講義 14）",
+       "x": 47.68,
+       "y": 76.71
+      },
+      {
+       "name": "孤束核 solitary nucleus",
+       "desc": "延腦、紫色的內臟感覺長條（講義 15）",
+       "x": 58.57,
+       "y": 80.53
+      },
+      {
+       "name": "前庭神經核 vestibular nuclei",
+       "desc": "橋延交界、分成上外內下四塊（講義 16）",
+       "x": 70.89,
+       "y": 65.79
+      },
+      {
+       "name": "耳蝸神經核 cochlear nuclei",
+       "desc": "最外側、往外突出的小核（講義 17）",
+       "x": 91.07,
+       "y": 69.08
+      }
+     ]
+    },
+    {
+     "type": "card",
+     "title": "一張表記住腦神經核在哪一層",
+     "body": [
+      "> [!big] 看「層」就能先刪掉一半選項：VI＋VII 一起壞＝橋腦。",
+      "",
+      "| 層 | 運動核（內側） | 感覺核（外側） |",
+      "|---|---|---|",
+      "| 中腦 | 動眼神經核、**E-W 核**、滑車神經核 | 三叉神經中腦核 |",
+      "| 橋腦 | 外展神經核、顏面神經核、三叉神經運動核、上唾液核 | 三叉神經主感覺核、前庭神經核、耳蝸神經核 |",
+      "| 延腦 | 舌下神經核、迷走神經背側運動核、疑核、下唾液核 | 孤束核、三叉神經脊髓核 |",
+      "",
+      "- 顏面神經有三個核：運動核（顏面神經核）、副交感核（上唾液核，管淚腺）、感覺核（孤束核，味覺）。",
+      "- E-W 核緊貼動眼神經核，副交感纖維跟著動眼神經走。"
+     ],
+     "img": "img/learn/eye_anat/s115b/brainstem/nuclei.jpg",
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖（已切去名稱表）"
+    },
+    {
+     "type": "practice",
+     "title": "看圖寫名稱",
+     "checks": [
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經核",
+        "動眼核"
+       ],
+       "en": [
+        "oculomotor nucleus",
+        "nucleus of oculomotor nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經核 oculomotor nucleus：中腦、最內側那一欄的上端（講義 1）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "E-W 核",
+        "E-W核",
+        "EW 核",
+        "EW核",
+        "艾魏氏核",
+        "愛丁格–魏斯法爾核",
+        "動眼神經副核"
+       ],
+       "en": [
+        "Edinger-Westphal nucleus",
+        "Edinger–Westphal nucleus",
+        "EW nucleus",
+        "E-W nucleus",
+        "Edinger-Westphal preganglionic nucleus",
+        "accessory oculomotor nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：E… W… n…",
+       "explain": "E-W 核 Edinger-Westphal nucleus：動眼神經核的背側上方（講義 2）；副交感、縮瞳"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "滑車神經核"
+       ],
+       "en": [
+        "trochlear nucleus",
+        "nucleus of trochlear nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：t… n…",
+       "explain": "滑車神經核 trochlear nucleus：中腦、動眼神經核正下方（講義 3）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "三叉神經中腦核",
+        "三叉神經中腦徑核"
+       ],
+       "en": [
+        "mesencephalic nucleus of trigeminal nerve",
+        "mesencephalic nucleus",
+        "mesencephalic trigeminal nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：m… n… o… t… n…",
+       "explain": "三叉神經中腦核 mesencephalic nucleus of trigeminal nerve：中腦最外側的細長條（講義 4）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "外展神經核",
+        "外旋神經核"
+       ],
+       "en": [
+        "abducens nucleus",
+        "nucleus of abducens nerve",
+        "abducent nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：a… n…",
+       "explain": "外展神經核 abducens nucleus：橋腦、最內側那一欄（講義 5）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上唾液核",
+        "上涎核"
+       ],
+       "en": [
+        "superior salivatory nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：s… s… n…",
+       "explain": "上唾液核 superior salivatory nucleus：橋腦、外展神經核外側的深色小核（講義 6）；淚腺、唾液腺"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "三叉神經運動核"
+       ],
+       "en": [
+        "motor nucleus of trigeminal nerve",
+        "trigeminal motor nucleus",
+        "motor trigeminal nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：m… n… o… t… n…",
+       "explain": "三叉神經運動核 motor nucleus of trigeminal nerve：橋腦上部、SVE 欄（講義 7）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "顏面神經核",
+        "顏面神經運動核",
+        "面神經核"
+       ],
+       "en": [
+        "facial nucleus",
+        "facial motor nucleus",
+        "motor nucleus of facial nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：f… n…",
+       "explain": "顏面神經核 facial nucleus：橋腦下部、SVE 欄的大橢圓（講義 8）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "三叉神經主感覺核",
+        "三叉神經感覺主核"
+       ],
+       "en": [
+        "principal sensory nucleus of trigeminal nerve",
+        "principal sensory nucleus",
+        "chief sensory nucleus of trigeminal nerve",
+        "main sensory nucleus of trigeminal nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：p… s… n… o… t… n…",
+       "explain": "三叉神經主感覺核 principal sensory nucleus of trigeminal nerve：橋腦外側、三叉神經感覺柱的圓形段（講義 9）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "三叉神經脊髓核",
+        "三叉神經脊束核"
+       ],
+       "en": [
+        "spinal trigeminal nucleus",
+        "spinal nucleus of trigeminal nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：s… t… n…",
+       "explain": "三叉神經脊髓核 spinal trigeminal nucleus：主感覺核往下延伸的長柱（講義 10、18）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "舌下神經核"
+       ],
+       "en": [
+        "hypoglossal nucleus",
+        "nucleus of hypoglossal nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-11.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：h… n…",
+       "explain": "舌下神經核 hypoglossal nucleus：延腦、最內側那一欄（講義 11）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "迷走神經背側運動核",
+        "迷走神經背核"
+       ],
+       "en": [
+        "dorsal motor nucleus of vagus",
+        "dorsal motor nucleus of vagus nerve",
+        "dorsal vagal nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-12.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：d… m… n… o… v…",
+       "explain": "迷走神經背側運動核 dorsal motor nucleus of vagus：延腦、舌下神經核外側的深色長條（講義 12）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "下唾液核",
+        "下涎核"
+       ],
+       "en": [
+        "inferior salivatory nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-13.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：i… s… n…",
+       "explain": "下唾液核 inferior salivatory nucleus：延腦上端、GVE 欄的小核（講義 13）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "疑核"
+       ],
+       "en": [
+        "nucleus ambiguus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-14.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：n… a…",
+       "explain": "疑核 nucleus ambiguus：延腦、SVE 欄彎彎曲曲的長條（講義 14）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "孤束核"
+       ],
+       "en": [
+        "solitary nucleus",
+        "nucleus of solitary tract",
+        "nucleus tractus solitarius"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-15.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：s… n…",
+       "explain": "孤束核 solitary nucleus：延腦、紫色的內臟感覺長條（講義 15）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "前庭神經核",
+        "前庭核"
+       ],
+       "en": [
+        "vestibular nuclei",
+        "vestibular nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-16.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：v… n…",
+       "explain": "前庭神經核 vestibular nuclei：橋延交界、分成上外內下四塊（講義 16）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "耳蝸神經核",
+        "耳蝸核"
+       ],
+       "en": [
+        "cochlear nuclei",
+        "cochlear nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-17.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：c… n…",
+       "explain": "耳蝸神經核 cochlear nuclei：最外側、往外突出的小核（講義 17）"
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "動眼神經核、E-W 核、滑車神經核、三叉神經中腦核、外展神經核、上唾液核、三叉神經運動核、顏面神經核",
+      "三叉神經主感覺核、三叉神經脊髓核、舌下神經核、迷走神經背側運動核、下唾液核、疑核、孤束核、前庭神經核、耳蝸神經核",
+      "中腦：III、E-W、IV（＋三叉神經中腦核）；橋腦：V、VI、VII、上唾液核；延腦：XII、X、疑核、孤束核。",
+      "E-W 核在動眼神經核旁；上唾液核管淚腺。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "title": "中腦切片：上丘、動眼神經核、頂蓋前區",
+   "goals": [
+    "找到並寫出：松果體、上丘、頂蓋前核、後連合、大腦導水管、紅核、內側膝狀體、外側膝狀體、第三腦室、枕核、導水管周圍灰質、E-W 核、動眼神經核、黑質、大腦腳、動眼神經"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "中腦切片：上丘、動眼神經核、頂蓋前區",
+     "body": [
+      "> [!big] 切片「背上腹下」：最上面是頂蓋（上丘），中間有導水管，往下是紅核、黑質、大腦腳。",
+      "",
+      "- 由上往下三張：後連合層面（瞳孔光反射的頂蓋前核）→ 上丘、動眼神經核層面 → 動眼神經出腦。",
+      "- 動眼神經核和 E-W 核都在導水管周圍灰質的**腹側、緊貼中線**。",
+      "- 髓鞘染色：纖維（白質）深藍黑色、細胞多的灰質偏淡。"
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "中腦–間腦交界切片（後連合層面，6-29B）",
+     "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
+     "img": "img/learn/eye_anat/s115b/brainstem/s629.jpg",
+     "source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位",
+     "mode": "explore",
+     "points": [
+      {
+       "name": "松果體 pineal gland",
+       "desc": "切片最上方、正中線的圓塊",
+       "x": 49.5,
+       "y": 10
+      },
+      {
+       "name": "上丘 superior colliculus",
+       "desc": "松果體兩旁的背側隆起",
+       "x": 39.5,
+       "y": 19
+      },
+      {
+       "name": "頂蓋前核 pretectal nucleus",
+       "desc": "上丘前下方、後連合兩旁（瞳孔光反射的轉運站）",
+       "x": 40.5,
+       "y": 29
+      },
+      {
+       "name": "後連合 posterior commissure",
+       "desc": "松果體下方、橫越中線的深色纖維帶",
+       "x": 50,
+       "y": 31
+      },
+      {
+       "name": "大腦導水管 cerebral aqueduct",
+       "desc": "後連合下方、正中線的三角形空腔",
+       "x": 50,
+       "y": 38
+      },
+      {
+       "name": "紅核 red nucleus",
+       "desc": "導水管兩下方的大圓形核",
+       "x": 59.5,
+       "y": 57
+      },
+      {
+       "name": "內側膝狀體 medial geniculate body",
+       "desc": "切片右上外側、紅核外上方的灰質團",
+       "x": 72,
+       "y": 30
+      },
+      {
+       "name": "外側膝狀體 lateral geniculate body",
+       "desc": "切片最外側、被纖維包住的淡色橢圓（視束的終點）",
+       "x": 94.5,
+       "y": 36
+      },
+      {
+       "name": "第三腦室 third ventricle",
+       "desc": "切片最下方正中線的縫",
+       "x": 50.5,
+       "y": 93
+      },
+      {
+       "name": "枕核 pulvinar",
+       "desc": "左上方最大的一塊視丘灰質",
+       "x": 18,
+       "y": 15
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "中腦切片：上丘、動眼神經核層面（6-28B）",
+     "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
+     "img": "img/learn/eye_anat/s115b/brainstem/s628.jpg",
+     "source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位",
+     "mode": "explore",
+     "points": [
+      {
+       "name": "上丘 superior colliculus",
+       "desc": "切片最背側、導水管上方的層狀灰質",
+       "x": 58.6,
+       "y": 23.6
+      },
+      {
+       "name": "大腦導水管 cerebral aqueduct",
+       "desc": "中央偏上的小白洞",
+       "x": 48.2,
+       "y": 32.5
+      },
+      {
+       "name": "導水管周圍灰質 periaqueductal gray",
+       "desc": "包住導水管的一圈淡色灰質",
+       "x": 42.5,
+       "y": 33
+      },
+      {
+       "name": "E-W 核 Edinger-Westphal nucleus",
+       "desc": "導水管周圍灰質腹側、緊貼中線的小核",
+       "x": 46,
+       "y": 42.5
+      },
+      {
+       "name": "動眼神經核 oculomotor nucleus",
+       "desc": "E-W 核下方、中線兩旁的 V 形核",
+       "x": 49.8,
+       "y": 47.5
+      },
+      {
+       "name": "紅核 red nucleus",
+       "desc": "中線兩旁的大圓形核",
+       "x": 37.6,
+       "y": 58.6
+      },
+      {
+       "name": "黑質 substantia nigra",
+       "desc": "紅核與大腦腳之間的淡色帶",
+       "x": 57.6,
+       "y": 72.9
+      },
+      {
+       "name": "大腦腳 crus cerebri",
+       "desc": "最腹外側的兩大塊深色纖維",
+       "x": 16,
+       "y": 71
+      },
+      {
+       "name": "動眼神經 oculomotor nerve",
+       "desc": "從中線兩旁往腹側穿出、進入腳間窩的纖維",
+       "x": 46.8,
+       "y": 72
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "中腦切片：上丘下段、動眼神經出腦（6-27B）",
+     "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
+     "img": "img/learn/eye_anat/s115b/brainstem/s627.jpg",
+     "source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位",
+     "mode": "explore",
+     "points": [
+      {
+       "name": "上丘 superior colliculus",
+       "desc": "切片最背側的隆起",
+       "x": 64,
+       "y": 9
+      },
+      {
+       "name": "大腦導水管 cerebral aqueduct",
+       "desc": "中央偏上的白洞",
+       "x": 55,
+       "y": 22
+      },
+      {
+       "name": "動眼神經核 oculomotor nucleus",
+       "desc": "導水管周圍灰質腹側、中線旁",
+       "x": 55.5,
+       "y": 33
+      },
+      {
+       "name": "大腦腳 crus cerebri",
+       "desc": "左下方最大的深色纖維塊",
+       "x": 15,
+       "y": 75
+      },
+      {
+       "name": "內側膝狀體 medial geniculate body",
+       "desc": "左上方分離出來的小橢圓",
+       "x": 11,
+       "y": 35
+      },
+      {
+       "name": "動眼神經 oculomotor nerve",
+       "desc": "切片腹側中央垂下來的神經根束",
+       "x": 40,
+       "y": 88
+      }
+     ]
+    },
+    {
+     "type": "card",
+     "title": "對照講義線條圖（英文標籤）",
+     "body": [
+      "> [!big] 切片上找不到時，回來對照講義的線條圖。",
+      "",
+      "三張依序是 6-29A（後連合層面）、6-28A（上丘、動眼神經核）、6-27A（動眼神經出腦）。"
+     ],
+     "img": [
+      "img/learn/eye_anat/s115b/brainstem/ref629.jpg",
+      "img/learn/eye_anat/s115b/brainstem/ref628.jpg",
+      "img/learn/eye_anat/s115b/brainstem/ref627.jpg"
+     ],
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 10、12、14 頁線條圖（Haines 6-29A、6-28A、6-27A）"
+    },
+    {
+     "type": "practice",
+     "title": "看圖寫名稱",
+     "checks": [
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "松果體",
+        "松果腺"
+       ],
+       "en": [
+        "pineal gland",
+        "pineal body"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… g…",
+       "explain": "松果體 pineal gland：切片最上方、正中線的圓塊"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘"
+       ],
+       "en": [
+        "superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：s… c…",
+       "explain": "上丘 superior colliculus：松果體兩旁的背側隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "頂蓋前核",
+        "頂蓋前區",
+        "前頂蓋核",
+        "前頂蓋區"
+       ],
+       "en": [
+        "pretectal nucleus",
+        "pretectal nuclei",
+        "pretectal area"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… n…",
+       "explain": "頂蓋前核 pretectal nucleus：上丘前下方、後連合兩旁（瞳孔光反射的轉運站）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "後連合",
+        "後聯合"
+       ],
+       "en": [
+        "posterior commissure"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… c…",
+       "explain": "後連合 posterior commissure：松果體下方、橫越中線的深色纖維帶"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦導水管",
+        "中腦導水管"
+       ],
+       "en": [
+        "cerebral aqueduct",
+        "aqueduct of Sylvius",
+        "mesencephalic aqueduct"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… a…",
+       "explain": "大腦導水管 cerebral aqueduct：後連合下方、正中線的三角形空腔"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "紅核"
+       ],
+       "en": [
+        "red nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：r… n…",
+       "explain": "紅核 red nucleus：導水管兩下方的大圓形核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "內側膝狀體",
+        "內側膝狀核"
+       ],
+       "en": [
+        "medial geniculate body",
+        "medial geniculate nucleus",
+        "MGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：m… g… b…",
+       "explain": "內側膝狀體 medial geniculate body：切片右上外側、紅核外上方的灰質團"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "外側膝狀體",
+        "外側膝狀核"
+       ],
+       "en": [
+        "lateral geniculate body",
+        "lateral geniculate nucleus",
+        "LGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：l… g… b…",
+       "explain": "外側膝狀體 lateral geniculate body：切片最外側、被纖維包住的淡色橢圓（視束的終點）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "第三腦室"
+       ],
+       "en": [
+        "third ventricle"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：t… v…",
+       "explain": "第三腦室 third ventricle：切片最下方正中線的縫"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "枕核",
+        "丘腦枕"
+       ],
+       "en": [
+        "pulvinar",
+        "pulvinar nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：p…",
+       "explain": "枕核 pulvinar：左上方最大的一塊視丘灰質"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘"
+       ],
+       "en": [
+        "superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：s… c…",
+       "explain": "上丘 superior colliculus：切片最背側、導水管上方的層狀灰質"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦導水管",
+        "中腦導水管"
+       ],
+       "en": [
+        "cerebral aqueduct",
+        "aqueduct of Sylvius",
+        "mesencephalic aqueduct"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… a…",
+       "explain": "大腦導水管 cerebral aqueduct：中央偏上的小白洞"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "導水管周圍灰質",
+        "中央灰質"
+       ],
+       "en": [
+        "periaqueductal gray",
+        "periaqueductal grey",
+        "central gray",
+        "PAG"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… g…",
+       "explain": "導水管周圍灰質 periaqueductal gray：包住導水管的一圈淡色灰質"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "E-W 核",
+        "E-W核",
+        "EW 核",
+        "EW核",
+        "艾魏氏核",
+        "愛丁格–魏斯法爾核",
+        "動眼神經副核"
+       ],
+       "en": [
+        "Edinger-Westphal nucleus",
+        "Edinger–Westphal nucleus",
+        "EW nucleus",
+        "E-W nucleus",
+        "Edinger-Westphal preganglionic nucleus",
+        "accessory oculomotor nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：E… W… n…",
+       "explain": "E-W 核 Edinger-Westphal nucleus：導水管周圍灰質腹側、緊貼中線的小核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經核",
+        "動眼核"
+       ],
+       "en": [
+        "oculomotor nucleus",
+        "nucleus of oculomotor nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經核 oculomotor nucleus：E-W 核下方、中線兩旁的 V 形核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "紅核"
+       ],
+       "en": [
+        "red nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：r… n…",
+       "explain": "紅核 red nucleus：中線兩旁的大圓形核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "黑質"
+       ],
+       "en": [
+        "substantia nigra"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：s… n…",
+       "explain": "黑質 substantia nigra：紅核與大腦腳之間的淡色帶"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦腳",
+        "大腦腳底",
+        "大腦腳腳底"
+       ],
+       "en": [
+        "crus cerebri",
+        "cerebral crus",
+        "basis pedunculi"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… c…",
+       "explain": "大腦腳 crus cerebri：最腹外側的兩大塊深色纖維"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經"
+       ],
+       "en": [
+        "oculomotor nerve",
+        "CN III",
+        "cranial nerve III"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經 oculomotor nerve：從中線兩旁往腹側穿出、進入腳間窩的纖維"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘"
+       ],
+       "en": [
+        "superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：s… c…",
+       "explain": "上丘 superior colliculus：切片最背側的隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦導水管",
+        "中腦導水管"
+       ],
+       "en": [
+        "cerebral aqueduct",
+        "aqueduct of Sylvius",
+        "mesencephalic aqueduct"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… a…",
+       "explain": "大腦導水管 cerebral aqueduct：中央偏上的白洞"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經核",
+        "動眼核"
+       ],
+       "en": [
+        "oculomotor nucleus",
+        "nucleus of oculomotor nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經核 oculomotor nucleus：導水管周圍灰質腹側、中線旁"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦腳",
+        "大腦腳底",
+        "大腦腳腳底"
+       ],
+       "en": [
+        "crus cerebri",
+        "cerebral crus",
+        "basis pedunculi"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… c…",
+       "explain": "大腦腳 crus cerebri：左下方最大的深色纖維塊"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "內側膝狀體",
+        "內側膝狀核"
+       ],
+       "en": [
+        "medial geniculate body",
+        "medial geniculate nucleus",
+        "MGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：m… g… b…",
+       "explain": "內側膝狀體 medial geniculate body：左上方分離出來的小橢圓"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經"
+       ],
+       "en": [
+        "oculomotor nerve",
+        "CN III",
+        "cranial nerve III"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經 oculomotor nerve：切片腹側中央垂下來的神經根束"
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "松果體、上丘、頂蓋前核、後連合、大腦導水管、紅核、內側膝狀體、外側膝狀體",
+      "第三腦室、枕核、導水管周圍灰質、E-W 核、動眼神經核、黑質、大腦腳、動眼神經",
+      "頂蓋前核、後連合：瞳孔光反射在中腦的轉運站。",
+      "E-W 核在動眼神經核背側；動眼神經纖維從中線兩旁往腹側穿出腳間窩。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l6",
+   "title": "中腦下段與橋腦切片：滑車神經核、外展神經核",
+   "goals": [
+    "找到並寫出：大腦導水管、導水管周圍灰質、滑車神經核、內側縱束、上小腦腳交叉、大腦腳、橋核"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "中腦下段與橋腦切片：滑車神經核、外展神經核",
+     "body": [
+      "> [!big] 滑車神經核在中腦下段、導水管腹側，貼著內側縱束；外展神經核在橋腦、第四腦室底。",
+      "",
+      "- 滑車神經核的纖維往**背側**走、在上方交叉後出腦 → 支配**對側**上斜肌。",
+      "- 這一層正中央最大的深色團塊是上小腦腳交叉。"
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "中腦下段切片：滑車神經核層面（6-26B）",
+     "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
+     "img": "img/learn/eye_anat/s115b/brainstem/s626.jpg",
+     "source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位",
+     "mode": "explore",
+     "points": [
+      {
+       "name": "大腦導水管 cerebral aqueduct",
+       "desc": "中央偏上的白洞",
+       "x": 55.4,
+       "y": 19
+      },
+      {
+       "name": "導水管周圍灰質 periaqueductal gray",
+       "desc": "導水管周圍那一大圈淡色灰質",
+       "x": 47,
+       "y": 20
+      },
+      {
+       "name": "滑車神經核 trochlear nucleus",
+       "desc": "導水管周圍灰質腹側、嵌在內側縱束背面的小核",
+       "x": 52,
+       "y": 32
+      },
+      {
+       "name": "內側縱束 medial longitudinal fasciculus",
+       "desc": "中線兩旁、滑車神經核腹側的深色小束",
+       "x": 51.5,
+       "y": 36
+      },
+      {
+       "name": "上小腦腳交叉 decussation of superior cerebellar peduncle",
+       "desc": "中線上最大的一團深色交叉纖維",
+       "x": 55.5,
+       "y": 48
+      },
+      {
+       "name": "大腦腳 crus cerebri",
+       "desc": "左下方深色的大纖維塊",
+       "x": 15,
+       "y": 65
+      },
+      {
+       "name": "橋核 pontine nuclei",
+       "desc": "切片最腹側、有橫紋的橋腦基底部",
+       "x": 52,
+       "y": 85
+      }
+     ]
+    },
+    {
+     "type": "card",
+     "title": "橋腦切片：外展神經核與顏面神經內膝（6-19）",
+     "body": [
+      "> [!big] 顏面神經纖維先繞過外展神經核（內膝），在第四腦室底鼓起成顏面丘。",
+      "",
+      "- 外展神經核：第四腦室底、正中線旁；受損 → 同側外直肌無力、內斜視。",
+      "- 顏面神經核在更腹外側；纖維往背內側繞外展神經核一圈再出腦。",
+      "- 所以橋腦下部一個病灶可以同時傷到 VI 和 VII（講義附的 107 師特題）。",
+      "",
+      "> [!note] 這張染色切片放大很多、只拍到中央，點位不好對，所以只放圖對照、不出點位題；位置請看上一課的神經核分布圖與背面觀的顏面丘。"
+     ],
+     "img": [
+      "img/learn/eye_anat/s115b/brainstem/s619.jpg",
+      "img/learn/eye_anat/s115b/brainstem/ref619.jpg"
+     ],
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 17–18 頁（Haines 6-19B 髓鞘染色切片、6-19A 線條圖）"
+    },
+    {
+     "type": "card",
+     "title": "對照講義線條圖（6-26A）",
+     "body": [
+      "> [!big] 紅色兩小團就是滑車神經核，正下方是內側縱束。"
+     ],
+     "img": "img/learn/eye_anat/s115b/brainstem/ref626.jpg",
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 16 頁線條圖（Haines 6-26A）"
+    },
+    {
+     "type": "practice",
+     "title": "看圖寫名稱",
+     "checks": [
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦導水管",
+        "中腦導水管"
+       ],
+       "en": [
+        "cerebral aqueduct",
+        "aqueduct of Sylvius",
+        "mesencephalic aqueduct"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… a…",
+       "explain": "大腦導水管 cerebral aqueduct：中央偏上的白洞"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "導水管周圍灰質",
+        "中央灰質"
+       ],
+       "en": [
+        "periaqueductal gray",
+        "periaqueductal grey",
+        "central gray",
+        "PAG"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… g…",
+       "explain": "導水管周圍灰質 periaqueductal gray：導水管周圍那一大圈淡色灰質"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "滑車神經核"
+       ],
+       "en": [
+        "trochlear nucleus",
+        "nucleus of trochlear nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：t… n…",
+       "explain": "滑車神經核 trochlear nucleus：導水管周圍灰質腹側、嵌在內側縱束背面的小核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "內側縱束"
+       ],
+       "en": [
+        "medial longitudinal fasciculus",
+        "MLF"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：m… l… f…",
+       "explain": "內側縱束 medial longitudinal fasciculus：中線兩旁、滑車神經核腹側的深色小束"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上小腦腳交叉"
+       ],
+       "en": [
+        "decussation of superior cerebellar peduncle",
+        "superior cerebellar peduncle decussation",
+        "decussation of the superior cerebellar peduncles"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：d… o… s… c… p…",
+       "explain": "上小腦腳交叉 decussation of superior cerebellar peduncle：中線上最大的一團深色交叉纖維"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦腳",
+        "大腦腳底",
+        "大腦腳腳底"
+       ],
+       "en": [
+        "crus cerebri",
+        "cerebral crus",
+        "basis pedunculi"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… c…",
+       "explain": "大腦腳 crus cerebri：左下方深色的大纖維塊"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "橋核",
+        "橋腦核"
+       ],
+       "en": [
+        "pontine nuclei",
+        "pontine nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… n…",
+       "explain": "橋核 pontine nuclei：切片最腹側、有橫紋的橋腦基底部"
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "大腦導水管、導水管周圍灰質、滑車神經核、內側縱束、上小腦腳交叉、大腦腳、橋核",
+      "滑車神經核：中腦下段、內側縱束背面；纖維交叉、背側出腦。",
+      "外展神經核：橋腦、顏面丘底下；顏面神經內膝繞著它。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "l7",
+   "title": "視覺路徑與瞳孔光反射",
+   "goals": [
+    "找到並寫出：梅氏環、視放射、上丘、E-W 核、動眼神經核、枕核、楔葉、距狀溝、舌回、視神經、視交叉、視束、外側膝狀體、內側膝狀體、上丘臂、頂蓋前核、後連合、動眼神經、睫狀神經節、睫狀短神經"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "視覺路徑與瞳孔光反射",
+     "body": [
+      "> [!big] 看東西走「視束 → 外側膝狀體 → 視放射 → 枕葉」；瞳孔光反射在外側膝狀體前就岔出去，改走「上丘臂 → 頂蓋前核 → E-W 核」。",
+      "",
+      "- 光反射傳入：視神經（II）；傳出：動眼神經（III）的副交感纖維 → 睫狀神經節 → 睫狀短神經 → 瞳孔括約肌。",
+      "- 頂蓋前核送到**兩側** E-W 核（經後連合）→ 照一眼、兩眼一起縮（間接光反應）。"
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "視覺路徑示意圖（Visual Pathways）",
+     "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
+     "img": "img/learn/eye_anat/s115b/brainstem/vp.jpg",
+     "source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端",
+     "mode": "explore",
+     "points": [
+      {
+       "name": "梅氏環 Meyer's loop",
+       "desc": "外側膝狀體出來往前繞進顳葉的一段（管上方視野）",
+       "x": 85.37,
+       "y": 55.75
+      },
+      {
+       "name": "視放射 optic radiation",
+       "desc": "外側膝狀體往後到枕葉的扇形纖維",
+       "x": 75.9,
+       "y": 76.99
+      },
+      {
+       "name": "上丘 superior colliculus",
+       "desc": "中腦背側的隆起",
+       "x": 36.59,
+       "y": 72.6
+      },
+      {
+       "name": "E-W 核 Edinger-Westphal nucleus",
+       "desc": "動眼神經核群的背側小核（副交感）",
+       "x": 47.61,
+       "y": 62.74
+      },
+      {
+       "name": "動眼神經核 oculomotor nucleus",
+       "desc": "中線旁、E-W 核腹側的大核",
+       "x": 51.02,
+       "y": 64.38
+      },
+      {
+       "name": "枕核 pulvinar",
+       "desc": "視丘最後面的大核",
+       "x": 27.61,
+       "y": 72.33
+      },
+      {
+       "name": "楔葉 cuneus",
+       "desc": "距狀溝上方的枕葉內側面",
+       "x": 52.88,
+       "y": 85.34
+      },
+      {
+       "name": "距狀溝 calcarine sulcus",
+       "desc": "枕葉內側面的水平深溝",
+       "x": 54.24,
+       "y": 90.82
+      },
+      {
+       "name": "舌回 lingual gyrus",
+       "desc": "距狀溝下方的枕葉內側面",
+       "x": 52.88,
+       "y": 94.66
+      }
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "瞳孔光反射路徑（The pupillary light reflex）",
+     "body": "點圖上的數字或名稱，看它在哪裡；按「遮住名稱」可以自我測驗。",
+     "img": "img/learn/eye_anat/s115b/brainstem/plr.jpg",
+     "source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端",
+     "mode": "explore",
+     "points": [
+      {
+       "name": "視神經 optic nerve",
+       "desc": "照光那眼的視網膜往後的第一段（傳入）",
+       "x": 60.0,
+       "y": 34.79
+      },
+      {
+       "name": "視交叉 optic chiasm",
+       "desc": "鼻側纖維在這裡交叉",
+       "x": 49.32,
+       "y": 42.96
+      },
+      {
+       "name": "視束 optic tract",
+       "desc": "視交叉往後外側的一段",
+       "x": 33.33,
+       "y": 63.38
+      },
+      {
+       "name": "外側膝狀體 lateral geniculate body",
+       "desc": "視束末端；看東西的纖維在這裡換元",
+       "x": 72.22,
+       "y": 75.35
+      },
+      {
+       "name": "內側膝狀體 medial geniculate body",
+       "desc": "外側膝狀體內側的圓形核（聽覺，不在光反射路徑）",
+       "x": 65.38,
+       "y": 84.08
+      },
+      {
+       "name": "上丘臂 brachium of superior colliculus",
+       "desc": "光反射纖維不進外側膝狀體，改走這條到中腦",
+       "x": 30.34,
+       "y": 85.92
+      },
+      {
+       "name": "頂蓋前核 pretectal nucleus",
+       "desc": "光反射的中轉站，再送到兩側 E-W 核",
+       "x": 56.58,
+       "y": 86.34
+      },
+      {
+       "name": "後連合 posterior commissure",
+       "desc": "頂蓋前核纖維跨到對側的地方（所以有間接光反應）",
+       "x": 49.32,
+       "y": 90.56
+      },
+      {
+       "name": "動眼神經 oculomotor nerve",
+       "desc": "E-W 核的副交感節前纖維跟著它走",
+       "x": 41.2,
+       "y": 47.18
+      },
+      {
+       "name": "睫狀神經節 ciliary ganglion",
+       "desc": "眼眶內換元的副交感神經節",
+       "x": 26.07,
+       "y": 31.27
+      },
+      {
+       "name": "睫狀短神經 short ciliary nerves",
+       "desc": "節後纖維進眼球，支配瞳孔括約肌與睫狀肌",
+       "x": 24.19,
+       "y": 14.79
+      }
+     ]
+    },
+    {
+     "type": "card",
+     "title": "視野怎麼排到皮質上",
+     "body": [
+      "> [!big] 上下顛倒、左右對調：下方視野 → 楔葉；上方視野 → 舌回。",
+      "",
+      "- 右邊視野 → 左眼鼻側＋右眼顳側視網膜 → 左視束 → 左枕葉。",
+      "- 黃斑（M）占皮質最後面最大一塊。"
+     ],
+     "img": "img/learn/eye_anat/s115b/brainstem/retino.jpg",
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 19 頁示意圖（Visual Pathways，視野與各段的對應）"
+    },
+    {
+     "type": "card",
+     "title": "MRI 與標本 60 對照",
+     "body": [
+      "> [!big] 標本 60（水平切面）就是跑台會出現的那一個，對照 MRI 上畫的路徑看。",
+      "",
+      "標本 60 的點位已在「視覺路徑」單元練過；這頁只當對照。"
+     ],
+     "img": "img/learn/eye_anat/s115b/brainstem/mri60.jpg",
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 21 頁（MRI 畫上視覺路徑、冠狀 MRI、實驗室標本 60）"
+    },
+    {
+     "type": "card",
+     "title": "病灶在哪，視野缺哪裡",
+     "body": [
+      "> [!big] 視交叉前＝單眼；視交叉正中＝雙顳側；視交叉後＝同側（同名）偏盲。",
+      "",
+      "| 病灶 | 視野缺損 |",
+      "|---|---|",
+      "| 左視神經 | 左眼全盲；照左眼兩眼都不縮（RAPD） |",
+      "| 視交叉正中 | 雙顳側偏盲 |",
+      "| 視交叉外側 | 鼻側偏盲 |",
+      "| 左視束 | 右側同名偏盲 |",
+      "| 梅氏環（顳葉） | 右上象限盲（pie in the sky） |",
+      "| 頂葉的視放射 | 右下象限盲 |",
+      "| 整條視放射或枕葉 | 右側同名偏盲 |",
+      "| 楔葉 | 右下象限盲 |",
+      "| 舌回 | 右上象限盲 |"
+     ],
+     "img": "img/learn/eye_anat/s115b/brainstem/lesion.jpg",
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 22 頁（Representative Lesions and Deficits）"
+    },
+    {
+     "type": "practice",
+     "title": "看圖寫名稱",
+     "checks": [
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "梅氏環",
+        "邁耶氏環",
+        "Meyer 環"
+       ],
+       "en": [
+        "Meyer's loop",
+        "Meyer loop",
+        "Meyers loop"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：M… l…",
+       "explain": "梅氏環 Meyer's loop：外側膝狀體出來往前繞進顳葉的一段（管上方視野）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視放射",
+        "視輻射"
+       ],
+       "en": [
+        "optic radiation",
+        "optic radiations",
+        "geniculocalcarine tract"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… r…",
+       "explain": "視放射 optic radiation：外側膝狀體往後到枕葉的扇形纖維"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘"
+       ],
+       "en": [
+        "superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… c…",
+       "explain": "上丘 superior colliculus：中腦背側的隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "E-W 核",
+        "E-W核",
+        "EW 核",
+        "EW核",
+        "艾魏氏核",
+        "愛丁格–魏斯法爾核",
+        "動眼神經副核"
+       ],
+       "en": [
+        "Edinger-Westphal nucleus",
+        "Edinger–Westphal nucleus",
+        "EW nucleus",
+        "E-W nucleus",
+        "Edinger-Westphal preganglionic nucleus",
+        "accessory oculomotor nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：E… W… n…",
+       "explain": "E-W 核 Edinger-Westphal nucleus：動眼神經核群的背側小核（副交感）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經核",
+        "動眼核"
+       ],
+       "en": [
+        "oculomotor nucleus",
+        "nucleus of oculomotor nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經核 oculomotor nucleus：中線旁、E-W 核腹側的大核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "枕核",
+        "丘腦枕"
+       ],
+       "en": [
+        "pulvinar",
+        "pulvinar nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p…",
+       "explain": "枕核 pulvinar：視丘最後面的大核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "楔葉"
+       ],
+       "en": [
+        "cuneus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：c…",
+       "explain": "楔葉 cuneus：距狀溝上方的枕葉內側面"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "距狀溝",
+        "距狀裂"
+       ],
+       "en": [
+        "calcarine sulcus",
+        "calcarine fissure"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：c… s…",
+       "explain": "距狀溝 calcarine sulcus：枕葉內側面的水平深溝"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "舌回"
+       ],
+       "en": [
+        "lingual gyrus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：l… g…",
+       "explain": "舌回 lingual gyrus：距狀溝下方的枕葉內側面"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視神經"
+       ],
+       "en": [
+        "optic nerve",
+        "CN II",
+        "cranial nerve II"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "視神經 optic nerve：照光那眼的視網膜往後的第一段（傳入）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視交叉",
+        "視神經交叉"
+       ],
+       "en": [
+        "optic chiasm",
+        "optic chiasma",
+        "chiasm"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… c…",
+       "explain": "視交叉 optic chiasm：鼻側纖維在這裡交叉"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視束",
+        "視徑"
+       ],
+       "en": [
+        "optic tract"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… t…",
+       "explain": "視束 optic tract：視交叉往後外側的一段"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "外側膝狀體",
+        "外側膝狀核"
+       ],
+       "en": [
+        "lateral geniculate body",
+        "lateral geniculate nucleus",
+        "LGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：l… g… b…",
+       "explain": "外側膝狀體 lateral geniculate body：視束末端；看東西的纖維在這裡換元"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "內側膝狀體",
+        "內側膝狀核"
+       ],
+       "en": [
+        "medial geniculate body",
+        "medial geniculate nucleus",
+        "MGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… g… b…",
+       "explain": "內側膝狀體 medial geniculate body：外側膝狀體內側的圓形核（聽覺，不在光反射路徑）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘臂"
+       ],
+       "en": [
+        "brachium of superior colliculus",
+        "superior brachium",
+        "brachium of the superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：b… o… s… c…",
+       "explain": "上丘臂 brachium of superior colliculus：光反射纖維不進外側膝狀體，改走這條到中腦"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "頂蓋前核",
+        "頂蓋前區",
+        "前頂蓋核",
+        "前頂蓋區"
+       ],
+       "en": [
+        "pretectal nucleus",
+        "pretectal nuclei",
+        "pretectal area"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p… n…",
+       "explain": "頂蓋前核 pretectal nucleus：光反射的中轉站，再送到兩側 E-W 核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "後連合",
+        "後聯合"
+       ],
+       "en": [
+        "posterior commissure"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p… c…",
+       "explain": "後連合 posterior commissure：頂蓋前核纖維跨到對側的地方（所以有間接光反應）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經"
+       ],
+       "en": [
+        "oculomotor nerve",
+        "CN III",
+        "cranial nerve III"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經 oculomotor nerve：E-W 核的副交感節前纖維跟著它走"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "睫狀神經節"
+       ],
+       "en": [
+        "ciliary ganglion"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：c… g…",
+       "explain": "睫狀神經節 ciliary ganglion：眼眶內換元的副交感神經節"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "睫狀短神經"
+       ],
+       "en": [
+        "short ciliary nerves",
+        "short ciliary nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-11.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… c… n…",
+       "explain": "睫狀短神經 short ciliary nerves：節後纖維進眼球，支配瞳孔括約肌與睫狀肌"
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "梅氏環、視放射、上丘、E-W 核、動眼神經核、枕核、楔葉、距狀溝",
+      "舌回、視神經、視交叉、視束、外側膝狀體、內側膝狀體、上丘臂、頂蓋前核、後連合、動眼神經、睫狀神經節、睫狀短神經",
+      "光反射：II → 視束 → 上丘臂 → 頂蓋前核 →（後連合）→ 兩側 E-W 核 → III → 睫狀神經節 → 睫狀短神經。",
+      "梅氏環＝上方視野；楔葉＝下方視野、舌回＝上方視野。"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "title": "總複習：總圖＋總表",
+   "goals": [
+    "所有點位看過一次、寫過一次"
+   ],
+   "steps": [
+    {
+     "type": "intro",
+     "title": "總複習",
+     "body": [
+      "每組總圖先用互動圖複習：選圖片、點數字或名稱看位置，按喇叭聽英文；原本的完整標註總圖可展開查看。再看總表，最後跑台模擬：看紅圈寫中文＋英文。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "總圖｜腦的底面：腦神經從哪裡出來",
+     "body": [
+      "大腦底面標本（Cerebrum）"
+     ],
+     "img": [
+      "img/learn/eye_anat/s115b/brainstem/f/base-1.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/base-2.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/base-3.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/base-4.jpg"
+     ],
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》（紅色編號與中英文標籤為本課加註）"
+    },
+    {
+     "type": "card",
+     "title": "總圖｜腦幹前面觀",
+     "body": [
+      "腦幹前面觀（Brainstem, anterior）"
+     ],
+     "img": [
+      "img/learn/eye_anat/s115b/brainstem/f/ant-1.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/ant-2.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/ant-3.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/ant-4.jpg"
+     ],
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》（紅色編號與中英文標籤為本課加註）"
+    },
+    {
+     "type": "card",
+     "title": "總圖｜腦幹背面觀",
+     "body": [
+      "腦幹背面觀（Brainstem, posterior）"
+     ],
+     "img": [
+      "img/learn/eye_anat/s115b/brainstem/f/post-1.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/post-2.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/post-3.jpg"
+     ],
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》（紅色編號與中英文標籤為本課加註）"
+    },
+    {
+     "type": "card",
+     "title": "總圖｜腦神經核在腦幹的位置",
+     "body": [
+      "腦神經核柱狀分布圖（中腦／橋腦／延腦）"
+     ],
+     "img": [
+      "img/learn/eye_anat/s115b/brainstem/f/nuclei-1.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/nuclei-2.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/nuclei-3.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/nuclei-4.jpg"
+     ],
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》（紅色編號與中英文標籤為本課加註）"
+    },
+    {
+     "type": "card",
+     "title": "總圖｜中腦切片：上丘、動眼神經核、頂蓋前區",
+     "body": [
+      "中腦–間腦交界切片（後連合層面，6-29B）、中腦切片：上丘、動眼神經核層面（6-28B）、中腦切片：上丘下段、動眼神經出腦（6-27B）"
+     ],
+     "img": [
+      "img/learn/eye_anat/s115b/brainstem/f/s629-1.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/s629-2.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/s628-1.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/s628-2.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/s627-1.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/s627-2.jpg"
+     ],
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》（紅色編號與中英文標籤為本課加註）"
+    },
+    {
+     "type": "card",
+     "title": "總圖｜中腦下段與橋腦切片：滑車神經核、外展神經核",
+     "body": [
+      "中腦下段切片：滑車神經核層面（6-26B）"
+     ],
+     "img": [
+      "img/learn/eye_anat/s115b/brainstem/f/s626-1.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/s626-2.jpg"
+     ],
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》（紅色編號與中英文標籤為本課加註）"
+    },
+    {
+     "type": "card",
+     "title": "總圖｜視覺路徑與瞳孔光反射",
+     "body": [
+      "視覺路徑示意圖（Visual Pathways）、瞳孔光反射路徑（The pupillary light reflex）"
+     ],
+     "img": [
+      "img/learn/eye_anat/s115b/brainstem/f/vp-1.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/vp-2.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/plr-1.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/plr-2.jpg",
+      "img/learn/eye_anat/s115b/brainstem/f/plr-3.jpg"
+     ],
+     "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》（紅色編號與中英文標籤為本課加註）"
+    },
+    {
+     "type": "card",
+     "title": "總表",
+     "body": [
+      "**腦的底面：腦神經從哪裡出來**",
+      "- **嗅球** olfactory bulb：額葉底面最前端的小膨大；第 I 對的終點",
+      "- **嗅徑** olfactory tract：嗅球往後延伸的細帶，貼著直回走",
+      "- **視神經** optic nerve：視交叉前方左右各一條（第 II 對）",
+      "- **視交叉** optic chiasm：腦下垂體柄正前方的 X 形會合",
+      "- **視束** optic tract：視交叉往後外側繞過大腦腳",
+      "- **頸內動脈** internal carotid artery：視交叉外側的斷端，大腦動脈環的入口",
+      "- **後交通動脈** posterior communicating artery：頸內動脈往後接到大腦後動脈的細支",
+      "- **動眼神經** oculomotor nerve：腳間窩、大腦後動脈與小腦上動脈之間鑽出（第 III 對）",
+      "- **鉤回** uncus：顳葉內側往內勾的突起，緊貼動眼神經",
+      "- **小腦上動脈** superior cerebellar artery：基底動脈最上端往外的分支，在動眼神經下方",
+      "- **基底動脈** basilar artery：橋腦腹側正中線上的大動脈",
+      "- **橋腦** pons：腦幹中段鼓起的一大塊",
+      "- **外展神經** abducens nerve：橋延溝靠中線處出腦（第 VI 對）",
+      "- **顏面神經** facial nerve：橋延溝外側、小腦橋腦角出腦（第 VII 對）",
+      "- **前庭耳蝸神經** vestibulocochlear nerve：緊貼顏面神經的外側（第 VIII 對）",
+      "- **延腦** medulla oblongata：橋腦下方、往下接脊髓的一段",
+      "- **中小腦腳** middle cerebellar peduncle：橋腦兩側往後進入小腦的粗纖維",
+      "- **小腦** cerebellum：腦的最後下方、有細密橫紋的兩個半球",
+      "",
+      "**腦幹前面觀**",
+      "- **紅核** red nucleus：中腦切面中央偏背側的圓形核",
+      "- **黑質** substantia nigra：切面上紅核與大腦腳之間的深色帶",
+      "- **大腦腳** crus cerebri：中腦腹側左右兩根粗柱",
+      "- **腳間窩** interpeduncular fossa：兩側大腦腳之間的凹窩；動眼神經從這裡出來",
+      "- **橋腦基底部** basilar pons：橋腦腹側鼓起、有橫向纖維的部分",
+      "- **中小腦腳** middle cerebellar peduncle：橋腦兩側往後連到小腦的粗臂",
+      "- **錐體** pyramid：延腦前正中裂兩旁的縱向隆起",
+      "- **橄欖** olive：錐體外側的橢圓形隆起",
+      "- **滑車神經** trochlear nerve：大腦腳外側繞過來的細神經（從背側出腦）",
+      "- **三叉神經** trigeminal nerve：橋腦外側中段最粗的神經根（第 V 對）",
+      "- **外展神經** abducens nerve：橋延溝、錐體上端出腦（第 VI 對）",
+      "- **顏面神經** facial nerve：橋延溝外側、小腦橋腦角（第 VII 對）",
+      "- **前庭耳蝸神經** vestibulocochlear nerve：顏面神經再外側一點（第 VIII 對）",
+      "- **舌咽神經** glossopharyngeal nerve：橄欖後方最上面的一排根絲（第 IX 對）",
+      "- **迷走神經** vagus nerve：舌咽神經下方的一排根絲（第 X 對）",
+      "- **副神經** accessory nerve：迷走神經下方、沿延腦外側往下的根絲（第 XI 對）",
+      "- **舌下神經** hypoglossal nerve：錐體與橄欖之間的溝出腦（第 XII 對）",
+      "",
+      "**腦幹背面觀**",
+      "- **松果體** pineal gland：上丘正上方、正中線的小圓錐",
+      "- **上丘** superior colliculus：中腦背面上面那一對小丘（視覺反射）",
+      "- **下丘** inferior colliculus：中腦背面下面那一對小丘（聽覺）",
+      "- **滑車神經** trochlear nerve：下丘正下方、從腦幹背側出腦的細神經",
+      "- **上小腦腳** superior cerebellar peduncle：第四腦室上外側壁，往上連到中腦",
+      "- **中小腦腳** middle cerebellar peduncle：最外側、最粗的小腦腳",
+      "- **下小腦腳** inferior cerebellar peduncle：第四腦室下外側壁，往下接延腦",
+      "- **上丘臂** brachium of superior colliculus：上丘往外上方延伸到外側膝狀體的帶子",
+      "- **內側膝狀體** medial geniculate body：下丘臂末端、視丘後下方的小隆起",
+      "- **顏面丘** facial colliculus：第四腦室底、正中溝旁的小隆起（下面是外展神經核）",
+      "- **舌下神經三角** hypoglossal trigone：第四腦室底下半部、正中溝旁的三角",
+      "- **迷走神經三角** vagal trigone：舌下神經三角外側的三角",
+      "- **閂** obex：第四腦室下角的尖端",
+      "",
+      "**腦神經核在腦幹的位置**",
+      "- **動眼神經核** oculomotor nucleus：中腦、最內側那一欄的上端（講義 1）",
+      "- **E-W 核** Edinger-Westphal nucleus：動眼神經核的背側上方（講義 2）；副交感、縮瞳",
+      "- **滑車神經核** trochlear nucleus：中腦、動眼神經核正下方（講義 3）",
+      "- **三叉神經中腦核** mesencephalic nucleus of trigeminal nerve：中腦最外側的細長條（講義 4）",
+      "- **外展神經核** abducens nucleus：橋腦、最內側那一欄（講義 5）",
+      "- **上唾液核** superior salivatory nucleus：橋腦、外展神經核外側的深色小核（講義 6）；淚腺、唾液腺",
+      "- **三叉神經運動核** motor nucleus of trigeminal nerve：橋腦上部、SVE 欄（講義 7）",
+      "- **顏面神經核** facial nucleus：橋腦下部、SVE 欄的大橢圓（講義 8）",
+      "- **三叉神經主感覺核** principal sensory nucleus of trigeminal nerve：橋腦外側、三叉神經感覺柱的圓形段（講義 9）",
+      "- **三叉神經脊髓核** spinal trigeminal nucleus：主感覺核往下延伸的長柱（講義 10、18）",
+      "- **舌下神經核** hypoglossal nucleus：延腦、最內側那一欄（講義 11）",
+      "- **迷走神經背側運動核** dorsal motor nucleus of vagus：延腦、舌下神經核外側的深色長條（講義 12）",
+      "- **下唾液核** inferior salivatory nucleus：延腦上端、GVE 欄的小核（講義 13）",
+      "- **疑核** nucleus ambiguus：延腦、SVE 欄彎彎曲曲的長條（講義 14）",
+      "- **孤束核** solitary nucleus：延腦、紫色的內臟感覺長條（講義 15）",
+      "- **前庭神經核** vestibular nuclei：橋延交界、分成上外內下四塊（講義 16）",
+      "- **耳蝸神經核** cochlear nuclei：最外側、往外突出的小核（講義 17）",
+      "",
+      "**中腦切片：上丘、動眼神經核、頂蓋前區**",
+      "- **松果體** pineal gland：切片最上方、正中線的圓塊",
+      "- **上丘** superior colliculus：松果體兩旁的背側隆起",
+      "- **頂蓋前核** pretectal nucleus：上丘前下方、後連合兩旁（瞳孔光反射的轉運站）",
+      "- **後連合** posterior commissure：松果體下方、橫越中線的深色纖維帶",
+      "- **大腦導水管** cerebral aqueduct：後連合下方、正中線的三角形空腔",
+      "- **紅核** red nucleus：導水管兩下方的大圓形核",
+      "- **內側膝狀體** medial geniculate body：切片右上外側、紅核外上方的灰質團",
+      "- **外側膝狀體** lateral geniculate body：切片最外側、被纖維包住的淡色橢圓（視束的終點）",
+      "- **第三腦室** third ventricle：切片最下方正中線的縫",
+      "- **枕核** pulvinar：左上方最大的一塊視丘灰質",
+      "- **上丘** superior colliculus：切片最背側、導水管上方的層狀灰質",
+      "- **大腦導水管** cerebral aqueduct：中央偏上的小白洞",
+      "- **導水管周圍灰質** periaqueductal gray：包住導水管的一圈淡色灰質",
+      "- **E-W 核** Edinger-Westphal nucleus：導水管周圍灰質腹側、緊貼中線的小核",
+      "- **動眼神經核** oculomotor nucleus：E-W 核下方、中線兩旁的 V 形核",
+      "- **紅核** red nucleus：中線兩旁的大圓形核",
+      "- **黑質** substantia nigra：紅核與大腦腳之間的淡色帶",
+      "- **大腦腳** crus cerebri：最腹外側的兩大塊深色纖維",
+      "- **動眼神經** oculomotor nerve：從中線兩旁往腹側穿出、進入腳間窩的纖維",
+      "- **上丘** superior colliculus：切片最背側的隆起",
+      "- **大腦導水管** cerebral aqueduct：中央偏上的白洞",
+      "- **動眼神經核** oculomotor nucleus：導水管周圍灰質腹側、中線旁",
+      "- **大腦腳** crus cerebri：左下方最大的深色纖維塊",
+      "- **內側膝狀體** medial geniculate body：左上方分離出來的小橢圓",
+      "- **動眼神經** oculomotor nerve：切片腹側中央垂下來的神經根束",
+      "",
+      "**中腦下段與橋腦切片：滑車神經核、外展神經核**",
+      "- **大腦導水管** cerebral aqueduct：中央偏上的白洞",
+      "- **導水管周圍灰質** periaqueductal gray：導水管周圍那一大圈淡色灰質",
+      "- **滑車神經核** trochlear nucleus：導水管周圍灰質腹側、嵌在內側縱束背面的小核",
+      "- **內側縱束** medial longitudinal fasciculus：中線兩旁、滑車神經核腹側的深色小束",
+      "- **上小腦腳交叉** decussation of superior cerebellar peduncle：中線上最大的一團深色交叉纖維",
+      "- **大腦腳** crus cerebri：左下方深色的大纖維塊",
+      "- **橋核** pontine nuclei：切片最腹側、有橫紋的橋腦基底部",
+      "",
+      "**視覺路徑與瞳孔光反射**",
+      "- **梅氏環** Meyer's loop：外側膝狀體出來往前繞進顳葉的一段（管上方視野）",
+      "- **視放射** optic radiation：外側膝狀體往後到枕葉的扇形纖維",
+      "- **上丘** superior colliculus：中腦背側的隆起",
+      "- **E-W 核** Edinger-Westphal nucleus：動眼神經核群的背側小核（副交感）",
+      "- **動眼神經核** oculomotor nucleus：中線旁、E-W 核腹側的大核",
+      "- **枕核** pulvinar：視丘最後面的大核",
+      "- **楔葉** cuneus：距狀溝上方的枕葉內側面",
+      "- **距狀溝** calcarine sulcus：枕葉內側面的水平深溝",
+      "- **舌回** lingual gyrus：距狀溝下方的枕葉內側面",
+      "- **視神經** optic nerve：照光那眼的視網膜往後的第一段（傳入）",
+      "- **視交叉** optic chiasm：鼻側纖維在這裡交叉",
+      "- **視束** optic tract：視交叉往後外側的一段",
+      "- **外側膝狀體** lateral geniculate body：視束末端；看東西的纖維在這裡換元",
+      "- **內側膝狀體** medial geniculate body：外側膝狀體內側的圓形核（聽覺，不在光反射路徑）",
+      "- **上丘臂** brachium of superior colliculus：光反射纖維不進外側膝狀體，改走這條到中腦",
+      "- **頂蓋前核** pretectal nucleus：光反射的中轉站，再送到兩側 E-W 核",
+      "- **後連合** posterior commissure：頂蓋前核纖維跨到對側的地方（所以有間接光反應）",
+      "- **動眼神經** oculomotor nerve：E-W 核的副交感節前纖維跟著它走",
+      "- **睫狀神經節** ciliary ganglion：眼眶內換元的副交感神經節",
+      "- **睫狀短神經** short ciliary nerves：節後纖維進眼球，支配瞳孔括約肌與睫狀肌",
+      ""
+     ]
+    },
+    {
+     "type": "card",
+     "title": "講義附的國考題重點（第 2–4 頁）",
+     "body": [
+      "> [!big] 講義開頭 6 題都在考「神經核在哪一層、誰支配誰」。",
+      "",
+      "- E-W 核最靠近**動眼神經核**（講義標 109 驗光師；本題庫尚未收錄此題）。",
+      "- E-W 核是**動眼神經**的副核，不是滑車神經的（106 師特 5，D 錯；講義標 106 師高）。",
+      "- VI＋VII 同時麻痺 → 病灶在**橋腦**（107 師特 35）。",
+      "- E-W 核的副交感讓睫狀肌**收縮**，不是鬆弛（107 師高 21，C 錯；講義標 107 生特）。",
+      "- 滑車神經：運動神經、核在中腦、**從腦幹背側出腦**、支配上斜肌（講義標 106 師高花東補考，答 D；本題庫尚未收錄此題）。",
+      "- 顏面神經**不支配虹膜**；三個核＝運動核、上唾液核（淚腺）、感覺核（111 師高 22，B 錯；講義標 111 驗光生）。"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "老師上課重點（11/30）①顱底孔洞與穿過的構造",
+     "body": [
+      "> [!big] 孔洞要「看位置」記，不要看形狀背；腦神經由上往下、由內往外排，所以數字是順的。",
+      "",
+      "| 孔洞（位置） | 穿過 |",
+      "|---|---|",
+      "| 篩孔（篩骨篩板） | I 嗅神經 |",
+      "| 視神經孔（**蝶骨小翼內側**） | II 視神經＋眼動脈＋交感神經 |",
+      "| 眶上裂（**小翼外側、小翼與大翼之間**） | III、IV、V1、VI＋上眼靜脈 |",
+      "| 圓孔（大翼第 1 個洞） | V2 |",
+      "| 卵圓孔（大翼第 2 個洞） | V3 |",
+      "| 棘孔（大翼第 3 個洞） | 中腦膜動脈 |",
+      "| 破裂孔 | 頸內動脈 |",
+      "| 內耳道 | VII、VIII |",
+      "| 頸靜脈孔 | IX、X、XI＋內頸靜脈 |",
+      "| 舌下神經管 | XII |",
+      "",
+      "> [!key] 🧑‍🏫 老師說會考：國考先考「孔洞穿過哪條腦神經」，再把孔洞、神經、肌肉合在一起考；這張顱底圖至少出過 20 題。（出處：眼解剖實驗1130 1 00:00:49–00:01:34；眼解剖實驗1130 2 00:24:31–00:25:17）",
+      "",
+      "> [!key] 🧑‍🏫 老師說會考：視神經孔在蝶骨**小翼的內側**、眶上裂在小翼外側——國考問得很細（小翼還是大翼、內側還是外側）。（出處：眼解剖實驗1130 2 00:35:43–00:36:29、00:21:29–00:22:15）",
+      "",
+      "> [!key] 🧑‍🏫 老師說會考：破裂孔「今年國考考了」，考的是血管——頸內動脈。（出處：眼解剖實驗1130 2 00:16:51–00:17:37、00:38:00–00:38:47）",
+      "",
+      "> [!key] 🧑‍🏫 老師說會考：腦下垂體在蝶鞍裡、剛好在視交叉下面（去年國考考過）。（出處：眼解剖實驗1130 2 00:24:31–00:25:17）",
+      "",
+      "> [!note] 🧑‍🏫 老師強調：蝶骨大翼上的「三滴眼淚」照順序記——第 1 個圓孔（V2）、第 2 個卵圓孔（V3）、第 3 個棘孔（中腦膜動脈），不要靠形狀，標本有個體差異。（出處：眼解剖實驗1130 2 00:19:55–00:20:41）",
+      "",
+      "> [!note] 🧑‍🏫 老師強調：視神經孔除了視神經、眼動脈，還有**交感神經**，講義圖沒畫要自己補。（出處：眼解剖實驗1130 2 00:41:06–00:41:56；眼解剖實驗1130 1 00:00:03–00:01:34）"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "老師上課重點（11/30）②總腱環、眼神經與反射",
+     "body": [
+      "> [!big] 四條直肌圍成總腱環；肌肉在環外，神經也在環外。",
+      "",
+      "| 總腱環**裡面** | 總腱環**外面** |",
+      "|---|---|",
+      "| 動眼神經上支、下支、鼻睫神經（V1）、外展神經 | 滑車神經、額神經（V1）、淚腺神經（V1） |",
+      "",
+      "- 記 4 和 6 就好：IV＝上斜肌、VI＝外直肌，其他眼外肌都是 III。",
+      "- 動眼神經上支只管**上直肌＋提上眼瞼肌**，其他（內直、下直、下斜、副交感）都走下支。",
+      "- V1 管眼睛的一般感覺（痛、溫、觸、壓）；上眼瞼 V1、下眼瞼 V2。上、下眼靜脈都流到海綿竇。",
+      "- 角膜反射、淚液反射：**五進七出**（V 感覺傳入、VII 傳出）；光反射：**二進三出**。",
+      "",
+      "> [!key] 🧑‍🏫 老師說會考：國考考過「總腱環由哪些肌肉形成」——四條直肌（上、下、內、外直肌），下斜肌不在裡面。（出處：眼解剖實驗1130 1 00:06:52–00:08:28、00:33:18–00:34:03）",
+      "",
+      "> [!key] 🧑‍🏫 老師說會考：國考不只考眼球、眼窩，也考腦幹和中樞神經系統。（出處：眼解剖實驗1130 1 00:10:43–00:11:28）",
+      "",
+      "> [!note] 🧑‍🏫 老師強調：國考把肌肉、孔洞、神經合在一起考，例如外展神經在總腱環裡、滑車神經在環外。（出處：眼解剖實驗1130 2 00:00:31–00:01:16；眼解剖實驗1130 1 00:21:46–00:24:50）",
+      "",
+      "> [!note] 🧑‍🏫 老師強調：上課逐題講的國考題——由對側動眼神經核支配＝上直肌；不進總腱環＝滑車神經；淚腺感覺走 V、不是 VII；動眼神經題公告答案 C，但「控制瞳孔的縮放」也不精確（放大是交感）。（出處：眼解剖實驗1130 1 00:25:35–00:37:06；眼解剖實驗1130 2 00:47:30–00:50:30）"
+     ]
+    },
+    {
+     "type": "practice",
+     "title": "老師說會考：孔洞、總腱環、神經核",
+     "checks": [
+      {
+       "type": "check",
+       "kind": "single",
+       "q": "視神經孔（optic canal）在顱底的哪裡？",
+       "choices": [
+        "蝶骨大翼上，圓孔旁邊",
+        "蝶骨小翼的內側",
+        "蝶骨小翼與大翼之間",
+        "篩骨的篩板上"
+       ],
+       "answer": "B",
+       "hint": "國考問得很細：小翼還是大翼？內側還是外側？",
+       "explain": "視神經孔在蝶骨**小翼內側**；小翼外側、小翼與大翼之間的裂縫是眶上裂；大翼上是圓孔、卵圓孔、棘孔。"
+      },
+      {
+       "type": "check",
+       "kind": "single",
+       "q": "眶上裂（superior orbital fissure）位在哪兩個構造之間？",
+       "choices": [
+        "額骨與上頷骨",
+        "篩骨與淚骨",
+        "蝶骨大翼與顴骨",
+        "蝶骨小翼與蝶骨大翼"
+       ],
+       "answer": "D",
+       "hint": "兩邊都是同一塊像蝴蝶的骨頭。",
+       "explain": "眶上裂在蝶骨小翼與大翼之間（都是蝶骨），穿過 III、IV、V1、VI 和上眼靜脈。"
+      },
+      {
+       "type": "check",
+       "kind": "single",
+       "q": "下列哪一組是穿過眶上裂的腦神經？",
+       "choices": [
+        "II 視神經、眼動脈",
+        "III、IV、V1、VI",
+        "V2、V3",
+        "VII、VIII"
+       ],
+       "answer": "B",
+       "hint": "腦神經由上往下排，視神經孔是 II，下一個洞接著是……",
+       "explain": "眶上裂：III、IV、V1、VI（數字是順的）；視神經孔是 II；圓孔 V2、卵圓孔 V3；內耳道 VII、VIII。"
+      },
+      {
+       "type": "check",
+       "kind": "single",
+       "q": "11/30 老師說今年國考考了破裂孔（foramen lacerum），考的是哪一條血管？",
+       "choices": [
+        "中腦膜動脈",
+        "椎動脈",
+        "頸內動脈",
+        "眼動脈"
+       ],
+       "answer": "C",
+       "hint": "中腦膜動脈走的是大翼上第 3 個洞。",
+       "explain": "頸內動脈經過破裂孔（嚴格說是從破裂孔上方越過，破裂孔下半被軟骨封住；考試寫「穿過」）。中腦膜動脈走棘孔，眼動脈走視神經孔。"
+      },
+      {
+       "type": "check",
+       "kind": "single",
+       "q": "腦下垂體（pituitary gland）位在顱底哪裡？和視交叉的關係是？",
+       "choices": [
+        "在蝶鞍裡，位於視交叉下方",
+        "在蝶鞍裡，位於視交叉上方",
+        "在篩板上，位於嗅球下方",
+        "在斜坡上，位於橋腦前方"
+       ],
+       "answer": "A",
+       "hint": "腦下垂體長大會往上壓到誰，造成雙顳側偏盲？",
+       "explain": "腦下垂體在蝶骨的蝶鞍裡、視交叉正下方；腫瘤往上壓視交叉正中 → 雙顳側偏盲。"
+      },
+      {
+       "type": "check",
+       "kind": "single",
+       "q": "總腱環（common tendinous ring）由哪些肌肉的起端圍成？",
+       "choices": [
+        "四條直肌加上斜肌",
+        "四條直肌加下斜肌",
+        "上斜肌與下斜肌",
+        "四條直肌（上、下、內、外直肌）"
+       ],
+       "answer": "D",
+       "hint": "下斜肌起自上頷骨，不在眶尖。",
+       "explain": "總腱環由四條直肌的起端圍成；上斜肌起在環的內上方、下斜肌起自上頷骨，都不屬於總腱環。"
+      },
+      {
+       "type": "check",
+       "kind": "single",
+       "q": "下列哪一個神經核位在**橋腦**？",
+       "choices": [
+        "外展神經核",
+        "動眼神經核",
+        "E-W 核",
+        "滑車神經核"
+       ],
+       "answer": "A",
+       "hint": "中腦：III、E-W、IV；橋腦：V、VI、VII。",
+       "explain": "外展神經核在橋腦（顏面丘底下）；動眼神經核、E-W 核、滑車神經核都在中腦。"
+      },
+      {
+       "type": "check",
+       "kind": "single",
+       "q": "角膜反射、淚液反射的「五進七出」是指？",
+       "choices": [
+        "V 傳出、VII 傳入",
+        "V 感覺傳入、VII 運動／分泌傳出",
+        "II 傳入、III 傳出",
+        "VII 感覺傳入、V 傳出"
+       ],
+       "answer": "B",
+       "hint": "「進」是感覺、「出」是運動。",
+       "explain": "碰到角膜 → 三叉神經（V1）傳入 → 顏面神經（VII）傳出：閉眼（眼輪匝肌）、流淚（淚腺）。光反射才是二進三出。"
+      }
+     ]
+    },
+    {
+     "type": "practice",
+     "title": "國考題：講義附的＋老師上課點名的",
+     "qids": [
+      "eye115-exam-ans-clinical-106-5",
+      "eye115-exam-ans-clinical-107-135",
+      "eye115-exam-ans-reflex-107-321",
+      "eye115-exam-ans-pathways-111-222",
+      "eye115-exam-ans-clinical-110-31",
+      "eye115-exam-ans-trigeminal-106-202",
+      "eye115-exam-ans-trigeminal-109-315",
+      "eye115-exam-ans-trigeminal-111-215",
+      "eye115-exam-ans-trigeminal-114-3",
+      "eye115-exam-ans-trigeminal-110-216",
+      "eye115-exam-ans-pathways-107-26",
+      "eye115-exam-ans-clinical-112-33"
+     ]
+    },
+    {
+     "type": "practice",
+     "title": "跑台模擬：看紅圈寫中文＋英文",
+     "checks": [
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "嗅球"
+       ],
+       "en": [
+        "olfactory bulb"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… b…",
+       "explain": "嗅球 olfactory bulb：額葉底面最前端的小膨大；第 I 對的終點"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "嗅徑",
+        "嗅束"
+       ],
+       "en": [
+        "olfactory tract"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… t…",
+       "explain": "嗅徑 olfactory tract：嗅球往後延伸的細帶，貼著直回走"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視神經"
+       ],
+       "en": [
+        "optic nerve",
+        "CN II",
+        "cranial nerve II"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "視神經 optic nerve：視交叉前方左右各一條（第 II 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視交叉",
+        "視神經交叉"
+       ],
+       "en": [
+        "optic chiasm",
+        "optic chiasma",
+        "chiasm"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… c…",
+       "explain": "視交叉 optic chiasm：腦下垂體柄正前方的 X 形會合"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視束",
+        "視徑"
+       ],
+       "en": [
+        "optic tract"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… t…",
+       "explain": "視束 optic tract：視交叉往後外側繞過大腦腳"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "頸內動脈",
+        "內頸動脈"
+       ],
+       "en": [
+        "internal carotid artery",
+        "ICA"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：i… c… a…",
+       "explain": "頸內動脈 internal carotid artery：視交叉外側的斷端，大腦動脈環的入口"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "後交通動脈"
+       ],
+       "en": [
+        "posterior communicating artery",
+        "PCoA",
+        "PComA"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p… c… a…",
+       "explain": "後交通動脈 posterior communicating artery：頸內動脈往後接到大腦後動脈的細支"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經"
+       ],
+       "en": [
+        "oculomotor nerve",
+        "CN III",
+        "cranial nerve III"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經 oculomotor nerve：腳間窩、大腦後動脈與小腦上動脈之間鑽出（第 III 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "鉤回",
+        "鉤"
+       ],
+       "en": [
+        "uncus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：u…",
+       "explain": "鉤回 uncus：顳葉內側往內勾的突起，緊貼動眼神經"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "小腦上動脈",
+        "上小腦動脈"
+       ],
+       "en": [
+        "superior cerebellar artery",
+        "SCA"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… c… a…",
+       "explain": "小腦上動脈 superior cerebellar artery：基底動脈最上端往外的分支，在動眼神經下方"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "基底動脈"
+       ],
+       "en": [
+        "basilar artery"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-11.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：b… a…",
+       "explain": "基底動脈 basilar artery：橋腦腹側正中線上的大動脈"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "橋腦",
+        "腦橋"
+       ],
+       "en": [
+        "pons"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-12.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p…",
+       "explain": "橋腦 pons：腦幹中段鼓起的一大塊"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "外展神經",
+        "外旋神經"
+       ],
+       "en": [
+        "abducens nerve",
+        "abducent nerve",
+        "CN VI",
+        "cranial nerve VI"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-13.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：a… n…",
+       "explain": "外展神經 abducens nerve：橋延溝靠中線處出腦（第 VI 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "顏面神經",
+        "面神經"
+       ],
+       "en": [
+        "facial nerve",
+        "CN VII",
+        "cranial nerve VII"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-14.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：f… n…",
+       "explain": "顏面神經 facial nerve：橋延溝外側、小腦橋腦角出腦（第 VII 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "前庭耳蝸神經",
+        "位聽神經",
+        "聽神經"
+       ],
+       "en": [
+        "vestibulocochlear nerve",
+        "CN VIII",
+        "cranial nerve VIII",
+        "statoacoustic nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-15.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：v… n…",
+       "explain": "前庭耳蝸神經 vestibulocochlear nerve：緊貼顏面神經的外側（第 VIII 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "延腦",
+        "延髓"
+       ],
+       "en": [
+        "medulla oblongata",
+        "medulla"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-16.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… o…",
+       "explain": "延腦 medulla oblongata：橋腦下方、往下接脊髓的一段"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "中小腦腳",
+        "橋臂"
+       ],
+       "en": [
+        "middle cerebellar peduncle",
+        "brachium pontis",
+        "MCP"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-17.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… c… p…",
+       "explain": "中小腦腳 middle cerebellar peduncle：橋腦兩側往後進入小腦的粗纖維"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦底面標本：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "小腦"
+       ],
+       "en": [
+        "cerebellum"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/base-18.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 5 頁標本照（大腦底面，Cerebrum）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：c…",
+       "explain": "小腦 cerebellum：腦的最後下方、有細密橫紋的兩個半球"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "紅核"
+       ],
+       "en": [
+        "red nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：r… n…",
+       "explain": "紅核 red nucleus：中腦切面中央偏背側的圓形核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "黑質"
+       ],
+       "en": [
+        "substantia nigra"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… n…",
+       "explain": "黑質 substantia nigra：切面上紅核與大腦腳之間的深色帶"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦腳",
+        "大腦腳底",
+        "大腦腳腳底"
+       ],
+       "en": [
+        "crus cerebri",
+        "cerebral crus",
+        "basis pedunculi"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：c… c…",
+       "explain": "大腦腳 crus cerebri：中腦腹側左右兩根粗柱"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "腳間窩"
+       ],
+       "en": [
+        "interpeduncular fossa"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：i… f…",
+       "explain": "腳間窩 interpeduncular fossa：兩側大腦腳之間的凹窩；動眼神經從這裡出來"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "橋腦基底部",
+        "腦橋基底部"
+       ],
+       "en": [
+        "basilar pons",
+        "basilar part of pons",
+        "basis pontis"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：b… p…",
+       "explain": "橋腦基底部 basilar pons：橋腦腹側鼓起、有橫向纖維的部分"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "中小腦腳",
+        "橋臂"
+       ],
+       "en": [
+        "middle cerebellar peduncle",
+        "brachium pontis",
+        "MCP"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… c… p…",
+       "explain": "中小腦腳 middle cerebellar peduncle：橋腦兩側往後連到小腦的粗臂"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "錐體",
+        "延腦錐體"
+       ],
+       "en": [
+        "pyramid",
+        "medullary pyramid"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p…",
+       "explain": "錐體 pyramid：延腦前正中裂兩旁的縱向隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "橄欖",
+        "橄欖體",
+        "下橄欖"
+       ],
+       "en": [
+        "olive",
+        "inferior olive"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o…",
+       "explain": "橄欖 olive：錐體外側的橢圓形隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "滑車神經"
+       ],
+       "en": [
+        "trochlear nerve",
+        "CN IV",
+        "cranial nerve IV"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：t… n…",
+       "explain": "滑車神經 trochlear nerve：大腦腳外側繞過來的細神經（從背側出腦）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "三叉神經"
+       ],
+       "en": [
+        "trigeminal nerve",
+        "CN V",
+        "cranial nerve V"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：t… n…",
+       "explain": "三叉神經 trigeminal nerve：橋腦外側中段最粗的神經根（第 V 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "外展神經",
+        "外旋神經"
+       ],
+       "en": [
+        "abducens nerve",
+        "abducent nerve",
+        "CN VI",
+        "cranial nerve VI"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-11.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：a… n…",
+       "explain": "外展神經 abducens nerve：橋延溝、錐體上端出腦（第 VI 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "顏面神經",
+        "面神經"
+       ],
+       "en": [
+        "facial nerve",
+        "CN VII",
+        "cranial nerve VII"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-12.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：f… n…",
+       "explain": "顏面神經 facial nerve：橋延溝外側、小腦橋腦角（第 VII 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "前庭耳蝸神經",
+        "位聽神經",
+        "聽神經"
+       ],
+       "en": [
+        "vestibulocochlear nerve",
+        "CN VIII",
+        "cranial nerve VIII",
+        "statoacoustic nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-13.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：v… n…",
+       "explain": "前庭耳蝸神經 vestibulocochlear nerve：顏面神經再外側一點（第 VIII 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "舌咽神經"
+       ],
+       "en": [
+        "glossopharyngeal nerve",
+        "CN IX",
+        "cranial nerve IX"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-14.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：g… n…",
+       "explain": "舌咽神經 glossopharyngeal nerve：橄欖後方最上面的一排根絲（第 IX 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "迷走神經"
+       ],
+       "en": [
+        "vagus nerve",
+        "CN X",
+        "cranial nerve X"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-15.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：v… n…",
+       "explain": "迷走神經 vagus nerve：舌咽神經下方的一排根絲（第 X 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "副神經",
+        "脊副神經"
+       ],
+       "en": [
+        "accessory nerve",
+        "spinal accessory nerve",
+        "CN XI",
+        "cranial nerve XI"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-16.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：a… n…",
+       "explain": "副神經 accessory nerve：迷走神經下方、沿延腦外側往下的根絲（第 XI 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹前面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "舌下神經"
+       ],
+       "en": [
+        "hypoglossal nerve",
+        "CN XII",
+        "cranial nerve XII"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/ant-17.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 6 頁標本照（腦幹前面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：h… n…",
+       "explain": "舌下神經 hypoglossal nerve：錐體與橄欖之間的溝出腦（第 XII 對）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "松果體",
+        "松果腺"
+       ],
+       "en": [
+        "pineal gland",
+        "pineal body"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p… g…",
+       "explain": "松果體 pineal gland：上丘正上方、正中線的小圓錐"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘"
+       ],
+       "en": [
+        "superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… c…",
+       "explain": "上丘 superior colliculus：中腦背面上面那一對小丘（視覺反射）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "下丘"
+       ],
+       "en": [
+        "inferior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：i… c…",
+       "explain": "下丘 inferior colliculus：中腦背面下面那一對小丘（聽覺）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "滑車神經"
+       ],
+       "en": [
+        "trochlear nerve",
+        "CN IV",
+        "cranial nerve IV"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：t… n…",
+       "explain": "滑車神經 trochlear nerve：下丘正下方、從腦幹背側出腦的細神經"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上小腦腳",
+        "結合臂"
+       ],
+       "en": [
+        "superior cerebellar peduncle",
+        "brachium conjunctivum",
+        "SCP"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… c… p…",
+       "explain": "上小腦腳 superior cerebellar peduncle：第四腦室上外側壁，往上連到中腦"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "中小腦腳",
+        "橋臂"
+       ],
+       "en": [
+        "middle cerebellar peduncle",
+        "brachium pontis",
+        "MCP"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… c… p…",
+       "explain": "中小腦腳 middle cerebellar peduncle：最外側、最粗的小腦腳"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "下小腦腳",
+        "繩狀體"
+       ],
+       "en": [
+        "inferior cerebellar peduncle",
+        "restiform body",
+        "ICP"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：i… c… p…",
+       "explain": "下小腦腳 inferior cerebellar peduncle：第四腦室下外側壁，往下接延腦"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘臂"
+       ],
+       "en": [
+        "brachium of superior colliculus",
+        "superior brachium",
+        "brachium of the superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：b… o… s… c…",
+       "explain": "上丘臂 brachium of superior colliculus：上丘往外上方延伸到外側膝狀體的帶子"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "內側膝狀體",
+        "內側膝狀核"
+       ],
+       "en": [
+        "medial geniculate body",
+        "medial geniculate nucleus",
+        "MGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… g… b…",
+       "explain": "內側膝狀體 medial geniculate body：下丘臂末端、視丘後下方的小隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "顏面丘",
+        "面神經丘"
+       ],
+       "en": [
+        "facial colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：f… c…",
+       "explain": "顏面丘 facial colliculus：第四腦室底、正中溝旁的小隆起（下面是外展神經核）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "舌下神經三角"
+       ],
+       "en": [
+        "hypoglossal trigone"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-11.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：h… t…",
+       "explain": "舌下神經三角 hypoglossal trigone：第四腦室底下半部、正中溝旁的三角"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "迷走神經三角"
+       ],
+       "en": [
+        "vagal trigone"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-12.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：v… t…",
+       "explain": "迷走神經三角 vagal trigone：舌下神經三角外側的三角"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦幹背面觀：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "閂"
+       ],
+       "en": [
+        "obex"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/post-13.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 7 頁標本照（腦幹背面觀）；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o…",
+       "explain": "閂 obex：第四腦室下角的尖端"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經核",
+        "動眼核"
+       ],
+       "en": [
+        "oculomotor nucleus",
+        "nucleus of oculomotor nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經核 oculomotor nucleus：中腦、最內側那一欄的上端（講義 1）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "E-W 核",
+        "E-W核",
+        "EW 核",
+        "EW核",
+        "艾魏氏核",
+        "愛丁格–魏斯法爾核",
+        "動眼神經副核"
+       ],
+       "en": [
+        "Edinger-Westphal nucleus",
+        "Edinger–Westphal nucleus",
+        "EW nucleus",
+        "E-W nucleus",
+        "Edinger-Westphal preganglionic nucleus",
+        "accessory oculomotor nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：E… W… n…",
+       "explain": "E-W 核 Edinger-Westphal nucleus：動眼神經核的背側上方（講義 2）；副交感、縮瞳"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "滑車神經核"
+       ],
+       "en": [
+        "trochlear nucleus",
+        "nucleus of trochlear nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：t… n…",
+       "explain": "滑車神經核 trochlear nucleus：中腦、動眼神經核正下方（講義 3）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "三叉神經中腦核",
+        "三叉神經中腦徑核"
+       ],
+       "en": [
+        "mesencephalic nucleus of trigeminal nerve",
+        "mesencephalic nucleus",
+        "mesencephalic trigeminal nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：m… n… o… t… n…",
+       "explain": "三叉神經中腦核 mesencephalic nucleus of trigeminal nerve：中腦最外側的細長條（講義 4）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "外展神經核",
+        "外旋神經核"
+       ],
+       "en": [
+        "abducens nucleus",
+        "nucleus of abducens nerve",
+        "abducent nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：a… n…",
+       "explain": "外展神經核 abducens nucleus：橋腦、最內側那一欄（講義 5）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上唾液核",
+        "上涎核"
+       ],
+       "en": [
+        "superior salivatory nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：s… s… n…",
+       "explain": "上唾液核 superior salivatory nucleus：橋腦、外展神經核外側的深色小核（講義 6）；淚腺、唾液腺"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "三叉神經運動核"
+       ],
+       "en": [
+        "motor nucleus of trigeminal nerve",
+        "trigeminal motor nucleus",
+        "motor trigeminal nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：m… n… o… t… n…",
+       "explain": "三叉神經運動核 motor nucleus of trigeminal nerve：橋腦上部、SVE 欄（講義 7）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "顏面神經核",
+        "顏面神經運動核",
+        "面神經核"
+       ],
+       "en": [
+        "facial nucleus",
+        "facial motor nucleus",
+        "motor nucleus of facial nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：f… n…",
+       "explain": "顏面神經核 facial nucleus：橋腦下部、SVE 欄的大橢圓（講義 8）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "三叉神經主感覺核",
+        "三叉神經感覺主核"
+       ],
+       "en": [
+        "principal sensory nucleus of trigeminal nerve",
+        "principal sensory nucleus",
+        "chief sensory nucleus of trigeminal nerve",
+        "main sensory nucleus of trigeminal nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：p… s… n… o… t… n…",
+       "explain": "三叉神經主感覺核 principal sensory nucleus of trigeminal nerve：橋腦外側、三叉神經感覺柱的圓形段（講義 9）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "三叉神經脊髓核",
+        "三叉神經脊束核"
+       ],
+       "en": [
+        "spinal trigeminal nucleus",
+        "spinal nucleus of trigeminal nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：s… t… n…",
+       "explain": "三叉神經脊髓核 spinal trigeminal nucleus：主感覺核往下延伸的長柱（講義 10、18）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "舌下神經核"
+       ],
+       "en": [
+        "hypoglossal nucleus",
+        "nucleus of hypoglossal nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-11.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：h… n…",
+       "explain": "舌下神經核 hypoglossal nucleus：延腦、最內側那一欄（講義 11）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "迷走神經背側運動核",
+        "迷走神經背核"
+       ],
+       "en": [
+        "dorsal motor nucleus of vagus",
+        "dorsal motor nucleus of vagus nerve",
+        "dorsal vagal nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-12.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：d… m… n… o… v…",
+       "explain": "迷走神經背側運動核 dorsal motor nucleus of vagus：延腦、舌下神經核外側的深色長條（講義 12）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "下唾液核",
+        "下涎核"
+       ],
+       "en": [
+        "inferior salivatory nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-13.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：i… s… n…",
+       "explain": "下唾液核 inferior salivatory nucleus：延腦上端、GVE 欄的小核（講義 13）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "疑核"
+       ],
+       "en": [
+        "nucleus ambiguus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-14.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：n… a…",
+       "explain": "疑核 nucleus ambiguus：延腦、SVE 欄彎彎曲曲的長條（講義 14）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "孤束核"
+       ],
+       "en": [
+        "solitary nucleus",
+        "nucleus of solitary tract",
+        "nucleus tractus solitarius"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-15.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：s… n…",
+       "explain": "孤束核 solitary nucleus：延腦、紫色的內臟感覺長條（講義 15）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "前庭神經核",
+        "前庭核"
+       ],
+       "en": [
+        "vestibular nuclei",
+        "vestibular nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-16.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：v… n…",
+       "explain": "前庭神經核 vestibular nuclei：橋延交界、分成上外內下四塊（講義 16）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "腦神經核分布圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "耳蝸神經核",
+        "耳蝸核"
+       ],
+       "en": [
+        "cochlear nuclei",
+        "cochlear nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/nuclei-17.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 8 頁腦神經核柱狀圖；已切去右側名稱表，只留講義編號（標記點在編號上）（紅圈為本題標記）",
+       "hint": "英文開頭：c… n…",
+       "explain": "耳蝸神經核 cochlear nuclei：最外側、往外突出的小核（講義 17）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "松果體",
+        "松果腺"
+       ],
+       "en": [
+        "pineal gland",
+        "pineal body"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… g…",
+       "explain": "松果體 pineal gland：切片最上方、正中線的圓塊"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘"
+       ],
+       "en": [
+        "superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：s… c…",
+       "explain": "上丘 superior colliculus：松果體兩旁的背側隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "頂蓋前核",
+        "頂蓋前區",
+        "前頂蓋核",
+        "前頂蓋區"
+       ],
+       "en": [
+        "pretectal nucleus",
+        "pretectal nuclei",
+        "pretectal area"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… n…",
+       "explain": "頂蓋前核 pretectal nucleus：上丘前下方、後連合兩旁（瞳孔光反射的轉運站）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "後連合",
+        "後聯合"
+       ],
+       "en": [
+        "posterior commissure"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… c…",
+       "explain": "後連合 posterior commissure：松果體下方、橫越中線的深色纖維帶"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦導水管",
+        "中腦導水管"
+       ],
+       "en": [
+        "cerebral aqueduct",
+        "aqueduct of Sylvius",
+        "mesencephalic aqueduct"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… a…",
+       "explain": "大腦導水管 cerebral aqueduct：後連合下方、正中線的三角形空腔"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "紅核"
+       ],
+       "en": [
+        "red nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：r… n…",
+       "explain": "紅核 red nucleus：導水管兩下方的大圓形核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "內側膝狀體",
+        "內側膝狀核"
+       ],
+       "en": [
+        "medial geniculate body",
+        "medial geniculate nucleus",
+        "MGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：m… g… b…",
+       "explain": "內側膝狀體 medial geniculate body：切片右上外側、紅核外上方的灰質團"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "外側膝狀體",
+        "外側膝狀核"
+       ],
+       "en": [
+        "lateral geniculate body",
+        "lateral geniculate nucleus",
+        "LGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：l… g… b…",
+       "explain": "外側膝狀體 lateral geniculate body：切片最外側、被纖維包住的淡色橢圓（視束的終點）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "第三腦室"
+       ],
+       "en": [
+        "third ventricle"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：t… v…",
+       "explain": "第三腦室 third ventricle：切片最下方正中線的縫"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦–間腦交界切片：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "枕核",
+        "丘腦枕"
+       ],
+       "en": [
+        "pulvinar",
+        "pulvinar nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s629-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 9–10 頁（Haines 6-29A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：p…",
+       "explain": "枕核 pulvinar：左上方最大的一塊視丘灰質"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘"
+       ],
+       "en": [
+        "superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：s… c…",
+       "explain": "上丘 superior colliculus：切片最背側、導水管上方的層狀灰質"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦導水管",
+        "中腦導水管"
+       ],
+       "en": [
+        "cerebral aqueduct",
+        "aqueduct of Sylvius",
+        "mesencephalic aqueduct"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… a…",
+       "explain": "大腦導水管 cerebral aqueduct：中央偏上的小白洞"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "導水管周圍灰質",
+        "中央灰質"
+       ],
+       "en": [
+        "periaqueductal gray",
+        "periaqueductal grey",
+        "central gray",
+        "PAG"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… g…",
+       "explain": "導水管周圍灰質 periaqueductal gray：包住導水管的一圈淡色灰質"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "E-W 核",
+        "E-W核",
+        "EW 核",
+        "EW核",
+        "艾魏氏核",
+        "愛丁格–魏斯法爾核",
+        "動眼神經副核"
+       ],
+       "en": [
+        "Edinger-Westphal nucleus",
+        "Edinger–Westphal nucleus",
+        "EW nucleus",
+        "E-W nucleus",
+        "Edinger-Westphal preganglionic nucleus",
+        "accessory oculomotor nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：E… W… n…",
+       "explain": "E-W 核 Edinger-Westphal nucleus：導水管周圍灰質腹側、緊貼中線的小核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經核",
+        "動眼核"
+       ],
+       "en": [
+        "oculomotor nucleus",
+        "nucleus of oculomotor nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經核 oculomotor nucleus：E-W 核下方、中線兩旁的 V 形核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "紅核"
+       ],
+       "en": [
+        "red nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：r… n…",
+       "explain": "紅核 red nucleus：中線兩旁的大圓形核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "黑質"
+       ],
+       "en": [
+        "substantia nigra"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：s… n…",
+       "explain": "黑質 substantia nigra：紅核與大腦腳之間的淡色帶"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦腳",
+        "大腦腳底",
+        "大腦腳腳底"
+       ],
+       "en": [
+        "crus cerebri",
+        "cerebral crus",
+        "basis pedunculi"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… c…",
+       "explain": "大腦腳 crus cerebri：最腹外側的兩大塊深色纖維"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經"
+       ],
+       "en": [
+        "oculomotor nerve",
+        "CN III",
+        "cranial nerve III"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s628-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 11–12 頁（Haines 6-28A/B：髓鞘染色切片與線條圖）；標記點依線條圖疊合到切片上定位（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經 oculomotor nerve：從中線兩旁往腹側穿出、進入腳間窩的纖維"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘"
+       ],
+       "en": [
+        "superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：s… c…",
+       "explain": "上丘 superior colliculus：切片最背側的隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦導水管",
+        "中腦導水管"
+       ],
+       "en": [
+        "cerebral aqueduct",
+        "aqueduct of Sylvius",
+        "mesencephalic aqueduct"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… a…",
+       "explain": "大腦導水管 cerebral aqueduct：中央偏上的白洞"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經核",
+        "動眼核"
+       ],
+       "en": [
+        "oculomotor nucleus",
+        "nucleus of oculomotor nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經核 oculomotor nucleus：導水管周圍灰質腹側、中線旁"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦腳",
+        "大腦腳底",
+        "大腦腳腳底"
+       ],
+       "en": [
+        "crus cerebri",
+        "cerebral crus",
+        "basis pedunculi"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… c…",
+       "explain": "大腦腳 crus cerebri：左下方最大的深色纖維塊"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "內側膝狀體",
+        "內側膝狀核"
+       ],
+       "en": [
+        "medial geniculate body",
+        "medial geniculate nucleus",
+        "MGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：m… g… b…",
+       "explain": "內側膝狀體 medial geniculate body：左上方分離出來的小橢圓"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦切片（上丘下段）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經"
+       ],
+       "en": [
+        "oculomotor nerve",
+        "CN III",
+        "cranial nerve III"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s627-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 13–14 頁（Haines 6-27A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經 oculomotor nerve：切片腹側中央垂下來的神經根束"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦導水管",
+        "中腦導水管"
+       ],
+       "en": [
+        "cerebral aqueduct",
+        "aqueduct of Sylvius",
+        "mesencephalic aqueduct"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… a…",
+       "explain": "大腦導水管 cerebral aqueduct：中央偏上的白洞"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "導水管周圍灰質",
+        "中央灰質"
+       ],
+       "en": [
+        "periaqueductal gray",
+        "periaqueductal grey",
+        "central gray",
+        "PAG"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… g…",
+       "explain": "導水管周圍灰質 periaqueductal gray：導水管周圍那一大圈淡色灰質"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "滑車神經核"
+       ],
+       "en": [
+        "trochlear nucleus",
+        "nucleus of trochlear nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：t… n…",
+       "explain": "滑車神經核 trochlear nucleus：導水管周圍灰質腹側、嵌在內側縱束背面的小核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "內側縱束"
+       ],
+       "en": [
+        "medial longitudinal fasciculus",
+        "MLF"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：m… l… f…",
+       "explain": "內側縱束 medial longitudinal fasciculus：中線兩旁、滑車神經核腹側的深色小束"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上小腦腳交叉"
+       ],
+       "en": [
+        "decussation of superior cerebellar peduncle",
+        "superior cerebellar peduncle decussation",
+        "decussation of the superior cerebellar peduncles"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：d… o… s… c… p…",
+       "explain": "上小腦腳交叉 decussation of superior cerebellar peduncle：中線上最大的一團深色交叉纖維"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "大腦腳",
+        "大腦腳底",
+        "大腦腳腳底"
+       ],
+       "en": [
+        "crus cerebri",
+        "cerebral crus",
+        "basis pedunculi"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：c… c…",
+       "explain": "大腦腳 crus cerebri：左下方深色的大纖維塊"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "中腦下段切片（滑車神經核層面）：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "橋核",
+        "橋腦核"
+       ],
+       "en": [
+        "pontine nuclei",
+        "pontine nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/s626-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 15–16 頁（Haines 6-26A/B：髓鞘染色切片與線條圖）；標記點依線條圖對照切片定位（紅圈為本題標記）",
+       "hint": "英文開頭：p… n…",
+       "explain": "橋核 pontine nuclei：切片最腹側、有橫紋的橋腦基底部"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "梅氏環",
+        "邁耶氏環",
+        "Meyer 環"
+       ],
+       "en": [
+        "Meyer's loop",
+        "Meyer loop",
+        "Meyers loop"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：M… l…",
+       "explain": "梅氏環 Meyer's loop：外側膝狀體出來往前繞進顳葉的一段（管上方視野）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視放射",
+        "視輻射"
+       ],
+       "en": [
+        "optic radiation",
+        "optic radiations",
+        "geniculocalcarine tract"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… r…",
+       "explain": "視放射 optic radiation：外側膝狀體往後到枕葉的扇形纖維"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘"
+       ],
+       "en": [
+        "superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… c…",
+       "explain": "上丘 superior colliculus：中腦背側的隆起"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "E-W 核",
+        "E-W核",
+        "EW 核",
+        "EW核",
+        "艾魏氏核",
+        "愛丁格–魏斯法爾核",
+        "動眼神經副核"
+       ],
+       "en": [
+        "Edinger-Westphal nucleus",
+        "Edinger–Westphal nucleus",
+        "EW nucleus",
+        "E-W nucleus",
+        "Edinger-Westphal preganglionic nucleus",
+        "accessory oculomotor nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：E… W… n…",
+       "explain": "E-W 核 Edinger-Westphal nucleus：動眼神經核群的背側小核（副交感）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經核",
+        "動眼核"
+       ],
+       "en": [
+        "oculomotor nucleus",
+        "nucleus of oculomotor nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經核 oculomotor nucleus：中線旁、E-W 核腹側的大核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "枕核",
+        "丘腦枕"
+       ],
+       "en": [
+        "pulvinar",
+        "pulvinar nucleus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p…",
+       "explain": "枕核 pulvinar：視丘最後面的大核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "楔葉"
+       ],
+       "en": [
+        "cuneus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：c…",
+       "explain": "楔葉 cuneus：距狀溝上方的枕葉內側面"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "距狀溝",
+        "距狀裂"
+       ],
+       "en": [
+        "calcarine sulcus",
+        "calcarine fissure"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：c… s…",
+       "explain": "距狀溝 calcarine sulcus：枕葉內側面的水平深溝"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "視覺路徑示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "舌回"
+       ],
+       "en": [
+        "lingual gyrus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/vp-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 20 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：l… g…",
+       "explain": "舌回 lingual gyrus：距狀溝下方的枕葉內側面"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視神經"
+       ],
+       "en": [
+        "optic nerve",
+        "CN II",
+        "cranial nerve II"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-01.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "視神經 optic nerve：照光那眼的視網膜往後的第一段（傳入）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視交叉",
+        "視神經交叉"
+       ],
+       "en": [
+        "optic chiasm",
+        "optic chiasma",
+        "chiasm"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-02.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… c…",
+       "explain": "視交叉 optic chiasm：鼻側纖維在這裡交叉"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "視束",
+        "視徑"
+       ],
+       "en": [
+        "optic tract"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-03.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… t…",
+       "explain": "視束 optic tract：視交叉往後外側的一段"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "外側膝狀體",
+        "外側膝狀核"
+       ],
+       "en": [
+        "lateral geniculate body",
+        "lateral geniculate nucleus",
+        "LGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-04.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：l… g… b…",
+       "explain": "外側膝狀體 lateral geniculate body：視束末端；看東西的纖維在這裡換元"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "內側膝狀體",
+        "內側膝狀核"
+       ],
+       "en": [
+        "medial geniculate body",
+        "medial geniculate nucleus",
+        "MGN"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-05.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：m… g… b…",
+       "explain": "內側膝狀體 medial geniculate body：外側膝狀體內側的圓形核（聽覺，不在光反射路徑）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "上丘臂"
+       ],
+       "en": [
+        "brachium of superior colliculus",
+        "superior brachium",
+        "brachium of the superior colliculus"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-06.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：b… o… s… c…",
+       "explain": "上丘臂 brachium of superior colliculus：光反射纖維不進外側膝狀體，改走這條到中腦"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "頂蓋前核",
+        "頂蓋前區",
+        "前頂蓋核",
+        "前頂蓋區"
+       ],
+       "en": [
+        "pretectal nucleus",
+        "pretectal nuclei",
+        "pretectal area"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-07.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p… n…",
+       "explain": "頂蓋前核 pretectal nucleus：光反射的中轉站，再送到兩側 E-W 核"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "後連合",
+        "後聯合"
+       ],
+       "en": [
+        "posterior commissure"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-08.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：p… c…",
+       "explain": "後連合 posterior commissure：頂蓋前核纖維跨到對側的地方（所以有間接光反應）"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "動眼神經"
+       ],
+       "en": [
+        "oculomotor nerve",
+        "CN III",
+        "cranial nerve III"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-09.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：o… n…",
+       "explain": "動眼神經 oculomotor nerve：E-W 核的副交感節前纖維跟著它走"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "睫狀神經節"
+       ],
+       "en": [
+        "ciliary ganglion"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-10.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：c… g…",
+       "explain": "睫狀神經節 ciliary ganglion：眼眶內換元的副交感神經節"
+      },
+      {
+       "type": "check",
+       "kind": "name",
+       "q": "瞳孔光反射示意圖：紅圈是什麼？寫出中文與英文。",
+       "zh": [
+        "睫狀短神經"
+       ],
+       "en": [
+        "short ciliary nerves",
+        "short ciliary nerve"
+       ],
+       "img": "img/learn/eye_anat/s115b/brainstem/q/plr-11.jpg",
+       "img_source": "老師講義《brainstem cranial nerve and nuclei .pptx》第 23 頁示意圖；已塗去講義英文標籤，標記點依講義引線末端（紅圈為本題標記）",
+       "hint": "英文開頭：s… c… n…",
+       "explain": "睫狀短神經 short ciliary nerves：節後纖維進眼球，支配瞳孔括約肌與睫狀肌"
+      }
+     ]
+    },
+    {
+     "type": "recap",
+     "points": [
+      "共 117 個點位；錯的回到該課的圖再點一次",
+      "滑車神經：下丘下方、背側出腦（老師說會考）",
+      "孔洞看位置記：視神經孔＝小翼內側；眶上裂＝小翼與大翼之間（III、IV、V1、VI）；破裂孔＝頸內動脈",
+      "總腱環＝四條直肌；IV、額神經、淚腺神經在環外"
+     ]
+    }
+   ]
+  }
+ ]
+}

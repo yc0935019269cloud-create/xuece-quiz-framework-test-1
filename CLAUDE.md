@@ -635,6 +635,17 @@
 - 內容正本是 content JSON；`.workers/s115c-physopt/write_u11.py`、`write_u12.py` 之後又經 integrate／patch 腳本修改，**不要重跑**。
 - 待確認：109 師高 44（官方 0.10 D 與傾斜公式 0.46 D 不符）、113 生普 16（A、C 都給分）、111 生普 33、國考 PC = P·tan²θ 與老師 PS·tan²θ 兩種寫法；視光學／驗光學概要卷的 logMAR、對比敏感度 51 題未收（清單在 `.workers/s115c-physopt/exam_manifest.json`）。
 - 驗收：build --strict／--coverage 通過；sweep u11＋u12 476 步、u10 114 步 0 問題（桌機＋390px）。無專業審稿、無實機 iPad、錄音未逐句回聽。
+- 補收（v209）：視光學／驗光學概要卷的視力、對比敏感度、像差題 51 題——新收 28 題（`content/bank/physopt/s115c/physopt-s115c-optq-<年>.json`，path「生理光學 → 國考題（期末考範圍） → 視力與對比敏感度（視光學卷）」，掛 u12 banks），已收在 `s114-optometry-exam*-u01` 的 23 題不重收、以 prior＋u12 l9 實戰連結；u12 l6 補一張接第十一單元的高階像差卡。
+
+## 115 大二上第三批：神經支配、視網膜老師標記、腦幹實驗、視光學二 u8、法規 PBL（2026-12-03，v209）
+
+- 素材下載方式同上一節（校務系統頁內 fetch、G: 雲端同步錄音）。使用者這批明確不做：韓文、豬眼單元、視光學實驗（二）。
+- eye_ans：新單元 `content/learn/eye_ans/innervation/innervation-1.json`（id `innervation-physio-1`，order 34，6 課，講義《神經支配與眼生理 (i) 2026.pptx》，錄音待補、尚無 🧑‍🏫）；國考新收 5 題 `content/bank/eye_ans/innervation/`，連結既有 30 題。自主神經已教內容只一句帶過並指向原單元。視網膜單元依 11/16 四段錄音（`眼解剖/逐字稿/校訂逐字稿/眼解剖_20261116_*`）補 🧑‍🏫（會考 6、強調 10），課 id 與既有 check 未改。
+- eye_anat：新圖鑑式單元 `content/learn/eye_anat/s115b/lab-s115b-brainstem.json`（id `eyelab-s115b-brainstem`，order 7，8 課、117 點位，講義《brainstem cranial nerve and nuclei》真實標本圖、英文標籤已遮），跑台題 `content/bank/eye_anat/s115b/brainstem/`（10 本 117 題）。11/30 實驗課錄音的雲端原檔名誤標為「生理光學1130 1／2」（轉錄在 `生理光學/逐字稿/原始轉錄/20261203_physiology_Turbo_01/`），出處寫「眼解剖實驗1130 1／2」。eom-nerve 依 11/17、11/30 錄音補標記。glossary `eye-lab.json` 新增 45 條 `lab-bs-*`（若重跑外部圖鑑產生器覆寫了，再跑 `.workers/s115c-eye/b_glossary.py` 補回）。切片點位為依講義線條圖定位的大致位置；6-19 橋腦切片未做點位題；不考的點（漏斗、乳頭體、直回、各小溝、薄束／楔束等）是自行判斷。
+- 講義疑點（卡上已註明）：第 7 頁寫「內耳道穿過舌下神經」（應為 VII、VIII）、第 43 頁溫水 42°（教科書多為 44°C）、第 21 頁單純疱疹標題配 V1 帶狀分布圖。
+- optometry：視光學二新單元 `optom2-u8-eom.json`（眼球運動測試，5 課：眼外肌與定律、Broad H、CN III／IV／VI 麻痺與 Parks 三步驟、追視掃視與紀錄、國考總複習），國考新收 30 題 `content/bank/optometry/optom2/exam/optom2-exam-u8-<年>.json`；12/02 錄音（`視光學/逐字稿/原始轉錄/20261203_optometry_Turbo_cpu/`）只錄到 CN IV 開頭，老師強調 5 處、無明說會考，後半待下次錄音。
+- law：新單元 `law-pbl-cases.json`（PBL 案例判讀，7 課），依講義《PBL工作坊 教案》6 個虛構案例（教案組員姓名未收）逐案拆爭點→法條（條號已對照講義法條全文）→結論與罰則，連結既有法規國考題 26 題、未新收題；法條未明文的 9 項標「需再確認」，清單在 `.workers/report/s115c-law-pbl.md`。
+- 工作卡與報告：`.workers/s115c-*.md`、`.workers/report/s115c-*.md`。無醫學／法律專業審稿、無實機 iPad；錄音只有 Turbo 原始稿，未逐句回聽。
 
 ## OSLO 光學程式語言設計（2026-11-25，v206）
 

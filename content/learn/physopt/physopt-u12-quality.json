@@ -4,7 +4,15 @@
  "subject": "physopt",
  "banks": [
   "physopt-s115c-u12-108",
-  "physopt-s115c-u12-112"
+  "physopt-s115c-u12-112",
+  "physopt-s115c-optq-107",
+  "physopt-s115c-optq-108",
+  "physopt-s115c-optq-109",
+  "physopt-s115c-optq-110",
+  "physopt-s115c-optq-111",
+  "physopt-s115c-optq-112",
+  "physopt-s115c-optq-113",
+  "physopt-s115c-optq-114"
  ],
  "prior": [
   "physopt-exam-u1-109-vh",
@@ -18,7 +26,15 @@
   "physopt-s115b-u9-107",
   "physopt-s115b-u9-110",
   "physopt-s115b-u9-114",
-  "physopt-u6-q"
+  "physopt-u6-q",
+  "s114-optometry-exam106-u01",
+  "s114-optometry-exam107-u01",
+  "s114-optometry-exam108-u01",
+  "s114-optometry-exam109-u01",
+  "s114-optometry-exam111-u01",
+  "s114-optometry-exam112-u01",
+  "s114-optometry-exam113-u01",
+  "s114-optometry-exam114-u01"
  ],
  "unit": "第十二單元 生理光學的影像品質",
  "title": "生理光學的影像品質：繞射極限、視網膜取樣、視力表示法、PSF、MTF 與對比敏感度",
@@ -1297,7 +1313,8 @@
       "- 健康成人：logMAR **0.0 或更好**（常好一至兩行，−0.1～−0.2）。",
       "- 3 歲：約 +0.30（＝ 20/40）；4 歲：約 +0.20（＝ 20/32 ＝ 10/16）。",
       "",
-      "- logMAR 表的「關鍵視角」用分角；最小看得到的字對應**最小**分辨角（不是最大）。"
+      "- logMAR 表的「關鍵視角」用分角；最小看得到的字對應**最小**分辨角（不是最大）。",
+      "- 常用換算：log 2 ≈ 0.30（20/40）、log3 ≈ 0.48（20/60；20/30 的 logMAR ＝ log3 − log2 ≈ 0.18）。"
      ],
      "exam": [
       "107 師特視光 27：「健康成人 logMAR 正常期望值為 1.0 或更佳」錯（應為 0.0 或更佳）",
@@ -1477,7 +1494,13 @@
    "teaches": [
     "PSF",
     "艾里斑",
-    "繞射"
+    "繞射",
+    "波前像差",
+    "Zernike",
+    "球面像差",
+    "彗差",
+    "色像差",
+    "夜間近視"
    ],
    "pace": "free",
    "steps": [
@@ -1551,6 +1574,24 @@
      ],
      "exam": [
       "陷阱：PSF 不對稱、往一側拖 → 想到**彗差**；對稱放大 → 離焦"
+     ]
+    },
+    {
+     "type": "card",
+     "title": "複習：波前像差、高階像差與夜間近視（第十一單元銜接）",
+     "body": [
+      "> [!note] 🔗 接上第十一單元",
+      "> 影像品質第一關（眼睛光學）的劣化，除了繞射與離焦，還包括整隻眼睛的**波前像差**與大瞳孔時的**夜間近視**。",
+      "",
+      "> [!big] 眼鏡只能修正 2 階低階像差（屈光異常）；3 階以上高階像差與大瞳孔效應會讓 PSF 變寬、影像變糊。",
+      "",
+      "- **Zernike 分類（單色波前像差）**：2 階低階＝屈光異常（離焦 Z₂⁰、散光）；3 階以上高階＝彗差、三葉草、球面像差（Z₄⁰）。**色像差**是波長色散問題，不屬於高階像差。",
+      "- **波前量測與手術**：波前技術源自天文學，須在較大瞳孔下量測整眼低階＋高階像差（不是只量中心 2 mm），並應用於波前導引雷射（如 LASIK／PRK）；圓錐角膜最常見的高階像差是彗差。",
+      "- **夜間近視**：暗處調節刺激不足（暗焦點）＋瞳孔放大增加球面像差，約偏近視 −0.50～−1.00 D；若白天已配戴矯正處方，夜間看遠反而較白天模糊。"
+     ],
+     "keys": [
+      "低階＝屈光異常；高階＝彗差、三葉草、球面像差（Z₄⁰）；色像差不在 Zernike 高階分類",
+      "夜間近視 −0.50～−1.00 D：已戴矯正鏡片者夜間看遠更糊"
      ]
     },
     {
@@ -1669,6 +1710,18 @@
       "共通原理：影像 ＝ 每一點換成 PSF 再疊加；PSF 越集中越清楚。"
      ],
      "answer": "甲清楚（繞射極限）；乙均勻變糊（離焦）；丙往一側拖影（彗差）。"
+    },
+    {
+     "type": "practice",
+     "title": "實戰：波前像差與夜間近視（銜接第十一單元）",
+     "qids": [
+      "physopt-s115c-optq-107-223",
+      "physopt-s115c-optq-107-322",
+      "physopt-s115c-optq-108-102",
+      "physopt-s115c-optq-109-14",
+      "physopt-s115c-optq-109-222",
+      "physopt-s115c-optq-113-204"
+     ]
     },
     {
      "type": "recap",
@@ -2178,9 +2231,10 @@
       "| CSV-1000、光柵（gratings） | 不同頻率的條紋 | 多個頻率 → 可畫 CSF |",
       "| Pelli–Robson | 字母，對比遞減 | 1 m，每組 0.15 log |",
       "| Mars | 字母，對比遞減 | **50 cm**，8 行 × 6 字，每字 0.04 log |",
-      "| Melbourne Edge Test | 圓盤上的邊緣 | 邊緣方向 **4 選 1**；只量單一數值，**無法畫 CSF**；受視力影響小，低視力可用 |",
+      "| Melbourne Edge Test（MET） | 圓盤上的邊緣 | 邊緣方向 **4 選 1**；只量單一數值，**無法畫 CSF**；受視力影響小，低視力可用 |",
       "",
       "- **Photostress recovery time**（光照後恢復時間）測黃斑功能，**不是**對比敏感度檢查。",
+      "- 立體視、索林頓測試（Thorington）、魏氏四點測試（Worth 4-dot test）測雙眼融像與眼位，也不是評估視神經早期受損的對比敏感度檢查。",
       "",
       "**找閾值的方法**",
       "- 上升極限法：從看不見開始**增加**對比，直到看見 → 閾值容易高估。",
@@ -2617,6 +2671,35 @@
       ],
       "n": 10
      }
+    },
+    {
+     "type": "practice",
+     "title": "實戰：視力換算與 logMAR 國考題（連結視光學題庫）",
+     "qids": [
+      "s114-optometry-exam106-u01-vt-op-39",
+      "s114-optometry-exam106-u01-sp-rf-20",
+      "s114-optometry-exam106-u01-st-rf-7",
+      "s114-optometry-exam106-u01-st-rf-34",
+      "s114-optometry-exam107-u01-vt-op-3",
+      "s114-optometry-exam107-u01-vt-op-5",
+      "s114-optometry-exam107-u01-vt-op-25",
+      "s114-optometry-exam107-u01-sp-rf-1",
+      "s114-optometry-exam107-u01-sp-rf-2",
+      "s114-optometry-exam108-u01-vt-op-12",
+      "s114-optometry-exam108-u01-vh-op-1",
+      "s114-optometry-exam108-u01-vh-op-11",
+      "s114-optometry-exam108-u01-sp-rf-10",
+      "s114-optometry-exam108-u01-st-rf-23",
+      "s114-optometry-exam109-u01-vh-op-3",
+      "s114-optometry-exam111-u01-sp-rf-8",
+      "s114-optometry-exam111-u01-sp-rf-9",
+      "s114-optometry-exam112-u01-sp-rf-3",
+      "s114-optometry-exam113-u01-vh-op-3",
+      "s114-optometry-exam113-u01-vh-op-5",
+      "s114-optometry-exam113-u01-sp-rf-44",
+      "s114-optometry-exam114-u01-vh-op-7",
+      "s114-optometry-exam114-u01-sp-rf-1"
+     ]
     },
     {
      "type": "recap",

@@ -1,0 +1,72 @@
+{
+  "schema": "xd-bank/1",
+  "set": {
+    "id": "optom2-exam-u8-110",
+    "subject": "optometry",
+    "name": "【國考・第08單元】110 年（眼球運動測試）",
+    "path": [
+      "115 大二上",
+      "110 年國考",
+      "視光學二",
+      "第08單元 眼球運動測試"
+    ],
+    "year": 110,
+    "order": 3810,
+    "source": "考選部 110 年驗光師《視光學》（高考）、驗光生《驗光學概要》（普考）試題與標準答案（依視光學二眼球運動測試範圍挑選）；詳解為自編"
+  },
+  "questions": [
+    {
+      "n": 47,
+      "type": "single",
+      "stem": "【110 師高 第 47 題】\n\n根據 Park’s 三步驟（Park’s three-step），在主視線（primary gaze）或正前方進行測驗時，觀察到右眼有上偏眼位（hyperdeviation），可能與下列何者功能異常相關？",
+      "choices": [
+        "右外直肌（right lateral rectus）、右下直肌（right inferior rectus）、左外直肌（left lateral rectus）、左上斜肌（left superior oblique）",
+        "右內直肌（right medial rectus）、右上斜肌（right superior oblique）、左下斜肌（left inferior oblique）、左內直肌（left medial rectus）",
+        "右上斜肌（right superior oblique）、右下直肌（right inferior rectus）、左上直肌（left superior rectus）、左下斜肌（left inferior oblique）",
+        "右上直肌（right superior rectus）、右下斜肌（right inferior oblique）、左上斜肌（left superior oblique）、左下直肌（left inferior rectus）"
+      ],
+      "answer": "C",
+      "explain": [
+        "**考點**：Parks 三步驟第一步——先鎖定 4 條垂直作用肌。",
+        "- 第一眼位看到**右眼上偏位（OD hyper）**，代表相對上「右眼下不來」或「左眼上不去」：",
+        "  - 右眼下轉肌無力：**右上斜肌（RSO）、右下直肌（RIR）**。",
+        "  - 左眼上轉肌無力：**左上直肌（LSR）、左下斜肌（LIO）**。",
+        "- **C 對**：剛好就是這四條。",
+        "- A、B 錯：Parks 三步驟只針對四條垂直肌（SR、IR、SO、IO），不含水平直肌（LR、MR）。",
+        "- D 錯：這四條是**左眼上偏位（OS hyper）**的候選肌肉（右眼上轉肌＋左眼下轉肌）。",
+        "**出處**：110 師高 47。"
+      ],
+      "tags": [
+        "國考題",
+        "Parks三步驟"
+      ],
+      "level": 2
+    },
+    {
+      "n": 212,
+      "type": "single",
+      "stem": "【110 生普 第 12 題】\n\n使用筆燈進行眼球運動檢查，以了解眼外肌功能是否正常。下列敘述何者不適當？",
+      "choices": [
+        "配戴紅綠眼鏡，有助於判斷雙眼視線的偏差",
+        "檢測時，受測者必須維持頭部不動，雙眼儘可能地跟隨目標（target）移動",
+        "進行 H 型動眼檢查，當受測者向其左下方看時，右眼沒跟上，則右眼下直肌可能異常",
+        "若以筆燈施測，必須確認受測者是否維持明顯的瞳孔光反射，確保施測範圍保持適當"
+      ],
+      "answer": "C",
+      "explain": [
+        "**考點**：H 型檢查各方向負責的眼外肌。",
+        "- **C 錯（本題答案）**：受測者向**左下方**看時，右眼是往**鼻側下方**移動，負責把內轉的右眼往下拉的是**右眼上斜肌（RSO）**，不是右下直肌（RIR 負責的是**右下方**／顳下方）。",
+        "- A 對：臨床上可搭配紅片／紅綠眼鏡協助觀察複視或雙眼視線偏差（檢查共同性）。",
+        "- B 對：測試時必須固定頭部不動，單純用眼睛跟隨筆燈。",
+        "- D 對：觀察兩眼角膜／瞳孔光反射可協助確認眼位對稱與施測範圍沒有超出受檢者視線。",
+        "**出處**：110 生普 12。"
+      ],
+      "tags": [
+        "國考題",
+        "Broad H測試",
+        "最大作用方向"
+      ],
+      "level": 2
+    }
+  ]
+}

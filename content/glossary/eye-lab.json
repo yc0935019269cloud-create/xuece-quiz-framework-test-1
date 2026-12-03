@@ -3581,6 +3581,839 @@
    ],
    "note": "第 VI 對腦神經，支配外直肌。",
    "rel": ""
+  },
+  {
+   "id": "lab-bs-olf-bulb",
+   "match": [
+    "嗅球",
+    "olfactory bulb"
+   ],
+   "zh": "嗅球",
+   "en": "olfactory bulb",
+   "parts": [
+    [
+     "olfactory",
+     "拉丁 olfacere「聞」"
+    ],
+    [
+     "bulb",
+     "拉丁 bulbus「球莖」"
+    ]
+   ],
+   "note": "貼在額葉底面最前端；嗅神經（I）的纖維在這裡換元。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-olf-tract",
+   "match": [
+    "嗅徑",
+    "嗅束",
+    "olfactory tract"
+   ],
+   "zh": "嗅徑",
+   "en": "olfactory tract",
+   "parts": [
+    [
+     "olfactory",
+     "聞"
+    ],
+    [
+     "tract",
+     "拉丁 tractus「拉出來的一條路」"
+    ]
+   ],
+   "note": "嗅球往後延伸的細帶，沿著額葉底面走。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-uncus",
+   "match": [
+    "鉤回",
+    "uncus"
+   ],
+   "zh": "鉤回",
+   "en": "uncus",
+   "parts": [
+    [
+     "uncus",
+     "拉丁「鉤子」"
+    ]
+   ],
+   "note": "顳葉內側往內勾的突起，緊貼動眼神經；腦壓高時鉤回疝脫會壓到動眼神經 → 同側瞳孔放大。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-sca",
+   "match": [
+    "小腦上動脈",
+    "上小腦動脈",
+    "superior cerebellar artery"
+   ],
+   "zh": "小腦上動脈",
+   "en": "superior cerebellar artery",
+   "parts": [
+    [
+     "superior",
+     "上"
+    ],
+    [
+     "cerebellar",
+     "小腦的"
+    ]
+   ],
+   "note": "基底動脈最上端的分支；動眼神經就夾在它和大腦後動脈之間出來。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-cn8",
+   "match": [
+    "前庭耳蝸神經",
+    "位聽神經",
+    "vestibulocochlear nerve"
+   ],
+   "zh": "前庭耳蝸神經",
+   "en": "vestibulocochlear nerve",
+   "parts": [
+    [
+     "vestibulo-",
+     "拉丁 vestibulum「前廳」（內耳的前庭）"
+    ],
+    [
+     "cochlear",
+     "希臘 kochlias「蝸牛殼」"
+    ]
+   ],
+   "note": "第 VIII 對腦神經，管平衡與聽覺；在小腦橋腦角、顏面神經外側出腦。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-cerebellum",
+   "match": [
+    "小腦",
+    "cerebellum"
+   ],
+   "zh": "小腦",
+   "en": "cerebellum",
+   "parts": [
+    [
+     "cerebellum",
+     "拉丁 cerebrum「腦」＋ -ellum「小」"
+    ]
+   ],
+   "note": "腦的後下方，表面有細密橫紋；靠三對小腦腳和腦幹相連。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-mcp",
+   "match": [
+    "中小腦腳",
+    "橋臂",
+    "middle cerebellar peduncle"
+   ],
+   "zh": "中小腦腳",
+   "en": "middle cerebellar peduncle",
+   "parts": [
+    [
+     "peduncle",
+     "拉丁 pedunculus「小腳」"
+    ]
+   ],
+   "note": "三對小腦腳中最粗的一對，從橋腦兩側伸進小腦。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-scp",
+   "match": [
+    "上小腦腳",
+    "結合臂",
+    "superior cerebellar peduncle"
+   ],
+   "zh": "上小腦腳",
+   "en": "superior cerebellar peduncle",
+   "parts": [
+    [
+     "superior",
+     "上"
+    ],
+    [
+     "peduncle",
+     "小腳"
+    ]
+   ],
+   "note": "小腦往上連到中腦；纖維在中腦下段交叉（上小腦腳交叉）。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-icp",
+   "match": [
+    "下小腦腳",
+    "繩狀體",
+    "inferior cerebellar peduncle"
+   ],
+   "zh": "下小腦腳",
+   "en": "inferior cerebellar peduncle",
+   "parts": [
+    [
+     "inferior",
+     "下"
+    ],
+    [
+     "peduncle",
+     "小腳"
+    ]
+   ],
+   "note": "小腦往下連到延腦；舊名繩狀體（restiform body）。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-red-nuc",
+   "match": [
+    "紅核",
+    "red nucleus"
+   ],
+   "zh": "紅核",
+   "en": "red nucleus",
+   "parts": [
+    [
+     "red",
+     "新鮮標本含鐵、偏紅"
+    ],
+    [
+     "nucleus",
+     "拉丁「果核」"
+    ]
+   ],
+   "note": "中腦被蓋中央的大圓形核，在動眼神經核腹外側；動眼神經纖維從它旁邊穿過。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-sn",
+   "match": [
+    "黑質",
+    "substantia nigra"
+   ],
+   "zh": "黑質",
+   "en": "substantia nigra",
+   "parts": [
+    [
+     "substantia",
+     "拉丁「物質」"
+    ],
+    [
+     "nigra",
+     "拉丁 niger「黑色」"
+    ]
+   ],
+   "note": "紅核與大腦腳之間；神經元含黑色素（多巴胺），退化即巴金森氏症。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-crus",
+   "match": [
+    "大腦腳",
+    "crus cerebri"
+   ],
+   "zh": "大腦腳",
+   "en": "crus cerebri",
+   "parts": [
+    [
+     "crus",
+     "拉丁「小腿」"
+    ],
+    [
+     "cerebri",
+     "大腦的"
+    ]
+   ],
+   "note": "中腦腹側的兩根粗柱，裡面是往下走的皮質脊髓纖維；兩根之間是腳間窩。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-ipf",
+   "match": [
+    "腳間窩",
+    "interpeduncular fossa"
+   ],
+   "zh": "腳間窩",
+   "en": "interpeduncular fossa",
+   "parts": [
+    [
+     "inter-",
+     "之間"
+    ],
+    [
+     "peduncular",
+     "腳的"
+    ],
+    [
+     "fossa",
+     "拉丁「溝、窩」"
+    ]
+   ],
+   "note": "兩側大腦腳之間的凹窩；動眼神經從這裡出腦。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-pyramid",
+   "match": [
+    "錐體",
+    "medullary pyramid"
+   ],
+   "zh": "錐體",
+   "en": "pyramid",
+   "parts": [
+    [
+     "pyramid",
+     "希臘 pyramis「金字塔」"
+    ]
+   ],
+   "note": "延腦前正中裂兩旁的縱向隆起，裡面是皮質脊髓束；下端交叉（錐體交叉）。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-olive",
+   "match": [
+    "橄欖",
+    "橄欖體",
+    "inferior olive"
+   ],
+   "zh": "橄欖",
+   "en": "olive",
+   "parts": [
+    [
+     "olive",
+     "形狀像橄欖"
+    ]
+   ],
+   "note": "錐體外側的橢圓隆起，裡面是下橄欖核；舌下神經從錐體和橄欖之間出來。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-cn9",
+   "match": [
+    "舌咽神經",
+    "glossopharyngeal nerve"
+   ],
+   "zh": "舌咽神經",
+   "en": "glossopharyngeal nerve",
+   "parts": [
+    [
+     "glosso-",
+     "希臘 glossa「舌」"
+    ],
+    [
+     "pharyngeal",
+     "希臘 pharynx「咽」"
+    ]
+   ],
+   "note": "第 IX 對腦神經；在橄欖後方出腦，副交感核是下唾液核（腮腺）。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-cn10",
+   "match": [
+    "迷走神經",
+    "vagus nerve"
+   ],
+   "zh": "迷走神經",
+   "en": "vagus nerve",
+   "parts": [
+    [
+     "vagus",
+     "拉丁「流浪的」——一路走到胸腹腔"
+    ]
+   ],
+   "note": "第 X 對腦神經；橄欖後方出腦，副交感核是迷走神經背側運動核。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-cn11",
+   "match": [
+    "副神經",
+    "accessory nerve"
+   ],
+   "zh": "副神經",
+   "en": "accessory nerve",
+   "parts": [
+    [
+     "accessory",
+     "附屬的"
+    ]
+   ],
+   "note": "第 XI 對腦神經；根絲沿延腦與上段頸髓外側往下。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-cn12",
+   "match": [
+    "舌下神經",
+    "hypoglossal nerve"
+   ],
+   "zh": "舌下神經",
+   "en": "hypoglossal nerve",
+   "parts": [
+    [
+     "hypo-",
+     "下"
+    ],
+    [
+     "glossal",
+     "舌的"
+    ]
+   ],
+   "note": "第 XII 對腦神經；從錐體和橄欖之間出腦，支配舌肌。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-cn7",
+   "match": [
+    "顏面神經",
+    "facial nerve"
+   ],
+   "zh": "顏面神經",
+   "en": "facial nerve",
+   "parts": [
+    [
+     "facial",
+     "拉丁 facies「臉」"
+    ]
+   ],
+   "note": "第 VII 對腦神經；運動核在橋腦，纖維先繞外展神經核（內膝）再從小腦橋腦角出腦；副交感（上唾液核）管淚腺。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-pineal",
+   "match": [
+    "松果體",
+    "松果腺",
+    "pineal gland"
+   ],
+   "zh": "松果體",
+   "en": "pineal gland",
+   "parts": [
+    [
+     "pineal",
+     "拉丁 pinea「松果」"
+    ]
+   ],
+   "note": "上丘正上方、正中線的小圓錐，分泌褪黑激素。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-bsc",
+   "match": [
+    "上丘臂",
+    "brachium of superior colliculus"
+   ],
+   "zh": "上丘臂",
+   "en": "brachium of superior colliculus",
+   "parts": [
+    [
+     "brachium",
+     "拉丁「手臂」"
+    ]
+   ],
+   "note": "連接視束與上丘、頂蓋前區的纖維帶；瞳孔光反射的纖維走這裡、不進外側膝狀體。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-facial-coll",
+   "match": [
+    "顏面丘",
+    "面神經丘",
+    "facial colliculus"
+   ],
+   "zh": "顏面丘",
+   "en": "facial colliculus",
+   "parts": [
+    [
+     "colliculus",
+     "拉丁「小丘」"
+    ]
+   ],
+   "note": "第四腦室底的小隆起；底下是外展神經核，外面繞著顏面神經內膝。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-hypo-tri",
+   "match": [
+    "舌下神經三角",
+    "hypoglossal trigone"
+   ],
+   "zh": "舌下神經三角",
+   "en": "hypoglossal trigone",
+   "parts": [
+    [
+     "trigone",
+     "拉丁 trigonum「三角」"
+    ]
+   ],
+   "note": "第四腦室底下半部、正中溝旁；底下是舌下神經核。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-vagal-tri",
+   "match": [
+    "迷走神經三角",
+    "vagal trigone"
+   ],
+   "zh": "迷走神經三角",
+   "en": "vagal trigone",
+   "parts": [
+    [
+     "trigone",
+     "三角"
+    ]
+   ],
+   "note": "舌下神經三角外側；底下是迷走神經背側運動核。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-obex",
+   "match": [
+    "閂",
+    "obex"
+   ],
+   "zh": "閂",
+   "en": "obex",
+   "parts": [
+    [
+     "obex",
+     "拉丁「門閂、阻擋物」"
+    ]
+   ],
+   "note": "第四腦室下角的尖端，像把門閂住。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-mesv",
+   "match": [
+    "三叉神經中腦核",
+    "mesencephalic nucleus of trigeminal nerve"
+   ],
+   "zh": "三叉神經中腦核",
+   "en": "mesencephalic nucleus of trigeminal nerve",
+   "parts": [
+    [
+     "mesencephalic",
+     "希臘 mesos「中」＋ enkephalos「腦」"
+    ]
+   ],
+   "note": "中腦導水管周圍灰質外緣的細長核；收咀嚼肌的本體感覺。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-ssn",
+   "match": [
+    "上唾液核",
+    "superior salivatory nucleus"
+   ],
+   "zh": "上唾液核",
+   "en": "superior salivatory nucleus",
+   "parts": [
+    [
+     "salivatory",
+     "拉丁 saliva「口水」"
+    ]
+   ],
+   "note": "橋腦；顏面神經的副交感核，管淚腺、顎下腺、舌下腺分泌。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-isn",
+   "match": [
+    "下唾液核",
+    "inferior salivatory nucleus"
+   ],
+   "zh": "下唾液核",
+   "en": "inferior salivatory nucleus",
+   "parts": [
+    [
+     "salivatory",
+     "口水的"
+    ]
+   ],
+   "note": "延腦上端；舌咽神經的副交感核，管腮腺。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-motv",
+   "match": [
+    "三叉神經運動核",
+    "trigeminal motor nucleus"
+   ],
+   "zh": "三叉神經運動核",
+   "en": "motor nucleus of trigeminal nerve",
+   "parts": [
+    [
+     "motor",
+     "運動"
+    ]
+   ],
+   "note": "橋腦上部；支配咀嚼肌。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-psv",
+   "match": [
+    "三叉神經主感覺核",
+    "principal sensory nucleus of trigeminal nerve"
+   ],
+   "zh": "三叉神經主感覺核",
+   "en": "principal sensory nucleus of trigeminal nerve",
+   "parts": [
+    [
+     "principal",
+     "主要的"
+    ]
+   ],
+   "note": "橋腦外側；臉部的觸覺（含角膜）。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-spv",
+   "match": [
+    "三叉神經脊髓核",
+    "spinal trigeminal nucleus"
+   ],
+   "zh": "三叉神經脊髓核",
+   "en": "spinal trigeminal nucleus",
+   "parts": [
+    [
+     "spinal",
+     "往下延伸到脊髓的"
+    ]
+   ],
+   "note": "從橋腦一路延伸到頸髓；臉部的痛覺、溫度覺。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-hypnu",
+   "match": [
+    "舌下神經核",
+    "hypoglossal nucleus"
+   ],
+   "zh": "舌下神經核",
+   "en": "hypoglossal nucleus",
+   "parts": [
+    [
+     "hypoglossal",
+     "舌下的"
+    ]
+   ],
+   "note": "延腦、最靠中線；支配舌肌。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-dmnx",
+   "match": [
+    "迷走神經背側運動核",
+    "dorsal motor nucleus of vagus"
+   ],
+   "zh": "迷走神經背側運動核",
+   "en": "dorsal motor nucleus of vagus",
+   "parts": [
+    [
+     "dorsal",
+     "背側"
+    ]
+   ],
+   "note": "延腦、舌下神經核外側；迷走神經的副交感核（胸腹內臟）。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-amb",
+   "match": [
+    "疑核",
+    "nucleus ambiguus"
+   ],
+   "zh": "疑核",
+   "en": "nucleus ambiguus",
+   "parts": [
+    [
+     "ambiguus",
+     "拉丁「模糊不清的」——在切片上邊界看不清楚"
+    ]
+   ],
+   "note": "延腦；支配咽、喉的肌肉（IX、X）。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-sol",
+   "match": [
+    "孤束核",
+    "solitary nucleus"
+   ],
+   "zh": "孤束核",
+   "en": "solitary nucleus",
+   "parts": [
+    [
+     "solitary",
+     "孤單的——包圍一條孤立的纖維束"
+    ]
+   ],
+   "note": "延腦；收味覺與內臟感覺（VII、IX、X）。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-vest",
+   "match": [
+    "前庭神經核",
+    "vestibular nuclei"
+   ],
+   "zh": "前庭神經核",
+   "en": "vestibular nuclei",
+   "parts": [
+    [
+     "vestibular",
+     "前庭的"
+    ]
+   ],
+   "note": "橋延交界、第四腦室底外側；分上、外、內、下四個，經內側縱束連到眼球運動核（前庭眼反射）。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-coch",
+   "match": [
+    "耳蝸神經核",
+    "cochlear nuclei"
+   ],
+   "zh": "耳蝸神經核",
+   "en": "cochlear nuclei",
+   "parts": [
+    [
+     "cochlear",
+     "蝸牛殼的"
+    ]
+   ],
+   "note": "延腦上端最外側；聽覺的第一站。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-aqueduct",
+   "match": [
+    "大腦導水管",
+    "中腦導水管",
+    "cerebral aqueduct"
+   ],
+   "zh": "大腦導水管",
+   "en": "cerebral aqueduct",
+   "parts": [
+    [
+     "aqueduct",
+     "拉丁 aqua「水」＋ ductus「管」"
+    ]
+   ],
+   "note": "中腦裡連接第三腦室與第四腦室的細管。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-pag",
+   "match": [
+    "導水管周圍灰質",
+    "periaqueductal gray"
+   ],
+   "zh": "導水管周圍灰質",
+   "en": "periaqueductal gray",
+   "parts": [
+    [
+     "peri-",
+     "周圍"
+    ],
+    [
+     "aqueductal",
+     "導水管的"
+    ]
+   ],
+   "note": "包住導水管的一圈灰質；動眼神經核、E-W 核、滑車神經核都在它的腹側。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-pc",
+   "match": [
+    "後連合",
+    "後聯合",
+    "posterior commissure"
+   ],
+   "zh": "後連合",
+   "en": "posterior commissure",
+   "parts": [
+    [
+     "commissure",
+     "拉丁 commissura「接合處」"
+    ]
+   ],
+   "note": "松果體下方橫越中線的纖維；頂蓋前核經這裡把光反射送到對側 E-W 核。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-third-v",
+   "match": [
+    "第三腦室",
+    "third ventricle"
+   ],
+   "zh": "第三腦室",
+   "en": "third ventricle",
+   "parts": [
+    [
+     "ventricle",
+     "拉丁 ventriculus「小肚子、小腔」"
+    ]
+   ],
+   "note": "兩側視丘之間的縫狀腔，往後接大腦導水管。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-pul",
+   "match": [
+    "枕核",
+    "丘腦枕",
+    "pulvinar"
+   ],
+   "zh": "枕核",
+   "en": "pulvinar",
+   "parts": [
+    [
+     "pulvinar",
+     "拉丁「靠墊」"
+    ]
+   ],
+   "note": "視丘最後面最大的核，蓋在外側、內側膝狀體上方。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-scpdec",
+   "match": [
+    "上小腦腳交叉",
+    "decussation of superior cerebellar peduncle"
+   ],
+   "zh": "上小腦腳交叉",
+   "en": "decussation of superior cerebellar peduncle",
+   "parts": [
+    [
+     "decussation",
+     "拉丁 decussis「X 字」"
+    ]
+   ],
+   "note": "中腦下段正中央的大團交叉纖維，在下丘／滑車神經核層面最明顯。",
+   "rel": ""
+  },
+  {
+   "id": "lab-bs-pontine-nuc",
+   "match": [
+    "橋核",
+    "pontine nuclei"
+   ],
+   "zh": "橋核",
+   "en": "pontine nuclei",
+   "parts": [
+    [
+     "pontine",
+     "橋腦的"
+    ]
+   ],
+   "note": "散在橋腦基底部的灰質，把大腦皮質的訊號轉給小腦。",
+   "rel": ""
   }
  ]
 }
