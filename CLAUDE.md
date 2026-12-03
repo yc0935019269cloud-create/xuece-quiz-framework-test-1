@@ -626,6 +626,16 @@
 - 更正：u8 l4 矯正公式改成帶正負號 Fs = 1/(1/Uc + d)；u8 l6 遠點改成 u = 1/Fs − d（原式代入 110 師高 15 會算錯）。待確認 6 項（u6 反射率 0.35／0.36%、111 師高 8 的 n、反射率表單雙面口徑、109 師特 38、u10 房水 1.333、u9 δU 符號定義）見 `.workers/report/physopt-easy.md`。
 - 驗收：verify 0 缺漏、build --strict／--coverage 通過、sweep 5 單元 748 步 0 問題（桌機＋390px）。無專業審稿、無實機 iPad、無真人理解測試。
 
+## 生理光學第 11、12 單元與期中考題本（2026-12-03，v208）
+
+- 素材：校務系統（portal.mmu.edu.tw，使用者登入後用頁內 fetch 送到本機接收器下載，不跳存檔視窗）的第十一單元《眼球像差》、第十二單元《生理光學的影像品質》簡報、老師自編教科書《視覺光學 第一部 幾何光學》、期中考與補考解答；Google 雲端（G: 同步）錄音 1125×2、1202×2，用 MedicalTranscriber Turbo 轉錄（`E:\學習\大二上\生理光學\逐字稿\原始轉錄\20261203_physiology_Turbo_01\`，未校訂）。**雲端檔名「生理光學1130 1／2」其實是眼解剖實驗課**，沒有用在生理光學。
+- 新單元 `physopt-u11-aberration.json`（8 課：色散與阿貝數、LCA／TCA、紅綠測試、球面像差、彗差與斜向像散、場曲畸變、Zernike）與 `physopt-u12-quality.json`（9 課：繞射極限、視錐取樣、視力表示法、PSF、MTF、對比敏感度），寫法同第 6～10 單元好懂版（🔗 接上你學過的 → [!big] → 一步一步 → 易錯 → 🎯 → ✏️），最後一課是國考重點總複習。圖在 `img/learn/physopt/u11/`、`u12/`。u10 只在既有卡加 2 則回家作業檢討，id 與 check 未動。
+- 題本 `content/bank/physopt/s115c/`：國考新題 56（u11 54、u12 2；path「生理光學 → 國考題（期末考範圍）」），既有色像差／阿貝數／艾里斑等 61 題用 prior＋practice 連結；老師課堂題 teacher-u10（3）、u11（10）、u12（9），不掛 banks；`s115c/midterm/` 期中考與補考各 33 題（path「生理光學 → 老師期中考（115 上，附解答）」，tag「老師期中考」，答案照老師解答，計算題已用 Python 驗算，第 20 題有 0.02 D 四捨五入疑義）。
+- 🧑‍🏫：u11 會考 3（稜鏡效應會一起考、要自己算阿貝數、色弱也能做紅綠）／強調 6；u12 會考 2（專有名詞比重高、PSF／MTF 中英文都要會）／強調 10。
+- 內容正本是 content JSON；`.workers/s115c-physopt/write_u11.py`、`write_u12.py` 之後又經 integrate／patch 腳本修改，**不要重跑**。
+- 待確認：109 師高 44（官方 0.10 D 與傾斜公式 0.46 D 不符）、113 生普 16（A、C 都給分）、111 生普 33、國考 PC = P·tan²θ 與老師 PS·tan²θ 兩種寫法；視光學／驗光學概要卷的 logMAR、對比敏感度 51 題未收（清單在 `.workers/s115c-physopt/exam_manifest.json`）。
+- 驗收：build --strict／--coverage 通過；sweep u11＋u12 476 步、u10 114 步 0 問題（桌機＋390px）。無專業審稿、無實機 iPad、錄音未逐句回聽。
+
 ## OSLO 光學程式語言設計（2026-11-25，v206）
 
 - 科目 `oslo`：`content/learn/oslo/` 7 單元（`oslo-exam` ★ 期末上機考三題、u1～u6），題庫 `content/bank/oslo/`。**課程原稿在 `tools/oslo-qa/src/`、互動原稿在 `tools/oslo-qa/interactive/`，改完跑 `python tools/oslo-qa/assemble.py` 再 build**（直接改 content 會被覆寫）。
