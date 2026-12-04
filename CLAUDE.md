@@ -637,6 +637,16 @@
 - 驗收：build --strict／--coverage 通過；sweep u11＋u12 476 步、u10 114 步 0 問題（桌機＋390px）。無專業審稿、無實機 iPad、錄音未逐句回聽。
 - 補收（v209）：視光學／驗光學概要卷的視力、對比敏感度、像差題 51 題——新收 28 題（`content/bank/physopt/s115c/physopt-s115c-optq-<年>.json`，path「生理光學 → 國考題（期末考範圍） → 視力與對比敏感度（視光學卷）」，掛 u12 banks），已收在 `s114-optometry-exam*-u01` 的 23 題不重收、以 prior＋u12 l9 實戰連結；u12 l6 補一張接第十一單元的高階像差卡。
 
+## 生理光學第 6～12 單元「3D 動畫看懂這單元」與 launch 課（2026-12-04，v210）
+
+- 使用者要求：用 three.js 動畫、大道至簡，教每個單元最重要的觀念與公式，並用例題示範；每單元一個獨立 HTML，單元多一課、點了直接進 HTML。
+- 頁面 `lab/physopt/u6.html`～`u12.html`（各 4～5 格：動畫 → 一句話 → 公式 → 拉桿 → 例題＋「▶ 看動畫」；例題多為單元內已有的國考題並標出處）。three.js r159 UMD 放在 `vendor/three/three.min.js`（最後一版有 UMD；沒有 OrbitControls，拖曳旋轉寫在骨架裡），頁面不連外、file:// 可開。
+- 共用骨架 `lab/physopt/_template.html`：`LAB-CSS-BEGIN…END`、`LAB-CORE-BEGIN…END` 兩段 7 頁逐字相同。**要改骨架就改範本，再跑 `python tools/physopt3d-qa/sync_core.py` 同步**；各頁自己的內容在第二個 `<style>` 與最後一個 `<script>`（`LAB.scene(id, {camera, compute, setup, update})`；`compute` 算數字、`update` 畫畫面，兩者同一組算式）。整頁只有一個 WebGL renderer，畫布搬到目前看的那一格；離開畫面或分頁隱藏就停。
+- launch 課：7 個單元 JSON 最前面加了 `l0-3d`（`"launch": "lab/physopt/uN.html"`、`steps: []`）。`js/learn.js` 的 `launchOpen`：全螢幕外框 iframe（非 sandbox）、「在新分頁開啟」、✕、Esc；頁面的「← 回到課程」用 postMessage `lab-close` 關外框，單獨開啟時回 `index.html`。開啟即記「已看過」，不給星等／魂晶、不進複習盒、不改「繼續上次的課」；單元進度、營地完成課數、彈珠學習、AI 收藏選課都不算它（`LEARN_UI.lessonPacks`）。`tools/build.py` 檢查路徑與檔案存在，`js/importer.js` 同規則；規格在 `docs/格式_學習模式.md` 最後一節。
+- 第 8 單元用更正後的式子：Fs = 1/(1/Uc + d)、u = 1/Fs − d。
+- QA：`tools/physopt3d-qa/check.cjs`（Edge headless、file://、1100／390px；每頁每格畫布非空白、每支拉桿改數字、每顆看動畫設成例題值、無橫向捲動；App 內 7 個單元開關外框、舊課狀態不變；備份還原 localStorage），結果 `docs/physopt3d/qa.json`、截圖 `output/playwright/physopt3d-*.png`。各頁例題驗算腳本與選題紀錄在 `.workers/physopt3d/uN-verify.py`、`uN-notes.md`（未進 git）。
+- 限制：沒有實機 iPad／手機測試（headless 用 SwiftShader）；手機上 3D 內文字標籤偏小（數字在下方都有）；部分畫面為示意比例（圖例有註明）；u8 Knapp 的影像百分比、u6 抗反射膜殘餘反射、u12 MTF 曲線形狀是依標準式子畫的示意，不是單元講義原有數字；無專業審稿。
+
 ## 115 大二上第三批：神經支配、視網膜老師標記、腦幹實驗、視光學二 u8、法規 PBL（2026-12-03，v209）
 
 - 素材下載方式同上一節（校務系統頁內 fetch、G: 雲端同步錄音）。使用者這批明確不做：韓文、豬眼單元、視光學實驗（二）。

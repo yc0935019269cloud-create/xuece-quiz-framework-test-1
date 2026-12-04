@@ -230,7 +230,7 @@ const PEGLIN = (() => {
   }
   /* 選到的課（"單元id/課id"）依課程順序排好 */
   function selectedLessons(lcfg) {
-    const packs = (typeof LEARN_UI !== 'undefined' && LEARN_UI.packs) || [], want = new Set(lcfg.sel || []), out = [];
+    const packs = (typeof LEARN_UI !== 'undefined' && LEARN_UI.lessonPacks) || [], want = new Set(lcfg.sel || []), out = [];
     Object.keys(C.SUBJECTS).forEach(sj => packTree(packs, sj).forEach(sec => sec.units.forEach(u => u.packs.forEach(p => p.lessons.forEach(l => { if (want.has(p.id + '/' + l.id)) out.push({ p, l }); })))));
     return out;
   }
@@ -941,7 +941,7 @@ const PEGLIN = (() => {
       .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
   }
   function lessonPicker(box, lcfg, onChange) {
-    const packs = LEARN_UI.packs, subs = Object.keys(C.SUBJECTS).filter(s => packs.some(p => p.subject === s));
+    const packs = LEARN_UI.lessonPacks, subs = Object.keys(C.SUBJECTS).filter(s => packs.some(p => p.subject === s));
     const les = () => { try { return JSON.parse(localStorage.getItem(SKEY('learn')) || '{}').les || {}; } catch { return {}; } };
     const key = (p, l) => p.id + '/' + l.id;
     const isDone = (L, p, l) => !!(L[key(p, l)] || {}).done;
@@ -1027,7 +1027,7 @@ const PEGLIN = (() => {
     };
   }
   function learnSetup(box, ctx) {
-    const packs = (typeof LEARN_UI !== 'undefined' && LEARN_UI.packs) || [];
+    const packs = (typeof LEARN_UI !== 'undefined' && LEARN_UI.lessonPacks) || [];
     if (!packs.length) { box.innerHTML = '<h2>選課帶進遊戲</h2><p>目前沒有學習單元。先到「📥 導入素材」或在 content/learn/ 放入課程。</p>'; return; }
     const subs = Object.keys(C.SUBJECTS).filter(s => packs.some(p => p.subject === s));
     const lcfg = readCfg('peglin-learn', { subject: subs[0], sel: [], per: 1, shots: 1, onWrong: 'count', wrongPenalty: 0, reward: 'normal' });

@@ -27,6 +27,7 @@ const LEARN_UI = (() => {
   const CTX_RE = /^\s*(【[^】]*】\s*)?(承上|承前|續上|接上|同上|延續上)|(^|[^以])上一?[題例]|前一?例|前一題|剛才的任務|剛剛的任務/;
   const ctxDep = c => CTX_RE.test(String(c.q || ''));
   const ITEMS = {};
+  const NOLAUNCH = new WeakMap();
   const CHECK_REF = new WeakMap();
   /* 建立索引（啟動時與「導入素材」合併後都會呼叫） */
   function reindex() {
@@ -198,8 +199,8 @@ const LEARN_UI = (() => {
   const sameAns = U.sameAns;
   const inl = s => U.md(s || '').replace(/^<div class="md"><p>([\s\S]*)<\/p><\/div>$/, '$1'); // 單行文字不要段落間距
   function packProgress(p) {
-    let done = 0; p.lessons.forEach(l => { if ((D.les[lkey(p, l)] || {}).done) done++; });
-    return { done, total: p.lessons.length };
+    let done = 0, total = 0; p.lessons.forEach(l => { if (l.launch) return; total++; if ((D.les[lkey(p, l)] || {}).done) done++; });   // launch 課（直接開網頁）不算進度
+    return { done, total };
   }
   function stars(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
   function petBox() {
@@ -591,10 +592,16 @@ const LEARN_UI = (() => {
       ${p.source ? `<p class="dim small-t">資料來源：${U.esc(p.source)}</p>` : ''}
       <div class="col mt">${p.lessons.map((l, i) => {
         const st = D.les[lkey(p, l)] || {};
+        if (l.launch) return `<div class="lles lles-launch ${st.done ? 'done' : ''}">
+          <div class="lles-n">⚡</div>
+          <div class="grow"><b>${U.esc(l.title)}</b>
+            <div class="dim small-t">${(l.goals || []).length ? '🎯 ' + l.goals.map(U.esc).join('；') : '點一下直接打開互動動畫頁'}</div></div>
+          <div class="col" style="align-items:flex-end;gap:6px">${st.done ? '<span class="gold-t">已看過</span>' : '<span class="tag">3D 動畫</span>'}
+            <div class="row"><button class="px-btn gold" data-play="${i}">打開 ▶</button></div></div></div>`;
         const inProg = st.i > 0 && st.i < l.steps.length;
         const state = inProg ? `<span class="tag">進行中 ${st.i}/${l.steps.length}</span>` : st.done ? `<span class="gold-t">${st.rank ? `<i class="lrank r-${st.rank}">${st.rank}</i>` : ''}${stars(st.best || 0)}</span>` : '<span class="tag">未開始</span>';
         return `<div class="lles ${st.done ? 'done' : ''}">
-          <div class="lles-n">${i + 1}</div>
+          <div class="lles-n">${i + 1 - p.lessons.slice(0, i).filter(x => x.launch).length}</div>
           <div class="grow"><b>${U.esc(l.title)}</b>
             <div class="lpips small">${l.steps.map(s => `<i class="t-${s.type}" title="${STEP[s.type].name}"></i>`).join('')}</div>
             ${(l.goals || []).length ? `<div class="dim small-t">🎯 ${l.goals.map(U.esc).join('；')}</div>` : ''}</div>
@@ -627,6 +634,7 @@ const LEARN_UI = (() => {
   function cleanupQ() { if (ctl) { ctl.destroy(); ctl = null; } } // 只拆題目（QV 的鍵盤監聽）
   function cleanup() {
     cleanupQ();
+    if (launchClose) launchClose();
     if (unpinBattle) { unpinBattle(); unpinBattle = null; refreshBattlePin = null; }
     if (keyH) { document.removeEventListener('keydown', keyH); keyH = null; }
     if (cur) { cur = null; pageMoved(); }
@@ -675,7 +683,38 @@ const LEARN_UI = (() => {
     };
     update();
   }
+  /* launch 課：點了直接用全螢幕外框開一個獨立網頁（例：lab/physopt/u6.html），不進播放器、不計分、不進複習盒 */
+  let launchClose = null;
+  const launchOK = u => typeof u === 'string' && /^[\w\-./]+\.html$/.test(u) && !/(^\/|\.\.|\/\/)/.test(u);
+  function launchOpen(p, l) {
+    if (launchClose) launchClose();
+    if (!launchOK(l.launch)) { U.toast('這一課的網頁路徑不正確'); return; }
+    const key = lkey(p, l), st = D.les[key] || (D.les[key] = { i: 0, done: 0, best: 0 });
+    if (!st.done) { st.done = 1; save(); }
+    const ov = document.createElement('div');
+    ov.className = 'launch-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', l.title);
+    ov.innerHTML = `<div class="launch-bar"><b class="grow">${U.esc(l.title)}</b><a class="px-btn small" href="${U.esc(l.launch)}" target="_blank" rel="noopener">在新分頁開啟</a><button type="button" class="px-btn small launch-x" aria-label="關閉">✕</button></div><iframe class="launch-frame" src="${U.esc(l.launch)}" title="${U.esc(l.title)}" allow="fullscreen"></iframe>`;
+    const frame = ov.querySelector('iframe'), prevFocus = document.activeElement, prevOverflow = document.documentElement.style.overflow;
+    const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
+    const onMsg = e => { if (e.source === frame.contentWindow && e.data && e.data.type === 'lab-close') close(); };
+    function close() {
+      if (launchClose !== close) return;
+      launchClose = null;
+      document.removeEventListener('keydown', onKey, true); window.removeEventListener('message', onMsg);
+      frame.src = 'about:blank'; ov.remove();
+      document.documentElement.style.overflow = prevOverflow;
+      if (prevFocus && prevFocus.isConnected && prevFocus.focus) try { prevFocus.focus({ preventScroll: true }); } catch (e) { }
+      if (U.$('#lBack') && PK[p.id] === p && !cur) packView(p);   // 回到課程列表時更新「已看過」
+    }
+    launchClose = close;
+    ov.querySelector('.launch-x').addEventListener('click', e => { if (ov.contains(e.target)) close(); });
+    document.addEventListener('keydown', onKey, true); window.addEventListener('message', onMsg);
+    document.documentElement.style.overflow = 'hidden';
+    document.body.appendChild(ov);
+    ov.querySelector('.launch-x').focus({ preventScroll: true });
+  }
   function play(p, l, restart) {
+    if (l.launch) return launchOpen(p, l);
     cleanup();
     const key = lkey(p, l);
     const BON = () => D.cfg.battle && !p.calm;   // calm 單元（例如韓文字母）不顯示戰鬥條
@@ -2243,7 +2282,8 @@ const LEARN_UI = (() => {
 
   function tileDesc() {
     if (!packs.length) return '尚無單元：先建立學習資料';
-    const due = dueList().length, done = Object.values(D.les).filter(x => x.done).length;
+    const isLaunch = k => { const i = k.indexOf('/'), p = PK[k.slice(0, i)], l = p && p.lessons.find(x => x.id === k.slice(i + 1)); return !!(l && l.launch); };
+    const due = dueList().length, done = Object.entries(D.les).filter(([k, x]) => x.done && !isLaunch(k)).length;
     return `${packs.length} 個單元・已完成 ${done} 課${due ? `・🔁 待複習 ${due}` : ''}`;
   }
   function exportData() { return D; }
@@ -2256,7 +2296,7 @@ const LEARN_UI = (() => {
       save(); return true;
     }
     const p = PK[ev.pack], l = p && p.lessons.find(x => x.id === ev.lesson);
-    if (!l) return false;
+    if (!l || l.launch) return false;
     const st = D.les[lkey(p, l)] || (D.les[lkey(p, l)] = { i: 0, done: 0, best: 0 });
     const acc = ev.n ? ev.ok / ev.n : 1, star = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1, first = !st.done;
     const GL = C.GEMS.learn, gain = first ? GL.first + star * GL.star : (star > (st.best || 0) ? (star - (st.best || 0)) * GL.star : 0);
@@ -2274,5 +2314,7 @@ const LEARN_UI = (() => {
     return step ? starButton({ kind: 'page', p: p.id, l: l.id, i: stepIndex, t: stepTitle(step, l) }) : '';
   }
   const curPage = () => cur && cur.st && document.body.contains(cur.el) ? { p: cur.p.id, l: cur.l.id, i: cur.st.i, style: cur.p.style || '' } : null;   // 連載小說朗讀（js/novel-audio.js）用
-  return { curPage, aiStar, aiUnstar, aiFind, pageStar, starredQids, starredTermCount, reindex, screen, tileDesc, lastInfo, exportData, applyPeglin, leave: cleanup, renderCheck, sameAns, pageCtx, glossStar, get packs() { return packs; } };
+  return { curPage, aiStar, aiUnstar, aiFind, pageStar, starredQids, starredTermCount, reindex, screen, tileDesc, lastInfo, exportData, applyPeglin, leave: cleanup, renderCheck, sameAns, pageCtx, glossStar, get packs() { return packs; },
+    /* 可以「上課」的單元清單：去掉 launch 課（給彈珠學習、AI 收藏選課用） */
+    get lessonPacks() { return packs.map(p => { if (!p.lessons.some(l => l.launch)) return p; let c = NOLAUNCH.get(p); if (!c) NOLAUNCH.set(p, c = Object.assign({}, p, { lessons: p.lessons.filter(l => !l.launch) })); return c; }); } };
 })();

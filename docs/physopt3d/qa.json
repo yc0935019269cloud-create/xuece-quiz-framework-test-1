@@ -1,0 +1,2971 @@
+{
+ "date": "2026-12-04T05:24:11.809Z",
+ "pages": [
+  "u6",
+  "u7",
+  "u8",
+  "u9",
+  "u10",
+  "u11",
+  "u12"
+ ],
+ "pass": 717,
+ "fail": 0,
+ "summary": {
+  "u6 desktop": {
+   "sections": 5,
+   "sliders": 12,
+   "examples": 11,
+   "errors": 0
+  },
+  "u7 desktop": {
+   "sections": 4,
+   "sliders": 9,
+   "examples": 8,
+   "errors": 0
+  },
+  "u8 desktop": {
+   "sections": 5,
+   "sliders": 7,
+   "examples": 13,
+   "errors": 0
+  },
+  "u9 desktop": {
+   "sections": 5,
+   "sliders": 12,
+   "examples": 13,
+   "errors": 0
+  },
+  "u10 desktop": {
+   "sections": 5,
+   "sliders": 10,
+   "examples": 11,
+   "errors": 0
+  },
+  "u11 desktop": {
+   "sections": 5,
+   "sliders": 10,
+   "examples": 10,
+   "errors": 0
+  },
+  "u12 desktop": {
+   "sections": 5,
+   "sliders": 9,
+   "examples": 10,
+   "errors": 0
+  },
+  "u6 mobile": {
+   "sections": 5,
+   "sliders": 12,
+   "examples": 11,
+   "errors": 0
+  },
+  "u7 mobile": {
+   "sections": 4,
+   "sliders": 9,
+   "examples": 8,
+   "errors": 0
+  },
+  "u8 mobile": {
+   "sections": 5,
+   "sliders": 7,
+   "examples": 13,
+   "errors": 0
+  },
+  "u9 mobile": {
+   "sections": 5,
+   "sliders": 12,
+   "examples": 13,
+   "errors": 0
+  },
+  "u10 mobile": {
+   "sections": 5,
+   "sliders": 10,
+   "examples": 11,
+   "errors": 0
+  },
+  "u11 mobile": {
+   "sections": 5,
+   "sliders": 10,
+   "examples": 10,
+   "errors": 0
+  },
+  "u12 mobile": {
+   "sections": 5,
+   "sliders": 9,
+   "examples": 10,
+   "errors": 0
+  }
+ },
+ "failed": [],
+ "checks": [
+  {
+   "name": "u6 desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s1 拉桿 lam 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s1 拉桿 n 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s2 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s2 拉桿 A1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s2 拉桿 A2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s3 拉桿 n1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s3 拉桿 n2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s4 拉桿 lam 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s4 拉桿 n 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s4 拉桿 k 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s4 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s5 拉桿 ns 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s5 拉桿 nf 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "u6 desktop 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s1 拉桿 n1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s1 拉桿 n2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s1 拉桿 r 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s2 拉桿 P1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s2 拉桿 P2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s2 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s3 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s4 拉桿 h 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s4 拉桿 u 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "u7 desktop 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s1 拉桿 U 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s2 拉桿 U 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s2 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s3 拉桿 Uc 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s3 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s4 拉桿 Fs 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s4 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s5 拉桿 U 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s5 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop s5 看動畫 #4",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "u8 desktop 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s1 拉桿 UF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s1 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s2 拉桿 UF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s2 拉桿 AA 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s2 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s2 看動畫 #4",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s3 拉桿 Ps 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s3 拉桿 dv 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s3 拉桿 ds 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s3 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s4 拉桿 AA 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s4 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s5 拉桿 UF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s5 拉桿 AA 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s5 拉桿 dU 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "u9 desktop 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s1 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s1 拉桿 R 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s1 拉桿 D 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s2 拉桿 k 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s3 拉桿 h 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s4 拉桿 r 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s4 拉桿 u 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s4 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s5 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s5 拉桿 lam 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s5 拉桿 df 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "u10 desktop 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s1 拉桿 nd 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s1 拉桿 dn 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s2 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s2 拉桿 nu 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s3 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s3 拉桿 h 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s3 拉桿 nu 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s4 拉桿 e 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s4 拉桿 add 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s5 拉桿 hR 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "u11 desktop 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s1 拉桿 D 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s1 拉桿 lam 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s2 拉桿 D 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s2 拉桿 sep 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s3 拉桿 f 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s4 拉桿 mar 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s5 拉桿 Lmax 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s5 拉桿 Lmin 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s5 拉桿 MTF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "u12 desktop 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "app desktop u6 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app desktop u6 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop u6 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop u6 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop u6 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop u6 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop u6 關閉（back）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop u6 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop u7 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app desktop u7 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop u7 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop u7 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop u7 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop u7 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop u7 關閉（x）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop u7 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop u8 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app desktop u8 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop u8 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop u8 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop u8 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop u8 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop u8 關閉（esc）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop u8 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop u9 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app desktop u9 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop u9 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop u9 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop u9 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop u9 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop u9 關閉（back）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop u9 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop u10 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app desktop u10 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop u10 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop u10 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop u10 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop u10 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop u10 關閉（x）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop u10 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop u11 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app desktop u11 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop u11 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop u11 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop u11 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop u11 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop u11 關閉（esc）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop u11 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop u12 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app desktop u12 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop u12 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop u12 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop u12 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop u12 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop u12 關閉（back）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop u12 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop 舊課照常播放、筆記／複習／營地正常",
+   "ok": true
+  },
+  {
+   "name": "app desktop 導入器：接受相對 launch、拒絕外部網址",
+   "ok": true
+  },
+  {
+   "name": "app desktop 沒有頁面錯誤",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s1 拉桿 lam 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s1 拉桿 n 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s2 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s2 拉桿 A1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s2 拉桿 A2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s3 拉桿 n1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s3 拉桿 n2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s4 拉桿 lam 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s4 拉桿 n 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s4 拉桿 k 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s4 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s5 拉桿 ns 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s5 拉桿 nf 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u6 mobile 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s1 拉桿 n1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s1 拉桿 n2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s1 拉桿 r 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s2 拉桿 P1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s2 拉桿 P2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s2 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s3 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s4 拉桿 h 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s4 拉桿 u 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u7 mobile 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s1 拉桿 U 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s2 拉桿 U 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s2 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s3 拉桿 Uc 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s3 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s4 拉桿 Fs 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s4 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s5 拉桿 U 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s5 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile s5 看動畫 #4",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u8 mobile 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s1 拉桿 UF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s1 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s2 拉桿 UF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s2 拉桿 AA 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s2 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s2 看動畫 #4",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s3 拉桿 Ps 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s3 拉桿 dv 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s3 拉桿 ds 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s3 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s4 拉桿 AA 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s4 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s5 拉桿 UF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s5 拉桿 AA 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s5 拉桿 dU 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u9 mobile 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s1 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s1 拉桿 R 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s1 拉桿 D 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s2 拉桿 k 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s3 拉桿 h 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s4 拉桿 r 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s4 拉桿 u 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s4 看動畫 #3",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s5 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s5 拉桿 lam 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s5 拉桿 df 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u10 mobile 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s1 拉桿 nd 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s1 拉桿 dn 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s2 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s2 拉桿 nu 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s3 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s3 拉桿 h 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s3 拉桿 nu 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s4 拉桿 e 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s4 拉桿 add 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s5 拉桿 hR 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u11 mobile 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s1 拉桿 D 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s1 拉桿 lam 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s2 拉桿 D 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s2 拉桿 sep 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s3 拉桿 f 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s4 拉桿 mar 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s5 拉桿 Lmax 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s5 拉桿 Lmin 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s5 拉桿 MTF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "u12 mobile 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "app mobile u6 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app mobile u6 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile u6 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile u6 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile u6 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile u6 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile u6 關閉（back）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile u6 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile u7 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app mobile u7 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile u7 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile u7 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile u7 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile u7 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile u7 關閉（x）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile u7 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile u8 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app mobile u8 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile u8 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile u8 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile u8 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile u8 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile u8 關閉（esc）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile u8 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile u9 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app mobile u9 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile u9 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile u9 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile u9 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile u9 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile u9 關閉（back）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile u9 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile u10 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app mobile u10 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile u10 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile u10 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile u10 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile u10 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile u10 關閉（x）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile u10 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile u11 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app mobile u11 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile u11 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile u11 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile u11 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile u11 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile u11 關閉（esc）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile u11 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile u12 第一課是 launch 課",
+   "ok": true
+  },
+  {
+   "name": "app mobile u12 舊課編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile u12 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile u12 外框載入頁面（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile u12 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile u12 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile u12 關閉（back）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile u12 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile 舊課照常播放、筆記／複習／營地正常",
+   "ok": true
+  },
+  {
+   "name": "app mobile 導入器：接受相對 launch、拒絕外部網址",
+   "ok": true
+  },
+  {
+   "name": "app mobile 沒有頁面錯誤",
+   "ok": true
+  }
+ ]
+}

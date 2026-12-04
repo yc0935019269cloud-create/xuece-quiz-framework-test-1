@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D 動畫看懂第 12 單元｜生理光學</title>
+<style>
+/* LAB-CSS-BEGIN（7 頁共用，請勿個別修改；要改請改 _template.html 再同步） */
+:root { --bg:#0b1020; --panel:#141b33; --panel2:#1b2444; --line:#2b3763; --text:#eef2ff; --dim:#9aa7cc; --gold:#ffd166; --cyan:#6ee7ff; --red:#ff7b7b; --green:#7bed9f; --violet:#b9a2ff; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+button, input, select { font: inherit; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(11,16,32,.94); border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 16px; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 10px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--cyan); }
+.btn.gold { background: var(--gold); color: #1b1300; border-color: var(--gold); font-weight: 700; }
+.nav { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; position: sticky; top: 49px; z-index: 19; background: rgba(11,16,32,.94); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { flex: none; color: var(--dim); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+.nav a.on { color: #1b1300; background: var(--gold); border-color: var(--gold); }
+main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
+.hero { padding: 18px 4px 4px; }
+.hero h2 { margin: 0 0 4px; font-size: 24px; }
+.hero p { margin: 0; color: var(--dim); }
+.idea { margin: 22px 0 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 100px; }
+.idea > h2 { margin: 0 0 2px; font-size: 21px; }
+.idea > h2 .no { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 8px; border-radius: 50%; background: var(--gold); color: #1b1300; font-size: 17px; vertical-align: 2px; }
+.take { margin: 4px 0 12px; font-size: 18px; }
+.take b, .ex b.hl, .formula b { color: var(--gold); }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; background: #070b18 center / cover no-repeat; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.stage .pp { position: absolute; right: 8px; bottom: 8px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20,27,51,.85); color: var(--text); cursor: pointer; }
+.stage .hint { position: absolute; left: 10px; bottom: 8px; z-index: 2; font-size: 12px; color: var(--dim); pointer-events: none; }
+.stage .nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--dim); }
+.stage.flash { animation: flash .7s; }
+@keyframes flash { 0% { box-shadow: 0 0 0 0 var(--gold); } 40% { box-shadow: 0 0 0 5px var(--gold); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 2px 0; font-size: 13px; color: var(--dim); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.formula { margin: 14px 0 6px; padding: 12px 10px; text-align: center; font-size: clamp(22px, 5.6vw, 34px); line-height: 1.35; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; background: var(--panel2); border-radius: 12px; overflow-wrap: anywhere; }
+.formula small { display: block; margin-top: 4px; font: 14px/1.5 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--dim); }
+.formula i, .ex i.v { font-style: italic; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .25em .05em; }
+.fr > span:last-child { padding: .05em .25em 0; }
+.ctls { display: grid; gap: 8px; margin: 12px 0 4px; }
+.ctl { display: grid; grid-template-columns: minmax(96px, auto) 1fr minmax(84px, auto); align-items: center; gap: 10px; }
+.ctl > span:first-child { color: var(--dim); font-size: 15px; }
+.ctl output { text-align: right; font-variant-numeric: tabular-nums; color: var(--cyan); font-weight: 700; white-space: nowrap; }
+.ctl input[type=range] { width: 100%; min-width: 0; accent-color: var(--gold); height: 28px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.seg button.on { background: var(--cyan); border-color: var(--cyan); color: #04202a; font-weight: 700; }
+.out { margin: 10px 0 0; padding: 10px 12px; border-left: 4px solid var(--cyan); background: rgba(110,231,255,.08); border-radius: 0 10px 10px 0; font-size: 17px; }
+.out b { color: var(--cyan); font-variant-numeric: tabular-nums; }
+.ex { margin: 14px 0 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; background: rgba(255,209,102,.05); }
+.ex h3 { margin: 0 0 4px; font-size: 16px; color: var(--gold); }
+.ex .src { font-size: 13px; color: var(--dim); font-weight: 400; margin-left: 6px; }
+.ex p { margin: 4px 0; }
+.ex ol { margin: 6px 0; padding-left: 1.4em; }
+.ex li { margin: 3px 0; }
+.ex .ans { font-weight: 700; color: var(--green); }
+.ex .see { margin-top: 6px; }
+.ex details > summary { cursor: pointer; color: var(--cyan); margin: 6px 0; }
+.note { color: var(--dim); font-size: 14px; }
+.sumup { margin: 26px 0 0; padding: 16px; border: 1px solid var(--gold); border-radius: 16px; }
+.sumup h2 { margin: 0 0 6px; font-size: 20px; }
+.sumup ul { margin: 0; padding-left: 1.3em; }
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .idea { padding: 12px; border-radius: 12px; }
+  .stage { aspect-ratio: 3 / 2; }
+  .ctl { grid-template-columns: 1fr auto; }
+  .ctl input[type=range] { grid-column: 1 / -1; grid-row: 2; }
+  .top h1 { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage.flash { animation: none; } }
+/* LAB-CSS-END */
+</style>
+<style>
+/* u12 */
+.formula .eq { display: inline-block; margin: 2px .5em; }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="btn" id="back" type="button">← 回到課程</button>
+  <h1>⚡ 3D 動畫看懂第 12 單元：影像品質</h1>
+</header>
+<nav class="nav" id="nav" aria-label="核心觀念"></nav>
+<main>
+  <div class="hero">
+    <h2>這個單元只要看懂 5 件事</h2>
+    <p>眼睛「看得有多好」，要過三關：光學 → 視錐 → 大腦。每一格：先看動畫 → 一句話 → 公式 → 拉拉桿 → 例題。</p>
+  </div>
+
+  <section class="idea" id="s1" data-scene="s1" data-short="艾里斑">
+    <h2><span class="no">1</span>繞射與艾里斑（Airy disc）：一個點不會成一個點</h2>
+    <p class="take">眼睛再完美，一個光點也會變成一座「小山」。<b>瞳孔越小，山越胖</b>；波長越長，山也越胖。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#ffd166"></i>光的亮度（高度；外環已放大才看得到）</span><span><i style="background:#ff7b7b"></i>第一暗環＝艾里斑的邊</span><span><i style="background:#7bed9f"></i>一顆視錐（約 2.5 μm）</span></div>
+    <div class="formula"><i>θ</i> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>D</i></span></span><small>θ＝艾里斑角半徑（rad）　λ＝波長　D＝瞳孔直徑（都先換成公尺）<br>1 rad ≈ 3438′（分角）　視網膜上的半徑 r ≈ θ × 16.67 mm</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>瞳孔直徑 D</span><input type="range" data-p="D" min="1.5" max="8" step="0.5" value="3"><output data-o="D" data-unit=" mm"></output></label>
+      <label class="ctl"><span>波長 λ</span><input type="range" data-p="lam" min="400" max="700" step="10" value="550"><output data-o="lam" data-unit=" nm"></output></label>
+    </div>
+    <p class="out">θ = <b data-r="rad"></b> rad = <b data-r="am"></b>′　→　視網膜上半徑 <b data-r="r"></b> μm（直徑 <b data-r="d"></b> μm）</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：110 生普 5</span></h3>
+      <p>哪一句<b class="hl">錯</b>？(C)「瞳孔直徑變小，繞射圖案（Airy disc）會變小」　(D)「瞳孔減小到 1.5 mm，解析度會受到限制」</p>
+      <ol>
+        <li>看公式：D 在<b class="hl">分母</b> → D 變小，θ 變<b class="hl">大</b>。所以 (C) 錯。</li>
+        <li>驗證 (D)：λ/D = 550×10⁻⁹ ÷ 1.5×10⁻³ = 3.67×10⁻⁴</li>
+        <li>× 1.22 = 4.47×10⁻⁴ rad</li>
+        <li>× 3438 = 1.54′，比 1′ 還大 → 真的受限制，(D) 對。</li>
+      </ol>
+      <p class="ans">答：(C)。1.5 mm 的艾里斑角半徑約 1.54′</p>
+      <button class="btn gold see" type="button" data-set='{"D":1.5,"lam":550}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：自編練習（單元第 2 課示範）</span></h3>
+      <p>D = 2 mm、λ = 550 nm，艾里斑在視網膜上的半徑是幾 μm？</p>
+      <ol>
+        <li>θ = 1.22 × 550×10⁻⁹ ÷ 2×10⁻³ = 3.36×10⁻⁴ rad</li>
+        <li>換分角：× 3438 = 1.15′</li>
+        <li>視網膜上：3.36×10⁻⁴ × 16.67 mm = 5.6×10⁻³ mm = 5.6 μm</li>
+      </ol>
+      <p class="ans">答：半徑約 5.6 μm（直徑約 11 μm，比好幾顆視錐還寬）</p>
+      <button class="btn gold see" type="button" data-set='{"D":2,"lam":550}'>▶ 看動畫</button>
+    </div>
+  </section>
+
+  <section class="idea" id="s2" data-scene="s2" data-short="瑞利判準">
+    <h2><span class="no">2</span>瑞利判準（Rayleigh criterion）：兩點多近還分得開？</h2>
+    <p class="take">一座山的<b>山頂</b>，剛好落在另一座山的<b>第一暗環</b>上 → 中間凹下約 26%，<b>剛好分得開</b>。再靠近就看成一個點。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#6ee7ff"></i>眼睛看到的總亮度</span><span><i style="background:#9aa7cc"></i>兩個點各自的艾里斑</span><span><i style="background:#ffd166"></i>兩個點光源（例如雙星）</span></div>
+    <div class="formula"><i>θ</i><sub>最小</sub> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>D</i></span></span><small>最小分辨角＝艾里斑角半徑（同一個式子）　這一格 λ 固定 550 nm　1 rad ≈ 3438′</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>瞳孔直徑 D</span><input type="range" data-p="D" min="1" max="8" step="0.5" value="3"><output data-o="D" data-unit=" mm"></output></label>
+      <label class="ctl"><span>兩點相隔</span><input type="range" data-p="sep" min="0.2" max="2.5" step="0.01" value="1.2"><output data-o="sep" data-unit="′"></output></label>
+    </div>
+    <p class="out">最小分辨角 <b data-r="th"></b>′　兩點相隔是它的 <b data-r="ratio"></b> 倍　中間凹下 <b data-r="dip"></b>%　→　<b data-r="verdict"></b></p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：107 師特 37（老師課堂題）</span></h3>
+      <p>瞳孔直徑 3 mm、波長 550 nm，兩點最小可被解析的距離是多少？(A) 0.63′ (B) 0.77′ (C) 1.83′ (D) 2.23′</p>
+      <ol>
+        <li>單位先換公尺：λ = 550×10⁻⁹ m，D = 3×10⁻³ m</li>
+        <li>λ/D = 1.83×10⁻⁴</li>
+        <li>× 1.22 → θ = 2.24×10⁻⁴ rad</li>
+        <li>× 3438 → 0.77′</li>
+      </ol>
+      <p class="ans">答：(B) 0.77 分角（0.63 是忘了乘 1.22）</p>
+      <button class="btn gold see" type="button" data-set='{"D":3,"sep":0.77}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：自編練習（單元第 3 課檢核題）</span></h3>
+      <p>瞳孔 2 mm、550 nm，最小分辨角約幾分角？</p>
+      <ol>
+        <li>θ = 1.22 × 550×10⁻⁹ ÷ 2×10⁻³ = 3.36×10⁻⁴ rad</li>
+        <li>× 3438 = 1.15′</li>
+        <li>檢查：D 從 3 變 2（× 2/3），θ 變 × 3/2：0.77 × 1.5 ≈ 1.15 ✓</li>
+      </ol>
+      <p class="ans">答：約 1.15′（瞳孔小，分辨力變差）</p>
+      <button class="btn gold see" type="button" data-set='{"D":2,"sep":1.15}'>▶ 看動畫</button>
+    </div>
+  </section>
+
+  <section class="idea" id="s3" data-scene="s3" data-short="視錐取樣">
+    <h2><span class="no">3</span>視錐取樣與空間頻率（spatial frequency，c/deg）</h2>
+    <p class="take">一亮一暗＝一個<b>週期</b>。要分得出來，一個週期至少要 <b>2 顆視錐</b>（一顆看亮、一顆看暗）。視錐間距約 0.5′ → 極限 <b>60 c/deg</b>。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#f8fafc"></i>條紋（上）</span><span><i style="background:#ffd166"></i>每顆視錐收到的亮度（下）</span><span><i style="background:#ff7b7b"></i>一個週期</span></div>
+    <div class="formula"><span class="eq">一週期 = <span class="fr"><span>60′</span><span>c/deg</span></span></span> <span class="eq">MAR = <span class="fr"><span>30</span><span>c/deg</span></span></span><small>c/deg＝1 度（60′）裡有幾個週期　MAR＝一條紋的寬＝週期 ÷ 2　口訣：c/deg = 30 × 小數視力<br>視錐間距 2.5 μm ÷ 16.67 mm × 3438 ≈ 0.5′</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>空間頻率</span><input type="range" data-p="f" min="5" max="90" step="5" value="20"><output data-o="f" data-unit=" c/deg"></output></label>
+    </div>
+    <p class="out">一週期 <b data-r="period"></b>′＝<b data-r="n"></b> 顆視錐　→　<b data-r="verdict"></b><br>MAR <b data-r="mar"></b>′　小數視力 <b data-r="dec"></b>　Snellen <b data-r="sn"></b></p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：113 師高視光 3（老師課堂題）</span></h3>
+      <p>截止頻率（cutoff frequency）30 cycles per degree，對應的 Snellen 視力？(A) 20/15 (B) 20/20 (C) 20/40 (D) 20/60</p>
+      <ol>
+        <li>一週期 = 60′ ÷ 30 = 2′</li>
+        <li>一週期有亮、暗兩條紋 → 一條紋 = 2′ ÷ 2 = 1′ = MAR</li>
+        <li>MAR 1′ → 20/20</li>
+      </ol>
+      <p class="ans">答：(B) 20/20（記住：30 c/deg＝視力 1.0）</p>
+      <button class="btn gold see" type="button" data-set='{"f":30}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：107 師特視光 3</span></h3>
+      <p>由差到好排順序：① 20/30　② 0.8　③ logMAR 0.2　④ 15 cpd</p>
+      <ol>
+        <li>全部換成小數視力。① 20 ÷ 30 = 0.67　② 0.8</li>
+        <li>③ MAR = 10<sup>0.2</sup> = 1.58′ → 1 ÷ 1.58 = 0.63</li>
+        <li>④ 15 cpd：一週期 60′ ÷ 15 = 4′ → MAR 2′ → 小數 0.5</li>
+        <li>0.5（④）&lt; 0.63（③）&lt; 0.67（①）&lt; 0.8（②）</li>
+      </ol>
+      <p class="ans">答：(D) ④＜③＜①＜②</p>
+      <button class="btn gold see" type="button" data-set='{"f":15}'>▶ 看動畫（④ 15 cpd）</button>
+    </div>
+  </section>
+
+  <section class="idea" id="s4" data-scene="s4" data-short="視力換算">
+    <h2><span class="no">4</span>視力的四種寫法：Snellen、小數、MAR、logMAR</h2>
+    <p class="take">四種寫法是<b>同一個視力</b>。全部先換成 <b>MAR</b>（最小分辨角，minimum angle of resolution）就不會亂。logMAR <b>越小越好</b>，負的比 1.0 還好。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#ffd166"></i>病人剛好看得到的字（整字張 5 × MAR）</span><span><i style="background:#ff7b7b"></i>一個筆畫的張角＝MAR</span><span><i style="background:#7bed9f"></i>6/6 的標準字</span></div>
+    <div class="formula"><span class="eq">小數 = <span class="fr"><span>分子</span><span>分母</span></span> = <span class="fr"><span>1</span><span>MAR</span></span></span> <span class="eq">logMAR = log MAR</span><small>Snellen 分子＝你站多遠（6 m 或 20 ft）　分母＝6 × MAR（或 20 × MAR）　小數視力＝萬國視力　c/deg = 30 ÷ MAR</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>MAR</span><input type="range" data-p="mar" min="0.5" max="10" step="0.25" value="2"><output data-o="mar" data-unit="′"></output></label>
+    </div>
+    <p class="out">小數 <b data-r="dec"></b>　Snellen <b data-r="s6"></b>＝<b data-r="s20"></b>　logMAR <b data-r="log"></b>　<b data-r="cpd"></b> c/deg<br>6 m 處這個字高 <b data-r="h"></b> mm（＝ 6000 mm × tan(5 × MAR)）</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：112 師高 33（老師課堂題）</span></h3>
+      <p>Snellen 視力 6/30，萬國視力、最小分辨角、logMAR 各是多少？（log 5 = 0.7）</p>
+      <ol>
+        <li>小數（萬國）視力 = 6 ÷ 30 = 0.2</li>
+        <li>MAR = 1 ÷ 0.2 = 5′</li>
+        <li>logMAR = log 5 = 0.7</li>
+      </ol>
+      <p class="ans">答：(B) 0.2、5.0、0.7</p>
+      <button class="btn gold see" type="button" data-set='{"mar":5}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：107 生普驗概 2、108 師高視光 1</span></h3>
+      <p>Snellen 視力 20/200，MAR 與 logMAR 各是多少？</p>
+      <ol>
+        <li>小數 = 20 ÷ 200 = 0.1</li>
+        <li>MAR = 1 ÷ 0.1 = 10′</li>
+        <li>logMAR = log 10 = 1.0</li>
+      </ol>
+      <p class="ans">答：MAR 10 分角、logMAR 1.0（＝ 6/60）</p>
+      <button class="btn gold see" type="button" data-set='{"mar":10}'>▶ 看動畫</button>
+    </div>
+  </section>
+
+  <section class="idea" id="s5" data-scene="s5" data-short="對比與 MTF">
+    <h2><span class="no">5</span>對比（contrast）與 MTF：眼睛把對比「打折」</h2>
+    <p class="take"><b>對比</b>＝亮暗差多少。條紋經過眼睛會變淡：<b>MTF</b>（調制轉換函數，modulation transfer function）就是打幾折。條紋越細，折扣越兇。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#ffd166"></i>物體的條紋</span><span><i style="background:#6ee7ff"></i>視網膜上的條紋（變淡）</span><span><i style="background:#b9a2ff"></i>MTF 隨空間頻率下降（示意）</span></div>
+    <div class="formula"><span class="eq"><i>C</i> = <span class="fr"><span><i>L</i><sub>max</sub> − <i>L</i><sub>min</sub></span><span><i>L</i><sub>max</sub> + <i>L</i><sub>min</sub></span></span></span> <span class="eq">影像對比 = MTF × 物體對比</span><small>L<sub>max</sub>＝最亮處亮度　L<sub>min</sub>＝最暗處亮度　C 與 MTF 都在 0～1 之間（只會打折，不會放大）</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>最亮 L<sub>max</sub></span><input type="range" data-p="Lmax" min="50" max="100" step="5" value="80"><output data-o="Lmax" data-unit=" cd/m²"></output></label>
+      <label class="ctl"><span>最暗 L<sub>min</sub></span><input type="range" data-p="Lmin" min="0" max="50" step="5" value="20"><output data-o="Lmin" data-unit=" cd/m²"></output></label>
+      <label class="ctl"><span>這個頻率的 MTF</span><input type="range" data-p="MTF" min="0" max="1" step="0.05" value="0.5"><output data-o="MTF"></output></label>
+    </div>
+    <p class="out">物體對比 C = <b data-r="C"></b>　× MTF　→　視網膜影像對比 = <b data-r="Ci"></b>　<b data-r="say"></b></p>
+    <p class="note">PSF（點擴散函數，point spread function）＝一個點在視網膜上的光分布，第 1 格那座山就是最好的 PSF。PSF 越胖 → 細條紋的 MTF 越低。<br>對比敏感度（contrast sensitivity）＝ 1 ÷ 對比閾值；每個頻率都量一次，連起來就是 CSF（對比敏感度函數），倒 U 形、峰值約 3～5 c/deg。</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：自編練習（單元第 7 課範例）</span></h3>
+      <p>條紋 L<sub>max</sub> = 75、L<sub>min</sub> = 25，眼睛在這個頻率的 MTF = 0.3。物體對比、視網膜影像對比各是多少？</p>
+      <ol>
+        <li>分子：75 − 25 = 50</li>
+        <li>分母：75 + 25 = 100</li>
+        <li>物體對比 C = 50 ÷ 100 = 0.5</li>
+        <li>影像對比 = 0.3 × 0.5 = 0.15</li>
+      </ol>
+      <p class="ans">答：物體對比 0.5、影像對比 0.15</p>
+      <button class="btn gold see" type="button" data-set='{"Lmax":75,"Lmin":25,"MTF":0.3}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：115 師高視光 4（老師課堂題）</span></h3>
+      <p>對比敏感度（contrast sensitivity）的定義為下列何者？(A) (L<sub>max</sub> − L<sub>min</sub>)/(L<sub>max</sub> + L<sub>min</sub>)　(B) (L<sub>max</sub> + L<sub>min</sub>)/(L<sub>max</sub> + L<sub>min</sub>)　(C) (L<sub>max</sub> − L<sub>min</sub>)/(L<sub>max</sub> − L<sub>min</sub>)　(D) (L<sub>max</sub> + L<sub>min</sub>)/(L<sub>max</sub> − L<sub>min</sub>)</p>
+      <ol>
+        <li>(B)、(C)：分子分母一樣 → 永遠等於 1。</li>
+        <li>(D)：分母比分子小 → 會大於 1。</li>
+        <li>(A)：最暗全黑（L<sub>min</sub> = 0）時 = 1，是上限；亮暗一樣時 = 0 → 只有它在 0～1 之間。</li>
+      </ol>
+      <p class="ans">答：(A)。原題問「對比敏感度的定義」，考選部答案 (A)；嚴格說 (A) 是「對比」，對比敏感度是對比閾值的倒數。</p>
+      <button class="btn gold see" type="button" data-set='{"Lmax":100,"Lmin":0,"MTF":1}'>▶ 看動畫（C = 1 的上限）</button>
+    </div>
+  </section>
+
+  <div class="sumup">
+    <h2>一分鐘總整理</h2>
+    <ul>
+      <li><b>艾里斑 Airy disc</b>：θ = 1.22 λ/D。瞳孔小、波長長 → 變大。3 mm、550 nm → 0.77′（視網膜上約 3.7 μm）。</li>
+      <li><b>瑞利判準 Rayleigh criterion</b>：亮心落在另一個的第一暗環，凹下約 26% → 剛好分得開；最小分辨角也是 1.22 λ/D。</li>
+      <li><b>視錐取樣</b>：一週期至少 2 顆視錐；間距 0.5′ → 極限 60 c/deg。30 c/deg＝視力 1.0。</li>
+      <li><b>視力換算</b>：小數 = 1/MAR、logMAR = log MAR、c/deg = 30/MAR。6/30 = 0.2 = 5′ = logMAR 0.7。</li>
+      <li><b>對比與 MTF</b>：C = (L<sub>max</sub> − L<sub>min</sub>)/(L<sub>max</sub> + L<sub>min</sub>)；影像對比 = MTF × 物體對比。PSF 管「一個點」、MTF 管「條紋」、CSF 再加上大腦。</li>
+    </ul>
+  </div>
+</main>
+
+<script src="../../vendor/three/three.min.js"></script>
+<script>
+/* LAB-CORE-BEGIN（7 頁共用，請勿個別修改；要改請改 _template.html 再同步） */
+(function () {
+  'use strict';
+  var T = window.THREE;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var defs = {}, secs = {}, active = null, renderer = null, canvas = null, raf = 0, last = 0, clock = 0, paused = !!reduce, dirty = true, glFail = false, ro = null;
+  var LAB = window.LAB = { THREE: T, frames: 0, ready: false, reduce: !!reduce };
+  LAB.C = { bg: 0x070b18, ray: 0xffd166, ray2: 0x6ee7ff, lens: 0x7dd3fc, red: 0xff7b7b, green: 0x7bed9f, blue: 0x74b9ff, violet: 0xb9a2ff, white: 0xf8fafc, dim: 0x64748b, axis: 0x475569, retina: 0xffa8a8 };
+
+  /* ---------- 小工具 ---------- */
+  LAB.fmt = function (x, d) { if (!isFinite(x)) return x > 0 ? '∞' : x < 0 ? '−∞' : '—'; var s = Number(x).toFixed(d == null ? 2 : d); if (/^-0(\.0*)?$/.test(s)) s = s.slice(1); return s.replace('-', '−'); };
+  LAB.sgn = function (x, d) { var s = LAB.fmt(x, d); return (x > 0 && s.charAt(0) !== '−' && isFinite(x) ? '+' : '') + s; };
+  LAB.clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+  function V(p) { return new T.Vector3(p[0], p[1], p[2] || 0); }
+  /* 折線：pts = [[x,y,z], …]；opt: {opacity, dashed} */
+  LAB.line = function (pts, color, opt) {
+    opt = opt || {};
+    var g = new T.BufferGeometry().setFromPoints(pts.map(V));
+    var m = opt.dashed ? new T.LineDashedMaterial({ color: color, dashSize: opt.dash || .12, gapSize: opt.gap || .1, transparent: true, opacity: opt.opacity == null ? 1 : opt.opacity })
+      : new T.LineBasicMaterial({ color: color, transparent: true, opacity: opt.opacity == null ? 1 : opt.opacity });
+    var l = new T.Line(g, m); if (opt.dashed) l.computeLineDistances(); return l;
+  };
+  LAB.setLine = function (l, pts) { l.geometry.dispose(); l.geometry = new T.BufferGeometry().setFromPoints(pts.map(V)); if (l.material.isLineDashedMaterial) l.computeLineDistances(); };
+  /* 粗一點的光線（圓管）：兩點之間 */
+  LAB.tube = function (a, b, color, r) { var m = new T.Mesh(new T.CylinderGeometry(r || .012, r || .012, 1, 8), new T.MeshBasicMaterial({ color: color, transparent: true })); LAB.setTube(m, a, b); return m; };
+  LAB.setTube = function (m, a, b) { var A = V(a), B = V(b), d = B.clone().sub(A), len = d.length() || 1e-6; m.position.copy(A).addScaledVector(d, .5); m.scale.set(1, len, 1); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); };
+  LAB.dot = function (color, r) { return new T.Mesh(new T.SphereGeometry(r || .05, 20, 14), new T.MeshBasicMaterial({ color: color })); };
+  /* 文字標籤（永遠面向鏡頭）；h = 場景單位的字高 */
+  LAB.text = function (str, opt) {
+    opt = opt || {};
+    var c = document.createElement('canvas'), tex = new T.CanvasTexture(c);
+    var sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    sp.userData = { c: c, tex: tex, color: opt.color || '#eef2ff', h: opt.h || .22 }; sp.renderOrder = 10;
+    LAB.setText(sp, str); return sp;
+  };
+  LAB.setText = function (sp, str) {
+    var u = sp.userData; if (u.str === str) return; u.str = str;
+    var c = u.c, x = c.getContext('2d'), fs = 56, font = '700 ' + fs + 'px "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif';
+    x.font = font; var w = Math.ceil(x.measureText(str).width) + 16;
+    var nw = Math.max(16, w); if (c.width !== nw || c.height !== fs + 20) u.tex.dispose();   // 畫布大小變了要丟掉舊貼圖，否則 WebGL 不會更新
+    c.width = nw; c.height = fs + 20; x = c.getContext('2d'); x.font = font; x.textBaseline = 'middle'; x.fillStyle = u.color; x.fillText(str, 8, c.height / 2);
+    u.tex.needsUpdate = true; sp.scale.set(u.h * c.width / c.height, u.h, 1);
+  };
+  /* 透鏡：壓扁的半透明球；光軸沿 x */
+  LAB.lens = function (h, thick, color) { var m = new T.Mesh(new T.SphereGeometry(1, 32, 20), new T.MeshPhongMaterial({ color: color || LAB.C.lens, transparent: true, opacity: .35, shininess: 90, depthWrite: false })); m.scale.set(thick || .12, h || 1, h || 1); return m; };
+  LAB.axis = function (x0, x1) { return LAB.line([[x0, 0, 0], [x1, 0, 0]], LAB.C.axis, { dashed: true, opacity: .8 }); };
+  LAB.arrow = function (from, to, color) { var a = V(from), d = V(to).sub(a), len = d.length() || 1e-6; return new T.ArrowHelper(d.normalize(), a, len, color, Math.min(.18, len * .3), Math.min(.1, len * .18)); };
+  LAB.setArrow = function (ar, from, to) { var a = V(from), d = V(to).sub(a), len = d.length() || 1e-6; ar.position.copy(a); ar.setDirection(d.normalize()); ar.setLength(len, Math.min(.18, len * .3), Math.min(.1, len * .18)); };
+
+  /* ---------- 場景註冊 ---------- */
+  /* def = { camera:{pos:[x,y,z], target:[x,y,z], fov, orbit}, animated, setup(S), update(S,P,t), compute(P) } */
+  LAB.scene = function (id, def) { defs[id] = def; };
+
+  function readP(sec) {
+    var P = {};
+    sec.el.querySelectorAll('[data-p]').forEach(function (el) {
+      var k = el.dataset.p;
+      if (el.classList.contains('seg')) { var on = el.querySelector('button.on') || el.querySelector('button'); P[k] = on ? on.dataset.v : ''; }
+      else if (el.type === 'checkbox') P[k] = el.checked ? 1 : 0;
+      else if (el.tagName === 'SELECT') P[k] = el.value;
+      else P[k] = parseFloat(el.value);
+    });
+    return P;
+  }
+  function decimals(el) { var s = String(el.step || '1'); return s.indexOf('.') < 0 ? 0 : s.split('.')[1].length; }
+  function refresh(sec) {
+    var P = sec.P = readP(sec);
+    sec.el.querySelectorAll('output[data-o]').forEach(function (o) {
+      var inp = sec.el.querySelector('input[data-p="' + o.dataset.o + '"]'); if (!inp) return;
+      var v = parseFloat(inp.value), d = o.dataset.fix != null ? +o.dataset.fix : decimals(inp);
+      o.textContent = (o.dataset.sign ? LAB.sgn(v, d) : LAB.fmt(v, d)) + (o.dataset.unit || '');
+    });
+    var def = defs[sec.id];
+    if (def && def.compute) {
+      var R = {}; try { R = def.compute(P, sec.el) || {}; } catch (e) { console.error(e); }
+      Object.keys(R).forEach(function (k) { sec.el.querySelectorAll('[data-r="' + k + '"]').forEach(function (n) { n.textContent = R[k]; }); });
+    }
+    dirty = true; kick();
+  }
+  function setP(sec, vals) {
+    Object.keys(vals).forEach(function (k) {
+      var el = sec.el.querySelector('[data-p="' + k + '"]'); if (!el) return;
+      if (el.classList.contains('seg')) el.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(vals[k])); });
+      else if (el.type === 'checkbox') el.checked = !!vals[k];
+      else el.value = vals[k];
+    });
+    refresh(sec);
+  }
+  LAB.set = function (id, vals) { if (secs[id]) setP(secs[id], vals); };
+  LAB.get = function (id) { return secs[id] ? secs[id].P : null; };
+
+  /* ---------- WebGL：整頁只用一個 renderer，畫布搬到目前看的那一格 ---------- */
+  function initGL() {
+    if (renderer || glFail) return !!renderer;
+    try {
+      if (!T) throw new Error('three.js 沒有載入');
+      canvas = document.createElement('canvas');
+      renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(LAB.C.bg, 1);
+      canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); });
+      canvas.addEventListener('webglcontextrestored', function () { dirty = true; kick(); });
+      bindOrbit();
+    } catch (e) {
+      glFail = true; renderer = null; console.warn('WebGL 無法使用：', e && e.message);
+      Object.keys(secs).forEach(function (id) { var st = secs[id].stage; if (st && !st.querySelector('.nogl')) st.insertAdjacentHTML('beforeend', '<div class="nogl">這台裝置現在無法顯示 3D 動畫；下面的公式、拉桿與例題仍然可以用。</div>'); });
+    }
+    return !!renderer;
+  }
+  function build(sec) {
+    if (sec.S) return;
+    var def = defs[sec.id] || {}, cam = def.camera || {};
+    var scene = new T.Scene(), camera = new T.PerspectiveCamera(cam.fov || 40, 16 / 9, .05, 200);
+    var pos = cam.pos || [0, .8, 6], tg = cam.target || [0, 0, 0];
+    camera.position.set(pos[0], pos[1], pos[2]); camera.lookAt(tg[0], tg[1], tg[2]);
+    scene.add(new T.AmbientLight(0xffffff, .75)); var dl = new T.DirectionalLight(0xffffff, .9); dl.position.set(2, 4, 5); scene.add(dl);
+    var S = sec.S = { scene: scene, camera: camera, THREE: T, target: new T.Vector3(tg[0], tg[1], tg[2]), home: { pos: pos.slice(), tg: tg.slice() }, add: function (o) { scene.add(o); return o; } };
+    try { if (def.setup) def.setup(S, sec.P); } catch (e) { console.error(e); }
+  }
+  function size() {
+    if (!active || !renderer) return;
+    var w = active.stage.clientWidth, h = active.stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    var cam = active.S.camera; cam.aspect = w / h;
+    // 直式／窄畫面：自動拉遠，讓橫向的光路不會被裁掉
+    var def = defs[active.id] || {}, base = (def.camera && def.camera.fov) || 40, need = 16 / 9;
+    cam.fov = cam.aspect < need ? 2 * Math.atan(Math.tan(base * Math.PI / 360) * need / cam.aspect) * 180 / Math.PI : base;
+    cam.updateProjectionMatrix(); dirty = true;
+  }
+  function activate(sec) {
+    if (active === sec) return;
+    if (!initGL()) { active = sec; markNav(); return; }
+    if (active && active.stage && canvas.parentNode === active.stage) { try { active.stage.style.backgroundImage = 'url(' + canvas.toDataURL('image/jpeg', .8) + ')'; } catch (e) { } }
+    active = sec; build(sec);
+    sec.stage.insertBefore(canvas, sec.stage.firstChild);
+    if (ro) { ro.disconnect(); ro.observe(sec.stage); }
+    size(); dirty = true; markNav(); kick();
+  }
+  function markNav() { document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('on', !!active && a.getAttribute('href') === '#' + active.id); }); }
+  function frame(now) {
+    raf = 0;
+    if (!active || !renderer || document.hidden || !active.S) return;
+    var def = defs[active.id] || {}, moving = !paused && def.animated !== false;
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    if (moving) clock += dt;
+    if (moving || dirty) {
+      dirty = false;
+      try { if (def.update) def.update(active.S, active.P, clock); } catch (e) { console.error(e); }
+      renderer.render(active.S.scene, active.S.camera); LAB.frames++;
+    }
+    if (moving && active.onscreen) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && active && renderer && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  LAB.render = function () { dirty = true; kick(); };
+
+  /* 拖曳旋轉：滑鼠兩個方向都可以；觸控左右滑＝旋轉、上下滑＝捲動頁面；雙擊回到原本視角 */
+  function bindOrbit() {
+    var drag = null;
+    canvas.addEventListener('pointerdown', function (e) {
+      if (!active || !active.S) return; var def = defs[active.id] || {}; if (def.camera && def.camera.orbit === false) return;
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, touch: e.pointerType === 'touch' }; try { canvas.setPointerCapture(e.pointerId); } catch (er) { }
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id || !active || !active.S) return;
+      var S = active.S, off = S.camera.position.clone().sub(S.target), sph = new T.Spherical().setFromVector3(off);
+      sph.theta -= (e.clientX - drag.x) * .008; if (!drag.touch) sph.phi = LAB.clamp(sph.phi - (e.clientY - drag.y) * .008, .25, Math.PI - .25);
+      drag.x = e.clientX; drag.y = e.clientY;
+      S.camera.position.copy(S.target).add(new T.Vector3().setFromSpherical(sph)); S.camera.lookAt(S.target); dirty = true; kick();
+    });
+    var end = function (e) { if (drag && e.pointerId === drag.id) drag = null; };
+    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+    canvas.addEventListener('dblclick', function () { if (!active || !active.S) return; var S = active.S, h = S.home; S.camera.position.set(h.pos[0], h.pos[1], h.pos[2]); S.camera.lookAt(S.target); dirty = true; kick(); });
+  }
+
+  /* ---------- 啟動 ---------- */
+  LAB.back = function () { if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'lab-close' }, '*'); } catch (e) { } } else location.href = '../../index.html'; };
+  LAB.goto = function (id) { var sec = secs[id]; if (!sec) return; activate(sec); sec.onscreen = true; kick(); };
+  LAB.init = function () {
+    if (LAB.ready) return;
+    var nav = document.getElementById('nav');
+    document.querySelectorAll('section.idea[data-scene]').forEach(function (el, i) {
+      var id = el.dataset.scene, stage = el.querySelector('.stage'), sec = secs[id] = { id: id, el: el, stage: stage, P: {}, onscreen: false, ratio: 0 };
+      if (!el.id) el.id = id;
+      if (nav) nav.insertAdjacentHTML('beforeend', '<a href="#' + el.id + '">' + (i + 1) + ' ' + (el.dataset.short || '') + '</a>');
+      if (stage) {
+        stage.insertAdjacentHTML('beforeend', '<span class="hint">拖曳可旋轉</span><button type="button" class="pp" aria-label="暫停或播放動畫"></button>');
+        stage.querySelector('.pp').addEventListener('click', function () { paused = !paused; syncPP(); dirty = true; kick(); });
+        var def = defs[id] || {}; if (def.camera && def.camera.orbit === false) stage.querySelector('.hint').remove();
+      }
+      el.addEventListener('input', function (e) { if (e.target.closest('[data-p]')) refresh(sec); });
+      el.addEventListener('change', function (e) { if (e.target.closest('[data-p]')) refresh(sec); });
+      el.addEventListener('click', function (e) {
+        var sb = e.target.closest('.seg[data-p] button'); if (sb) { sb.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === sb); }); refresh(sec); return; }
+        var b = e.target.closest('[data-set]'); if (!b) return;
+        var vals = {}; try { vals = JSON.parse(b.dataset.set); } catch (er) { console.error('data-set 不是 JSON', b.dataset.set); }
+        setP(sec, vals); activate(sec); sec.onscreen = true; kick();
+        if (stage) { stage.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash'); }
+      });
+      refresh(sec);
+    });
+    function syncPP() { document.querySelectorAll('.stage .pp').forEach(function (b) { b.textContent = paused ? '▶' : '⏸'; }); }
+    syncPP();
+    var back = document.getElementById('back'); if (back) back.addEventListener('click', LAB.back);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && window.parent !== window) LAB.back(); });
+    if (window.ResizeObserver) ro = new ResizeObserver(function () { size(); kick(); }); else window.addEventListener('resize', function () { size(); kick(); });
+    var ids = Object.keys(secs);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { var sec = secs[en.target.parentNode.dataset.scene]; if (sec) { sec.ratio = en.isIntersecting ? en.intersectionRatio : 0; sec.onscreen = en.isIntersecting; } });
+        var best = null; ids.forEach(function (id) { var s = secs[id]; if (s.ratio > 0 && (!best || s.ratio > best.ratio + .05)) best = s; });
+        if (best) activate(best);
+        if (active && active.onscreen) kick(); else stop();
+      }, { threshold: [0, .15, .3, .5, .7, .9] });
+      ids.forEach(function (id) { if (secs[id].stage) io.observe(secs[id].stage); });
+    } else if (ids.length) { secs[ids[0]].onscreen = true; activate(secs[ids[0]]); }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else { dirty = true; kick(); } });
+    window.addEventListener('pagehide', function () {
+      stop();
+      ids.forEach(function (id) { var S = secs[id].S; if (S) S.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); var m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(function (x) { if (x.map) x.map.dispose(); x.dispose(); }); }); secs[id].S = null; });
+      if (renderer) { renderer.dispose(); renderer = null; } active = null;
+    });
+    LAB.ready = true;
+  };
+  Object.defineProperty(LAB, 'active', { get: function () { return active ? active.id : null; } });
+  Object.defineProperty(LAB, 'paused', { get: function () { return paused; } });
+})();
+/* LAB-CORE-END */
+</script>
+<script>
+/* ===== 第十二單元：生理光學的影像品質 =====
+ * 算式和 .workers/physopt3d/u12-verify.py 相同；compute 與 update 共用下面的小函式。 */
+(function () {
+  var L = LAB, C = L.C, T = L.THREE;
+  var RAD2MIN = 3438, NODE = 16.67, CONE = 0.5;          // 1 rad ≈ 3438′；節點到視網膜 16.67 mm；視錐間距 0.5′
+
+  /* ---------- 共用算式 ---------- */
+  function airy(D, lam) { var th = 1.22 * lam * 1e-9 / (D * 1e-3); return { rad: th, am: th * RAD2MIN, r: th * NODE * 1000 }; }
+  function J1(x) { var N = 200, s = 0; for (var i = 0; i < N; i++) { var t = (i + .5) * Math.PI / N; s += Math.cos(t - x * Math.sin(t)); } return s / N; }
+  /* 艾里圖案強度表：v 以 λ/D 為單位（第一暗環 v = 1.22） */
+  var TAB = null, TSTEP = .01, TN = 2600;
+  function A(v) {
+    if (!TAB) { TAB = new Float32Array(TN + 1); for (var i = 0; i <= TN; i++) { var x = Math.PI * i * TSTEP; TAB[i] = x < 1e-6 ? 1 : Math.pow(2 * J1(x) / x, 2); } }
+    v = Math.abs(v) / TSTEP; if (v >= TN) return 0; var k = Math.floor(v), f = v - k; return TAB[k] * (1 - f) + TAB[k + 1] * f;
+  }
+  function dipOf(ratio) { var s = 1.22 * ratio, mid = 2 * A(s / 2), pk = 0; for (var i = 0; i <= 400; i++) { var x = s * i / 400, y = A(x - s / 2) + A(x + s / 2); if (y > pk) pk = y; } return Math.max(0, 1 - mid / pk); }
+  function rayleigh(P) { var th = airy(P.D, 550).am, ratio = P.sep / th, dip = dipOf(ratio); return { th: th, ratio: ratio, dip: dip, v: dip < .005 ? 0 : ratio < .995 ? 1 : ratio < 1.02 ? 2 : 3 }; }
+  function grating(f) { var period = 60 / f, mar = 30 / f, n = period / CONE; return { period: period, mar: mar, n: n, dec: 1 / mar, sn: 20 * mar, v: n > 2.001 ? 2 : n > 1.999 ? 1 : 0 }; }
+  function acuity(m) { return { dec: 1 / m, s6: 6 * m, s20: 20 * m, log: Math.log(m) / Math.LN10, cpd: 30 / m, h: 6000 * Math.tan(5 * m / 60 * Math.PI / 180) }; }
+  function contrast(P) { var c = (P.Lmax - P.Lmin) / (P.Lmax + P.Lmin); return { C: c, Ci: c * P.MTF }; }
+  function trim(x, d) { var s = L.fmt(x, d == null ? 2 : d); return s.indexOf('.') < 0 ? s : s.replace(/0+$/, '').replace(/\.$/, ''); }
+  function sci(x) { var e = Math.floor(Math.log(x) / Math.LN10), m = x / Math.pow(10, e), sup = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' }; if (m.toFixed(2) === '10.00') { m = 1; e++; } return m.toFixed(2) + '×10' + String(e).split('').map(function (c) { return sup[c]; }).join(''); }
+  function sinc(x) { return Math.abs(x) < 1e-9 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x); }
+  function ramp(col, i, h) { h = L.clamp(h, 0, 1); col[i] = .05 + .95 * Math.pow(h, .7); col[i + 1] = .09 + .73 * Math.pow(h, .8); col[i + 2] = .3 + .12 * h; }
+  function surface(w, d, sx, sz) {            // 平放的高度圖（y 是高度），帶頂點顏色
+    var g = new T.PlaneGeometry(w, d, sx, sz); g.rotateX(-Math.PI / 2);
+    g.setAttribute('color', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+    var grp = new T.Group();
+    grp.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide })));
+    grp.add(new T.Mesh(g, new T.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: .07 })));
+    grp.userData.g = g; return grp;
+  }
+  function polyline(n, color, opt) {           // 可重複更新頂點的折線
+    opt = opt || {}; var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(n * 3), 3));
+    var l = new T.Line(g, new T.LineBasicMaterial({ color: color, transparent: true, opacity: opt.opacity == null ? 1 : opt.opacity, depthTest: opt.depthTest !== false })); l.renderOrder = opt.depthTest === false ? 5 : 0; l.frustumCulled = false; return l;
+  }
+
+  /* ---------- 1 艾里斑 ---------- */
+  var U1 = .25;                                 // 1 μm = 0.25 場景單位
+  L.scene('s1', {
+    camera: { pos: [0, 3.7, 8.6], target: [0, 1.05, 0] },
+    compute: function (P) { var a = airy(P.D, P.lam); return { rad: sci(a.rad), am: L.fmt(a.am, 2), r: L.fmt(a.r, 1), d: L.fmt(2 * a.r, 1) }; },
+    setup: function (S) {
+      S.surf = S.add(surface(7, 7, 110, 110));
+      // 視錐馬賽克（六角排列，直徑 2.5 μm）
+      var pts = [], R = 2.5 * U1 / 2, pitch = 2.5 * U1;
+      for (var j = -6; j <= 6; j++) for (var i = -6; i <= 6; i++) {
+        var cx = (i + (j & 1 ? .5 : 0)) * pitch, cz = j * pitch * .866; if (Math.abs(cx) > 3.2 || Math.abs(cz) > 3.2) continue;
+        for (var k = 0; k < 16; k++) { var a0 = k / 16 * 2 * Math.PI, a1 = (k + 1) / 16 * 2 * Math.PI; pts.push(new T.Vector3(cx + R * Math.cos(a0), .05, cz + R * Math.sin(a0)), new T.Vector3(cx + R * Math.cos(a1), .05, cz + R * Math.sin(a1))); }
+      }
+      S.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: C.green, transparent: true, opacity: .4, depthTest: false })));
+      // 第一暗環（半徑 1 的圓，用 scale 調整）
+      var rp = []; for (var q = 0; q <= 64; q++) rp.push([Math.cos(q / 64 * 2 * Math.PI), .06, Math.sin(q / 64 * 2 * Math.PI)]);
+      S.ring = S.add(L.line(rp, C.red)); S.ring.material.depthTest = false; S.ring.renderOrder = 4;
+      // 上方的瞳孔（虹膜是一個有洞的圓盤）
+      var eye = S.add(new T.Group()); eye.position.set(0, 3.1, 0); eye.rotation.x = -.95;      // 朝鏡頭斜放，看得到洞的大小
+      eye.add(new T.Mesh(new T.CircleGeometry(1.2, 48), new T.MeshBasicMaterial({ color: 0x8a5a2b, side: T.DoubleSide })));
+      S.hole = new T.Mesh(new T.CircleGeometry(1, 40), new T.MeshBasicMaterial({ color: 0x05070f, side: T.DoubleSide })); S.hole.position.z = .01; eye.add(S.hole);
+      S.tP = S.add(L.text('瞳孔', { color: '#eef2ff', h: .4 }));
+      S.tR = S.add(L.text('r', { color: '#ff7b7b', h: .4 }));
+      S.ph = []; for (var n = 0; n < 7; n++) S.ph.push(S.add(L.dot(n % 2 ? C.white : C.ray, .045)));
+      S.key = '';
+    },
+    update: function (S, P, t) {
+      var a = airy(P.D, P.lam), rs = a.r * U1, key = P.D + '|' + P.lam;
+      if (key !== S.key) {
+        S.key = key;
+        var g = S.surf.userData.g, pos = g.attributes.position.array, col = g.attributes.color.array;
+        for (var i = 0; i < pos.length; i += 3) { var rho = Math.sqrt(pos[i] * pos[i] + pos[i + 2] * pos[i + 2]), amp = Math.sqrt(A(1.22 * rho / rs)); pos[i + 1] = 1.7 * amp; ramp(col, i, amp); }
+        g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+        S.ring.scale.set(rs, 1, rs);
+        var hr = P.D * .12; S.hole.scale.set(hr, hr, 1);
+        L.setText(S.tP, '瞳孔 D = ' + trim(P.D, 1) + ' mm');
+        L.setText(S.tR, '第一暗環 r = ' + L.fmt(a.r, 1) + ' μm');
+      }
+      S.tP.position.set(-2.9, 3.1, 0); S.tR.position.set(2.6, 1.5, 0);
+      // 光子從瞳孔往下掉，落點分布在艾里斑裡
+      for (var n = 0; n < S.ph.length; n++) {
+        var u = (t * .45 + n / S.ph.length) % 1, ang = n * 2.4, rr = (n % 4) / 4 * .8 * rs, hr2 = P.D * .12 * ((n % 3) + .5) / 3;
+        var x0 = hr2 * Math.cos(ang), z0 = hr2 * Math.sin(ang), x1 = rr * Math.cos(ang + 1), z1 = rr * Math.sin(ang + 1), yEnd = 1.7 * Math.sqrt(A(1.22 * rr / rs));
+        S.ph[n].position.set(x0 + (x1 - x0) * u, 3.1 + (yEnd - 3.1) * u, z0 + (z1 - z0) * u);
+      }
+    }
+  });
+
+  /* ---------- 2 瑞利判準 ---------- */
+  var U2 = .8, NX = 160;                        // 1′ = 0.8 場景單位
+  var VERD2 = ['看成一個點（分不開）', '有一點凹，但還不到瑞利判準', '剛好分得開（瑞利判準）', '分得開'];
+  L.scene('s2', {
+    camera: { pos: [0, 2.1, 6.3], target: [0, 1.25, 0] },
+    compute: function (P) { var r = rayleigh(P); return { th: L.fmt(r.th, 2), ratio: L.fmt(r.ratio, 2), dip: L.fmt(r.dip * 100, 0), verdict: VERD2[r.v] }; },
+    setup: function (S) {
+      S.surf = S.add(surface(6.6, 3.2, NX, 60));
+      S.sum = S.add(polyline(NX + 1, C.ray2, { depthTest: false }));
+      S.p1 = S.add(polyline(NX + 1, 0x9aa7cc, { depthTest: false, opacity: .8 })); S.p2 = S.add(polyline(NX + 1, 0x9aa7cc, { depthTest: false, opacity: .8 }));
+      S.st1 = S.add(L.dot(C.ray, .09)); S.st2 = S.add(L.dot(C.ray, .09));
+      S.b1 = S.add(L.line([[0, 0, 0], [0, 1, 0]], C.ray, { dashed: true, opacity: .5 })); S.b2 = S.add(L.line([[0, 0, 0], [0, 1, 0]], C.ray, { dashed: true, opacity: .5 }));
+      S.span = S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray, .014));
+      S.tS = S.add(L.text('相隔', { color: '#ffd166', h: .3 })); S.tV = S.add(L.text('分得開', { color: '#6ee7ff', h: .36 }));
+      S.ph = []; for (var n = 0; n < 6; n++) S.ph.push(S.add(L.dot(C.white, .04)));
+      S.key = '';
+    },
+    update: function (S, P, t) {
+      var r = rayleigh(P), s = r.ratio * 1.22, xa = P.sep * U2 / 2, key = P.D + '|' + P.sep, H = 1.25;
+      function vAt(dx, dz) { return Math.sqrt(dx * dx + dz * dz) / U2 / r.th * 1.22; }
+      if (key !== S.key) {
+        S.key = key;
+        var g = S.surf.userData.g, pos = g.attributes.position.array, col = g.attributes.color.array;
+        for (var i = 0; i < pos.length; i += 3) { var y = A(vAt(pos[i] + xa, pos[i + 2])) + A(vAt(pos[i] - xa, pos[i + 2])); pos[i + 1] = H * y; ramp(col, i, y * .8); }
+        g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+        var a = S.sum.geometry.attributes.position, b = S.p1.geometry.attributes.position, c = S.p2.geometry.attributes.position;
+        for (var k = 0; k <= NX; k++) { var x = -3.3 + 6.6 * k / NX, y1 = A(vAt(x + xa, 0)), y2 = A(vAt(x - xa, 0)); a.setXYZ(k, x, H * (y1 + y2) + .02, 0); b.setXYZ(k, x, H * y1, 0); c.setXYZ(k, x, H * y2, 0); }
+        a.needsUpdate = b.needsUpdate = c.needsUpdate = true;
+        L.setText(S.tS, '相隔 ' + L.fmt(P.sep, 2) + '′'); L.setText(S.tV, VERD2[r.v]);
+        S.tV.material.color.set(r.v >= 2 ? 0x7bed9f : r.v === 1 ? 0xffd166 : 0xff7b7b);
+        S.st1.position.set(-xa, 2.55, 0); S.st2.position.set(xa, 2.55, 0);
+        L.setLine(S.b1, [[-xa, 2.55, 0], [-xa, H, 0]]); L.setLine(S.b2, [[xa, 2.55, 0], [xa, H, 0]]);
+        L.setTube(S.span, [-xa, 2.55, 0], [xa, 2.55, 0]);
+      }
+      S.tS.position.set(0, 2.95, 0); S.tV.position.set(2.1, 2.2, 0);
+      var tw = 1 + .25 * Math.sin(t * 5); S.st1.scale.setScalar(tw); S.st2.scale.setScalar(1 + .25 * Math.sin(t * 5 + 2));
+      for (var n = 0; n < S.ph.length; n++) { var u = (t * .5 + n / S.ph.length) % 1, sx = n % 2 ? xa : -xa; S.ph[n].position.set(sx, 2.55 - (2.55 - H) * u, 0); }
+    }
+  });
+
+  /* ---------- 3 視錐取樣 ---------- */
+  var U3 = .5, NC = 24, GS = 480;               // 1′ = 0.5 場景單位；24 顆視錐（間距 0.5′）
+  var VERD3 = ['分不出（變灰或假條紋）', '剛好分得出（極限）', '分得出'];
+  L.scene('s3', {
+    camera: { pos: [.9, 1.3, 8], target: [0, .1, 0] },
+    compute: function (P) { var g = grating(P.f); return { period: trim(g.period, 2), n: trim(g.n, 2), verdict: VERD3[g.v], mar: trim(g.mar, 2), dec: L.fmt(g.dec, 2), sn: '20/' + trim(g.sn, 1) }; },
+    setup: function (S) {
+      var g = new T.PlaneGeometry(6, 1.2, GS, 1); g.setAttribute('color', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+      S.gr = S.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }))); S.gr.position.set(0, 1.35, 0);
+      S.cones = []; var pitch = CONE * U3;
+      for (var i = 0; i < NC; i++) { var m = new T.Mesh(new T.CylinderGeometry(pitch * .34, pitch * .46, 1, 14), new T.MeshBasicMaterial({ color: 0x333333 })); m.position.set(-3 + pitch * (i + .5), -.55, 0); S.add(m); S.cones.push(m); }
+      S.base = S.add(new T.Mesh(new T.BoxGeometry(6.2, .08, .5), new T.MeshBasicMaterial({ color: 0x2b3763 }))); S.base.position.set(0, -1.1, 0);
+      S.drop = []; for (var k = 0; k < NC; k++) { var l = L.line([[-3 + pitch * (k + .5), .72, 0], [-3 + pitch * (k + .5), -.03, 0]], 0x64748b, { opacity: .35 }); S.add(l); S.drop.push(l); }
+      S.per = S.add(L.tube([0, 0, 0], [1, 0, 0], C.red, .022)); S.pa = S.add(L.dot(C.red, .05)); S.pb = S.add(L.dot(C.red, .05));
+      S.tPer = S.add(L.text('一週期', { color: '#ff7b7b', h: .36 })); S.tV = S.add(L.text('分得出', { color: '#7bed9f', h: .4 }));
+      S.tC = S.add(L.text('視錐（間距 0.5′）', { color: '#ffd166', h: .34 })); S.tC.position.set(0, -1.55, 0);
+      S.key = '';
+    },
+    update: function (S, P, t) {
+      var g = grating(P.f), p = g.period * U3, ph = t * .3, col = S.gr.geometry.attributes.color, pos = S.gr.geometry.attributes.position.array;
+      for (var i = 0; i < col.count; i++) { var Lm = .5 + .5 * Math.cos(2 * Math.PI * (pos[i * 3] - ph) / p), v = .04 + .93 * Lm; col.setXYZ(i, v, v, v); }
+      col.needsUpdate = true;
+      var w = CONE * U3, k = sinc(w / p);       // 每顆視錐把自己寬度內的亮度平均
+      for (var c = 0; c < NC; c++) { var x = S.cones[c].position.x, Lc = .5 + .5 * k * Math.cos(2 * Math.PI * (x - ph) / p); S.cones[c].material.color.setRGB(.07 + .93 * Lc, .07 + .78 * Lc, .1 + .35 * Lc); }
+      var x0 = -3, x1 = Math.min(3, -3 + p);
+      L.setTube(S.per, [x0, 2.12, 0], [x1, 2.12, 0]); S.pa.position.set(x0, 2.12, 0); S.pb.position.set(x1, 2.12, 0);
+      if (S.key !== P.f) {
+        S.key = P.f; L.setText(S.tPer, '一週期 ' + trim(g.period, 2) + '′＝' + trim(g.n, 2) + ' 顆視錐'); L.setText(S.tV, VERD3[g.v]);
+        S.tV.material.color.set(g.v === 2 ? 0x7bed9f : g.v === 1 ? 0xffd166 : 0xff7b7b);
+      }
+      S.tPer.position.set(-3 + S.tPer.scale.x / 2, 2.45, 0); S.tV.position.set(0, -2.15, 0);
+    }
+  });
+
+  /* ---------- 4 視力換算 ---------- */
+  function makeE(color) {                       // 標準 E：5×5 格，筆畫 1 格；原點在字的中心
+    var grp = new T.Group(), mat = new T.MeshBasicMaterial({ color: color });
+    [[-2, 0, 1, 5], [.5, 2, 4, 1], [.5, 0, 4, 1], [.5, -2, 4, 1]].forEach(function (b) { var m = new T.Mesh(new T.BoxGeometry(b[2], b[3], .6), mat); m.position.set(b[0], b[1], 0); grp.add(m); });
+    return grp;
+  }
+  var HE = .24, XE = 2.1, XEYE = -2.6;          // E 的高度 = 0.24 × MAR（示意，角度已誇大）
+  L.scene('s4', {
+    camera: { pos: [0, 1.0, 6.5], target: [0, .3, 0] },
+    compute: function (P) { var a = acuity(P.mar); return { dec: L.fmt(a.dec, 2), s6: '6/' + trim(a.s6, 2), s20: '20/' + trim(a.s20, 1), log: (a.log > 0.004 ? '+' : '') + L.fmt(a.log, 2), cpd: trim(a.cpd, 1), h: L.fmt(a.h, 2) }; },
+    setup: function (S) {
+      S.eye = S.add(new T.Mesh(new T.SphereGeometry(.5, 32, 20), new T.MeshPhongMaterial({ color: 0xf8fafc }))); S.eye.position.set(XEYE - .5, 0, 0);
+      var ir = S.add(new T.Mesh(new T.SphereGeometry(.2, 20, 14), new T.MeshBasicMaterial({ color: 0x1e3a8a }))); ir.position.set(XEYE - .04, 0, 0); ir.scale.set(.5, 1, 1);
+      S.E = S.add(makeE(C.ray)); S.E.rotation.y = -.55;
+      S.ref = S.add(makeE(C.green)); S.ref.rotation.y = -.55; S.ref.scale.setScalar(HE / 5); S.ref.position.set(XE + .2, -1.35, 1.2);
+      var tr = S.add(L.text('6/6 的字', { color: '#7bed9f', h: .22 })); tr.position.set(XE + .2, -1.02, 1.2);
+      S.a1 = S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray, .008)); S.a2 = S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray, .008));
+      S.m1 = S.add(L.tube([0, 0, 0], [1, 0, 0], C.red, .012)); S.m2 = S.add(L.tube([0, 0, 0], [1, 0, 0], C.red, .012));
+      S.tSn = S.add(L.text('6/12', { color: '#ffd166', h: .5 })); S.tM = S.add(L.text('MAR', { color: '#ff7b7b', h: .38 })); S.tD = S.add(L.text('小數', { color: '#6ee7ff', h: .38 }));
+      S.pulse = S.add(L.dot(C.white, .05)); S.key = '';
+    },
+    update: function (S, P, t) {
+      var a = acuity(P.mar), H = HE * P.mar, u = H / 5, e = [XEYE, 0, 0], xf = XE - 2.5 * u * Math.cos(.55);
+      S.E.scale.setScalar(u); S.E.position.set(XE, 0, 0);
+      L.setTube(S.a1, e, [xf, H / 2, 0]); L.setTube(S.a2, e, [xf, -H / 2, 0]);
+      L.setTube(S.m1, e, [xf, 1.5 * u, 0]); L.setTube(S.m2, e, [xf, .5 * u, 0]);   // 上面那條空隙＝一個筆畫寬
+      if (S.key !== P.mar) { S.key = P.mar; L.setText(S.tSn, '6/' + trim(a.s6, 2) + '＝' + L.fmt(a.dec, 2)); L.setText(S.tM, 'MAR ' + trim(P.mar, 2) + '′'); L.setText(S.tD, 'logMAR ' + (a.log > 0.004 ? '+' : '') + L.fmt(a.log, 2)); }
+      S.tSn.position.set(L.clamp(XE, -2, 2.2), Math.max(H / 2, .2) + .45, 0); S.tM.position.set(-1.1, .7 + H * .12, 0); S.tD.position.set(-1.3, -1.3, 0);
+      var q = (t * .4) % 1; S.pulse.position.set(xf + (XEYE - xf) * q, u * (1 - q), 0);
+    }
+  });
+
+  /* ---------- 5 對比與 MTF ---------- */
+  function mtfShape(s) { return s >= 1 ? 0 : 2 / Math.PI * (Math.acos(s) - s * Math.sqrt(1 - s * s)); }   // 只用來畫示意曲線
+  function invShape(m) { var lo = 0, hi = 1; for (var i = 0; i < 30; i++) { var mid = (lo + hi) / 2; if (mtfShape(mid) > m) lo = mid; else hi = mid; } return (lo + hi) / 2; }
+  var SW = 3.2, SSEG = 128, PER = .8, GX0 = .9, GW = 2.1, GH = 1.7;
+  function sheet() {
+    var g = new T.PlaneGeometry(SW, 1.2, SSEG, 1); g.rotateX(-Math.PI / 2);
+    g.setAttribute('color', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+    return new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }));
+  }
+  function wave(mesh, mean, amp, ph) {          // 高度與灰階都＝亮度（0～100）
+    var pos = mesh.geometry.attributes.position, col = mesh.geometry.attributes.color;
+    for (var i = 0; i < pos.count; i++) { var lum = (mean + amp * Math.cos(2 * Math.PI * (pos.getX(i) - ph) / PER)) / 100; pos.setY(i, .9 * lum); var v = .05 + .95 * lum; col.setXYZ(i, v, v, v); }
+    pos.needsUpdate = true; col.needsUpdate = true;
+  }
+  L.scene('s5', {
+    camera: { pos: [.2, 2.5, 7.3], target: [.2, .5, 0] },
+    compute: function (P) { var c = contrast(P); return { C: L.fmt(c.C, 2), Ci: L.fmt(c.Ci, 2), say: c.Ci < .005 ? '（一片灰，看不出條紋）' : P.MTF >= .999 ? '（完全沒打折）' : '（打 ' + trim(P.MTF * 10, 1) + ' 折）' }; },
+    setup: function (S) {
+      S.obj = sheet(); S.img = sheet(); var go = S.add(new T.Group()), gi = S.add(new T.Group()); go.add(S.obj); gi.add(S.img); go.position.set(-1.45, .95, -.2); gi.position.set(-1.45, -.9, .9); go.rotation.x = gi.rotation.x = .5;
+      var fo = L.line([[-1.6, 0, -.6], [1.6, 0, -.6], [1.6, 0, .6], [-1.6, 0, .6], [-1.6, 0, -.6]], C.ray); go.add(fo);
+      var fi = L.line([[-1.6, 0, -.6], [1.6, 0, -.6], [1.6, 0, .6], [-1.6, 0, .6], [-1.6, 0, -.6]], C.ray2); gi.add(fi);
+      S.tO = S.add(L.text('物體 C', { color: '#ffd166', h: .36 })); S.tI = S.add(L.text('影像', { color: '#6ee7ff', h: .36 }));
+      // 右邊：MTF 示意曲線
+      S.add(L.line([[GX0, 0, 0], [GX0 + GW, 0, 0]], C.white, { opacity: .7 })); S.add(L.line([[GX0, 0, 0], [GX0, GH, 0]], C.white, { opacity: .7 }));
+      var cp = []; for (var i = 0; i <= 60; i++) cp.push([GX0 + GW * i / 60, GH * mtfShape(i / 60), 0]);
+      S.add(L.line(cp, C.violet));
+      var t1 = S.add(L.text('MTF', { color: '#b9a2ff', h: .34 })); t1.position.set(GX0 + .1, GH + .25, 0);
+      var t2 = S.add(L.text('空間頻率 →', { color: '#9aa7cc', h: .26 })); t2.position.set(GX0 + GW / 2, -.3, 0);
+      var t3 = S.add(L.text('截止', { color: '#9aa7cc', h: .26 })); t3.position.set(GX0 + GW, .22, 0);
+      var t4 = S.add(L.text('1', { color: '#9aa7cc', h: .26 })); t4.position.set(GX0 - .15, GH, 0);
+      S.dot = S.add(L.dot(C.ray2, .08)); S.hl = S.add(L.line([[0, 0, 0], [1, 0, 0]], C.ray2, { dashed: true, opacity: .8 }));
+      S.tm = S.add(L.text('0.5', { color: '#6ee7ff', h: .32 })); S.key = '';
+    },
+    update: function (S, P, t) {
+      var c = contrast(P), mean = (P.Lmax + P.Lmin) / 2, amp = (P.Lmax - P.Lmin) / 2, ph = t * .25;
+      wave(S.obj, mean, amp, ph); wave(S.img, mean, amp * P.MTF, ph);
+      var key = P.Lmax + '|' + P.Lmin + '|' + P.MTF;
+      if (key !== S.key) {
+        S.key = key; var sx = GX0 + GW * invShape(P.MTF), sy = GH * P.MTF;
+        S.dot.position.set(sx, sy, 0); L.setLine(S.hl, [[GX0, sy, 0], [sx, sy, 0]]);
+        L.setText(S.tO, '物體　對比 ' + L.fmt(c.C, 2)); L.setText(S.tI, '視網膜影像　對比 ' + L.fmt(c.Ci, 2)); L.setText(S.tm, 'MTF ' + L.fmt(P.MTF, 2));
+        S.tm.position.set(L.clamp(sx + .55, GX0 + .6, GX0 + GW + .3), sy + .22, 0);
+      }
+      S.tO.position.set(-1.45, 2.35, -.2); S.tI.position.set(-1.45, -1.35, 1.5);
+    }
+  });
+
+  L.init();
+})();
+</script>
+</body>
+</html>

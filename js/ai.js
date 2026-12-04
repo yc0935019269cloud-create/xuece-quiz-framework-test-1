@@ -360,7 +360,7 @@ const AI = (() => {
     if (typeof LEARN_UI === 'undefined') return;
     const q = m.ask || S.msgs[i - 1]?.show || '', found = LEARN_UI.aiFind(q, m.text);
     if (found) { panel.style.zIndex = '49'; try { if (await U.confirm('取消收藏', '確定要移除這則 AI 問答？')) { LEARN_UI.aiUnstar(found[0]); draw(); } } finally { panel.style.zIndex = ''; } return; }
-    const packs = LEARN_UI.packs.filter(p => C.SUBJECTS[p.subject] && p.lessons?.length);
+    const packs = LEARN_UI.lessonPacks.filter(p => C.SUBJECTS[p.subject] && p.lessons?.length);
     if (!packs.length) { U.toast('目前沒有可收藏的課程'); return; }
     const preferred = LEARN_UI.curPage() || S.msgs[i - 1]?.lessonCtx || LEARN_UI.lastInfo();
     const initial = packs.find(p => p.id === preferred?.p && p.lessons.some(l => l.id === preferred.l)) || packs[0];

@@ -570,6 +570,17 @@ def validate_pack(pack, Q, subj_ids, exam_ids=()):
         if not is_str(L.get('title')):
             R.err(W, '缺少 title')
         steps = L.get('steps')
+        if L.get('launch') is not None:
+            # launch 課：點了直接開一個獨立網頁，不需要步驟（見 docs/格式_學習模式.md）
+            lp = L['launch']
+            if not is_str(lp) or not re.fullmatch(r'[\w\-./]+\.html', lp) or lp.startswith('/') or '..' in lp or '//' in lp:
+                R.err(W, 'launch 必須是專案內的相對 .html 路徑（例：lab/physopt/u6.html）')
+            elif not os.path.exists(os.path.join(ROOT, lp)):
+                R.err(W, f'launch 找不到檔案：{lp}')
+            if steps not in (None, []):
+                R.err(W, 'launch 課不能有 steps（要留空陣列或不寫）')
+            L['steps'] = []
+            continue
         if not isinstance(steps, list) or not steps:
             R.err(W, '缺少 steps')
             continue

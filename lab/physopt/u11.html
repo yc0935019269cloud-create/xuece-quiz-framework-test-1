@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D 動畫看懂第 11 單元｜生理光學</title>
+<style>
+/* LAB-CSS-BEGIN（7 頁共用，請勿個別修改；要改請改 _template.html 再同步） */
+:root { --bg:#0b1020; --panel:#141b33; --panel2:#1b2444; --line:#2b3763; --text:#eef2ff; --dim:#9aa7cc; --gold:#ffd166; --cyan:#6ee7ff; --red:#ff7b7b; --green:#7bed9f; --violet:#b9a2ff; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+button, input, select { font: inherit; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(11,16,32,.94); border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 16px; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 10px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--cyan); }
+.btn.gold { background: var(--gold); color: #1b1300; border-color: var(--gold); font-weight: 700; }
+.nav { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; position: sticky; top: 49px; z-index: 19; background: rgba(11,16,32,.94); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { flex: none; color: var(--dim); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+.nav a.on { color: #1b1300; background: var(--gold); border-color: var(--gold); }
+main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
+.hero { padding: 18px 4px 4px; }
+.hero h2 { margin: 0 0 4px; font-size: 24px; }
+.hero p { margin: 0; color: var(--dim); }
+.idea { margin: 22px 0 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 100px; }
+.idea > h2 { margin: 0 0 2px; font-size: 21px; }
+.idea > h2 .no { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 8px; border-radius: 50%; background: var(--gold); color: #1b1300; font-size: 17px; vertical-align: 2px; }
+.take { margin: 4px 0 12px; font-size: 18px; }
+.take b, .ex b.hl, .formula b { color: var(--gold); }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; background: #070b18 center / cover no-repeat; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.stage .pp { position: absolute; right: 8px; bottom: 8px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20,27,51,.85); color: var(--text); cursor: pointer; }
+.stage .hint { position: absolute; left: 10px; bottom: 8px; z-index: 2; font-size: 12px; color: var(--dim); pointer-events: none; }
+.stage .nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--dim); }
+.stage.flash { animation: flash .7s; }
+@keyframes flash { 0% { box-shadow: 0 0 0 0 var(--gold); } 40% { box-shadow: 0 0 0 5px var(--gold); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 2px 0; font-size: 13px; color: var(--dim); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.formula { margin: 14px 0 6px; padding: 12px 10px; text-align: center; font-size: clamp(22px, 5.6vw, 34px); line-height: 1.35; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; background: var(--panel2); border-radius: 12px; overflow-wrap: anywhere; }
+.formula small { display: block; margin-top: 4px; font: 14px/1.5 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--dim); }
+.formula i, .ex i.v { font-style: italic; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .25em .05em; }
+.fr > span:last-child { padding: .05em .25em 0; }
+.ctls { display: grid; gap: 8px; margin: 12px 0 4px; }
+.ctl { display: grid; grid-template-columns: minmax(96px, auto) 1fr minmax(84px, auto); align-items: center; gap: 10px; }
+.ctl > span:first-child { color: var(--dim); font-size: 15px; }
+.ctl output { text-align: right; font-variant-numeric: tabular-nums; color: var(--cyan); font-weight: 700; white-space: nowrap; }
+.ctl input[type=range] { width: 100%; min-width: 0; accent-color: var(--gold); height: 28px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.seg button.on { background: var(--cyan); border-color: var(--cyan); color: #04202a; font-weight: 700; }
+.out { margin: 10px 0 0; padding: 10px 12px; border-left: 4px solid var(--cyan); background: rgba(110,231,255,.08); border-radius: 0 10px 10px 0; font-size: 17px; }
+.out b { color: var(--cyan); font-variant-numeric: tabular-nums; }
+.ex { margin: 14px 0 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; background: rgba(255,209,102,.05); }
+.ex h3 { margin: 0 0 4px; font-size: 16px; color: var(--gold); }
+.ex .src { font-size: 13px; color: var(--dim); font-weight: 400; margin-left: 6px; }
+.ex p { margin: 4px 0; }
+.ex ol { margin: 6px 0; padding-left: 1.4em; }
+.ex li { margin: 3px 0; }
+.ex .ans { font-weight: 700; color: var(--green); }
+.ex .see { margin-top: 6px; }
+.ex details > summary { cursor: pointer; color: var(--cyan); margin: 6px 0; }
+.note { color: var(--dim); font-size: 14px; }
+.sumup { margin: 26px 0 0; padding: 16px; border: 1px solid var(--gold); border-radius: 16px; }
+.sumup h2 { margin: 0 0 6px; font-size: 20px; }
+.sumup ul { margin: 0; padding-left: 1.3em; }
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .idea { padding: 12px; border-radius: 12px; }
+  .stage { aspect-ratio: 3 / 2; }
+  .ctl { grid-template-columns: 1fr auto; }
+  .ctl input[type=range] { grid-column: 1 / -1; grid-row: 2; }
+  .top h1 { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage.flash { animation: none; } }
+/* LAB-CSS-END */
+</style>
+<style>
+/* u11 page-only styles */
+.idea > p.note { margin: 6px 2px 0; }
+.ex p.note { margin-top: 8px; }
+.formula b { font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="btn" id="back" type="button">← 回到課程</button>
+  <h1>⚡ 3D 動畫看懂第 11 單元：眼球像差</h1>
+</header>
+<nav class="nav" id="nav" aria-label="核心觀念"></nav>
+<main>
+  <div class="hero">
+    <h2>這個單元只要看懂 5 件事</h2>
+    <p>像差＝一個點成不了一個點。原因只有兩種：<b>顏色不同</b>（前 4 格）和<b>球面邊緣折太多</b>（第 5 格）。每一格：先看動畫 → 一句話 → 公式 → 拉拉桿 → 例題。</p>
+  </div>
+
+  <section class="idea" id="s1" data-scene="s1" data-short="阿貝數">
+    <h2><span class="no">1</span>阿貝數 ν：顏色會岔開多少</h2>
+    <p class="take">藍光折得比紅光多，這叫色散。<b>ν 越大，顏色岔開越少</b>（色像差越小）。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#74b9ff"></i>藍光 F</span><span><i style="background:#ffd166"></i>黃光 d</span><span><i style="background:#ff7b7b"></i>紅光 C</span><span>岔開的角度已放大，方便看</span></div>
+    <div class="formula"><i>ν</i> = <span class="fr"><span><i>n</i><sub>d</sub> − 1</span><span><i>n</i><sub>F</sub> − <i>n</i><sub>C</sub></span></span><small>分子＝整體折多少（黃光）　分母＝藍、紅折射率差多少（色散）</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>黃光折射率 n<sub>d</sub></span><input type="range" data-p="nd" min="1.45" max="1.75" step="0.001" value="1.523"><output data-o="nd"></output></label>
+      <label class="ctl"><span>藍紅差 n<sub>F</sub> − n<sub>C</sub></span><input type="range" data-p="dn" min="0.004" max="0.03" step="0.0001" value="0.009"><output data-o="dn"></output></label>
+    </div>
+    <p class="out">n<sub>d</sub> − 1 = <b data-r="top"></b>　÷　<b data-r="bot"></b>　→　ν = <b data-r="nu"></b>（<b data-r="say"></b>）</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：112 生普 10</span></h3>
+      <p>某鏡片 n<sub>C</sub> = 1.521、n<sub>F</sub> = 1.530、n<sub>d</sub> = 1.523，阿貝數是多少？</p>
+      <ol>
+        <li>分子：n<sub>d</sub> − 1 = 1.523 − 1 = 0.523</li>
+        <li>分母：n<sub>F</sub> − n<sub>C</sub> = 1.530 − 1.521 = 0.009</li>
+        <li>ν = 0.523 ÷ 0.009 = 58.11</li>
+      </ol>
+      <p class="ans">答：ν ≈ 58.11（和 CR-39 差不多，色散小）</p>
+      <button class="btn gold see" type="button" data-set='{"nd":1.523,"dn":0.009}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：本單元第 2 課檢核題（前半）</span></h3>
+      <p>黃光折射率 1.500、藍光 1.505、紅光 1.495，阿貝數是多少？</p>
+      <ol>
+        <li>分子：1.500 − 1 = 0.500</li>
+        <li>分母：1.505 − 1.495 = 0.010</li>
+        <li>ν = 0.500 ÷ 0.010 = 50</li>
+      </ol>
+      <p class="ans">答：ν = 50</p>
+      <button class="btn gold see" type="button" data-set='{"nd":1.5,"dn":0.01}'>▶ 看動畫</button>
+      <p class="note">老師說：考試不會直接給阿貝數，要自己用三個折射率算出來。</p>
+    </div>
+  </section>
+
+  <section class="idea" id="s2" data-scene="s2" data-short="縱向色像差">
+    <h2><span class="no">2</span>縱向色像差：藍光焦點在前，紅光在後</h2>
+    <p class="take">同一片鏡片，藍光的度數比紅光大，焦點<b>前後錯開</b>。差多少度？<b>度數 ÷ 阿貝數</b>。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#74b9ff"></i>藍光（焦點近）</span><span><i style="background:#ffd166"></i>黃光</span><span><i style="background:#ff7b7b"></i>紅光（焦點遠）</span></div>
+    <div class="formula">LCA = <span class="fr"><span><i>P</i></span><span><i>ν</i></span></span><small>P＝鏡片度數（D）　ν＝阿貝數　LCA＝藍、紅兩色的度數差（D）</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>鏡片度數 P</span><input type="range" data-p="P" min="1" max="12" step="0.25" value="5.5"><output data-o="P" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl"><span>阿貝數 ν</span><input type="range" data-p="nu" min="20" max="60" step="1" value="36"><output data-o="nu"></output></label>
+    </div>
+    <p class="out">LCA = <b data-r="P"></b> ÷ <b data-r="nu"></b> = <b data-r="lca"></b> D（藍光比紅光多這麼多度）</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：109 師高 49（老師課堂題）</span></h3>
+      <p>折射率 1.6 的 +5.50 DS 鏡片，阿貝數 36，縱向色像差約多少？</p>
+      <ol>
+        <li>問「縱向」→ 用 LCA = P ÷ ν</li>
+        <li>LCA = 5.50 ÷ 36 = 0.153 D</li>
+        <li>折射率 1.6 用不到（色散已經包在 ν 裡）</li>
+      </ol>
+      <p class="ans">答：約 0.15 D</p>
+      <button class="btn gold see" type="button" data-set='{"P":5.5,"nu":36}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：110 師高 46</span></h3>
+      <p>+6.00 D 鏡片，阿貝數 30，縱向色像差是多少？</p>
+      <ol>
+        <li>LCA = P ÷ ν = 6.00 ÷ 30</li>
+        <li>= 0.20 D</li>
+      </ol>
+      <p class="ans">答：0.20 D</p>
+      <button class="btn gold see" type="button" data-set='{"P":6,"nu":30}'>▶ 看動畫</button>
+    </div>
+  </section>
+
+  <section class="idea" id="s3" data-scene="s3" data-short="橫向色像差">
+    <h2><span class="no">3</span>橫向色像差：不從中心看，就有彩色邊</h2>
+    <p class="take">視線離開光學中心，鏡片就像一塊<b>稜鏡</b>：藍光偏得多、紅光偏得少，位置<b>左右錯開</b>。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#7bed9f"></i>h：離光學中心多遠</span><span><i style="background:#74b9ff"></i>藍光</span><span><i style="background:#ff7b7b"></i>紅光</span><span>偏折角度已放大</span></div>
+    <div class="formula">TCA = <span class="fr"><span><i>Z</i></span><span><i>ν</i></span></span> = <span class="fr"><span><i>P</i> × <i>h</i></span><span><i>ν</i></span></span><small>Z = P × h＝稜鏡效應（Δ）　<b>h 要用公分</b>　P 取大小</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>鏡片度數 P</span><input type="range" data-p="P" min="-12" max="12" step="0.25" value="-7"><output data-o="P" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl"><span>偏離光心 h</span><input type="range" data-p="h" min="0" max="20" step="1" value="12"><output data-o="h" data-unit=" mm"></output></label>
+      <label class="ctl"><span>阿貝數 ν</span><input type="range" data-p="nu" min="20" max="60" step="1" value="30"><output data-o="nu"></output></label>
+    </div>
+    <p class="out">h = <b data-r="hcm"></b> cm　→　Z = <b data-r="Z"></b> Δ　→　TCA = <b data-r="tca"></b> Δ　<span class="note"><b data-r="say"></b></span></p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：107 師高 45（老師課堂題）</span></h3>
+      <p>戴 −7.00 DS 眼鏡，阿貝數 30，往側邊 12 mm 看東西，色像差多少？</p>
+      <ol>
+        <li>換單位：h = 12 mm = 1.2 cm</li>
+        <li>稜鏡效應：Z = P × h = 7.00 × 1.2 = 8.4 Δ</li>
+        <li>TCA = Z ÷ ν = 8.4 ÷ 30 = 0.28 Δ</li>
+      </ol>
+      <p class="ans">答：0.28 Δ</p>
+      <button class="btn gold see" type="button" data-set='{"P":-7,"h":12,"nu":30}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：本單元第 2 課檢核題</span></h3>
+      <p>+10.00 D 鏡片，黃光折射率 1.500、藍光 1.505、紅光 1.495。光學中心上方 3 mm 處的橫向色像差？</p>
+      <ol>
+        <li>先自己算阿貝數：ν = 0.500 ÷ 0.010 = 50（第 1 格）</li>
+        <li>換單位：h = 3 mm = 0.3 cm</li>
+        <li>Z = 10.00 × 0.3 = 3 Δ</li>
+        <li>TCA = 3 ÷ 50 = 0.06 Δ</li>
+      </ol>
+      <p class="ans">答：約 0.06 Δ</p>
+      <button class="btn gold see" type="button" data-set='{"P":10,"h":3,"nu":50}'>▶ 看動畫</button>
+      <p class="note">老師說：稜鏡效應會順勢一起考。分辨縱向、橫向：公式裡有 h 的是橫向。</p>
+    </div>
+  </section>
+
+  <section class="idea" id="s4" data-scene="s4" data-short="紅綠測試">
+    <h2><span class="no">4</span>紅綠測試：哪個顏色清楚，焦點就在哪</h2>
+    <p class="take">眼睛裡綠光焦點在前、紅光在後。<b>紅清楚 → 加負</b>；<b>綠清楚 → 加正</b>；一樣清楚就是終點。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#7bed9f"></i>綠光（焦點在前）</span><span><i style="background:#ff7b7b"></i>紅光（焦點在後）</span><span><i style="background:#ffa8a8"></i>視網膜</span><span>光圈越小＝越清楚</span></div>
+    <div class="formula">紅清楚 → 加<b>負</b>　　綠清楚 → 加<b>正</b><small>口訣 RAM–GAP：Red Add Minus、Green Add Plus　綠、紅焦點相差約 0.5 D，利用的是<b>縱向</b>色像差</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>目前焦點位置</span><input type="range" data-p="e" min="-1" max="1" step="0.25" value="0.5"><output data-o="e" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl"><span>再加上的鏡片</span><input type="range" data-p="add" min="-1" max="1" step="0.25" value="0"><output data-o="add" data-unit=" D" data-sign="1"></output></label>
+    </div>
+    <p class="note">焦點位置：＋＝在視網膜前（像近視、負度數不夠）；−＝在視網膜後。</p>
+    <p class="out">加鏡片後焦點：<b data-r="pos"></b>　綠光離視網膜 <b data-r="g"></b> D、紅光離 <b data-r="r"></b> D　→　<b data-r="res"></b></p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：110 師高 10（老師課堂題）</span></h3>
+      <p>紅綠色標測試的敘述，何者<b class="hl">錯誤</b>？(A) 原理是色像差 (B) 正視者看紅、綠背景的視標一樣清楚 (C) 白內障患者看紅色背景的視標可能較清楚 (D) 紅色背景的視標較清楚，應以正透鏡矯正</p>
+      <ol>
+        <li>紅色較清楚 → 紅光焦點最貼近視網膜</li>
+        <li>紅光本來在後 → 代表整體焦點在視網膜<b class="hl">前</b></li>
+        <li>焦點要往後推 → 加<b class="hl">負</b>鏡片（Red Add Minus），不是正鏡片</li>
+      </ol>
+      <p class="ans">答：(D) 錯</p>
+      <button class="btn gold see" type="button" data-set='{"e":0.5,"add":0}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：本單元第 3 課示範</span></h3>
+      <p>近視者戴 −2.50 D 時紅色較清楚，下一步怎麼做？</p>
+      <ol>
+        <li>紅清楚 → 焦點在視網膜前 → 加負</li>
+        <li>加 −0.25 D，變成 −2.75 D → 紅綠一樣清楚＝終點</li>
+        <li>若再加到 −3.00 D 變成綠色清楚 → 過矯，退回 −2.75 D</li>
+      </ol>
+      <p class="ans">答：加 −0.25 D，終點 −2.75 D</p>
+      <button class="btn gold see" type="button" data-set='{"e":0.25,"add":-0.25}'>▶ 看動畫</button>
+      <p class="note">動畫裡把「戴 −2.50 D 時」當成焦點在視網膜前 0.25 D。把「再加上的鏡片」拉到 −0.50 D，就會看到綠色變清楚（過矯）。</p>
+    </div>
+  </section>
+
+  <section class="idea" id="s5" data-scene="s5" data-short="球面像差">
+    <h2><span class="no">5</span>球面像差：邊緣的光「折太多」</h2>
+    <p class="take">光打在球面越邊緣，折得<b>比該折的還多</b>，所以邊緣光線的焦點比中央光線<b>近</b>。瞳孔越大越嚴重。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#ffd166"></i>邊緣光線</span><span><i style="background:#f8fafc"></i>近軸（中央）光線</span><span><i style="background:#7dd3fc"></i>球面（右邊是 n = 1.5 的玻璃）</span></div>
+    <div class="formula">sin <i>i</i> = <i>n</i> sin <i>r</i>　　偏折 = <i>i</i> − <i>r</i><small>平行光打在高度 h：sin i = h / R　（i 入射角、r 折射角，都從法線量；法線通過球心）</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>光線高度 h / R</span><input type="range" data-p="hR" min="0.1" max="0.9" step="0.1" value="0.5"><output data-o="hR"></output></label>
+    </div>
+    <p class="out">i = <b data-r="i"></b>°　r = <b data-r="r"></b>°　偏折 <b data-r="dev"></b>°（照比例只該 <b data-r="par"></b>°）　→　在 <b data-r="x"></b> R 交到光軸，比近軸焦點 3.00 R 近了 <b data-r="lsa"></b> R</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：本單元第 4 課示範</span></h3>
+      <p>n = 1.5 的單一球面，平行光打在 h / R = 0.5 的高度，在哪裡交到光軸？（近軸焦點 3.00 R）</p>
+      <ol>
+        <li>sin i = 0.5 → i = 30.0°</li>
+        <li>sin r = 0.5 ÷ 1.5 = 0.333 → r = 19.5°</li>
+        <li>偏折 = 30.0° − 19.5° = 10.5°（照比例只該 5 × 1.9° = 9.5°，多折了）</li>
+        <li>交軸位置 2.82 R</li>
+      </ol>
+      <p class="ans">答：2.82 R，比近軸焦點 3.00 R 近</p>
+      <button class="btn gold see" type="button" data-set='{"hR":0.5}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：本單元第 4 課（對照表）</span></h3>
+      <p>同一個球面，光線再往邊緣到 h / R = 0.7 呢？</p>
+      <ol>
+        <li>照比例只該折 7 × 1.9° = 13.4°</li>
+        <li>實際偏折 16.6° → 多折了 3.2°</li>
+        <li>交軸位置 2.63 R</li>
+      </ol>
+      <p class="ans">答：2.63 R——越邊緣，焦點越往前跑</p>
+      <button class="btn gold see" type="button" data-set='{"hR":0.7}'>▶ 看動畫</button>
+      <p class="note">瞳孔從 3 mm 放大到 6 mm：縱向球面像差 ∝ h² → 4 倍；模糊圈 ∝ d³ → 8 倍。這就是夜間近視、雷射後夜間眩光的原因之一。</p>
+    </div>
+  </section>
+
+  <div class="sumup">
+    <h2>一分鐘總整理</h2>
+    <ul>
+      <li><b>阿貝數</b>：ν = (n<sub>d</sub> − 1) ÷ (n<sub>F</sub> − n<sub>C</sub>)；ν 大，色散小。</li>
+      <li><b>縱向色像差</b>：LCA = P ÷ ν（單位 D）；藍光焦點在前、紅光在後。</li>
+      <li><b>橫向色像差</b>：TCA = P × h ÷ ν（單位 Δ，h 用公分）；從光學中心看就沒有。</li>
+      <li><b>紅綠測試</b>：用縱向色像差；紅清楚加負、綠清楚加正。</li>
+      <li><b>球面像差</b>：邊緣光線折太多、焦點較近；瞳孔越大越嚴重。</li>
+    </ul>
+    <p class="note">這頁沒做成動畫、但課程裡要記的：鏡片傾斜 P<sub>S</sub> = P(1 + sin²θ / 2n)、P<sub>C</sub> = P<sub>S</sub> tan²θ（前傾軸 180、包覆軸 90）；正鏡片枕狀、負鏡片桶狀畸變；離焦與散光是低階像差（眼鏡可矯正），彗差、球面像差是高階。</p>
+  </div>
+</main>
+
+<script src="../../vendor/three/three.min.js"></script>
+<script>
+/* LAB-CORE-BEGIN（7 頁共用，請勿個別修改；要改請改 _template.html 再同步） */
+(function () {
+  'use strict';
+  var T = window.THREE;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var defs = {}, secs = {}, active = null, renderer = null, canvas = null, raf = 0, last = 0, clock = 0, paused = !!reduce, dirty = true, glFail = false, ro = null;
+  var LAB = window.LAB = { THREE: T, frames: 0, ready: false, reduce: !!reduce };
+  LAB.C = { bg: 0x070b18, ray: 0xffd166, ray2: 0x6ee7ff, lens: 0x7dd3fc, red: 0xff7b7b, green: 0x7bed9f, blue: 0x74b9ff, violet: 0xb9a2ff, white: 0xf8fafc, dim: 0x64748b, axis: 0x475569, retina: 0xffa8a8 };
+
+  /* ---------- 小工具 ---------- */
+  LAB.fmt = function (x, d) { if (!isFinite(x)) return x > 0 ? '∞' : x < 0 ? '−∞' : '—'; var s = Number(x).toFixed(d == null ? 2 : d); if (/^-0(\.0*)?$/.test(s)) s = s.slice(1); return s.replace('-', '−'); };
+  LAB.sgn = function (x, d) { var s = LAB.fmt(x, d); return (x > 0 && s.charAt(0) !== '−' && isFinite(x) ? '+' : '') + s; };
+  LAB.clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+  function V(p) { return new T.Vector3(p[0], p[1], p[2] || 0); }
+  /* 折線：pts = [[x,y,z], …]；opt: {opacity, dashed} */
+  LAB.line = function (pts, color, opt) {
+    opt = opt || {};
+    var g = new T.BufferGeometry().setFromPoints(pts.map(V));
+    var m = opt.dashed ? new T.LineDashedMaterial({ color: color, dashSize: opt.dash || .12, gapSize: opt.gap || .1, transparent: true, opacity: opt.opacity == null ? 1 : opt.opacity })
+      : new T.LineBasicMaterial({ color: color, transparent: true, opacity: opt.opacity == null ? 1 : opt.opacity });
+    var l = new T.Line(g, m); if (opt.dashed) l.computeLineDistances(); return l;
+  };
+  LAB.setLine = function (l, pts) { l.geometry.dispose(); l.geometry = new T.BufferGeometry().setFromPoints(pts.map(V)); if (l.material.isLineDashedMaterial) l.computeLineDistances(); };
+  /* 粗一點的光線（圓管）：兩點之間 */
+  LAB.tube = function (a, b, color, r) { var m = new T.Mesh(new T.CylinderGeometry(r || .012, r || .012, 1, 8), new T.MeshBasicMaterial({ color: color, transparent: true })); LAB.setTube(m, a, b); return m; };
+  LAB.setTube = function (m, a, b) { var A = V(a), B = V(b), d = B.clone().sub(A), len = d.length() || 1e-6; m.position.copy(A).addScaledVector(d, .5); m.scale.set(1, len, 1); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); };
+  LAB.dot = function (color, r) { return new T.Mesh(new T.SphereGeometry(r || .05, 20, 14), new T.MeshBasicMaterial({ color: color })); };
+  /* 文字標籤（永遠面向鏡頭）；h = 場景單位的字高 */
+  LAB.text = function (str, opt) {
+    opt = opt || {};
+    var c = document.createElement('canvas'), tex = new T.CanvasTexture(c);
+    var sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    sp.userData = { c: c, tex: tex, color: opt.color || '#eef2ff', h: opt.h || .22 }; sp.renderOrder = 10;
+    LAB.setText(sp, str); return sp;
+  };
+  LAB.setText = function (sp, str) {
+    var u = sp.userData; if (u.str === str) return; u.str = str;
+    var c = u.c, x = c.getContext('2d'), fs = 56, font = '700 ' + fs + 'px "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif';
+    x.font = font; var w = Math.ceil(x.measureText(str).width) + 16;
+    var nw = Math.max(16, w); if (c.width !== nw || c.height !== fs + 20) u.tex.dispose();   // 畫布大小變了要丟掉舊貼圖，否則 WebGL 不會更新
+    c.width = nw; c.height = fs + 20; x = c.getContext('2d'); x.font = font; x.textBaseline = 'middle'; x.fillStyle = u.color; x.fillText(str, 8, c.height / 2);
+    u.tex.needsUpdate = true; sp.scale.set(u.h * c.width / c.height, u.h, 1);
+  };
+  /* 透鏡：壓扁的半透明球；光軸沿 x */
+  LAB.lens = function (h, thick, color) { var m = new T.Mesh(new T.SphereGeometry(1, 32, 20), new T.MeshPhongMaterial({ color: color || LAB.C.lens, transparent: true, opacity: .35, shininess: 90, depthWrite: false })); m.scale.set(thick || .12, h || 1, h || 1); return m; };
+  LAB.axis = function (x0, x1) { return LAB.line([[x0, 0, 0], [x1, 0, 0]], LAB.C.axis, { dashed: true, opacity: .8 }); };
+  LAB.arrow = function (from, to, color) { var a = V(from), d = V(to).sub(a), len = d.length() || 1e-6; return new T.ArrowHelper(d.normalize(), a, len, color, Math.min(.18, len * .3), Math.min(.1, len * .18)); };
+  LAB.setArrow = function (ar, from, to) { var a = V(from), d = V(to).sub(a), len = d.length() || 1e-6; ar.position.copy(a); ar.setDirection(d.normalize()); ar.setLength(len, Math.min(.18, len * .3), Math.min(.1, len * .18)); };
+
+  /* ---------- 場景註冊 ---------- */
+  /* def = { camera:{pos:[x,y,z], target:[x,y,z], fov, orbit}, animated, setup(S), update(S,P,t), compute(P) } */
+  LAB.scene = function (id, def) { defs[id] = def; };
+
+  function readP(sec) {
+    var P = {};
+    sec.el.querySelectorAll('[data-p]').forEach(function (el) {
+      var k = el.dataset.p;
+      if (el.classList.contains('seg')) { var on = el.querySelector('button.on') || el.querySelector('button'); P[k] = on ? on.dataset.v : ''; }
+      else if (el.type === 'checkbox') P[k] = el.checked ? 1 : 0;
+      else if (el.tagName === 'SELECT') P[k] = el.value;
+      else P[k] = parseFloat(el.value);
+    });
+    return P;
+  }
+  function decimals(el) { var s = String(el.step || '1'); return s.indexOf('.') < 0 ? 0 : s.split('.')[1].length; }
+  function refresh(sec) {
+    var P = sec.P = readP(sec);
+    sec.el.querySelectorAll('output[data-o]').forEach(function (o) {
+      var inp = sec.el.querySelector('input[data-p="' + o.dataset.o + '"]'); if (!inp) return;
+      var v = parseFloat(inp.value), d = o.dataset.fix != null ? +o.dataset.fix : decimals(inp);
+      o.textContent = (o.dataset.sign ? LAB.sgn(v, d) : LAB.fmt(v, d)) + (o.dataset.unit || '');
+    });
+    var def = defs[sec.id];
+    if (def && def.compute) {
+      var R = {}; try { R = def.compute(P, sec.el) || {}; } catch (e) { console.error(e); }
+      Object.keys(R).forEach(function (k) { sec.el.querySelectorAll('[data-r="' + k + '"]').forEach(function (n) { n.textContent = R[k]; }); });
+    }
+    dirty = true; kick();
+  }
+  function setP(sec, vals) {
+    Object.keys(vals).forEach(function (k) {
+      var el = sec.el.querySelector('[data-p="' + k + '"]'); if (!el) return;
+      if (el.classList.contains('seg')) el.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(vals[k])); });
+      else if (el.type === 'checkbox') el.checked = !!vals[k];
+      else el.value = vals[k];
+    });
+    refresh(sec);
+  }
+  LAB.set = function (id, vals) { if (secs[id]) setP(secs[id], vals); };
+  LAB.get = function (id) { return secs[id] ? secs[id].P : null; };
+
+  /* ---------- WebGL：整頁只用一個 renderer，畫布搬到目前看的那一格 ---------- */
+  function initGL() {
+    if (renderer || glFail) return !!renderer;
+    try {
+      if (!T) throw new Error('three.js 沒有載入');
+      canvas = document.createElement('canvas');
+      renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(LAB.C.bg, 1);
+      canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); });
+      canvas.addEventListener('webglcontextrestored', function () { dirty = true; kick(); });
+      bindOrbit();
+    } catch (e) {
+      glFail = true; renderer = null; console.warn('WebGL 無法使用：', e && e.message);
+      Object.keys(secs).forEach(function (id) { var st = secs[id].stage; if (st && !st.querySelector('.nogl')) st.insertAdjacentHTML('beforeend', '<div class="nogl">這台裝置現在無法顯示 3D 動畫；下面的公式、拉桿與例題仍然可以用。</div>'); });
+    }
+    return !!renderer;
+  }
+  function build(sec) {
+    if (sec.S) return;
+    var def = defs[sec.id] || {}, cam = def.camera || {};
+    var scene = new T.Scene(), camera = new T.PerspectiveCamera(cam.fov || 40, 16 / 9, .05, 200);
+    var pos = cam.pos || [0, .8, 6], tg = cam.target || [0, 0, 0];
+    camera.position.set(pos[0], pos[1], pos[2]); camera.lookAt(tg[0], tg[1], tg[2]);
+    scene.add(new T.AmbientLight(0xffffff, .75)); var dl = new T.DirectionalLight(0xffffff, .9); dl.position.set(2, 4, 5); scene.add(dl);
+    var S = sec.S = { scene: scene, camera: camera, THREE: T, target: new T.Vector3(tg[0], tg[1], tg[2]), home: { pos: pos.slice(), tg: tg.slice() }, add: function (o) { scene.add(o); return o; } };
+    try { if (def.setup) def.setup(S, sec.P); } catch (e) { console.error(e); }
+  }
+  function size() {
+    if (!active || !renderer) return;
+    var w = active.stage.clientWidth, h = active.stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    var cam = active.S.camera; cam.aspect = w / h;
+    // 直式／窄畫面：自動拉遠，讓橫向的光路不會被裁掉
+    var def = defs[active.id] || {}, base = (def.camera && def.camera.fov) || 40, need = 16 / 9;
+    cam.fov = cam.aspect < need ? 2 * Math.atan(Math.tan(base * Math.PI / 360) * need / cam.aspect) * 180 / Math.PI : base;
+    cam.updateProjectionMatrix(); dirty = true;
+  }
+  function activate(sec) {
+    if (active === sec) return;
+    if (!initGL()) { active = sec; markNav(); return; }
+    if (active && active.stage && canvas.parentNode === active.stage) { try { active.stage.style.backgroundImage = 'url(' + canvas.toDataURL('image/jpeg', .8) + ')'; } catch (e) { } }
+    active = sec; build(sec);
+    sec.stage.insertBefore(canvas, sec.stage.firstChild);
+    if (ro) { ro.disconnect(); ro.observe(sec.stage); }
+    size(); dirty = true; markNav(); kick();
+  }
+  function markNav() { document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('on', !!active && a.getAttribute('href') === '#' + active.id); }); }
+  function frame(now) {
+    raf = 0;
+    if (!active || !renderer || document.hidden || !active.S) return;
+    var def = defs[active.id] || {}, moving = !paused && def.animated !== false;
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    if (moving) clock += dt;
+    if (moving || dirty) {
+      dirty = false;
+      try { if (def.update) def.update(active.S, active.P, clock); } catch (e) { console.error(e); }
+      renderer.render(active.S.scene, active.S.camera); LAB.frames++;
+    }
+    if (moving && active.onscreen) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && active && renderer && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  LAB.render = function () { dirty = true; kick(); };
+
+  /* 拖曳旋轉：滑鼠兩個方向都可以；觸控左右滑＝旋轉、上下滑＝捲動頁面；雙擊回到原本視角 */
+  function bindOrbit() {
+    var drag = null;
+    canvas.addEventListener('pointerdown', function (e) {
+      if (!active || !active.S) return; var def = defs[active.id] || {}; if (def.camera && def.camera.orbit === false) return;
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, touch: e.pointerType === 'touch' }; try { canvas.setPointerCapture(e.pointerId); } catch (er) { }
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id || !active || !active.S) return;
+      var S = active.S, off = S.camera.position.clone().sub(S.target), sph = new T.Spherical().setFromVector3(off);
+      sph.theta -= (e.clientX - drag.x) * .008; if (!drag.touch) sph.phi = LAB.clamp(sph.phi - (e.clientY - drag.y) * .008, .25, Math.PI - .25);
+      drag.x = e.clientX; drag.y = e.clientY;
+      S.camera.position.copy(S.target).add(new T.Vector3().setFromSpherical(sph)); S.camera.lookAt(S.target); dirty = true; kick();
+    });
+    var end = function (e) { if (drag && e.pointerId === drag.id) drag = null; };
+    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+    canvas.addEventListener('dblclick', function () { if (!active || !active.S) return; var S = active.S, h = S.home; S.camera.position.set(h.pos[0], h.pos[1], h.pos[2]); S.camera.lookAt(S.target); dirty = true; kick(); });
+  }
+
+  /* ---------- 啟動 ---------- */
+  LAB.back = function () { if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'lab-close' }, '*'); } catch (e) { } } else location.href = '../../index.html'; };
+  LAB.goto = function (id) { var sec = secs[id]; if (!sec) return; activate(sec); sec.onscreen = true; kick(); };
+  LAB.init = function () {
+    if (LAB.ready) return;
+    var nav = document.getElementById('nav');
+    document.querySelectorAll('section.idea[data-scene]').forEach(function (el, i) {
+      var id = el.dataset.scene, stage = el.querySelector('.stage'), sec = secs[id] = { id: id, el: el, stage: stage, P: {}, onscreen: false, ratio: 0 };
+      if (!el.id) el.id = id;
+      if (nav) nav.insertAdjacentHTML('beforeend', '<a href="#' + el.id + '">' + (i + 1) + ' ' + (el.dataset.short || '') + '</a>');
+      if (stage) {
+        stage.insertAdjacentHTML('beforeend', '<span class="hint">拖曳可旋轉</span><button type="button" class="pp" aria-label="暫停或播放動畫"></button>');
+        stage.querySelector('.pp').addEventListener('click', function () { paused = !paused; syncPP(); dirty = true; kick(); });
+        var def = defs[id] || {}; if (def.camera && def.camera.orbit === false) stage.querySelector('.hint').remove();
+      }
+      el.addEventListener('input', function (e) { if (e.target.closest('[data-p]')) refresh(sec); });
+      el.addEventListener('change', function (e) { if (e.target.closest('[data-p]')) refresh(sec); });
+      el.addEventListener('click', function (e) {
+        var sb = e.target.closest('.seg[data-p] button'); if (sb) { sb.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === sb); }); refresh(sec); return; }
+        var b = e.target.closest('[data-set]'); if (!b) return;
+        var vals = {}; try { vals = JSON.parse(b.dataset.set); } catch (er) { console.error('data-set 不是 JSON', b.dataset.set); }
+        setP(sec, vals); activate(sec); sec.onscreen = true; kick();
+        if (stage) { stage.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash'); }
+      });
+      refresh(sec);
+    });
+    function syncPP() { document.querySelectorAll('.stage .pp').forEach(function (b) { b.textContent = paused ? '▶' : '⏸'; }); }
+    syncPP();
+    var back = document.getElementById('back'); if (back) back.addEventListener('click', LAB.back);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && window.parent !== window) LAB.back(); });
+    if (window.ResizeObserver) ro = new ResizeObserver(function () { size(); kick(); }); else window.addEventListener('resize', function () { size(); kick(); });
+    var ids = Object.keys(secs);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { var sec = secs[en.target.parentNode.dataset.scene]; if (sec) { sec.ratio = en.isIntersecting ? en.intersectionRatio : 0; sec.onscreen = en.isIntersecting; } });
+        var best = null; ids.forEach(function (id) { var s = secs[id]; if (s.ratio > 0 && (!best || s.ratio > best.ratio + .05)) best = s; });
+        if (best) activate(best);
+        if (active && active.onscreen) kick(); else stop();
+      }, { threshold: [0, .15, .3, .5, .7, .9] });
+      ids.forEach(function (id) { if (secs[id].stage) io.observe(secs[id].stage); });
+    } else if (ids.length) { secs[ids[0]].onscreen = true; activate(secs[ids[0]]); }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else { dirty = true; kick(); } });
+    window.addEventListener('pagehide', function () {
+      stop();
+      ids.forEach(function (id) { var S = secs[id].S; if (S) S.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); var m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(function (x) { if (x.map) x.map.dispose(); x.dispose(); }); }); secs[id].S = null; });
+      if (renderer) { renderer.dispose(); renderer = null; } active = null;
+    });
+    LAB.ready = true;
+  };
+  Object.defineProperty(LAB, 'active', { get: function () { return active ? active.id : null; } });
+  Object.defineProperty(LAB, 'paused', { get: function () { return paused; } });
+})();
+/* LAB-CORE-END */
+</script>
+<script>
+/* ===== 第 11 單元：眼球像差 =====
+ * 座標慣例：光軸沿 x，光由左往右（+x）；y 向上；z 朝觀眾。
+ * compute(P) 只算數字；update(S,P,t) 只管畫面；兩者共用下面 M 的算式。 */
+(function () {
+  var L = LAB, C = L.C, T = L.THREE;
+  var BLUE = 0x74b9ff, RED = 0xff7b7b, YEL = 0xffd166, GRN = 0x7bed9f, WHITE = 0xf8fafc;
+
+  /* ---------- 共用算式（compute 與 update 都用這裡） ---------- */
+  var M = {
+    abbe: function (nd, dn) { return (nd - 1) / dn; },
+    lca: function (P, nu) { return P / nu; },
+    tca: function (P, hmm, nu) { var Z = Math.abs(P) * hmm / 10; return { hcm: hmm / 10, Z: Z, T: Z / nu }; },
+    duo: function (e, add) { var net = e + add, g = net + .25, r = net - .25; return { net: net, g: g, r: r, win: Math.abs(g) === Math.abs(r) ? 0 : (Math.abs(r) < Math.abs(g) ? 1 : -1) }; },
+    sa: function (hR) {
+      var n = 1.5, i = Math.asin(hR), r = Math.asin(hR / n), dev = i - r, hit = 1 - Math.cos(i);
+      return { i: i, r: r, dev: dev, hit: hit, x: hit + hR / Math.tan(dev), par: hR * (n - 1) / n };
+    }
+  };
+  var deg = function (a) { return a * 180 / Math.PI; };
+  /* 手機畫面窄，3D 標籤放大一點 */
+  var TS = window.innerWidth < 560 ? 1.6 : 1, text0 = L.text;
+  /* 換字時畫布大小會變：先丟掉舊貼圖再更新，否則 WebGL2 不會重新配置貼圖、字不會變 */
+  var setTxt = function (sp, str) { if (sp.userData.str !== str) { sp.userData.tex.dispose(); L.setText(sp, str); } };
+  var text = function (str, opt) { opt = opt || {}; return text0(str, { color: opt.color, h: (opt.h || .22) * TS }); };
+
+  /* ---------- 小工具：一圈光線（3D 光錐） ---------- */
+  function fan(S, color, n, r, op) {
+    var a = [];
+    for (var k = 0; k < n; k++) { var m = S.add(L.tube([0, 0, 0], [1, 0, 0], color, r || .012)); if (op != null) m.material.opacity = op; a.push(m); }
+    return a;
+  }
+  /* 第 k 條：從 (x0, 半徑 r0) 到 (x1, 半徑 r1)，繞光軸一圈；cy＝光軸的 y */
+  function setFan(a, x0, r0, x1, r1, cy) {
+    cy = cy || 0;
+    for (var k = 0; k < a.length; k++) {
+      var ang = (k + .5) / a.length * Math.PI * 2, c = Math.cos(ang), s = Math.sin(ang);
+      L.setTube(a[k], [x0, cy + r0 * c, r0 * s], [x1, cy + r1 * c, r1 * s]);
+    }
+  }
+  function disc(color, op) {
+    var m = new T.Mesh(new T.CircleGeometry(1, 40), new T.MeshBasicMaterial({ color: color, transparent: true, opacity: op == null ? .6 : op, side: T.DoubleSide, depthWrite: false }));
+    m.rotation.y = -Math.PI / 2; return m;
+  }
+  function wall(w, h, color, op) {
+    var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: color, transparent: true, opacity: op == null ? .55 : op, side: T.DoubleSide, depthWrite: false }));
+    m.rotation.y = -Math.PI / 2; return m;
+  }
+
+  /* ================= 1 阿貝數：稜鏡把白光分開 ================= */
+  L.scene('s1', {
+    camera: { pos: [-1.2, 1.1, 6.6], target: [0, -.35, 0] },
+    compute: function (P) {
+      var nu = M.abbe(P.nd, P.dn);
+      return { top: L.fmt(P.nd - 1, 3), bot: L.fmt(P.dn, 4), nu: L.fmt(nu, 2), say: nu >= 45 ? '色散小' : nu >= 35 ? '色散中等' : '色散大，彩色邊明顯' };
+    },
+    setup: function (S) {
+      var sh = new T.Shape(); sh.moveTo(-.8, -.7); sh.lineTo(.8, -.7); sh.lineTo(0, .9); sh.closePath();
+      var g = new T.ExtrudeGeometry(sh, { depth: 1.2, bevelEnabled: false }); g.translate(0, 0, -.6);
+      S.add(new T.Mesh(g, new T.MeshPhongMaterial({ color: C.lens, transparent: true, opacity: .3, shininess: 90, depthWrite: false })));
+      S.add(new T.LineSegments(new T.EdgesGeometry(g), new T.LineBasicMaterial({ color: C.lens, transparent: true, opacity: .7 })));
+      S.add(L.tube([-3.3, -.55, 0], [-.45, 0, 0], WHITE, .02));
+      S.add(L.tube([-.45, 0, 0], [.45, 0, 0], WHITE, .016));
+      S.straight = S.add(L.line([[.45, 0, 0], [2.7, 0, 0]], C.dim, { dashed: true, opacity: .8 }));
+      S.add(wall(2.2, 3.4, 0x26315c, .7)).position.set(2.7, -.75, 0);
+      S.rays = [S.add(L.tube([0, 0, 0], [1, 0, 0], RED, .016)), S.add(L.tube([0, 0, 0], [1, 0, 0], YEL, .016)), S.add(L.tube([0, 0, 0], [1, 0, 0], BLUE, .016))];
+      S.dots = [S.add(L.dot(RED, .07)), S.add(L.dot(YEL, .07)), S.add(L.dot(BLUE, .07))];
+      S.pulse = [S.add(L.dot(RED, .04)), S.add(L.dot(YEL, .04)), S.add(L.dot(BLUE, .04))];
+      S.pin = S.add(L.dot(WHITE, .045));
+      S.add(text('白光', { color: '#f8fafc', h: .22 })).position.set(-2.6, -.05, 0);
+      S.lbBend = S.add(text('折多少：看 nd − 1', { color: '#ffd166', h: .2 })); S.lbBend.position.set(1.2, .42, 0);
+      S.lbSpread = S.add(text('岔開多少：看 nF − nC', { color: '#6ee7ff', h: .2 }));
+      S.lbNu = S.add(text('ν', { color: '#eef2ff', h: .3 })); S.lbNu.position.set(-2.1, 1.35, 0);
+    },
+    update: function (S, P, t) {
+      var nu = M.abbe(P.nd, P.dn);
+      var dY = (P.nd - 1) * 40, half = P.dn * 300;                  // 角度（度）：整體偏折、藍紅各自再偏多少（放大顯示）
+      var ds = [dY - half, dY, dY + half], x0 = .45, x1 = 2.7, u = (t * .45) % 1, ys = [];
+      for (var k = 0; k < 3; k++) {
+        var y1 = -Math.tan(ds[k] * Math.PI / 180) * (x1 - x0); ys.push(y1);
+        L.setTube(S.rays[k], [x0, 0, 0], [x1, y1, 0]);
+        S.dots[k].position.set(x1 - .02, y1, 0);
+        S.pulse[k].position.set(x0 + (x1 - x0) * u, y1 * u, 0);
+      }
+      var v = (t * .45 + .5) % 1; S.pin.position.set(-3.3 + 2.85 * v, -.55 + .55 * v, 0);
+      S.lbSpread.position.set(1.15, ys[2] - .45, 0);
+      setTxt(S.lbNu, 'ν = ' + L.fmt(nu, 1));
+    }
+  });
+
+  /* ================= 2 縱向色像差：三個顏色三個焦點 ================= */
+  L.scene('s2', {
+    camera: { pos: [.6, 1.4, 5.5], target: [-.8, -.15, 0] },
+    compute: function (P) { return { P: L.fmt(P.P, 2), nu: L.fmt(P.nu, 0), lca: L.fmt(M.lca(P.P, P.nu), 2) }; },
+    setup: function (S) {
+      S.add(L.axis(-3.4, 3.4));
+      S.add(L.lens(1.05, .13)).position.set(-2.6, 0, 0);
+      S.inc = fan(S, WHITE, 8, .013, .9);
+      S.fb = fan(S, BLUE, 8, .013, .9); S.fr = fan(S, RED, 8, .013, .9);
+      S.db = S.add(L.dot(BLUE, .075)); S.dy = S.add(L.dot(YEL, .055)); S.dr = S.add(L.dot(RED, .075));
+      S.bar = S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray2, .014));
+      S.t1 = S.add(L.tube([0, 0, 0], [0, 1, 0], C.ray2, .01)); S.t2 = S.add(L.tube([0, 0, 0], [0, 1, 0], C.ray2, .01));
+      S.lb = S.add(text('LCA', { color: '#6ee7ff', h: .24 }));
+      S.lbB = S.add(text('藍', { color: '#74b9ff', h: .24 })); S.lbR = S.add(text('紅', { color: '#ff7b7b', h: .24 }));
+      S.pulse = S.add(L.dot(WHITE, .04));
+    },
+    update: function (S, P, t) {
+      var lca = M.lca(P.P, P.nu), xl = -2.6, r0 = .85;
+      var xy = xl + 1.9 + 2.2 / P.P, off = 2.4 * lca, xb = xy - off, xr = xy + off;   // 焦點前後錯開量 ∝ LCA
+      setFan(S.inc, -3.4, r0, xl, r0);
+      var set = function (f, xf) { var x1 = xf + .4; setFan(f, xl, r0, x1, r0 * (1 - (x1 - xl) / (xf - xl))); };
+      set(S.fb, xb); set(S.fr, xr);
+      S.db.position.set(xb, 0, 0); S.dy.position.set(xy, 0, 0); S.dr.position.set(xr, 0, 0);
+      var yb = -1.25;
+      L.setTube(S.bar, [xb, yb, 0], [xr, yb, 0]); L.setTube(S.t1, [xb, yb - .09, 0], [xb, yb + .09, 0]); L.setTube(S.t2, [xr, yb - .09, 0], [xr, yb + .09, 0]);
+      setTxt(S.lb, 'LCA = ' + L.fmt(lca, 2) + ' D'); S.lb.position.set((xb + xr) / 2, yb - .3, 0);
+      S.lbB.position.set(xb, .34, 0); S.lbR.position.set(xr, .34, 0);
+      var u = (t * .35) % 1, x = -3.4 + (xy + 3.4) * u, y = x < xl ? r0 : r0 * (1 - (x - xl) / (xy - xl));
+      S.pulse.position.set(x, y * Math.cos(Math.PI / 8), y * Math.sin(Math.PI / 8));
+    }
+  });
+
+  /* ================= 3 橫向色像差：偏離光心＝稜鏡 ================= */
+  L.scene('s3', {
+    camera: { pos: [-.9, 1.3, 7], target: [.1, .45, 0] },
+    compute: function (P) {
+      var r = M.tca(P.P, P.h, P.nu);
+      return { hcm: L.fmt(r.hcm, 1), Z: L.fmt(r.Z, 2), tca: L.fmt(r.T, 2), say: r.Z === 0 ? '（沒有稜鏡效應，就沒有彩色邊）' : (P.P > 0 ? '（正鏡片：光往光心方向偏）' : '（負鏡片：光往外偏）') };
+    },
+    setup: function (S) {
+      S.add(L.axis(-3.4, 3));
+      S.plus = S.add(L.lens(1.25, .15)); S.plus.position.set(-1, 0, 0);
+      S.minus = S.add(new T.Mesh(new T.CylinderGeometry(1.25, 1.25, .1, 40), new T.MeshPhongMaterial({ color: C.violet, transparent: true, opacity: .35, shininess: 90, depthWrite: false })));
+      S.minus.rotation.z = Math.PI / 2; S.minus.position.set(-1, 0, 0);
+      S.add(L.dot(WHITE, .05)).position.set(-1, 0, 0);
+      S.lbLens = S.add(text('鏡片', { color: '#9aa7cc', h: .2 })); S.lbLens.position.set(-1, -1.5, 0);
+      S.add(wall(2, 4.6, 0x26315c, .7)).position.set(2.7, .5, 0);
+      S.inc = S.add(L.tube([0, 0, 0], [1, 0, 0], WHITE, .02));
+      S.hbar = S.add(L.tube([0, 0, 0], [0, 1, 0], GRN, .022));
+      S.lbH = S.add(text('h', { color: '#7bed9f', h: .24 }));
+      S.straight = S.add(L.tube([0, 0, 0], [1, 0, 0], C.dim, .006));
+      S.rb = S.add(L.tube([0, 0, 0], [1, 0, 0], BLUE, .016)); S.rr = S.add(L.tube([0, 0, 0], [1, 0, 0], RED, .016));
+      S.db = S.add(L.dot(BLUE, .07)); S.dr = S.add(L.dot(RED, .07)); S.d0 = S.add(L.dot(C.dim, .04));
+      S.lbZ = S.add(text('Z', { color: '#eef2ff', h: .2 }));
+      S.lbT = S.add(text('TCA', { color: '#6ee7ff', h: .22 }));
+      S.pb = S.add(L.dot(BLUE, .04)); S.pr = S.add(L.dot(RED, .04));
+    },
+    update: function (S, P, t) {
+      var r = M.tca(P.P, P.h, P.nu), xl = -1, xs = 2.7, y = P.h * .05;
+      S.plus.visible = P.P > 0; S.minus.visible = P.P < 0;
+      setTxt(S.lbLens, P.P > 0 ? '正鏡片' : P.P < 0 ? '負鏡片' : '平光（0 D）');
+      L.setTube(S.inc, [-3.4, y, 0], [xl, y, 0]);
+      L.setTube(S.hbar, [xl, 0, .02], [xl, Math.max(y, .001), .02]); S.hbar.visible = y > 0;
+      S.lbH.position.set(xl - .25, y / 2, 0); S.lbH.visible = y > 0;
+      var m = -(P.P > 0 ? 1 : P.P < 0 ? -1 : 0) * r.Z * .018, k = 5 / P.nu;        // 偏折斜率 ∝ Z；藍紅差 ∝ Z/ν（放大顯示）
+      var yb = y + m * (1 + k) * (xs - xl), yr = y + m * (1 - k) * (xs - xl);
+      L.setTube(S.straight, [xl, y, 0], [xs, y, 0]); S.d0.position.set(xs - .02, y, 0);
+      L.setTube(S.rb, [xl, y, .015], [xs, yb, .015]); L.setTube(S.rr, [xl, y, -.015], [xs, yr, -.015]);
+      S.db.position.set(xs - .03, yb, .02); S.dr.position.set(xs - .03, yr, -.02);
+      setTxt(S.lbZ, 'Z = ' + L.fmt(r.Z, 1) + ' Δ'); S.lbZ.position.set(.9, y + m * 1.9 + .32, 0);
+      setTxt(S.lbT, 'TCA = ' + L.fmt(r.T, 2) + ' Δ'); S.lbT.position.set(3.2, Math.max(yb, yr) + .32, 0);
+      var u = (t * .4) % 1, xx = -3.4 + (xs + 3.4) * u, f = xx < xl ? 0 : (xx - xl) / (xs - xl);
+      S.pb.position.set(xx, y + (yb - y) * f, .03); S.pr.position.set(xx, y + (yr - y) * f, -.03);
+    }
+  });
+
+  /* ================= 4 紅綠測試：眼睛裡的兩個焦點 ================= */
+  function chart(bg) {
+    var c = document.createElement('canvas'); c.width = 256; c.height = 160;
+    var tex = new T.CanvasTexture(c), sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    sp.scale.set(1.36, .85, 1); sp.renderOrder = 9; sp.userData = { c: c, tex: tex, bg: bg, key: '' }; return sp;
+  }
+  /* 視標：模糊用「多畫幾次、稍微錯開」做（各瀏覽器都能用） */
+  function drawChart(sp, blur, win) {
+    var u = sp.userData, key = blur.toFixed(1) + '|' + win; if (u.key === key) return; u.key = key;
+    var c = u.c, x = c.getContext('2d'); x.clearRect(0, 0, 256, 160);
+    x.fillStyle = u.bg; x.fillRect(6, 6, 244, 148);
+    x.font = '900 84px Arial, "Microsoft JhengHei", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#000';
+    var n = blur < .3 ? 1 : 16;
+    x.globalAlpha = n === 1 ? 1 : .14;
+    for (var k = 0; k < n; k++) { var a = k / n * Math.PI * 2, rr = n === 1 ? 0 : blur * (k % 2 ? 1 : .55); x.fillText('E 3', 128 + rr * Math.cos(a), 84 + rr * Math.sin(a)); }
+    x.globalAlpha = 1;
+    if (win) { x.lineWidth = 10; x.strokeStyle = '#ffd166'; x.strokeRect(5, 5, 246, 150); }
+    u.tex.needsUpdate = true;
+  }
+  L.scene('s4', {
+    camera: { pos: [-2.1, .9, 5.7], target: [-.6, .3, 0] },
+    compute: function (P) {
+      var d = M.duo(P.e, P.add);
+      return {
+        pos: d.net > 0 ? '視網膜前 ' + L.fmt(d.net, 2) + ' D' : d.net < 0 ? '視網膜後 ' + L.fmt(-d.net, 2) + ' D' : '剛好在視網膜上',
+        g: L.fmt(Math.abs(d.g), 2), r: L.fmt(Math.abs(d.r), 2),
+        res: d.win > 0 ? '紅色較清楚 → 加負（減正）' : d.win < 0 ? '綠色較清楚 → 加正（減負）' : '紅綠一樣清楚 → 終點'
+      };
+    },
+    setup: function (S) {
+      var ey = -.45, R = 1.2; S.ey = ey; S.R = R;
+      var ball = S.add(new T.Mesh(new T.SphereGeometry(R, 40, 28), new T.MeshPhongMaterial({ color: 0xcfd8ff, transparent: true, opacity: .13, shininess: 60, depthWrite: false })));
+      ball.position.set(0, ey, 0);
+      var ret = S.add(new T.Mesh(new T.SphereGeometry(R * .995, 40, 14, 0, Math.PI * 2, 0, .95), new T.MeshBasicMaterial({ color: C.retina, transparent: true, opacity: .28, side: T.DoubleSide, depthWrite: false })));
+      ret.rotation.z = -Math.PI / 2; ret.position.set(0, ey, 0);
+      S.add(L.lens(.55, .12)).position.set(-1.05, ey, 0);
+      S.add(L.line([[-3.4, ey, 0], [3.2, ey, 0]], C.axis, { dashed: true, opacity: .8 }));
+      S.inc = fan(S, WHITE, 8, .012, .9);
+      S.fg = fan(S, GRN, 8, .011, .85); S.fr = fan(S, RED, 8, .011, .85);
+      S.dg = S.add(L.dot(GRN, .075)); S.dr = S.add(L.dot(RED, .075));
+      S.lg = S.add(text('綠', { color: '#7bed9f', h: .22 })); S.lr = S.add(text('紅', { color: '#ff7b7b', h: .22 }));
+      S.bg = S.add(disc(GRN, .55)); S.br = S.add(disc(RED, .55));
+      S.cr = S.add(chart('#e5484d')); S.cr.position.set(-1.45, 1.58, 0);
+      S.cg = S.add(chart('#2fbf71')); S.cg.position.set(.25, 1.58, 0);
+      S.lbRet = S.add(text('視網膜', { color: '#ffa8a8', h: .2 })); S.lbRet.position.set(1.55, ey - 1.15, 0);
+      S.lbRes = S.add(text(' ', { color: '#ffd166', h: .24 })); S.lbRes.position.set(-2.3, .42, 0);
+      S.pulse = S.add(L.dot(WHITE, .04));
+    },
+    update: function (S, P, t) {
+      var d = M.duo(P.e, P.add), ey = S.ey, xp = -1.05, xr = S.R, r0 = .4, k = .8;
+      var xg = xr - d.g * k, xrd = xr - d.r * k;                       // 1 D → 0.8 場景單位；＋在視網膜前
+      var end = function (xf) { return r0 * (1 - (xr - xp) / (xf - xp)); };
+      var rg = end(xg), rr = end(xrd);
+      setFan(S.inc, -3.4, r0, xp, r0, ey);
+      setFan(S.fg, xp, r0, xr, rg, ey); setFan(S.fr, xp, r0, xr, rr, ey);
+      S.dg.position.set(xg, ey, 0); S.dr.position.set(xrd, ey, 0);
+      S.lg.position.set(xg, ey + .3, 0); S.lr.position.set(xrd, ey - .3, 0);
+      var sg = Math.max(Math.abs(rg), .025), sr = Math.max(Math.abs(rr), .025);
+      S.bg.scale.set(sg, sg, 1); S.br.scale.set(sr, sr, 1);
+      var gFront = sg < sr;                                             // 小的光圈畫在前面才看得到
+      S.bg.position.set(xr + (gFront ? -.02 : -.01), ey, 0); S.br.position.set(xr + (gFront ? -.01 : -.02), ey, 0);
+      drawChart(S.cg, Math.abs(d.g) * 16, d.win < 0 ? 1 : 0); drawChart(S.cr, Math.abs(d.r) * 16, d.win > 0 ? 1 : 0);
+      setTxt(S.lbRes, d.win > 0 ? '紅清楚 → 加負' : d.win < 0 ? '綠清楚 → 加正' : '一樣清楚＝終點');
+      var u = (t * .4) % 1, x = -3.4 + (xr + 3.4) * u, xf = (xg + xrd) / 2, y = x < xp ? r0 : r0 * (1 - (x - xp) / (xf - xp));
+      S.pulse.position.set(x, ey + y, 0);
+    }
+  });
+
+  /* ================= 5 球面像差：邊緣光線折太多 ================= */
+  L.scene('s5', {
+    camera: { pos: [1.5, 1.5, 6.6], target: [0, 0, 0] },
+    compute: function (P) {
+      var s = M.sa(P.hR);
+      return { i: L.fmt(deg(s.i), 1), r: L.fmt(deg(s.r), 1), dev: L.fmt(deg(s.dev), 1), par: L.fmt(deg(s.par), 1), x: L.fmt(s.x, 2), lsa: L.fmt(3 - s.x, 2) };
+    },
+    setup: function (S) {
+      var R = 1.5, xc = -1; S.R = R; S.xv = xc - R; S.xc = xc;
+      S.add(L.axis(-3.4, 3.4));
+      var cap = S.add(new T.Mesh(new T.SphereGeometry(R, 48, 24, 0, Math.PI * 2, 0, 1.3), new T.MeshPhongMaterial({ color: C.lens, transparent: true, opacity: .28, shininess: 90, side: T.DoubleSide, depthWrite: false })));
+      cap.rotation.z = Math.PI / 2; cap.position.set(xc, 0, 0);
+      S.add(L.dot(C.lens, .05)).position.set(xc, 0, 0);
+      S.add(text('球心 C', { color: '#7dd3fc', h: .18 })).position.set(xc, -.25, 0);
+      S.add(text('空氣', { color: '#9aa7cc', h: .18 })).position.set(-3.0, -1.2, 0);
+      S.add(text('玻璃 n = 1.5', { color: '#9aa7cc', h: .18 })).position.set(.4, -1.45, 0);
+      S.pin = fan(S, WHITE, 8, .008, .5); S.pout = fan(S, WHITE, 8, .008, .5);
+      S.min = fan(S, YEL, 10, .013, .95); S.mout = fan(S, YEL, 10, .013, .9);
+      S.normal = S.add(L.tube([0, 0, 0], [1, 0, 0], C.lens, .006));
+      var xf = S.xv + 3 * R; S.xf = xf;
+      S.add(L.dot(WHITE, .07)).position.set(xf, 0, 0);
+      S.add(text('近軸焦點 3.00 R', { color: '#f8fafc', h: .19 })).position.set(xf + .2, .5, 0);
+      S.dm = S.add(L.dot(YEL, .08));
+      S.lbM = S.add(text(' ', { color: '#ffd166', h: .21 }));
+      S.gap = S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray2, .02));
+      S.pulse = S.add(L.dot(WHITE, .045));
+      var s0 = M.sa(.1), h0 = .1 * R, xh0 = S.xv + s0.hit * R, x0 = S.xv + s0.x * R, xe = 3.4;
+      setFan(S.pin, -3.4, h0, xh0, h0); setFan(S.pout, xh0, h0, xe, h0 * (1 - (xe - xh0) / (x0 - xh0)));
+    },
+    update: function (S, P, t) {
+      var s = M.sa(P.hR), R = S.R, h = P.hR * R, xh = S.xv + s.hit * R, xm = S.xv + s.x * R, xe = 3.4;
+      setFan(S.min, -3.4, h, xh, h); setFan(S.mout, xh, h, xe, h * (1 - (xe - xh) / (xm - xh)));
+      S.dm.position.set(xm, 0, 0);
+      setTxt(S.lbM, '邊緣光線交在 ' + L.fmt(s.x, 2) + ' R'); S.lbM.position.set(xm - .2, -.38, 0);
+      L.setTube(S.gap, [xm, 0, 0], [S.xf, 0, 0]);
+      // 法線：球心 → 入射點（再往外延長一點），畫在最上面那一圈位置
+      var ang = .5 / S.min.length * Math.PI * 2, c = Math.cos(ang), sn = Math.sin(ang), dx = xh - S.xc, e = 1.35;
+      L.setTube(S.normal, [S.xc, 0, 0], [S.xc + dx * e, h * c * e, h * sn * e]);
+      var u = (t * .35) % 1, x = -3.4 + (xe + 3.4) * u, y = x < xh ? h : h * (1 - (x - xh) / (xm - xh));
+      S.pulse.position.set(x, y * c, y * sn);
+    }
+  });
+
+  L.init();
+})();
+</script>
+</body>
+</html>

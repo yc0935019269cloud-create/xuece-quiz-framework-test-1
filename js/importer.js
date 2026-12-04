@@ -365,6 +365,8 @@ const IMP = (() => {
       l.id = l.id && /^[a-z0-9][a-z0-9-]*$/i.test(l.id) ? String(l.id).toLowerCase() : 'l' + (li + 1);
       l.title = str(l.title) || `第 ${li + 1} 課`;
       const base = p.id + '/' + l.id, steps = [];
+      // launch 課：點了直接開一個獨立網頁（只接受專案內的相對 .html 路徑），不需要步驟
+      if (l.launch !== undefined) { const u = str(l.launch); if (/^[\w\-./]+\.html$/.test(u) && !/(^\/|\.\.|\/\/)/.test(u)) { outL.push({ id: l.id, title: l.title, launch: u, goals: (l.goals || []).map(str), steps: [] }); return; } W.push(`「${l.title}」的 launch 路徑不正確，已略過`); if (!(l.steps || []).length) return; delete l.launch; }
       (l.steps || []).forEach((s, si) => {
         const where = `「${l.title}」第 ${si + 1} 步`;
         s.type = { 導入: 'intro', 概念: 'card', 檢核: 'check', 範例: 'example', 實戰: 'practice', 回顧: 'recap', 圖解: 'diagram', 互動: 'interactive' }[s.type] || s.type;
@@ -759,5 +761,5 @@ const IMP = (() => {
     const it = loaded.filter(i => i.kind !== 'subjects');
     return it.length ? `已導入 ${it.filter(i => i.kind === 'bank').length} 份題本、${it.filter(i => i.kind === 'learn').length} 個學習單元` : '選資料夾，自動辨識題庫與學習單元';
   }
-  return { load, screen, scan, tileDesc, looseJSON, parseCSV, normQuestion, resolveSubject, guessYear, get loaded() { return loaded; } };
+  return { load, screen, scan, tileDesc, looseJSON, parseCSV, normQuestion, normPack, resolveSubject, guessYear, get loaded() { return loaded; } };
 })();
