@@ -460,6 +460,8 @@ def validate_pack(pack, Q, subj_ids, exam_ids=()):
         R.err('pack.id', '只能用小寫英數與 -')
     if pack.get('subject') not in subj_ids:
         R.err('pack.subject', f'必須是 project.json 裡的科目 {subj_ids} 之一')
+    if 'practiceLimit' in pack and (type(pack['practiceLimit']) is not int or pack['practiceLimit'] < 1):
+        R.err('pack.practiceLimit', 'practiceLimit 必須是正整數')
     if isinstance(pack.get('path'), str):
         pack['path'] = [x.strip() for x in re.split(r'[/›>｜|]', pack['path']) if x.strip()]
     if pack.get('path') is not None and not (isinstance(pack['path'], list) and all(is_str(x) for x in pack['path'])):
@@ -569,6 +571,8 @@ def validate_pack(pack, Q, subj_ids, exam_ids=()):
         lids.add(L.get('id'))
         if not is_str(L.get('title')):
             R.err(W, '缺少 title')
+        if 'practiceLimit' in L and (type(L['practiceLimit']) is not int or L['practiceLimit'] < 1):
+            R.err(W, 'practiceLimit 必須是正整數')
         steps = L.get('steps')
         if L.get('launch') is not None:
             # launch 課：點了直接開一個獨立網頁，不需要步驟（見 docs/格式_學習模式.md）
