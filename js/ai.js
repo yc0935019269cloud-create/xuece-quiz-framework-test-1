@@ -203,7 +203,9 @@ const AI = (() => {
     const c = cfg();
     if (!c || !CLOUD.signedIn) { await refreshStatus(); U.toast('請先登入雲端帳號'); return; }
     if (S.st && S.st.reason === 'blocked') { U.toast('這個帳號的 AI 助教已被停用'); return; }
-    const pg = opt.noCtx ? null : (opt.page || page());
+    let pg = opt.noCtx ? null : (opt.page || page());
+    // 3D 動畫頁：送出前向頁面要一次最新的拉桿數值與畫面截圖
+    if (pg && pg.refresh) { if (S.fresh) return; S.fresh = true; try { pg = (await pg.refresh()) || pg; } catch (e) {} finally { S.fresh = false; } if (S.busy) return; }
     // 附上的題目：手動附的那題，加上學習頁面正在做的題庫題（同一題只附一次）
     const qs = opt.noCtx ? [] : [...new Set([pg && pg.qid, S.q].filter(Boolean))].map(id => Store.Q[id]).filter(Boolean);
     const q = qs[0] || null;
@@ -346,7 +348,8 @@ const AI = (() => {
     const pg = page();
     pageEl.hidden = !pg;
     if (!pg) return;
-    pageEl.innerHTML = `<button class="px-btn small blue" data-act="page" ${S.busy ? 'disabled' : ''}>✨ 把這頁講得更好懂</button><span class="dim" title="${U.esc(pg.label)}">📖 ${U.esc(pg.label)}・提問會附本頁文字${pg.images?.length ? `與 ${pg.images.length} 張圖` : ''}</span>`;
+    pageEl.innerHTML = `<button class="px-btn small blue" data-act="page" ${S.busy ? 'disabled' : ''}>✨ 把這頁講得更好懂</button><span class="dim" title="${U.esc(pg.label)}">📖 ${U.esc(pg.label)}・提問會附本頁文字${pg.images?.length ? `與 ${pg.images.length} 張圖` : ''}</span>`
+      + (pg.quick?.length ? `<div class="aip-quick">${pg.quick.map(q => `<button class="px-btn small" data-act="quick" data-q="${U.esc(q)}" ${S.busy ? 'disabled' : ''}>${U.esc(q)}</button>`).join('')}</div>` : '');
   }
   document.addEventListener('learnpage', () => { if (panel && !panel.hidden) drawPage(); });
   setInterval(() => { if (panel && !panel.hidden) U.$$('.ai-sec', panel).forEach(e => { e.textContent = `（${Math.round((Date.now() - +e.dataset.t0) / 1000)} 秒）`; }); }, 1000);
@@ -403,6 +406,7 @@ const AI = (() => {
         case 'table': tableForm.hidden = !tableForm.hidden; if (!tableForm.hidden) { flowForm.hidden = true; tableItems.querySelector('input').focus(); } return;
         case 'table-add': { const n = tableItems.children.length; if (n >= 6) return; const input = document.createElement('input'); input.className = 'px-in'; input.placeholder = `項目 ${n + 1}`; tableItems.appendChild(input); if (n + 1 === 6) a.disabled = true; input.focus(); return; }
         case 'page': return askPage();
+        case 'quick': return send(a.dataset.q);
         case 'close': return toggle(false);
         case 'new': S.msgs = []; S.q = null; draw(); return;
         case 'unq': S.q = null; draw(); return;
@@ -468,5 +472,11 @@ const AI = (() => {
   }
   mountMini();
 
-  return { open: () => toggle(true), toggle, askAbout, askPage, search };
+  /* 從 3D 動畫頁的「💬 問 AI」開啟：當頁內容由 LEARN_UI.pageCtx() 提供，問題框預填一個快捷問句 */
+  function openLab() {
+    toggle(true);
+    const pg = page();
+    if (pg && pg.quick?.length && !inp.value.trim()) { inp.value = pg.quick[0]; if (!matchMedia('(pointer:coarse)').matches) inp.select(); }
+  }
+  return { open: () => toggle(true), toggle, askAbout, askPage, search, openLab };
 })();

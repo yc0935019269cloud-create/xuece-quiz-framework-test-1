@@ -16,6 +16,9 @@ button, input, select { font: inherit; }
 .btn { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 10px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
 .btn:hover { border-color: var(--cyan); }
 .btn.gold { background: var(--gold); color: #1b1300; border-color: var(--gold); font-weight: 700; }
+.top .askai { flex: none; border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
+.aitip { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30; max-width: 520px; margin: 0 auto; padding: 10px 14px; background: var(--panel2); border: 1px solid var(--cyan); border-radius: 12px; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+.aitip a { color: var(--cyan); }
 .nav { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; position: sticky; top: 49px; z-index: 19; background: rgba(11,16,32,.94); border-bottom: 1px solid var(--line); scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .nav a { flex: none; color: var(--dim); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
@@ -75,6 +78,8 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
   .ctl { grid-template-columns: 1fr auto; }
   .ctl input[type=range] { grid-column: 1 / -1; grid-row: 2; }
   .top h1 { font-size: 14px; }
+  .top { gap: 6px; padding: 8px; }
+  .top .btn { padding: 7px 9px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage.flash { animation: none; } }
 /* LAB-CSS-END */
@@ -374,7 +379,7 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
       var R = {}; try { R = def.compute(P, sec.el) || {}; } catch (e) { console.error(e); }
       Object.keys(R).forEach(function (k) { sec.el.querySelectorAll('[data-r="' + k + '"]').forEach(function (n) { n.textContent = R[k]; }); });
     }
-    dirty = true; kick();
+    dirty = true; kick(); aiPush();
   }
   function setP(sec, vals) {
     Object.keys(vals).forEach(function (k) {
@@ -428,12 +433,12 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
   }
   function activate(sec) {
     if (active === sec) return;
-    if (!initGL()) { active = sec; markNav(); return; }
+    if (!initGL()) { active = sec; markNav(); aiPush(); return; }
     if (active && active.stage && canvas.parentNode === active.stage) { try { active.stage.style.backgroundImage = 'url(' + canvas.toDataURL('image/jpeg', .8) + ')'; } catch (e) { } }
     active = sec; build(sec);
     sec.stage.insertBefore(canvas, sec.stage.firstChild);
     if (ro) { ro.disconnect(); ro.observe(sec.stage); }
-    size(); dirty = true; markNav(); kick();
+    size(); dirty = true; markNav(); kick(); aiPush();
   }
   function markNav() { document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('on', !!active && a.getAttribute('href') === '#' + active.id); }); }
   function frame(now) {
@@ -472,6 +477,62 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
     canvas.addEventListener('dblclick', function () { if (!active || !active.S) return; var S = active.S, h = S.home; S.camera.position.set(h.pos[0], h.pos[1], h.pos[2]); S.camera.lookAt(S.target); dirty = true; kick(); });
   }
 
+  /* ---------- 問 AI：把「目前這一格」的文字、拉桿數值、算出的結果與畫面截圖交給外層網頁的 AI 助教（js/ai.js）。這一頁自己不連外、不放金鑰 ---------- */
+  var embedded = false, aiOn = false, aiTimer = 0;
+  try { embedded = !!window.parent && window.parent !== window; } catch (e) { }
+  function txt(el) {
+    if (!el) return '';
+    var c = el.cloneNode(true);
+    c.querySelectorAll('button, .no, .pp, .hint, canvas').forEach(function (n) { n.remove(); });
+    Array.prototype.slice.call(c.querySelectorAll('.fr')).reverse().forEach(function (f) { var a = f.children[0], b = f.children[1]; f.replaceWith(document.createTextNode('(' + (a ? a.textContent : '') + ')/(' + (b ? b.textContent : '') + ')')); });
+    c.querySelectorAll('sup').forEach(function (n) { n.insertAdjacentText('beforebegin', '^'); });
+    c.querySelectorAll('sub').forEach(function (n) { n.insertAdjacentText('beforebegin', '_'); });
+    c.querySelectorAll('small, li, p, h3, summary, br, div').forEach(function (n) { n.insertAdjacentText('beforebegin', '\n'); });
+    return c.textContent.replace(/[ \t 　]+/g, ' ').replace(/ *\n\s*/g, '\n').trim();
+  }
+  function ctlList(sec) {
+    var out = [];
+    sec.el.querySelectorAll('[data-p]').forEach(function (el) {
+      var row = el.closest('.ctl') || el.closest('label'), sp = row && row.querySelector('span'), name = sp && !sp.contains(el) && txt(sp) ? txt(sp) : (el.getAttribute('aria-label') || '選項 ' + el.dataset.p), val;
+      if (el.classList.contains('seg')) { var on = el.querySelector('button.on') || el.querySelector('button'); val = on ? on.textContent.trim() : ''; }
+      else if (el.type === 'checkbox') val = el.checked ? '開' : '關';
+      else if (el.tagName === 'SELECT') val = el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : el.value;
+      else { var o = sec.el.querySelector('output[data-o="' + el.dataset.p + '"]'); val = o && o.textContent ? o.textContent.trim() : el.value; if (el.type === 'range') val += '（可調範圍 ' + el.min + ' ～ ' + el.max + '）'; }
+      out.push({ key: el.dataset.p, name: name, value: val });
+    });
+    return out;
+  }
+  function shot(sec) {
+    if (!renderer || !canvas || canvas.parentNode !== sec.stage || !sec.S) return '';
+    try {
+      var def = defs[sec.id] || {}; if (def.update) def.update(sec.S, sec.P, clock); renderer.render(sec.S.scene, sec.S.camera);   // 先照目前數值重畫一張，截到的才是現在的畫面
+      var w = canvas.width, h = canvas.height, src = canvas; if (!w || !h) return '';
+      if (w > 1280) { var k = document.createElement('canvas'); k.width = 1280; k.height = Math.round(h * 1280 / w); k.getContext('2d').drawImage(canvas, 0, 0, k.width, k.height); src = k; }
+      return src.toDataURL('image/jpeg', .85);
+    } catch (e) { return ''; }
+  }
+  /* 回傳目前這一格的資訊（除錯也可以直接在主控台呼叫 LAB.aiCtx()）；noShot = true 不截圖 */
+  LAB.aiCtx = function (noShot) {
+    var ids = Object.keys(secs); if (!ids.length) return null;
+    var sec = active || secs[ids[0]], el = sec.el, h1 = document.querySelector('.top h1');
+    var all = function (q, max) { return Array.prototype.map.call(el.querySelectorAll(q), function (n) { var t = txt(n); return max && t.length > max ? t.slice(0, max) + '…' : t; }).filter(Boolean); };
+    return {
+      v: 1, page: location.pathname.split('/').pop(), unit: h1 ? txt(h1).replace(/^⚡\s*/, '') : document.title,
+      id: sec.id, idx: ids.indexOf(sec.id) + 1, total: ids.length, title: txt(el.querySelector('h2')), take: txt(el.querySelector('.take')),
+      formula: all('.formula'), legend: all('.legend > span'), controls: ctlList(sec), results: all('.out'), examples: all('.ex', 900),
+      paused: paused, shot: noShot ? '' : shot(sec)
+    };
+  };
+  function aiPost(act, id) { try { window.parent.postMessage({ type: 'lab-ai', act: act, id: id, ctx: LAB.aiCtx() }, '*'); } catch (e) { } }
+  function aiPush() { if (!aiOn || !embedded || !LAB.ready) return; clearTimeout(aiTimer); aiTimer = setTimeout(function () { aiPost('ctx'); }, 350); }
+  LAB.askAI = function () {
+    if (embedded) { aiOn = true; aiPost('open'); return; }
+    var t = document.querySelector('.aitip'); if (t) t.remove();
+    document.body.insertAdjacentHTML('beforeend', '<div class="aitip" role="status">💬 AI 助教要從「刷題地牢」的課程裡打開這一頁才能用：<a href="../../index.html">回到刷題地牢</a> → 學習模式 → 生理光學 → 這個單元的「3D 動畫」課。</div>');
+    t = document.querySelector('.aitip'); setTimeout(function () { if (t && t.parentNode) t.remove(); }, 9000);
+  };
+  window.addEventListener('message', function (e) { if (!embedded || e.source !== window.parent || !e.data || e.data.type !== 'lab-ai-req') return; aiOn = true; aiPost('ctx', e.data.id); });
+
   /* ---------- 啟動 ---------- */
   LAB.back = function () { if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'lab-close' }, '*'); } catch (e) { } } else location.href = '../../index.html'; };
   LAB.goto = function (id) { var sec = secs[id]; if (!sec) return; activate(sec); sec.onscreen = true; kick(); };
@@ -501,6 +562,8 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
     function syncPP() { document.querySelectorAll('.stage .pp').forEach(function (b) { b.textContent = paused ? '▶' : '⏸'; }); }
     syncPP();
     var back = document.getElementById('back'); if (back) back.addEventListener('click', LAB.back);
+    var top = document.querySelector('.top');
+    if (top && !document.getElementById('askai')) { top.insertAdjacentHTML('beforeend', '<button class="btn askai" id="askai" type="button" aria-label="問 AI 助教：這一格在講什麼">💬 問 AI</button>'); document.getElementById('askai').addEventListener('click', LAB.askAI); }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && window.parent !== window) LAB.back(); });
     if (window.ResizeObserver) ro = new ResizeObserver(function () { size(); kick(); }); else window.addEventListener('resize', function () { size(); kick(); });
     var ids = Object.keys(secs);

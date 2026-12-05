@@ -312,6 +312,7 @@ const LEARN_UI = (() => {
   /* 回傳 { label, text, images, qid, todo, query, subj, skip }；不在課程／知識筆記裡回傳 null。
    * qid：實戰的題庫題（題目由 ai.js 附上）；todo：這題學生還沒作答；skip：檢索參考資料時略過的教材卡（頁面本身已經附上） */
   function pageCtx() {
+    if (launchClose && labCtx) return labCtx;   // 正在看 3D 動畫頁（launch 課）
     if (!cur || !document.body.contains(cur.el)) {
       const el = tab === 'notes' && U.$('#learnBody');
       if (!el) return null;
@@ -684,7 +685,31 @@ const LEARN_UI = (() => {
     update();
   }
   /* launch 課：點了直接用全螢幕外框開一個獨立網頁（例：lab/physopt/u6.html），不進播放器、不計分、不進複習盒 */
-  let launchClose = null;
+  let launchClose = null, labCtx = null, labWait = {}, labSeq = 0;
+  const LAB_QUICK = ['這一格在講什麼？', '公式裡每個符號是什麼意思？', '拉桿現在這樣調，為什麼會算出這個結果？', '帶我一步一步算這一格的例題'];
+  /* 把 3D 頁傳來的資料整理成和 pageCtx() 相同的形狀。內容來自外框裡的頁面：只當文字用，長度與截圖格式都檢查 */
+  function labPage(c, p, l, frame) {
+    if (!c || typeof c !== 'object') return null;
+    const s = (x, n) => cut(String(x == null ? '' : x).trim(), n), arr = (a, n, m) => (Array.isArray(a) ? a : []).slice(0, m).map(x => s(x, n)).filter(Boolean);
+    const idx = Math.max(1, Math.min(99, c.idx | 0)), total = Math.max(idx, Math.min(99, c.total | 0)), title = s(c.title, 80) || `第 ${idx} 格`, unit = s(c.unit, 80) || l.title;
+    const ctl = (Array.isArray(c.controls) ? c.controls : []).slice(0, 16).map(x => x && s(x.name, 40) ? `- ${s(x.name, 40)} = ${s(x.value, 80)}` : '').filter(Boolean);
+    const formula = arr(c.formula, 400, 4), results = arr(c.results, 400, 6), legend = arr(c.legend, 40, 10), ex = arr(c.examples, 950, 3), take = s(c.take, 400);
+    const shot = typeof c.shot === 'string' && c.shot.length < 1500000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.shot) ? c.shot : '';
+    const lines = ['【目前的學習頁面】', `單元：${p.title}`, `課程：${l.title}（3D 互動動畫頁）`, `頁面：${unit}`, `學生目前看到的這一格：第 ${idx} / ${total} 格「${title}」`];
+    if (take) lines.push('一句話重點：' + take);
+    if (formula.length) lines.push('這一格的公式：\n' + formula.join('\n'));
+    if (legend.length) lines.push('動畫圖例：' + legend.join('、'));
+    if (ctl.length) lines.push('拉桿／選項目前的數值（學生自己調的）：\n' + ctl.join('\n'));
+    if (results.length) lines.push('依目前數值算出的結果（頁面上顯示的）：\n' + results.join('\n'));
+    if (ex.length) lines.push('這一格的例題：\n' + ex.join('\n\n'));
+    lines.push(shot ? '附圖是這一格 3D 動畫「目前」的畫面截圖（動畫' + (c.paused ? '暫停中' : '播放中，截的是其中一瞬間') + '）。' : '（這次沒有附上 3D 動畫的截圖，只能依上面的文字回答。）');
+    return {
+      lab: true, label: `${unit}・第 ${idx} 格「${title}」`, text: lines.join('\n'), images: shot ? [{ src: shot, label: `3D 動畫目前的畫面（第 ${idx} 格「${title}」）` }] : [],
+      qid: null, todo: false, subj: p.subject, skip: [], query: [title, take, ...formula].join('\n').slice(0, 1600), quick: LAB_QUICK,
+      // 送出前再向 3D 頁要一次最新的數值與截圖（最多等 0.9 秒）
+      refresh: () => new Promise(res => { const id = ++labSeq; labWait[id] = res; try { frame.contentWindow.postMessage({ type: 'lab-ai-req', id }, '*'); } catch (e) { res(); } setTimeout(res, 900); }).then(() => labCtx),
+    };
+  }
   const launchOK = u => typeof u === 'string' && /^[\w\-./]+\.html$/.test(u) && !/(^\/|\.\.|\/\/)/.test(u);
   function launchOpen(p, l) {
     if (launchClose) launchClose();
@@ -695,13 +720,23 @@ const LEARN_UI = (() => {
     ov.className = 'launch-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', l.title);
     ov.innerHTML = `<div class="launch-bar"><b class="grow">${U.esc(l.title)}</b><a class="px-btn small" href="${U.esc(l.launch)}" target="_blank" rel="noopener">在新分頁開啟</a><button type="button" class="px-btn small launch-x" aria-label="關閉">✕</button></div><iframe class="launch-frame" src="${U.esc(l.launch)}" title="${U.esc(l.title)}" allow="fullscreen"></iframe>`;
     const frame = ov.querySelector('iframe'), prevFocus = document.activeElement, prevOverflow = document.documentElement.style.overflow;
-    const onKey = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
-    const onMsg = e => { if (e.source === frame.contentWindow && e.data && e.data.type === 'lab-close') close(); };
+    const onKey = e => { if (e.key === 'Escape') { if (e.target && e.target.closest && e.target.closest('#aiPanel, .modal-bg')) return; e.preventDefault(); e.stopPropagation(); close(); } };   // AI 助教或登入視窗裡按 Esc 只關它們自己
+    const onMsg = e => {
+      if (e.source !== frame.contentWindow || !e.data) return;
+      if (e.data.type === 'lab-close') return close();
+      if (e.data.type !== 'lab-ai') return;
+      // 3D 頁的「💬 問 AI」：頁面把目前這一格（文字、拉桿數值、結果、畫面截圖）傳上來，交給 AI 助教當成當頁內容
+      labCtx = labPage(e.data.ctx, p, l, frame);
+      const w = labWait[e.data.id]; if (w) { delete labWait[e.data.id]; w(); }
+      if (e.data.act === 'open' && typeof AI !== 'undefined' && AI.openLab) AI.openLab();
+      else document.dispatchEvent(new CustomEvent('learnpage'));
+    };
     function close() {
       if (launchClose !== close) return;
       launchClose = null;
       document.removeEventListener('keydown', onKey, true); window.removeEventListener('message', onMsg);
       frame.src = 'about:blank'; ov.remove();
+      labCtx = null; labWait = {}; document.documentElement.classList.remove('launch-on'); document.dispatchEvent(new CustomEvent('learnpage'));
       document.documentElement.style.overflow = prevOverflow;
       if (prevFocus && prevFocus.isConnected && prevFocus.focus) try { prevFocus.focus({ preventScroll: true }); } catch (e) { }
       if (U.$('#lBack') && PK[p.id] === p && !cur) packView(p);   // 回到課程列表時更新「已看過」
@@ -710,6 +745,7 @@ const LEARN_UI = (() => {
     ov.querySelector('.launch-x').addEventListener('click', e => { if (ov.contains(e.target)) close(); });
     document.addEventListener('keydown', onKey, true); window.addEventListener('message', onMsg);
     document.documentElement.style.overflow = 'hidden';
+    document.documentElement.classList.add('launch-on');   // 外框開著時，AI 助教、登入視窗、提示要疊在外框上面（css/style.css）
     document.body.appendChild(ov);
     ov.querySelector('.launch-x').focus({ preventScroll: true });
   }
