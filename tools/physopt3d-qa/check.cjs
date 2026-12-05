@@ -44,7 +44,9 @@ const canvasStat = () => {
         title: document.querySelector('.top h1')?.textContent || '', back: !!document.getElementById('back'),
         secs: [...document.querySelectorAll('section.idea[data-scene]')].map(s => ({ id: s.dataset.scene, stage: !!s.querySelector('.stage'), formula: !!s.querySelector('.formula'), take: !!s.querySelector('.take'), ex: s.querySelectorAll('.ex').length, see: s.querySelectorAll('[data-set]').length, ranges: s.querySelectorAll('input[type=range][data-p]').length, ctl: s.querySelectorAll('[data-p]').length })),
       }));
-      ok(`${tag} 3～5 個核心觀念`, info.secs.length >= 3 && info.secs.length <= 5, info.secs.length);
+      // 格數上限：一般 5 格；u6 補了第 5、6 課（7 格），上限 12（2026-12-05 派工卡 physopt-u6-3d）。其他頁不變。
+      const maxSec = ({ u6: 12 })[pg] || 5;
+      ok(`${tag} 3～${maxSec} 個核心觀念`, info.secs.length >= 3 && info.secs.length <= maxSec, info.secs.length);
       ok(`${tag} 有標題與回到課程`, info.back && /單元/.test(info.title), info.title);
       let nSl = 0, nEx = 0;
       for (const s of info.secs) {
