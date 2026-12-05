@@ -1799,3 +1799,11 @@ html.read-light .nv-audio { background: rgba(0,0,0,.05); }
 .launch-bar .px-btn { flex: none; text-decoration: none; }
 .launch-frame { flex: 1; width: 100%; min-height: 0; border: 0; background: #0b1020; }
 .lles-launch { border-color: var(--gold); }
+
+/* 3D 動畫頁的「💬 問 AI」（v211）：外框（z-index 400）開著時，AI 助教、視窗與提示疊在它上面；快捷問句 */
+.launch-on .aip { z-index: 410; }
+.launch-on .modal-bg { z-index: 420 !important; }
+.launch-on #toastRoot { z-index: 430; }
+.aip-page { flex-wrap: wrap; }
+.aip-quick { flex: 0 0 100%; display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+.aip-quick button { flex: none; }
