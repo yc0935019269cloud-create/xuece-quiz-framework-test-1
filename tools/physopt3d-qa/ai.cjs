@@ -69,9 +69,14 @@ const QUICK0 = '這一格在講什麼？';
       const tag = `app ${mode}`;
       const open = async (pg, unit) => {
         await page.evaluate(id => App.go('learn', { pack: id }), unit);
-        await page.click('[data-play="0"]');
-        await page.waitForSelector('.launch-ov iframe');
-        const frame = page.frames().find(f => f.url().endsWith(`lab/physopt/${pg}.html`));
+        const labURL = fileURL(`lab/physopt/${pg}.html`);
+        const [frame] = await Promise.all([
+          page.waitForEvent('framenavigated', {
+            predicate: frame => frame.parentFrame() === page.mainFrame() && frame.url() === labURL,
+            timeout: 15000,
+          }),
+          page.click('[data-play="0"]'),
+        ]);
         await frame.waitForFunction(() => window.LAB && LAB.ready, null, { timeout: 15000 });
         await frame.waitForTimeout(500);
         return frame;
