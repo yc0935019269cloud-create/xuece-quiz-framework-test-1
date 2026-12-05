@@ -81,6 +81,11 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
 </style>
 <style>
 /* 這一頁自己的樣式（需要才寫） */
+.part { margin: 30px 4px 0; padding-left: 10px; border-left: 4px solid var(--gold); font-size: 19px; color: var(--gold); scroll-margin-top: 100px; }
+.ctl.segrow { grid-template-columns: minmax(96px, auto) 1fr; }
+.idea > .note { margin: 8px 2px 0; }
+.formula .nb { display: inline-block; white-space: nowrap; }
+@media (max-width: 560px) { .ctl.segrow { grid-template-columns: 1fr; } .seg button { padding: 4px 10px; font-size: 15px; } }
 </style>
 </head>
 <body>
@@ -91,9 +96,11 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
 <nav class="nav" id="nav" aria-label="核心觀念"></nav>
 <main>
   <div class="hero">
-    <h2>這個單元只要看懂 5 件事</h2>
-    <p>光是波。每一格：先看動畫 → 一句話 → 公式 → 拉拉桿 → 例題。</p>
+    <h2>這個單元看懂 12 件事</h2>
+    <p>光是波。每一格：先看動畫 → 一句話 → 公式 → 拉拉桿 → 例題。第 1～5 格是第 1～4 課，第 6～9 格是第 5 課，第 10～12 格是第 6 課。</p>
   </div>
+
+  <h2 class="part">第 1～4 課　光波、干涉與抗反射膜</h2>
 
   <section class="idea" id="s1" data-scene="s1" data-short="波長變短">
     <h2><span class="no">1</span>進到介質：變慢、波長變短，顏色不變</h2>
@@ -268,6 +275,310 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
     </div>
   </section>
 
+  <h2 class="part">第 5 課　繞射、散射與色散</h2>
+
+  <section class="idea" id="s6" data-scene="s6" data-short="艾里斑">
+    <h2><span class="no">6</span>繞射：孔越小，光斑（艾里斑）越大</h2>
+    <p class="take">光穿過圓孔不會聚成一個點，而是一團<b>艾里斑</b>。<b>孔徑越小、波長越長 → 光斑越大</b>；兩個光斑疊在一起就分不開（解析度變差）。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#ffd166"></i>入射光（平行光）</span><span><i style="background:#9aa7cc"></i>圓孔（直徑 D）</span><span><i style="background:#f8fafc"></i>屏幕上的艾里斑（兩個點光源）</span></div>
+    <div class="formula"><i>θ</i> = 1.22 × <span class="fr"><span><i>λ</i></span><span><i>D</i></span></span><small>θ＝艾里斑角半徑（中心到第一暗環），單位弧度　λ、D 要換成同一單位（都用 m）　1 rad ≈ 3438 分角</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>孔徑直徑 D</span><input type="range" data-p="D" min="1" max="8" step="0.5" value="3"><output data-o="D" data-unit=" mm" data-fix="1"></output></label>
+      <label class="ctl"><span>波長 λ</span><input type="range" data-p="lam" min="400" max="700" step="10" value="550"><output data-o="lam" data-unit=" nm"></output></label>
+      <label class="ctl"><span>兩個點的夾角</span><input type="range" data-p="sep" min="0.2" max="3" step="0.1" value="1.5"><output data-o="sep" data-unit=" 分角" data-fix="1"></output></label>
+    </div>
+    <p class="out">θ = 1.22 × λ ÷ D = <b data-r="rad"></b> rad = <b data-r="am"></b> 分角　→　夾角 <b data-r="sep"></b> 分角的兩個點：<b data-r="kind"></b></p>
+    <p class="note">兩點夾角 ≥ θ（一個光斑的中心落在另一個的第一暗環上）才算分得開。屏幕上一個點在正中央、另一個在它上方。屏幕上的圖案依艾里斑公式畫，光錐張角是放大的示意。</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：107 師特 37（老師課堂題）</span></h3>
+      <p>孔徑 3 mm、波長 550 nm，艾里斑的角半徑是幾分角？</p>
+      <ol>
+        <li>換單位：λ = 550 × 10⁻⁹ m，D = 3 × 10⁻³ m。</li>
+        <li>θ = 1.22 × 550 × 10⁻⁹ ÷ (3 × 10⁻³) ≈ 2.24 × 10⁻⁴ rad</li>
+        <li>換分角：2.24 × 10⁻⁴ × 3438 ≈ 0.77 分角</li>
+      </ol>
+      <p class="ans">答：約 0.77 分角</p>
+      <button class="btn gold see" type="button" data-set='{"D":3,"lam":550}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：108 師高 1</span></h3>
+      <p>進行針孔測試時，發現患者視力反而下降，最可能是光的哪一種性質造成？</p>
+      <ol>
+        <li>針孔＝把孔徑 D 變得很小。</li>
+        <li>D 在分母 → θ 變大 → 艾里斑變大，影像反而糊。</li>
+      </ol>
+      <p class="ans">答：繞射（針孔不是越小越好）</p>
+      <button class="btn gold see" type="button" data-set='{"D":1,"lam":550,"sep":1.5}'>▶ 看 1 mm 針孔</button>
+      <button class="btn see" type="button" data-set='{"D":6,"lam":550,"sep":1.5}'>▶ 看 6 mm</button>
+    </div>
+  </section>
+
+  <section class="idea" id="s7" data-scene="s7" data-short="散射">
+    <h2><span class="no">7</span>散射：小粒子偏愛藍光，大粒子各色都散</h2>
+    <p class="take">粒子<b>遠小於波長</b>（空氣分子）→ <b>瑞利散射</b>，強度 ∝ 1/λ⁴，藍光散得多 → 天空藍。粒子<b>接近或大於波長</b>（水滴）→ <b>米氏散射</b>，各色差不多 → 雲是白的。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#ffd166"></i>入射光</span><span><i style="background:#f8fafc"></i>粒子</span><span><i style="background:#6ee7ff"></i>被散射的光（箭頭越長＝越強）</span></div>
+    <div class="formula">瑞利散射強度 ∝ <span class="fr"><span>1</span><span><i>λ</i><sup>4</sup></span></span><small>瑞利（Rayleigh）：粒子遠小於波長、各方向都有　米氏（Mie）：粒子接近或大於波長、和波長關係弱、偏向前方</small></div>
+    <div class="ctls">
+      <div class="ctl segrow"><span>粒子大小</span><span class="seg" data-p="kind"><button type="button" class="on" data-v="ray">遠小於波長（空氣分子）</button><button type="button" data-v="mie">接近或大於波長（水滴）</button></span></div>
+      <label class="ctl"><span>波長 λ</span><input type="range" data-p="lam" min="400" max="700" step="10" value="450"><output data-o="lam" data-unit=" nm"></output></label>
+    </div>
+    <p class="out"><b data-r="name"></b>：這個波長的散射強度是 700 nm 紅光的 <b data-r="rel"></b> 倍　→　<b data-r="say"></b></p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：單元第 5 課「散射：瑞利 vs 米氏」</span></h3>
+      <p>瑞利散射下，450 nm 藍光的散射強度是 700 nm 紅光的幾倍？</p>
+      <ol>
+        <li>強度 ∝ 1/λ⁴，所以倍數 = (700 ÷ 450)⁴</li>
+        <li>700 ÷ 450 = 1.556；1.556⁴ ≈ 5.9</li>
+      </ol>
+      <p class="ans">答：約 5.9 倍（所以天空是藍的；黃昏時藍光沿途被散射掉，剩下紅橙光）</p>
+      <button class="btn gold see" type="button" data-set='{"kind":"ray","lam":450}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：109 生普 8</span></h3>
+      <p>天空的雲看起來是白色的，主要是因為？（漫反射／瑞利散射／米氏散射／折射）</p>
+      <ol>
+        <li>雲是小水滴，大小接近或大於光的波長。</li>
+        <li>大粒子 → 米氏散射，各種顏色散射得差不多 → 混起來是白色。</li>
+      </ol>
+      <p class="ans">答：米氏散射（112 師高 15：「瑞利散射有獨特方向性」是錯的，偏向前方的是米氏）</p>
+      <button class="btn gold see" type="button" data-set='{"kind":"mie","lam":450}'>▶ 看藍光</button>
+      <button class="btn see" type="button" data-set='{"kind":"mie","lam":700}'>▶ 看紅光</button>
+    </div>
+  </section>
+
+  <section class="idea" id="s8" data-scene="s8" data-short="色像差">
+    <h2><span class="no">8</span>阿貝數與色像差：除以阿貝數</h2>
+    <p class="take">藍光折射率大、偏折多、<b>焦點較前</b>；紅光焦點較後。<b>阿貝數 V 越大，色散越小</b>。縱向色像差 = 度數 ÷ V；橫向色像差 = 稜鏡效應 ÷ V。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#f8fafc"></i>白光</span><span><i style="background:#74b9ff"></i>藍光（F 線 486 nm）</span><span><i style="background:#ff7b7b"></i>紅光（C 線 656 nm）</span><span><i style="background:#ffd166"></i>看的位置（離光心 c）</span></div>
+    <div class="formula"><span class="nb">縱向 = <span class="fr"><span><i>F</i></span><span><i>V</i></span></span></span>　 <span class="nb">橫向 = <span class="fr"><span><i>c</i> · <i>F</i></span><span><i>V</i></span></span></span><small>阿貝數 V = (n<sub>d</sub> − 1) ÷ (n<sub>F</sub> − n<sub>C</sub>)　F＝鏡片度數（D，取大小）　c＝離光心的距離，用<b>公分</b>　c·F＝稜鏡效應（Δ）</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>鏡片度數 F（大小）</span><input type="range" data-p="F" min="1" max="12" step="0.25" value="5.5"><output data-o="F" data-unit=" D" data-fix="2"></output></label>
+      <label class="ctl"><span>阿貝數 V</span><input type="range" data-p="V" min="25" max="60" step="1" value="36"><output data-o="V"></output></label>
+      <label class="ctl"><span>離光心 c</span><input type="range" data-p="c" min="0" max="20" step="1" value="10"><output data-o="c" data-unit=" mm"></output></label>
+    </div>
+    <p class="out">縱向色像差 = F ÷ V = <b data-r="lca"></b> D　稜鏡效應 = c × F = <b data-r="pr"></b>Δ　→　橫向色像差 = <b data-r="tca"></b>Δ</p>
+    <p class="note">動畫中藍、紅焦點的距離是放大畫的示意（真實差距很小）；數字照公式算。</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：112 生普 10</span></h3>
+      <p>+10.00 D 鏡片：紅光（656 nm）n = 1.521、藍光（486 nm）n = 1.530、黃光（588 nm）n = 1.523。阿貝數與色像差？</p>
+      <ol>
+        <li>V = (n<sub>d</sub> − 1) ÷ (n<sub>F</sub> − n<sub>C</sub>) = 0.523 ÷ 0.009 = 58.11</li>
+        <li>縱向色像差 = F ÷ V = 10 ÷ 58.11 = 0.17 D</li>
+      </ol>
+      <p class="ans">答：58.11 及 0.17 D</p>
+      <button class="btn gold see" type="button" data-set='{"F":10,"V":58,"c":0}'>▶ 看動畫（V 取 58）</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：109 師高 49（老師課堂題）</span></h3>
+      <p>折射率 1.6 的 +5.50 D 鏡片，阿貝數 36，縱向色像差約多少？</p>
+      <ol>
+        <li>縱向只看度數和阿貝數（折射率 1.6 用不到）。</li>
+        <li>F ÷ V = 5.50 ÷ 36 = 0.153 ≈ 0.15 D</li>
+      </ol>
+      <p class="ans">答：0.15 D</p>
+      <button class="btn gold see" type="button" data-set='{"F":5.5,"V":36}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 3<span class="src">出處：113 生普 47</span></h3>
+      <p>−10.00 D 鏡片、阿貝數 36，鏡片中心偏離視線 10 mm，橫向（側）色像差是多少？</p>
+      <ol>
+        <li>換單位：10 mm = 1 cm。</li>
+        <li>稜鏡效應 = c × F = 1 × 10 = 10Δ</li>
+        <li>橫向色像差 = 10 ÷ 36 = 0.278Δ</li>
+      </ol>
+      <p class="ans">答：選項 0.27Δ（照算 0.278，單元教材寫 0.28Δ；選最接近的）</p>
+      <button class="btn gold see" type="button" data-set='{"F":10,"V":36,"c":10}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 4<span class="src">出處：單元第 5 課範例拆解</span></h3>
+      <p>+4.00 D 鏡片，透過光心下方 8 mm 看。CR-39（V = 58）和聚碳酸酯 PC（V = 30）的色像差各是多少？</p>
+      <ol>
+        <li>8 mm = 0.8 cm；稜鏡效應 = 0.8 × 4.00 = 3.2Δ</li>
+        <li>CR-39：縱向 4.00 ÷ 58 = 0.069 D；橫向 3.2 ÷ 58 = 0.055Δ</li>
+        <li>PC：縱向 4.00 ÷ 30 = 0.133 D；橫向 3.2 ÷ 30 = 0.107Δ</li>
+      </ol>
+      <p class="ans">答：阿貝數約少一半 → 色像差約加倍</p>
+      <button class="btn gold see" type="button" data-set='{"F":4,"V":58,"c":8}'>▶ 看 CR-39</button>
+      <button class="btn see" type="button" data-set='{"F":4,"V":30,"c":8}'>▶ 看 PC</button>
+    </div>
+  </section>
+
+  <section class="idea" id="s9" data-scene="s9" data-short="紅綠測試">
+    <h2><span class="no">9</span>紅綠測試：哪個顏色清楚，焦點就離視網膜近</h2>
+    <p class="take">眼睛也有縱向色像差（約 2 D）：<b>綠光焦點在前、紅光在後</b>。紅色清楚 → 焦點偏前 → <b>加負</b>；綠色清楚 → 焦點偏後 → <b>加正</b>（紅負綠正）。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#7bed9f"></i>綠光焦點（在前）</span><span><i style="background:#ffd166"></i>黃光焦點</span><span><i style="background:#ff7b7b"></i>紅光焦點（在後）</span><span><i style="background:#ffa8a8"></i>視網膜</span><span>下方圓點＝落在視網膜上的光斑（越小越清楚）</span></div>
+    <div class="formula"><span class="nb">紅清楚 → 加<b>負</b></span>　 <span class="nb">綠清楚 → 加<b>正</b></span><small>原理：縱向色像差（所以色弱者也能做）　紅綠一樣清楚＝黃光焦點剛好在視網膜上</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>眼前還差的度數</span><input type="range" data-p="e" min="-1" max="1" step="0.25" value="-0.5"><output data-o="e" data-unit=" D" data-fix="2" data-sign="1"></output></label>
+    </div>
+    <p class="out">黃光焦點在<b data-r="pos"></b>　→　<b data-r="clear"></b>　→　處理：<b data-r="act"></b></p>
+    <p class="note">「還差的度數」＝還要再加多少鏡片才剛好：負的代表還有近視沒矯正（焦點在視網膜前）。動畫的焦點間距是示意比例。</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：單元第 5 課檢核題</span></h3>
+      <p>紅綠測試時，受試者說紅色背景上的字比較清楚，應如何調整？</p>
+      <ol>
+        <li>紅色清楚 → 紅光焦點離視網膜最近。</li>
+        <li>紅光焦點本來就在最後面 → 代表整組焦點偏前（近視傾向）。</li>
+        <li>把焦點往後推 → 加負透鏡。</li>
+      </ol>
+      <p class="ans">答：加負透鏡</p>
+      <button class="btn gold see" type="button" data-set='{"e":-0.5}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：109 生特 10</span></h3>
+      <p>判斷對錯：「如受試者看綠色背景上的視標比較清楚，應加上負透鏡矯正之。」</p>
+      <ol>
+        <li>綠色清楚 → 綠光焦點離視網膜最近 → 整組焦點偏後（遠視傾向或負鏡加太多）。</li>
+        <li>要把焦點往前拉 → 加正透鏡（減負）。</li>
+      </ol>
+      <p class="ans">答：錯。綠清楚要加正（110 師高 10 的錯誤選項則是「紅清楚加正」）</p>
+      <button class="btn gold see" type="button" data-set='{"e":0.5}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 3<span class="src">出處：113 師高 7</span></h3>
+      <p>驗光時紅綠平衡是利用哪一種像差？</p>
+      <ol>
+        <li>紅、綠光的焦點一前一後（沿著光軸方向）→ 縱向色像差。</li>
+      </ol>
+      <p class="ans">答：縱向色像差（不是橫向）</p>
+      <button class="btn gold see" type="button" data-set='{"e":0}'>▶ 看紅綠平衡</button>
+    </div>
+  </section>
+
+  <h2 class="part">第 6 課　反射、穿透與偏振</h2>
+
+  <section class="idea" id="s10" data-scene="s10" data-short="穿透率">
+    <h2><span class="no">10</span>穿透率：反射看折射率，吸收一層一層連乘</h2>
+    <p class="take">鏡片有兩面，每面都反射掉 R → 穿透 <b>(1 − R)²</b>。鏡片有顏色時，每 1 mm 都只讓同一比例通過 → 總透光率＝<b>（每 mm 透光率）的「厚度」次方</b>，不是相減。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#ffd166"></i>入射光 100%</span><span><i style="background:#ff7b7b"></i>兩個表面的反射</span><span><i style="background:#7bed9f"></i>鏡片裡的光（越走越細＝被吸收）</span><span><i style="background:#7dd3fc"></i>鏡片（一格 1 mm）</span></div>
+    <div class="formula"><span class="nb"><i>R</i> = <span style="font-size:1.25em">(</span><span class="fr"><span><i>n</i> − 1</span><span><i>n</i> + 1</span></span><span style="font-size:1.25em">)</span><sup>2</sup></span>　 <span class="nb"><i>T</i><sub>吸收</sub> = (<i>T</i><sub>每 mm</sub>)<sup>厚度</sup></span><small>R＋T＋A = 1（反射＋穿透＋吸收）　兩面未鍍膜：穿透 ≈ (1 − R)²　吸收是連乘（比爾–朗伯定律）</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>鏡片折射率 n</span><input type="range" data-p="n" min="1.4" max="1.9" step="0.01" value="1.6"><output data-o="n" data-fix="2"></output></label>
+      <label class="ctl"><span>每 1 mm 透光率</span><input type="range" data-p="tm" min="50" max="100" step="1" value="80"><output data-o="tm" data-unit="%"></output></label>
+      <label class="ctl"><span>鏡片厚度</span><input type="range" data-p="d" min="1" max="5" step="1" value="3"><output data-o="d" data-unit=" mm"></output></label>
+    </div>
+    <p class="out">反射：單面 R = <b data-r="R"></b>%，兩面後穿透 (1 − R)² = <b data-r="T2"></b>%　｜　吸收：<b data-r="how"></b> = <b data-r="Ta"></b>%</p>
+    <p class="note">題目會講明只算哪一種（「不計吸收」或「不考慮表面反射」）；動畫裡綠色光束的粗細只畫吸收。</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：114 師高 8（老師課堂題）</span></h3>
+      <p>某鏡片材質每 1 mm 透光率 80%，總厚度 3 mm，總透光率是多少？</p>
+      <ol>
+        <li>第 1 mm 後剩 0.8。</li>
+        <li>第 2 mm 再乘 0.8 → 0.64。</li>
+        <li>第 3 mm 再乘 0.8 → 0.8³ = 0.512</li>
+      </ol>
+      <p class="ans">答：51.2%（0.8 × 3 或 100% − 3 × 20% 都是錯的）</p>
+      <button class="btn gold see" type="button" data-set='{"tm":80,"d":3}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：110 師高 3</span></h3>
+      <p>透光率 25% 的黑色鏡片，厚度 2 mm，不考慮表面反射，每 1 mm 厚度的透光率是多少？</p>
+      <ol>
+        <li>倒著算：(每 mm)² = 0.25</li>
+        <li>每 mm = √0.25 = 0.5（開根號，不是除以 2）</li>
+      </ol>
+      <p class="ans">答：50%</p>
+      <button class="btn gold see" type="button" data-set='{"tm":50,"d":2}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 3<span class="src">出處：111 師高 8</span></h3>
+      <p>某鏡片的單一表面反射率為 5%，折射率最接近多少？（1.50／1.57／1.60／1.67）</p>
+      <ol>
+        <li>開根號：√0.05 ≈ 0.224 = (n − 1) ÷ (n + 1)</li>
+        <li>0.224 × (n + 1) = n − 1 → n = 1.224 ÷ 0.776 ≈ 1.577</li>
+      </ol>
+      <p class="ans">答：1.57（最接近；代回 n = 1.57 得 R ≈ 4.9%）</p>
+      <button class="btn gold see" type="button" data-set='{"n":1.57}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 4<span class="src">出處：單元第 6 課範例拆解</span></h3>
+      <p>未鍍膜鏡片 n = 1.6，垂直入射。單面反射率？兩面反射後的穿透率（不計吸收）？</p>
+      <ol>
+        <li>(1.6 − 1) ÷ (1.6 + 1) = 0.6 ÷ 2.6 = 0.2308</li>
+        <li>R = 0.2308² = 0.0533 → 5.33%</li>
+        <li>兩面：(1 − 0.0533)² = 0.896 → 89.6%</li>
+      </ol>
+      <p class="ans">答：R = 5.33%、穿透 89.6%（折射率越高，反射越多；鍍膜算法見第 4、5 格）</p>
+      <button class="btn gold see" type="button" data-set='{"n":1.6}'>▶ 看動畫</button>
+    </div>
+  </section>
+
+  <section class="idea" id="s11" data-scene="s11" data-short="馬呂斯">
+    <h2><span class="no">11</span>馬呂斯定律：通過偏光片剩 cos²θ</h2>
+    <p class="take">偏光片只放行<b>沿穿透軸</b>的振動。振幅剩 cosθ → 強度剩 <b>cos²θ</b>。題目給<b>吸收軸</b>時，先轉 90° 變成穿透軸再代。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#ffd166"></i>入射光（水平偏振）</span><span><i style="background:#7bed9f"></i>穿透軸</span><span><i style="background:#ff7b7b"></i>吸收軸</span><span><i style="background:#6ee7ff"></i>通過後的光</span></div>
+    <div class="formula"><i>I</i> = <i>I</i><sub>0</sub> cos<sup>2</sup><i>θ</i><small>θ＝偏振方向與<b>穿透軸</b>的夾角　吸收軸和穿透軸差 90°　偏光太陽眼鏡：穿透軸垂直，擋掉水平偏振的眩光（θ = 90°）</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>偏振方向與穿透軸夾角 θ</span><input type="range" data-p="th" min="0" max="90" step="1" value="60"><output data-o="th" data-unit="°"></output></label>
+    </div>
+    <p class="out">振幅剩 cos θ = <b data-r="c"></b>　→　強度剩 cos²θ = <b data-r="I"></b>%　（偏振方向與吸收軸夾 <b data-r="ax"></b>°）</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：110 生普 17</span></h3>
+      <p>偏光鏡片的吸收軸在 180°。配戴者把頭傾斜 30°，有多少百分比的水平偏振光可以通過？</p>
+      <ol>
+        <li>吸收軸 180°（水平）→ 穿透軸 90°（垂直）。</li>
+        <li>頭傾 30° → 穿透軸和水平偏振光的夾角從 90° 變成 60°。</li>
+        <li>cos²60° = 0.5² = 0.25</li>
+      </ol>
+      <p class="ans">答：25%</p>
+      <button class="btn gold see" type="button" data-set='{"th":60}'>▶ 看動畫</button>
+      <button class="btn see" type="button" data-set='{"th":90}'>▶ 頭擺正（全擋）</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：113 生普 10</span></h3>
+      <p>垂直偏振的光射入偏光太陽眼鏡，吸收軸和垂直偏振方向夾 25°，穿透率約多少？</p>
+      <ol>
+        <li>題目給的是吸收軸 → 穿透軸和偏振方向夾 90° − 25° = 65°。</li>
+        <li>cos²65° = 0.4226² = 0.1786</li>
+      </ol>
+      <p class="ans">答：17.86%（直接代 25° 會算成 82%，就錯了）</p>
+      <button class="btn gold see" type="button" data-set='{"th":65}'>▶ 看動畫</button>
+    </div>
+  </section>
+
+  <section class="idea" id="s12" data-scene="s12" data-short="布魯斯特角">
+    <h2><span class="no">12</span>布魯斯特角：反射光和折射光互相垂直</h2>
+    <p class="take">入射角剛好等於<b>布魯斯特角</b>時，反射光和折射光夾 <b>90°</b>，反射光只剩<b>垂直入射面</b>的偏振（對水面、地面來說就是水平偏振）。</p>
+    <div class="stage"></div>
+    <div class="legend"><span><i style="background:#ffd166"></i>入射光（非偏振）</span><span><i style="background:#ff7b7b"></i>反射光</span><span><i style="background:#7bed9f"></i>折射光</span><span><i style="background:#f8fafc"></i>小橫槓＝振動方向</span></div>
+    <div class="formula">tan <i>θ</i><sub>B</sub> = <span class="fr"><span><i>n</i><sub>2</sub></span><span><i>n</i><sub>1</sub></span></span><small>從空氣入射（n₁ = 1）：tan θ<sub>B</sub> = n　此時 θ<sub>B</sub> ＋ 折射角 = 90°　布魯斯特角 ≠ 臨界角</small></div>
+    <div class="ctls">
+      <label class="ctl"><span>玻璃折射率 n</span><input type="range" data-p="n" min="1.3" max="1.9" step="0.001" value="1.523"><output data-o="n" data-fix="3"></output></label>
+      <label class="ctl"><span>入射角</span><input type="range" data-p="i" min="0" max="85" step="0.1" value="56.7"><output data-o="i" data-unit="°" data-fix="1"></output></label>
+    </div>
+    <p class="out">布魯斯特角 θ<sub>B</sub> = tan⁻¹ n = <b data-r="tB"></b>°　現在：折射角 <b data-r="r"></b>°，反射光與折射光夾 <b data-r="ang"></b>°　→　<b data-r="kind"></b></p>
+    <p class="out">反射光裡：垂直入射面的偏振反射 <b data-r="Rs"></b>%，平行入射面的偏振反射 <b data-r="Rp"></b>%　｜　對照：這片玻璃的臨界角 = <b data-r="crit"></b>°（全反射，另一回事）</p>
+    <p class="note">兩種偏振各反射多少，是用菲涅耳公式算的補充數字（單元教材沒有要求計算），用來看「平行入射面」那一份在布魯斯特角剛好歸零。</p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：114 生普 2</span></h3>
+      <p>非偏振的陽光從空氣射向平板玻璃（n = 1.523），反射光近乎只有水平偏振的布魯斯特角約幾度？</p>
+      <ol>
+        <li>tan θ<sub>B</sub> = n₂ ÷ n₁ = 1.523 ÷ 1</li>
+        <li>θ<sub>B</sub> = tan⁻¹ 1.523 = 56.7°</li>
+        <li>折射角 = 90° − 56.7° = 33.3°（選項 33.29° 是陷阱）</li>
+      </ol>
+      <p class="ans">答：56.7°（41.04° 是臨界角，也是陷阱）</p>
+      <button class="btn gold see" type="button" data-set='{"n":1.523,"i":56.7}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：單元第 6 課檢核題</span></h3>
+      <p>判斷對錯：光從空氣以布魯斯特角射到玻璃上時，反射光和折射光互相垂直。</p>
+      <ol>
+        <li>布魯斯特角的條件就是 θ<sub>B</sub> ＋ 折射角 = 90°。</li>
+        <li>反射角 = 入射角 = θ<sub>B</sub> → 反射光與折射光之間剩 180° − 90° = 90°。</li>
+      </ol>
+      <p class="ans">答：對</p>
+      <button class="btn gold see" type="button" data-set='{"n":1.523,"i":56.7}'>▶ 看剛好 90°</button>
+      <button class="btn see" type="button" data-set='{"n":1.523,"i":30}'>▶ 看入射角 30°</button>
+    </div>
+  </section>
+
   <div class="sumup">
     <h2>一分鐘總整理</h2>
     <ul>
@@ -276,6 +587,13 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
       <li>反射率：差 ÷ 和再平方；空氣–玻璃 1.5 約 4%，先看清楚兩側是什麼介質。</li>
       <li>抗反射膜厚度：膜裡的 ¼ 波長，t = λ₀ / (4n膜)，靠破壞性干涉。</li>
       <li>抗反射膜折射率：n膜 = √n鏡片，讓兩道反射一樣強才抵消得乾淨。</li>
+      <li>繞射：艾里斑 θ = 1.22λ / D，孔徑越小光斑越大；針孔太小反而糊。</li>
+      <li>散射：瑞利（小粒子、∝ 1/λ⁴、天空藍）；米氏（大粒子、各色差不多、雲白）。</li>
+      <li>色像差：阿貝數越大色散越小；縱向 F / V（D）、橫向 cF / V（Δ，c 用公分）。</li>
+      <li>紅綠測試靠縱向色像差：紅清楚加負、綠清楚加正。</li>
+      <li>穿透：兩面反射後 (1 − R)²；吸收連乘，T = (每 mm 透光率)^厚度。</li>
+      <li>馬呂斯定律：I = I₀ cos²θ，θ 用穿透軸；題目給吸收軸要先轉 90°。</li>
+      <li>布魯斯特角：tan θB = n₂ / n₁，反射光與折射光垂直；不是臨界角。</li>
     </ul>
   </div>
 </main>
@@ -716,6 +1034,313 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
       setT(S.tF, '膜 n = ' + L.fmt(P.nf, 2)); setT(S.tL, '鏡片 n = ' + L.fmt(P.ns, 2));
       setT(S.t1, '← 反射① ' + L.fmt(R1 * 100, 2) + '%'); setT(S.t2, '← 反射② ' + L.fmt(R2 * 100, 2) + '%');
       setT(S.t3, '剩下約 ' + L.fmt(M.left(R1, R2) * 100, 2) + '%');
+    }
+  });
+
+  /* ================= 第 5、6 課（物理光學下篇） ================= */
+  M.airyRad = function (lam, D) { return 1.22 * lam * 1e-9 / (D * 1e-3); };       // 艾里斑角半徑 rad（λ nm、D mm）
+  M.airyMin = function (lam, D) { return M.airyRad(lam, D) * 3438; };             // 分角（教材用 1 rad ≈ 3438′）
+  M.rayleigh = function (lam) { return Math.pow(700 / lam, 4); };                 // 相對 700 nm 的瑞利散射強度
+  M.lca = function (F, V) { return F / V; };                                      // 縱向色像差 D
+  M.prism = function (c, F) { return c / 10 * F; };                               // Prentice：c 由 mm 換成 cm
+  M.absorb = function (tm, d) { return Math.pow(tm / 100, d); };                  // 吸收連乘
+  M.malus = function (th) { var c = Math.cos(th * PI / 180); c = c * c; return c < 1e-12 ? 0 : c; };
+  M.brewster = function (n) { return Math.atan(n) * 180 / PI; };
+  M.refr = function (i, n) { return Math.asin(Math.sin(i * PI / 180) / n) * 180 / PI; };
+  M.crit = function (n) { return Math.asin(1 / n) * 180 / PI; };
+  M.fresnel = function (i, n) {                                                   // 空氣 → n；s＝垂直入射面、p＝平行入射面
+    if (i < 1e-6) { var R = M.refl(1, n); return { s: R, p: R }; }
+    var a = i * PI / 180, b = Math.asin(Math.sin(a) / n), s = Math.sin(a - b) / Math.sin(a + b), tp = Math.tan(a + b), p = Math.abs(tp) > 1e6 ? 0 : Math.tan(a - b) / tp;
+    return { s: s * s, p: p * p < 1e-9 ? 0 : p * p };
+  };
+  var SUP = '⁰¹²³⁴⁵';
+  var tmpCol = new T.Color();
+  function shell(color, op) { var m = new T.Mesh(new T.CylinderGeometry(1, 1, 1, 36, 1, true), new T.MeshBasicMaterial({ color: color, transparent: true, opacity: op, side: T.DoubleSide, depthWrite: false })); m.rotation.z = -PI / 2; return m; }  // 軸沿 x 的空心圓筒
+  /* 直線：從 (x0,y0) 穿過 (xf,0) 畫到 x = xe */
+  function thru(l, x0, y0, xf, xe) { L.setLine(l, [[x0, y0, 0], [xe, y0 * (1 - (xe - x0) / (xf - x0)), 0]]); }
+
+  /* ---------- 6 艾里斑 ---------- */
+  var AIRY = (function () {       // (2J₁(x)/x)²，x 每 0.02 一格；J₁ 用積分式算
+    var N = 1200, a = new Float32Array(N + 1), i, k, x, s, tau; a[0] = 1;
+    for (i = 1; i <= N; i++) { x = i * .02; s = 0; for (k = 0; k < 48; k++) { tau = (k + .5) * PI / 48; s += Math.cos(tau - x * Math.sin(tau)); } s = 2 * s / 48 / x; a[i] = s * s; }
+    return a;
+  })();
+  function airyI(x) { var i = x / .02; return i >= 1200 ? 0 : AIRY[i | 0]; }
+  var SPAN = 3.5, SCR = 1.3;      // 屏幕半寬 1.3 場景單位＝3.5 分角
+  L.scene('s6', {
+    camera: { pos: [-2.9, 1.5, 5.6], target: [.25, 0, 0] },
+    compute: function (P) {
+      var am = M.airyMin(P.lam, P.D);
+      return { rad: L.fmt(M.airyRad(P.lam, P.D) * 1e4, 2) + '×10⁻⁴', am: L.fmt(am, 2), sep: L.fmt(P.sep, 1), kind: P.sep >= am - 1e-9 ? '分得開' : '糊在一起，分不開' };
+    },
+    setup: function (S) {
+      S.add(L.axis(-3.3, 2.4));
+      S.plate = S.add(new T.Mesh(new T.RingGeometry(.3, 1.3, 48), new T.MeshBasicMaterial({ color: 0x9aa7cc, side: T.DoubleSide, transparent: true, opacity: .55 }))); S.plate.rotation.y = PI / 2; S.plate.position.x = -1.2;
+      S.lens = S.add(L.lens(1, .1)); S.lens.position.x = -1.08;
+      S.beam = S.add(shell(C.ray, .3)); S.cone = S.add(shell(C.ray, .22));
+      S.wf = [0, 1, 2].map(function () { var m = S.add(new T.Mesh(new T.CircleGeometry(1, 32), new T.MeshBasicMaterial({ color: C.ray, transparent: true, opacity: .55, side: T.DoubleSide, depthWrite: false }))); m.rotation.y = PI / 2; return m; });
+      S.cv = document.createElement('canvas'); S.cv.width = S.cv.height = 128; S.tex = new T.CanvasTexture(S.cv);
+      S.scr = S.add(new T.Mesh(new T.PlaneGeometry(SCR * 2, SCR * 2), new T.MeshBasicMaterial({ map: S.tex, side: T.DoubleSide }))); S.scr.rotation.y = -PI / 2; S.scr.position.x = 2.4;
+      S.tD = S.add(L.text('D', { color: '#9aa7cc', h: .28 })); S.tD.position.set(-1.2, 1.6, 0);
+      S.tS = S.add(L.text('θ', { color: '#f8fafc', h: .28 })); S.tS.position.set(2.4, 1.62, 0);
+      S.tK = S.add(L.text('', { color: '#6ee7ff', h: .28 })); S.tK.position.set(2.4, -1.62, 0);
+    },
+    update: function (S, P, t) {
+      var am = M.airyMin(P.lam, P.D), rA = .1 * P.D, rS = Math.min(SCR, am / SPAN * SCR), key = P.D + '|' + P.lam + '|' + P.sep, i;
+      if (S.key !== key) {
+        S.key = key;
+        S.plate.geometry.dispose(); S.plate.geometry = new T.RingGeometry(rA, 1.3, 48);
+        S.cone.geometry.dispose(); S.cone.geometry = new T.CylinderGeometry(rS, rA, 3.6, 36, 1, true); S.cone.position.x = .6;
+        S.beam.scale.set(rA, 2.1, rA); S.beam.position.x = -2.25; S.lens.scale.set(.05 + .06 * P.D / 8, rA, rA);
+        wlColor(P.lam, tmpCol); S.beam.material.color.copy(tmpCol); S.cone.material.color.copy(tmpCol);
+        var x = S.cv.getContext('2d'), im = x.createImageData(128, 128), d = im.data, px, py, u, v, I, b, o = 0, kx = 3.8317 / am;
+        for (py = 0; py < 128; py++) for (px = 0; px < 128; px++) {
+          u = (px - 63.5) / 64 * SPAN; v = (63.5 - py) / 64 * SPAN;   // v 向上；一個點在正中央，另一個在上方 sep 分角
+          I = airyI(kx * Math.sqrt(u * u + v * v)) + airyI(kx * Math.sqrt(u * u + (v - P.sep) * (v - P.sep)));
+          b = Math.pow(Math.min(1, I), .62);
+          d[o++] = 8 + 247 * b * tmpCol.r; d[o++] = 10 + 245 * b * tmpCol.g; d[o++] = 22 + 233 * b * tmpCol.b; d[o++] = 255;
+        }
+        x.putImageData(im, 0, 0); S.tex.needsUpdate = true;
+        setT(S.tD, '孔徑 D = ' + L.fmt(P.D, 1) + ' mm'); setT(S.tS, 'θ = ' + L.fmt(am, 2) + ' 分角');
+        setT(S.tK, P.sep >= am - 1e-9 ? '兩個點：分得開' : '兩個點：分不開');
+      }
+      for (i = 0; i < 3; i++) { S.wf[i].position.x = -3.3 + (t * .7 + i * .7) % 2.1; S.wf[i].scale.setScalar(rA); wlColor(P.lam, S.wf[i].material.color); }
+    }
+  });
+
+  /* ---------- 7 散射 ---------- */
+  var DIRS = (function () { var a = [], i, q; for (i = 0; i < 12; i++) { q = i * PI / 6; a.push([Math.cos(q), Math.sin(q), 0]); } [60, 120, 240, 300].forEach(function (g) { q = g * PI / 180; a.push([Math.cos(q), 0, Math.sin(q)]); }); return a; })();
+  L.scene('s7', {
+    camera: { pos: [1.2, 1.5, 6.4], target: [0, -.05, 0] },
+    compute: function (P) {
+      var ray = P.kind !== 'mie', rel = M.rayleigh(P.lam);
+      return {
+        name: ray ? '瑞利散射' : '米氏散射', rel: ray ? L.fmt(rel, 1) : '約 1',
+        say: ray ? (P.lam <= 500 ? '短波長散射多：天空藍' : P.lam >= 620 ? '長波長散射少：夕陽剩下紅橙光' : '波長越短散射越多') : '各色差不多：雲是白的，而且偏向前方'
+      };
+    },
+    setup: function (S) {
+      S.in = S.add(L.tube([-3.3, 0, 0], [0, 0, 0], C.ray, .06)); S.out = S.add(L.tube([0, 0, 0], [3.3, 0, 0], C.ray, .06));
+      S.pt = S.add(new T.Mesh(new T.SphereGeometry(1, 28, 20), new T.MeshPhongMaterial({ color: 0xf8fafc, shininess: 40 })));
+      S.ar = DIRS.map(function (d) { return S.add(L.arrow([0, 0, 0], d, C.ray2)); });
+      S.ph = DIRS.map(function () { return S.add(L.dot(C.white, .045)); });
+      S.t1 = S.add(L.text('', { color: '#f8fafc', h: .28 })); S.t1.position.set(0, 1.78, 0);
+      S.t2 = S.add(L.text('', { color: '#6ee7ff', h: .28 })); S.t2.position.set(0, -1.8, 0);
+      S.t3 = S.add(L.text('入射光 →', { color: '#ffd166', h: .26 })); S.t3.position.set(-2.6, .35, 0);
+    },
+    update: function (S, P, t) {
+      var ray = P.kind !== 'mie', rel = M.rayleigh(P.lam), r0 = ray ? .08 : .4, i, d, len, f;
+      wlColor(P.lam, tmpCol); S.in.material.color.copy(tmpCol); S.out.material.color.copy(tmpCol);
+      S.pt.scale.setScalar(r0);
+      L.setTube(S.in, [-3.3, 0, 0], [-r0, 0, 0]); L.setTube(S.out, [r0, 0, 0], [3.3, 0, 0]);
+      S.out.scale.x = S.out.scale.z = ray ? Math.sqrt(1 - .065 * rel) : .75;
+      for (i = 0; i < DIRS.length; i++) {
+        d = DIRS[i]; len = ray ? .22 + 1.25 * rel / 9.38 : .2 + 1.35 * Math.pow((1 + d[0]) / 2, 2.5);
+        L.setArrow(S.ar[i], [d[0] * r0, d[1] * r0, d[2] * r0], [d[0] * (r0 + len), d[1] * (r0 + len), d[2] * (r0 + len)]); S.ar[i].setColor(tmpCol);
+        f = r0 + ((t * .8 + i * .137) % 1) * len; S.ph[i].position.set(d[0] * f, d[1] * f, d[2] * f); S.ph[i].material.color.copy(tmpCol);
+      }
+      setT(S.t1, ray ? '瑞利散射：粒子遠小於波長，各方向都有' : '米氏散射：粒子接近或大於波長，偏向前方');
+      setT(S.t2, ray ? 'λ = ' + L.fmt(P.lam, 0) + ' nm：是 700 nm 紅光的 ' + L.fmt(rel, 1) + ' 倍' : 'λ = ' + L.fmt(P.lam, 0) + ' nm：各色散射差不多');
+    }
+  });
+
+  /* ---------- 8 阿貝數與色像差 ---------- */
+  L.scene('s8', {
+    camera: { pos: [.35, 1.0, 6.5], target: [.2, -.1, 0] },
+    compute: function (P) {
+      var pr = M.prism(P.c, P.F);
+      return { lca: L.fmt(M.lca(P.F, P.V), 3), pr: L.fmt(pr, 2), tca: L.fmt(pr / P.V, 3) };
+    },
+    setup: function (S) {
+      var XL = -1.6;
+      S.add(L.axis(-3.3, 3.3)); S.lens = S.add(L.lens(1.3, .15)); S.lens.position.x = XL;
+      [1.05, -1.05].forEach(function (y) { S.add(L.line([[-3.3, y, 0], [XL, y, 0]], C.white, { opacity: .55 })); });
+      S.mb = [1.05, -1.05].map(function () { return S.add(L.line([[0, 0, 0], [1, 0, 0]], C.blue, { opacity: .6 })); });
+      S.mr = [1.05, -1.05].map(function () { return S.add(L.line([[0, 0, 0], [1, 0, 0]], C.red, { opacity: .6 })); });
+      S.ci = S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray, .028)); S.cb = S.add(L.tube([0, 0, 0], [1, 0, 0], C.blue, .028)); S.cr = S.add(L.tube([0, 0, 0], [1, 0, 0], C.red, .028));
+      S.fb = S.add(L.dot(C.blue, .07)); S.fr = S.add(L.dot(C.red, .07));
+      S.br = S.add(L.tube([0, 0, 0], [1, 0, 0], C.white, .02));
+      S.p0 = S.add(L.dot(C.white, .07)); S.p1 = S.add(L.dot(C.blue, .07)); S.p2 = S.add(L.dot(C.red, .07));
+      S.tb = S.add(L.text('藍', { color: '#74b9ff', h: .26 })); S.tr = S.add(L.text('紅', { color: '#ff7b7b', h: .26 }));
+      S.tl = S.add(L.text('', { color: '#f8fafc', h: .28 })); S.tt = S.add(L.text('', { color: '#ffd166', h: .28 })); S.tt.position.set(.6, -1.6, 0);
+      S.tv = S.add(L.text('', { color: '#7dd3fc', h: .26 })); S.tv.position.set(XL, 1.62, 0);
+    },
+    update: function (S, P, t) {
+      var XL = -1.6, xd = 1.15, sep = .12 + 4.6 * M.lca(P.F, P.V), xB = xd - sep / 2, xR = xd + sep / 2, yc = P.c * .052, i, pr = M.prism(P.c, P.F);
+      for (i = 0; i < 2; i++) { var y = i ? -1.05 : 1.05; thru(S.mb[i], XL, y, xB, Math.min(3.3, xB + .7)); thru(S.mr[i], XL, y, xR, Math.min(3.3, xR + .7)); }
+      L.setTube(S.ci, [-3.3, yc, 0], [XL, yc, 0]); L.setTube(S.cb, [XL, yc, 0], [xB, 0, 0]); L.setTube(S.cr, [XL, yc, 0], [xR, 0, 0]);
+      S.fb.position.set(xB, 0, 0); S.fr.position.set(xR, 0, 0);
+      L.setTube(S.br, [xB, .5, 0], [xR, .5, 0]);
+      S.tb.position.set(xB - .22, -.36, 0); S.tr.position.set(xR + .22, -.36, 0);
+      setT(S.tl, '縱向 F/V = ' + L.fmt(M.lca(P.F, P.V), 3) + ' D'); S.tl.position.set(xd, .82, 0);
+      setT(S.tt, P.c > 0 ? '離光心 ' + L.fmt(P.c, 0) + ' mm：稜鏡 ' + L.fmt(pr, 2) + 'Δ → 橫向 ' + L.fmt(pr / P.V, 3) + 'Δ' : '看光心（c = 0）：沒有橫向色像差');
+      setT(S.tv, L.fmt(P.F, 2) + ' D　V = ' + L.fmt(P.V, 0));
+      var tau = t % 2.6, a = tau < 1 ? tau : 1, b = tau < 1 ? 0 : (tau - 1) / 1.6;
+      S.p0.visible = tau < 1; S.p0.position.set(-3.3 + (XL + 3.3) * a, yc, .02);
+      S.p1.visible = S.p2.visible = tau >= 1;
+      S.p1.position.set(XL + (xB - XL) * b, yc * (1 - b), .02); S.p2.position.set(XL + (xR - XL) * b, yc * (1 - b), .02);
+    }
+  });
+
+  /* ---------- 9 紅綠測試 ---------- */
+  L.scene('s9', {
+    camera: { pos: [.1, .7, 6.3], target: [0, -.2, 0] },
+    compute: function (P) {
+      var e = P.e;
+      if (e < 0) return { pos: '視網膜前方', clear: '紅色比較清楚', act: '加負透鏡（' + L.sgn(e, 2) + ' D）' };
+      if (e > 0) return { pos: '視網膜後方', clear: '綠色比較清楚', act: '加正透鏡（' + L.sgn(e, 2) + ' D，或說減負）' };
+      return { pos: '視網膜上', clear: '紅綠一樣清楚', act: '不用再調整' };
+    },
+    setup: function (S) {
+      var XL = -2, XR = 1.5;
+      S.add(L.axis(-3.3, 3.0)); S.lens = S.add(L.lens(1.0, .17)); S.lens.position.x = XL;
+      S.ret = S.add(box(C.retina, .55)); setBox(S.ret, XR - .03, XR + .03, 0, 2.2, 1.2);
+      [.75, -.75].forEach(function (y) { S.add(L.line([[-3.3, y, 0], [XL, y, 0]], C.white, { opacity: .8 })); });
+      S.g = [0, 1].map(function () { return S.add(L.line([[0, 0, 0], [1, 0, 0]], C.green)); });
+      S.r = [0, 1].map(function () { return S.add(L.line([[0, 0, 0], [1, 0, 0]], C.red)); });
+      S.fg = S.add(L.dot(C.green, .075)); S.fy = S.add(L.dot(C.ray, .06)); S.fr = S.add(L.dot(C.red, .075));
+      S.tR = S.add(L.text('視網膜', { color: '#ffa8a8', h: .26 })); S.tR.position.set(XR, 1.32, 0);
+      S.te = S.add(L.text('眼睛的透鏡', { color: '#7dd3fc', h: .24 })); S.te.position.set(XL, 1.32, 0);
+      S.tgf = S.add(L.text('綠', { color: '#7bed9f', h: .26 })); S.trf = S.add(L.text('紅', { color: '#ff7b7b', h: .26 }));
+      S.dg = S.add(new T.Mesh(new T.CircleGeometry(1, 36), new T.MeshBasicMaterial({ color: C.green }))); S.dg.position.set(-2.7, -1.62, 0);
+      S.dr = S.add(new T.Mesh(new T.CircleGeometry(1, 36), new T.MeshBasicMaterial({ color: C.red }))); S.dr.position.set(.55, -1.62, 0);
+      S.tg = S.add(L.text('', { color: '#7bed9f', h: .26 })); S.tr = S.add(L.text('', { color: '#ff7b7b', h: .26 }));
+    },
+    update: function (S, P) {
+      var XL = -2, XR = 1.5, xy = XR + P.e * .7, xg = xy - .35, xr = xy + .35, i, y, bg = Math.abs(XR - xg), br = Math.abs(XR - xr);
+      for (i = 0; i < 2; i++) { y = i ? -.75 : .75; thru(S.g[i], XL, y, xg, 2.75); thru(S.r[i], XL, y, xr, 2.75); }
+      S.fg.position.set(xg, 0, 0); S.fy.position.set(xy, 0, 0); S.fr.position.set(xr, 0, 0);
+      S.tgf.position.set(xg, -.34, 0); S.trf.position.set(xr, -.34, 0);
+      S.dg.scale.setScalar(.05 + .3 * bg); S.dr.scale.setScalar(.05 + .3 * br);
+      var eq = Math.abs(bg - br) < 1e-6;
+      setT(S.tg, '綠底：' + (eq ? '一樣清楚' : bg < br ? '清楚' : '較糊')); S.tg.position.set(-1.5, -1.62, 0);
+      setT(S.tr, '紅底：' + (eq ? '一樣清楚' : br < bg ? '清楚' : '較糊')); S.tr.position.set(1.75, -1.62, 0);
+    }
+  });
+
+  /* ---------- 10 穿透率：反射＋吸收 ---------- */
+  L.scene('s10', {
+    camera: { pos: [.5, 1.3, 6.5], target: [0, -.05, 0] },
+    compute: function (P) {
+      var R = M.refl(1, P.n);
+      return { R: L.fmt(R * 100, 2), T2: L.fmt((1 - R) * (1 - R) * 100, 1), how: L.fmt(P.tm / 100, 2) + (P.d > 1 ? SUP.charAt(P.d) : ''), Ta: L.fmt(M.absorb(P.tm, P.d) * 100, 1) };
+    },
+    setup: function (S) {
+      var X0 = -1.5, W = .6, k;
+      S.lay = []; S.seg = []; S.lab = [];
+      for (k = 0; k < 5; k++) {
+        S.lay.push(S.add(box(C.lens, k % 2 ? .22 : .36))); setBox(S.lay[k], X0 + W * k, X0 + W * (k + 1), 0, 2.1, 1.3);
+        S.seg.push(S.add(L.tube([X0 + W * k, .3, 0], [X0 + W * (k + 1), .3, 0], C.green, .085)));
+        S.lab.push(S.add(L.text('', { color: '#7bed9f', h: .22 }))); S.lab[k].position.set(X0 + W * (k + 1), k % 2 ? 1.02 : .72, 0);
+      }
+      S.inc = S.add(L.tube([-3.3, .3, 0], [X0, .3, 0], C.ray, .085));
+      S.ex = S.add(L.tube([0, .3, 0], [3.3, .3, 0], C.green, .085));
+      S.r1 = S.add(L.tube([X0, -.45, 0], [-3.1, -.45, 0], C.red, .085)); S.r2 = S.add(L.tube([0, -.45, 0], [1, -.45, 0], C.red, .085));
+      S.a1 = S.add(L.arrow([-2.2, -.45, 0], [-2.8, -.45, 0], C.red));
+      S.t0 = S.add(L.text('入射 100%', { color: '#ffd166', h: .26 })); S.t0.position.set(-2.45, .72, 0);
+      S.tR = S.add(L.text('', { color: '#ff7b7b', h: .26 })); S.tR.position.set(-2.35, -.85, 0);
+      S.tT = S.add(L.text('', { color: '#ff7b7b', h: .24 })); S.tT.position.set(-1.4, -1.5, 0);
+      S.tn = S.add(L.text('', { color: '#7dd3fc', h: .26 })); S.tn.position.set(0, 1.5, 0);
+      S.p = S.add(L.dot(C.white, .11));
+    },
+    update: function (S, P, t) {
+      var X0 = -1.5, W = .6, R = M.refl(1, P.n), sr = Math.max(.2, Math.sqrt(R) * 1.6), q = P.tm / 100, xe = X0 + W * P.d, k, sc;
+      for (k = 0; k < 5; k++) {
+        S.lay[k].visible = S.seg[k].visible = S.lab[k].visible = k < P.d;
+        S.lay[k].material.opacity = (k % 2 ? .16 : .26) + .5 * (1 - q) + .15 * (P.n - 1.4);
+        sc = Math.max(.1, Math.pow(q, k + .5)); S.seg[k].scale.x = S.seg[k].scale.z = sc;
+        setT(S.lab[k], L.fmt(Math.pow(q, k + 1) * 100, 1) + '%');
+      }
+      L.setTube(S.ex, [xe, .3, 0], [3.3, .3, 0]); S.ex.scale.x = S.ex.scale.z = Math.max(.1, M.absorb(P.tm, P.d));
+      L.setTube(S.r1, [X0, -.45, 0], [-3.1, -.45, 0]); S.r1.scale.x = S.r1.scale.z = sr;
+      L.setTube(S.r2, [xe, -.45, 0], [xe - .45, -.45, 0]); S.r2.scale.x = S.r2.scale.z = sr;
+      setT(S.tR, '每一面反射 R = ' + L.fmt(R * 100, 2) + '%');
+      setT(S.tT, '只算反射：兩面後 (1 − R)² = ' + L.fmt((1 - R) * (1 - R) * 100, 1) + '%'); S.tT.position.set(.2, -1.5, 0);
+      setT(S.tn, 'n = ' + L.fmt(P.n, 2) + '　厚 ' + L.fmt(P.d, 0) + ' mm　只算吸收：剩 ' + L.fmt(M.absorb(P.tm, P.d) * 100, 1) + '%');
+      var x = -3.3 + (t * 1.5) % 6.6, in1 = L.clamp((x - X0) / W, 0, P.d);
+      S.p.position.set(x, .3, .12); S.p.scale.setScalar(Math.max(.25, Math.pow(q, in1)));
+    }
+  });
+
+  /* ---------- 11 馬呂斯定律 ---------- */
+  /* 橫波帶：沿 x 前進，振動方向在 yz 平面、和水平（z）夾 a */
+  function polRibbon(m, x0, x1, a, f) {
+    var N = m.userData.N, hw = m.userData.w / 2, p = m.geometry.attributes.position, sa = Math.sin(a), ca = Math.cos(a), i, x, v;
+    for (i = 0; i <= N; i++) { x = x0 + (x1 - x0) * i / N; v = f(x); p.setXYZ(i, x, v * sa + hw * ca, v * ca - hw * sa); p.setXYZ(N + 1 + i, x, v * sa - hw * ca, v * ca + hw * sa); }
+    p.needsUpdate = true;
+  }
+  L.scene('s11', {
+    camera: { pos: [-2.6, 2.5, 5.6], target: [0, -.1, 0] },
+    compute: function (P) {
+      var c = Math.cos(P.th * PI / 180);
+      return { c: L.fmt(Math.abs(c) < 1e-9 ? 0 : c, 3), I: L.fmt(M.malus(P.th) * 100, 2), ax: L.fmt(90 - P.th, 0) };
+    },
+    setup: function (S) {
+      var g = S.pol = new T.Group(), k, disc = new T.Mesh(new T.CircleGeometry(1.3, 48), new T.MeshBasicMaterial({ color: 0x8fa3d9, transparent: true, opacity: .28, side: T.DoubleSide, depthWrite: false }));
+      disc.rotation.y = PI / 2; g.add(disc);
+      for (k = -4; k <= 4; k++) { if (!k) continue; var y = k * .26, hz = Math.sqrt(1.3 * 1.3 - y * y); g.add(L.line([[0, y, -hz], [0, y, hz]], C.green, { opacity: .35 })); }
+      g.add(L.tube([0, 0, -1.45], [0, 0, 1.45], C.green, .03)); g.add(L.tube([0, -1.45, 0], [0, 1.45, 0], C.red, .022));
+      S.add(g);
+      S.add(L.axis(-3.3, 3.3));
+      S.wi = S.add(ribbon(160, C.ray, .12)); S.wo = S.add(ribbon(160, C.ray2, .12));
+      S.ti = S.add(L.text('入射：水平偏振，強度 I₀', { color: '#ffd166', h: .27 })); S.ti.position.set(-2.1, 1.5, 0);
+      S.to = S.add(L.text('', { color: '#6ee7ff', h: .27 })); S.to.position.set(2.2, 1.5, 0);
+      S.ta = S.add(L.text('穿透軸', { color: '#7bed9f', h: .25 })); S.tb = S.add(L.text('吸收軸', { color: '#ff7b7b', h: .25 }));
+    },
+    update: function (S, P, t) {
+      var th = P.th * PI / 180, c = Math.cos(th), A = .75, K = 2 * PI / 1.2, om = 2 * PI * .5;
+      S.pol.rotation.x = -th;
+      polRibbon(S.wi, -3.3, 0, 0, function (x) { return A * Math.sin(K * x - om * t); });
+      S.wo.visible = c > .01;
+      polRibbon(S.wo, 0, 3.3, th, function (x) { return A * c * Math.sin(K * x - om * t); });
+      S.ta.position.set(0, 1.65 * Math.sin(th), 1.65 * Math.cos(th)); S.tb.position.set(0, 1.65 * Math.cos(th), -1.65 * Math.sin(th));
+      setT(S.to, c > .01 ? '通過 cos²' + L.fmt(P.th, 0) + '° = ' + L.fmt(M.malus(P.th) * 100, 2) + '%' : '通過 0%：全部被擋掉');
+    }
+  });
+
+  /* ---------- 12 布魯斯特角 ---------- */
+  L.scene('s12', {
+    camera: { pos: [2.3, 1.5, 6.3], target: [0, -.15, 0] },
+    compute: function (P) {
+      var tB = M.brewster(P.n), r = M.refr(P.i, P.n), F = M.fresnel(P.i, P.n), ang = 180 - P.i - r;
+      var kind = P.i < 1e-6 ? '垂直入射：反射光沒有偏振' : Math.abs(P.i - tB) < .35 ? '剛好是布魯斯特角：反射光只剩垂直入射面的偏振' : P.i < tB ? '還沒到布魯斯特角：反射光只有部分偏振' : '超過布魯斯特角：反射光只有部分偏振';
+      return { tB: L.fmt(tB, 1), r: L.fmt(r, 1), ang: L.fmt(ang, 1), kind: kind, Rs: L.fmt(F.s * 100, 2), Rp: L.fmt(F.p * 100, 2), crit: L.fmt(M.crit(P.n), 1) };
+    },
+    setup: function (S) {
+      var k;
+      S.g = S.add(box(C.lens, .3)); setBox(S.g, -3.3, 3.3, -1.0, 2.0, 1.5);
+      S.add(L.line([[0, -1.9, 0], [0, 2.0, 0]], C.axis, { dashed: true, opacity: .9 }));
+      S.bi = S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray, .04)); S.br = S.add(L.tube([0, 0, 0], [1, 0, 0], C.red, .04)); S.bt = S.add(L.tube([0, 0, 0], [1, 0, 0], C.green, .04));
+      S.mk = []; for (k = 0; k < 12; k++) S.mk.push(S.add(L.tube([0, 0, 0], [1, 0, 0], C.white, .017)));
+      S.sq = S.add(L.line([[0, 0, 0], [1, 0, 0], [1, 1, 0]], C.white));
+      S.ta = S.add(L.text('空氣 n = 1', { color: '#9aa7cc', h: .26 })); S.ta.position.set(-2.6, 1.9, 0);
+      S.tg = S.add(L.text('', { color: '#7dd3fc', h: .26 })); S.tg.position.set(-2.3, -1.6, 0);
+      S.ti = S.add(L.text('', { color: '#ffd166', h: .26 })); S.tr = S.add(L.text('', { color: '#ff7b7b', h: .26 })); S.tt = S.add(L.text('', { color: '#7bed9f', h: .26 }));
+      S.tq = S.add(L.text('', { color: '#f8fafc', h: .26 }));
+    },
+    update: function (S, P) {
+      var a = P.i * PI / 180, r = M.refr(P.i, P.n), b = r * PI / 180, F = M.fresnel(P.i, P.n), Lr = 2.0, Lt = 1.75;
+      var di = [-Math.sin(a), Math.cos(a)], dr = [Math.sin(a), Math.cos(a)], dt = [Math.sin(b), -Math.cos(b)];
+      L.setTube(S.bi, [di[0] * Lr, di[1] * Lr, 0], [0, 0, 0]);
+      L.setTube(S.br, [0, 0, 0], [dr[0] * Lr, dr[1] * Lr, 0]); S.br.scale.x = S.br.scale.z = L.clamp(Math.sqrt((F.s + F.p) / 2) * 2.4, .3, 1);
+      L.setTube(S.bt, [0, 0, 0], [dt[0] * Lt, dt[1] * Lt, 0]);
+      /* 振動方向的小橫槓：每道光兩處；p＝在入射面內、垂直光線；s＝垂直入射面（z） */
+      var H = .24, rs = F.s + F.p > 0 ? Math.sqrt(2 * F.s / (F.s + F.p)) : 1, rp = F.s + F.p > 0 ? Math.sqrt(2 * F.p / (F.s + F.p)) : 1;
+      var ts = Math.sqrt(2 * (1 - F.s) / (2 - F.s - F.p)), tp = Math.sqrt(2 * (1 - F.p) / (2 - F.s - F.p)), n = 0;
+      [[di, Lr, 1, 1], [dr, Lr, rs, rp], [dt, Lt, ts, tp]].forEach(function (o) {
+        [.42, .74].forEach(function (f) {
+          var d = o[0], cx = d[0] * o[1] * f, cy = d[1] * o[1] * f, hs = H * o[2], hp = H * o[3], ms = S.mk[n++], mp = S.mk[n++];
+          ms.visible = hs > .012; L.setTube(ms, [cx, cy, -hs], [cx, cy, hs]);
+          mp.visible = hp > .012; L.setTube(mp, [cx + d[1] * hp, cy - d[0] * hp, 0], [cx - d[1] * hp, cy + d[0] * hp, 0]);
+        });
+      });
+      var ang = 180 - P.i - r, right = Math.abs(ang - 90) < .6, q = .3;
+      S.sq.visible = right; L.setLine(S.sq, [[dr[0] * q, dr[1] * q, 0], [(dr[0] + dt[0]) * q, (dr[1] + dt[1]) * q, 0], [dt[0] * q, dt[1] * q, 0]]);
+      setT(S.tg, '玻璃 n = ' + L.fmt(P.n, 3));
+      setT(S.ti, '入射角 ' + L.fmt(P.i, 1) + '°'); S.ti.position.set(Math.min(-.9, di[0] * Lr - .2), Math.min(1.5, di[1] * Lr + .3), 0);
+      setT(S.tr, right ? '反射光：完全偏振' : '反射光：部分偏振'); S.tr.position.set(Math.max(1.3, dr[0] * 1.5 + 1.0), Math.max(.55, dr[1] * 1.5 + .3), 0);
+      setT(S.tt, '折射角 ' + L.fmt(r, 1) + '°'); S.tt.position.set(dt[0] * 1.3 + .95, dt[1] * 1.3 - .2, 0);
+      setT(S.tq, '夾 ' + L.fmt(ang, 1) + '°'); S.tq.position.set(.95, -.02 + (dr[1] + dt[1]) * .25, 0);
     }
   });
 
