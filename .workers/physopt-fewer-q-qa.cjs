@@ -27,20 +27,22 @@ function verifyData() {
   const units = learn.packs.filter(pack => pack.subject === 'physopt');
   assert.deepEqual(Array.from(units, pack => Number(pack.id.match(/-u(\d+)-/)[1])).sort((a, b) => a - b),
     Array.from({ length: 12 }, (_, i) => i + 1));
-  let reviews = 0;
+  let configured = 0, reviews = 0;
   for (const pack of units) {
-    assert.equal(pack.practiceLimit, 8);
+    const unit = Number(pack.id.match(/-u(\d+)-/)[1]);
+    assert.equal(pack.practiceLimit, unit >= 6 ? 8 : undefined);
+    if (unit >= 6) configured++;
     delete pack.practiceLimit;
     for (const lesson of pack.lessons) {
       const review = lesson.title.startsWith('國考重點總複習');
-      assert.equal(lesson.practiceLimit, review ? 15 : undefined);
+      assert.equal(lesson.practiceLimit, unit >= 6 && review ? 15 : undefined);
       if (review) reviews++;
       delete lesson.practiceLimit;
     }
   }
   assert.equal(reviews, 7);
   assert.equal(JSON.stringify(learn.packs), JSON.stringify(oldLearn.packs));
-  return { questions: bank.questions.length, packs: learn.packs.length, configured: units.length, reviews };
+  return { questions: bank.questions.length, packs: learn.packs.length, configured, reviews };
 }
 
 const url = pathToFileURL(path.join(root, 'index.html')).href;
@@ -172,6 +174,17 @@ async function complete(page, target) {
     await page.locator('#screen .panel').first().waitFor();
     const backup = await page.evaluate(() => Object.entries(localStorage));
     try {
+      const u5 = { pack: 'physopt-u5-matrix', lesson: 'l1' };
+      const mainStep = loadData('data/learn.js', 'LEARN', true).packs.find(pack => pack.id === u5.pack)
+        .lessons.find(lesson => lesson.id === u5.lesson).steps.find(step => step.type === 'practice');
+      const mainCount = (mainStep.qids?.length || 0) + mainStep.checks.length + mainStep.pick.n;
+      assert.equal(mainCount, 3);
+      await enter(page, u5, {});
+      const u5Items = Object.values((await state(page, u5)).run.pk)[0].items;
+      assert.equal(u5Items.length, mainCount);
+      assert.equal(u5Items.filter(item => item.q).length, mainStep.pick.n);
+      assert.equal(await page.locator('#lpBody .tag').first().innerText(), `第 1 / ${mainCount} 題`);
+
       const ordinary = { pack: 'physopt-u8-refraction', lesson: 'l1' };
       const review = { pack: 'physopt-u12-quality', lesson: 'l9' };
       await enter(page, ordinary);
@@ -221,7 +234,8 @@ async function complete(page, target) {
       assert.match(await page.locator('#lpBody .tag').first().innerText(), /5 \/ 10/);
       assert.deepEqual(Object.values((await state(page, ordinary)).run.pk)[0].items.map(item => item.q), oldOptions);
       assert.deepEqual(errors, []);
-      console.log(JSON.stringify({ data, ordinaryResult, reviewResult, splitCounts, redraws: redraws.length,
+      console.log(JSON.stringify({ data, u5: { main: mainCount, actual: u5Items.length },
+        ordinaryResult, reviewResult, splitCounts, redraws: redraws.length,
         resumedDrawUnchanged: true, legacyPosition: '5/10', shortPool: shortPool.length,
         other: { pack: other.pack, lesson: other.lesson, questions: otherItems.length }, pageErrors: errors }, null, 2));
     } finally {
