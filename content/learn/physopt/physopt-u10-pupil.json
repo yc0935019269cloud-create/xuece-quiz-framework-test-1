@@ -2,6 +2,7 @@
  "schema": "xd-learn/1",
  "id": "physopt-u10-pupil",
  "subject": "physopt",
+ "practiceLimit": 8,
  "banks": [
   "physopt-s115b-u10-106",
   "physopt-s115b-u10-107",
@@ -902,6 +903,7 @@
   },
   {
    "id": "l5",
+   "practiceLimit": 15,
    "title": "國考重點總複習：孔徑與光路",
    "goals": [
     "把本單元考點一次對照",

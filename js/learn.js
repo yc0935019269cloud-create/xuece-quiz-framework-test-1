@@ -630,6 +630,29 @@ const LEARN_UI = (() => {
     return U.shuffle(fresh).concat(U.shuffle(old)).slice(0, n).map(q => q.id);
   }
 
+  function practiceItems(step, subject) {
+    const ids = (step.qids || []).filter(q => Store.Q[q] && !followUp(q));
+    if (step.pick) ids.push(...pickQ(step.pick, step.pick.n || 2, subject).filter(q => !ids.includes(q)));
+    return ids.map(q => ({ q })).concat((step.checks || []).map((_, c) => ({ c })));
+  }
+
+  function drawLessonPractice(pack, lesson, run, limit) {
+    const pools = new Map(), seen = new Set();
+    lesson.steps.forEach((step, i) => {
+      if (step.type !== 'practice') return;
+      const items = practiceItems(step, pack.subject).filter(item => {
+        if (!item.q) return true;
+        if (seen.has(item.q)) return false;
+        seen.add(item.q);
+        return true;
+      });
+      pools.set(i, items);
+    });
+    const selected = new Set(U.pickN([...pools.values()].flat(), limit));
+    for (const [i, items] of pools) run.pk[i] = { items: items.filter(item => selected.has(item)) };
+    run.practiceDrawn = true;
+  }
+
   /* ---------- 課程播放器 ---------- */
   let ctl = null, keyH = null, unpinBattle = null, refreshBattlePin = null;
   function cleanupQ() { if (ctl) { ctl.destroy(); ctl = null; } } // 只拆題目（QV 的鍵盤監聽）
@@ -782,6 +805,8 @@ const LEARN_UI = (() => {
     };
     document.addEventListener('keydown', keyH);
     const R = st.run;
+    const practiceLimit = l.practiceLimit ?? p.practiceLimit;
+    const cappedPractice = Number.isInteger(practiceLimit) && practiceLimit > 0;
     /* 回上一頁／跳頁：R.far＝目前做到的最遠一步。回到看過的頁面是「回顧」：可以重看、重答，但不計分、不打怪、不進複習盒；
      * 回到最遠那一步時，實戰會接著原本做到的那一題（R.farSub）。 */
     R.far = Math.max(R.far || 0, st.i);
@@ -1247,6 +1272,11 @@ const LEARN_UI = (() => {
         nb.onclick = reveal; ab.onclick = () => { while (shown < s.steps.length) reveal(); };
         body._key = e => { if (e.key === 'Enter' && document.body.contains(nb)) { reveal(); return true; } return false; };
       } else if (s.type === 'practice') {
+        // 已開始的舊實戰保留原抽題，避免跳題或重算已記錄的作答。
+        if (cappedPractice && !R.practiceDrawn && !Object.values(R.pk).some(pk => pk.items.length)) {
+          drawLessonPractice(p, l, R, practiceLimit);
+          save();
+        }
         const pk = R.pk[st.i] || (R.pk[st.i] = { items: [] });
         if (p.id === 'eyelab-midterm' && ['manual', 'lab', 'lecture', 'mock-exam'].includes(l.id) && !pk.midtermStarted) {
           midtermSetup(body, head, p, l, (ids, rowOf) => {
@@ -1258,12 +1288,11 @@ const LEARN_UI = (() => {
         }
         // 舊進度裡還沒做到的承上題拿掉
         if (pk.items.length) pk.items = pk.items.filter((x, i) => i <= (R.sub || 0) || !x.q || !followUp(x.q));
-        if (!pk.items.length) {
-          (s.qids || []).filter(q => Store.Q[q] && !followUp(q)).forEach(q => pk.items.push({ q }));
-          if (s.pick) pickQ(s.pick, s.pick.n || 2, p.subject).filter(q => !pk.items.some(x => x.q === q)).forEach(q => pk.items.push({ q }));
-          (s.checks || []).forEach((c, i) => pk.items.push({ c: i }));
+        if (!pk.items.length && !R.practiceDrawn) {
+          pk.items = practiceItems(s, p.subject);
           save();
         }
+        if (cappedPractice) segItems[segOf[st.i]] = pk.items.length;
         if (!pk.items.length) { body.innerHTML = head + '<p class="dim">（這個實戰找不到可用的題目，先跳過）</p>'; ready(); return; }
         if (BON() && !B.mon && !pk.fought) { B.mon = newMon(true, pk.items.length); pk.fought = true; save(); drawBattle(); const eliteName = B.mon.name; setTimeout(() => say(`精英怪 ${eliteName} 擋住了去路！`), 300); }
         sub();
