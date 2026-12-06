@@ -2,7 +2,8 @@
  * - 不用 SDK，直接 fetch REST API，file:// 也能用；沒有設定或沒登入時完全不影響遊戲。
  * - 同步內容＝Store.exportAll()（設定頁「匯出存檔」的同一份）；導入素材（IndexedDB）不同步。
  * - 版本控制：雲端每次寫入 rev+1，寫入時帶「我上次看到的 rev」，被別台搶先就重新比對，不會盲蓋。
- * - 衝突（兩邊都改過）：以較晚修改的為準，另一份存進本機備份（最多 3 份，可在面板還原）。
+ * - 衝突（兩邊都改過）：進度多的一方為準；進度一樣才看修改時間；進度少的一方要蓋掉進度多的一方時一律詢問。
+ *   沒用到的那份存進本機備份（最多 10 份、進度最多的一份固定保留，可在面板還原）。
  * 設定步驟：docs/雲端同步設定.md */
 const CLOUD = (() => {
   const PROJECT = (window.QB && QB.meta && QB.meta.id) || 'default';
@@ -95,11 +96,64 @@ const CLOUD = (() => {
     let les = 0; try { les = Object.keys((LEARN_UI.exportData() || {}).les || {}).length; } catch (e) {}
     return Object.keys(Store.qs || {}).length > 0 || les > 0;
   }
+
+  /* ---------- 進度量（衝突時用它判斷新舊，不只看存檔時間） ----------
+     作答次數、題數、帳號總經驗、完成課數；存檔物件可能來自舊版，缺欄位一律當 0。 */
+  const accNeed = lv => (window.Store && Store.accNeed) ? Store.accNeed(lv) : Math.round(120 * Math.pow(lv, 1.35));
+  function progress(o) {
+    o = o || {};
+    const qs = o.qs || {}, pf = o.profile || {}, les = ((o.learn || {}).les) || {};
+    let ans = 0; for (const k in qs) ans += +(qs[k] && qs[k].a) || 0;
+    ans = Math.max(ans, +((pf.stats || {}).answered) || 0);
+    const lv = Math.max(1, +pf.accLv || 1); let xp = +pf.accXp || 0;
+    for (let i = 1; i < lv; i++) xp += accNeed(i);
+    let done = 0; for (const k in les) if (les[k] && les[k].done) done++;
+    return { ans, q: Object.keys(qs).length, xp, lv, les: done };
+  }
+  const DIMS = ['ans', 'q', 'xp', 'les'];
+  /* 1＝a 比 b 多（每項 ≥ 且至少一項 >）、-1＝a 比 b 少、0＝完全相同、NaN＝各有多有少 */
+  function cmpProgress(a, b) {
+    let more = false, less = false;
+    DIMS.forEach(k => { if (a[k] > b[k]) more = true; else if (a[k] < b[k]) less = true; });
+    return more && less ? NaN : more ? 1 : less ? -1 : 0;
+  }
+  const isEmpty = p => DIMS.every(k => !p[k]) && p.lv <= 1;
+  const desc = p => `Lv ${p.lv}・經驗 ${p.xp.toLocaleString()}・題數 ${p.q.toLocaleString()}（作答 ${p.ans.toLocaleString()} 次）・完成 ${p.les} 課`;
+  /* 比較雙方的說明表（衝突詢問用） */
+  function cmpHTML(lp, cp, la, ca) {
+    const n = 'style="padding:3px 4px;white-space:nowrap"';
+    const row = (name, p, at) => `<tr style="border-top:1px solid rgba(255,255,255,.15)"><td style="padding:3px 4px;text-align:left"><b>${name}</b>${at ? '<br><span class="dim">' + U.esc(at) + '</span>' : ''}</td><td ${n}>Lv ${p.lv}</td><td ${n}>${p.xp.toLocaleString()}</td><td ${n}>${p.q.toLocaleString()}</td><td ${n}>${p.ans.toLocaleString()}</td><td ${n}>${p.les}</td></tr>`;
+    return `<table class="small-t" style="width:100%;border-collapse:collapse;text-align:center;margin:6px 0"><tr class="dim"><td></td><td ${n}>等級</td><td ${n}>經驗</td><td ${n}>題數</td><td ${n}>作答</td><td ${n}>完成課</td></tr>${row('這台裝置', lp, la)}${row('雲端', cp, ca)}</table>`;
+  }
+
+  /* 衝突備份：最多 10 份；進度最多的一份固定保留，不會被後來的備份（包括「還原前的進度」）擠掉；
+     內容完全相同的備份不重複存（重複還原不會洗掉其他備份）。 */
+  const BMAX = 10;
+  function bakHash(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36) + '.' + s.length; }
+  function bakProg(b) { if (!b.p) { try { b.p = progress(JSON.parse(b.data)); } catch (e) { b.p = progress({}); } } return b.p; }
+  function bestIdx(list) {
+    let bi = -1;
+    list.forEach((b, i) => { if (bi < 0) { bi = i; return; } const c = cmpProgress(bakProg(b), bakProg(list[bi])); if (c === 1 || (c !== c && bakProg(b).ans > bakProg(list[bi]).ans)) bi = i; });
+    return bi;
+  }
   function backup(from, obj, at) {
     let list = rd(BK, []);
-    list.unshift({ from, at: at || new Date().toISOString(), saved: new Date().toISOString(), data: JSON.stringify(obj) });
-    list = list.slice(0, 3);
-    while (list.length && !wr(BK, list)) list.pop();   // 空間不夠就丟最舊的
+    const data = typeof obj === 'string' ? obj : JSON.stringify(obj), hash = bakHash(data);
+    const dup = list.findIndex(b => (b.h || bakHash(b.data)) === hash);
+    if (dup >= 0) list.splice(dup, 1);
+    list.unshift({ from, at: at || new Date().toISOString(), saved: new Date().toISOString(), data, h: hash, p: progress(JSON.parse(data)) });
+    const trim = () => {                                       // 丟最舊的；剛加入的這份（第 0 份）與進度最多的那份不丟
+      const keep = bestIdx(list);
+      for (let i = list.length - 1; i >= 1; i--) if (i !== keep) { list.splice(i, 1); return true; }
+      return false;
+    };
+    while (list.length > BMAX && trim());
+    while (!wr(BK, list)) if (!trim()) return false;           // 空間不夠就再丟最舊的；還是存不下就回報失敗
+    return true;
+  }
+  /* 要蓋掉一份進度之前先備份；備份存不下就停止同步，不冒險蓋掉 */
+  function mustBackup(from, obj, at) {
+    if (!backup(from, obj, at)) throw Object.assign(new Error('這台裝置的儲存空間不足，無法先備份要被取代的進度，已暫停同步（請先匯出存檔）'), { loud: true });
   }
 
   /* ---------- 上傳／套用 ---------- */
@@ -122,10 +176,20 @@ const CLOUD = (() => {
     location.reload();
   }
   const when = t => { const d = new Date(t); return isNaN(d) ? '—' : d.toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }); };
-  function ask(title, msg, a, b) {
-    return new Promise(res => U.modal({ title, body: `<p>${msg}</p>`, narrow: true, closable: false, buttons: [
-      { label: a, onClick: () => res(0) }, { label: b, cls: 'gold', onClick: () => res(1) }] }));
+  /* 回傳 0＝按 a、1＝按 b；hi 指定哪一顆是醒目（建議）的按鈕，預設 b */
+  function ask(title, msg, a, b, hi = 1) {
+    return new Promise(res => U.modal({ title, body: `<div>${msg}</div>`, narrow: true, closable: false, buttons: [
+      { label: a, cls: hi === 0 ? 'gold' : '', onClick: () => res(0) }, { label: b, cls: hi === 1 ? 'gold' : '', onClick: () => res(1) }] }));
   }
+  /* 進度少的一方要蓋掉進度多的一方（或兩邊各有多有少）時的詢問；回傳 'local'（用這台）或 'cloud'（用雲端） */
+  async function askPick(title, why, lp, cp, row, rec) {
+    const msg = `${why}<br>${cmpHTML(lp, cp, '最後改動 ' + when(M.localAt || Date.now()), (row.device || '其他裝置') + '・' + when(row.updated_at))}
+      <span class="small-t">沒選的那一份會先備份在這台裝置，之後可以在「雲端同步」裡還原。</span>`;
+    const pick = await ask(title, msg, '用這台的進度', '用雲端的進度', rec === 'local' ? 0 : 1);
+    return pick === 0 ? 'local' : 'cloud';
+  }
+  async function keepLocal(cur, row) { mustBackup('雲端', row.data, row.updated_at); M.rev = row.rev; return push(cur); }
+  function useCloud(cur, row) { mustBackup('這台裝置', cur.obj); return apply(row); }
 
   /* 同步主流程。mode：'start'（開遊戲）、'manual'（按按鈕／剛登入）、'tick'（定時）、'resume'（切回分頁）、'hide'（離開分頁） */
   async function sync(mode = 'tick') {
@@ -138,34 +202,53 @@ const CLOUD = (() => {
         const h = await head();
         if (!h) { M.rev = null; if (await push(cur, mode === 'hide')) break; continue; }
         if (M.rev == null) {                                   // 這台第一次連上已有雲端存檔的帳號
-          const row = await full();
-          if (!hasProgress()) return apply(row);
-          const pick = await ask('雲端已有存檔', `雲端存檔最後更新：${when(row.updated_at)}（${U.esc(row.device || '其他裝置')}）。<br>這台裝置也有進度，要用哪一份？另一份會先備份在這台裝置，之後可以在「雲端同步」裡還原。`, '用這台的進度', '用雲端的存檔');
-          if (pick === 1) { backup('這台裝置', cur.obj); return apply(row); }
-          backup('雲端', row.data, row.updated_at); M.rev = row.rev;
-          if (await push(cur)) break; continue;
+          const row = await full(); if (!row) continue;
+          const lp = progress(cur.obj), cp = progress(row.data);
+          if (!hasProgress() && isEmpty(lp)) return apply(row);   // 這台是空的（沒作答、沒上課、沒經驗）：直接載入雲端
+          if (isEmpty(cp)) { if (await keepLocal(cur, row)) break; continue; }   // 雲端是空存檔：保留這台
+          const c = cmpProgress(lp, cp);
+          if (c === 0) { if (await keepLocal(cur, row)) break; continue; }   // 進度一樣：保留這台（雲端那份仍備份）
+          const pick = await askPick('雲端已有存檔', '這台裝置和雲端都有進度，要用哪一份？', lp, cp, row, c === 1 ? 'local' : 'cloud');
+          if (pick === 'cloud') return useCloud(cur, row);
+          if (await keepLocal(cur, row)) break; continue;
         }
         if (h.rev === M.rev) { if (dirty && !(await push(cur, mode === 'hide'))) continue; break; }
         // 雲端被別台更新過
         const row = await full(); if (!row) continue;
+        const lp = progress(cur.obj), cp = progress(row.data), c = cmpProgress(lp, cp);
         if (!dirty) {
+          // 這台沒有新改動：通常直接載入雲端；但雲端進度比這台少（或各有多有少）時，不默默載入
+          if (c === 1 || c !== c) {
+            const pick = await askPick('雲端的進度比這台少', `${U.esc(row.device || '其他裝置')} 在 ${when(row.updated_at)} 上傳的進度，比這台裝置${c === 1 ? '少' : '有些項目少'}。要載入雲端那份嗎？`, lp, cp, row, 'local');
+            if (pick === 'cloud') return useCloud(cur, row);
+            if (await keepLocal(cur, row)) break; continue;
+          }
           if (mode === 'start' || mode === 'manual') return apply(row);
           const pick = await ask('雲端有新進度', `${U.esc(row.device || '其他裝置')} 在 ${when(row.updated_at)} 更新了進度。要現在載入嗎？（畫面會重新整理）`, '稍後', '載入');
           if (pick === 1) return apply(row);
           break;
         }
-        // 兩邊都改過：較晚修改的為準，另一份備份
-        if ((M.localAt || 0) >= Date.parse(row.updated_at)) {
-          backup('雲端', row.data, row.updated_at); M.rev = row.rev;
-          U.toast(`雲端與這台都有改動，已保留這台較新的進度（雲端舊版已備份）`, 5000);
+        // 兩邊都改過：進度多的一方為準（進度一樣才看修改時間）；
+        // 若「較晚修改」的一方進度反而較少，或兩邊各有多有少，一律詢問，不默默蓋掉。
+        const newer = (M.localAt || 0) >= Date.parse(row.updated_at) ? 'local' : 'cloud';
+        let pick;
+        if (c === 0) pick = newer;
+        else if (c !== c) pick = await askPick('雲端與這台都有改動', '兩邊各有一些對方沒有的進度，只能選一份（另一份會備份）。', lp, cp, row, lp.ans >= cp.ans ? 'local' : 'cloud');
+        else {
+          const more = c === 1 ? 'local' : 'cloud';
+          pick = more === newer ? more : await askPick('進度較少的一方比較晚存檔', `${newer === 'local' ? '這台裝置' : '雲端'}的存檔時間比較晚，但進度比${newer === 'local' ? '雲端' : '這台裝置'}少。要用哪一份？`, lp, cp, row, more);
+        }
+        if (pick === 'local') {
+          mustBackup('雲端', row.data, row.updated_at); M.rev = row.rev;
+          U.toast('雲端與這台都有改動，已保留這台的進度（雲端那份已備份）', 5000);
           if (await push(cur)) break; continue;
         }
-        backup('這台裝置', cur.obj);
-        U.toast('雲端與這台都有改動，正在載入雲端較新的進度（這台的進度已備份）', 5000);
+        mustBackup('這台裝置', cur.obj);
+        U.toast('雲端與這台都有改動，正在載入雲端的進度（這台的進度已備份）', 5000);
         return apply(row);
       }
       err = '';
-    } catch (e) { err = e.message; if (mode === 'manual') U.toast('同步失敗：' + e.message, 4000); }
+    } catch (e) { err = e.message; if (mode === 'manual' || e.loud) U.toast('同步失敗：' + e.message, e.loud ? 8000 : 4000); }
     finally { busy = false; status(); }
   }
 
@@ -241,19 +324,19 @@ const CLOUD = (() => {
       const rs = el.querySelector('#ccReset'); if (rs) rs.onclick = () => { localStorage.removeItem(CK); render(el); status(); };
       return;
     }
-    const baks = rd(BK, []);
+    const baks = rd(BK, []), bestI = baks.length > 1 ? bestIdx(baks) : -1;
     el.innerHTML = `<p>已登入：<b>${U.esc(M.sess.email)}</b></p>
       <p class="small-t">${busy ? '同步中…' : err ? '<span style="color:#e06c5c">同步失敗：' + U.esc(err) + '</span>' : M.lastSync ? '最後同步：' + when(M.lastSync) : '尚未同步'}<br><span class="dim">這台裝置：${U.esc(device())}・作答後約 30 秒內自動上傳，開啟遊戲時自動下載最新進度。</span></p>
       <div class="row"><button class="px-btn blue" id="ccSync" ${busy ? 'disabled' : ''}>立即同步</button><button class="px-btn" id="ccOut" ${busy ? 'disabled' : ''}>登出</button></div>
-      ${baks.length ? `<hr class="px"><h3>衝突備份</h3><p class="small-t dim">兩台裝置都改過時，被取代的那份會留在這裡。還原後會成為最新進度並上傳。</p>
-        ${baks.map((b, i) => `<div class="row small-t">${U.esc(b.from)}・${when(b.at)}<button class="px-btn small" data-bak="${i}">還原</button></div>`).join('')}` : ''}
+      ${baks.length ? `<hr class="px"><h3>衝突備份</h3><p class="small-t dim">兩台裝置都改過時，被取代的那份會留在這裡（最多 ${BMAX} 份，進度最多的那份 ★ 固定保留）。還原後會成為最新進度並上傳。</p>
+        ${baks.map((b, i) => `<div class="row small-t">${i === bestI ? '★ ' : ''}${U.esc(b.from)}・${when(b.at)}<span class="dim">${desc(bakProg(b))}</span><button class="px-btn small" data-bak="${i}">還原</button></div>`).join('')}` : ''}
       <p class="small-t dim mt">導入素材（📥）與音量等本機設定不會同步。</p>`;
     el.querySelector('#ccSync').onclick = () => sync('manual');
     el.querySelector('#ccOut').onclick = async () => { if (await U.confirm('登出雲端', '登出後這台裝置的進度仍會保留，但不再自動同步。')) { await logout(); render(el); } };
     el.querySelectorAll('[data-bak]').forEach(b => b.onclick = async () => {
       const it = baks[+b.dataset.bak]; if (!it) return;
-      if (!(await U.confirm('還原備份', `要把進度換成「${U.esc(it.from)}・${when(it.at)}」那份嗎？目前的進度會先備份。`))) return;
-      backup('還原前的進度', snap().obj);
+      if (!(await U.confirm('還原備份', `要把進度換成「${U.esc(it.from)}・${when(it.at)}」那份嗎？目前的進度會先備份。<br>${cmpHTML(progress(snap().obj), bakProg(it)).replace('>雲端<', '>這份備份<')}`))) return;
+      if (!backup('還原前的進度', snap().obj)) return U.toast('儲存空間不足，無法先備份目前進度，未還原', 6000);
       Store.importAll(it.data); M.localAt = Date.now() + 1; saveM(); location.reload();
     });
   }
@@ -294,5 +377,5 @@ const CLOUD = (() => {
   });
   document.addEventListener('DOMContentLoaded', () => setTimeout(init, 0));
 
-  return { open, panel, sync, cfg, token, peglinGet, peglinPut, get signedIn() { return !!M.sess; }, get email() { return M.sess ? M.sess.email : ''; } };
+  return { open, panel, sync, cfg, token, peglinGet, peglinPut, _t: { progress, cmpProgress, backup, bestIdx }, get signedIn() { return !!M.sess; }, get email() { return M.sess ? M.sess.email : ''; } };
 })();
