@@ -206,13 +206,22 @@ ol.steps { display: none; }
     <h2><span class="no">3</span>模型眼的數字：背不住就算回來</h2>
     <p class="take">只要記住<b>屈光力 P</b> 和<b>眼內折射率 n′</b>，兩個焦距和節點位置都<b>算得出來</b>。簡化眼：+60 D、n′ = 1.333。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#ffd166"></i>平行光 → 聚到 F₂</span><span><i style="background:#b9a2ff"></i>從 F₁ 出發 → 變平行</span><span><i style="background:#7bed9f"></i>對準節點 N → 不轉彎</span></div>
-    <div class="formula"><i>f</i><sub>1</sub> = −<span class="fr"><span>1</span><span><i>P</i></span></span>　<i>f</i><sub>2</sub> = <span class="fr"><span><i>n′</i></span><span><i>P</i></span></span>　<span style="white-space:nowrap">H→N = <span class="fr"><span><i>n′</i> − 1</span><span><i>P</i></span></span></span><small>H＝主點（量距離的起點）　N＝節點　簡化眼的 H→N 剛好就是曲率半徑 r</small></div>
+    <ol class="steps">
+      <li data-t="只看後焦距 f₂">平行光進眼後聚在 <b>F₂</b>。從主點 <b>H</b> 量到 F₂ 就是 <b>f₂ = n′ / P</b>：P 越大、焦點越近。</li>
+      <li data-t="加上前焦距 f₁">反過來，從眼前 <b>F₁</b> 出發的光，進眼後會變<b>平行</b>。F₁ 在 H 的前面（空氣中），所以 <b>f₁ = −1 / P</b> 是負的。</li>
+      <li data-t="加上節點 N">對準<b>節點 N</b> 的光<b>不轉彎</b>，直直穿過去。N 在 H 後面 <b>(n′ − 1) / P</b>，完整的模型眼就是這三組光。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#ffd166"></i>平行光 → 聚到 F₂</span><span data-step="2+"><i style="background:#b9a2ff"></i>從 F₁ 出發 → 變平行</span><span data-step="3"><i style="background:#7bed9f"></i>對準節點 N → 不轉彎</span></div>
+    <div class="formula" data-step="1"><i>f</i><sub>2</sub> = <span class="fr"><span><i>n′</i></span><span><i>P</i></span></span><small>H＝主點（量距離的起點）　P 越大，F₂ 離 H 越近</small></div>
+    <div class="formula" data-step="2"><i>f</i><sub>1</sub> = −<span class="fr"><span>1</span><span><i>P</i></span></span>　<i>f</i><sub>2</sub> = <span class="fr"><span><i>n′</i></span><span><i>P</i></span></span><small>f₁ 在 H 前面（空氣，n = 1）所以是負；f₂ 在 H 後面（眼內，n = n′）</small></div>
+    <div class="formula" data-step="3"><i>f</i><sub>1</sub> = −<span class="fr"><span>1</span><span><i>P</i></span></span>　<i>f</i><sub>2</sub> = <span class="fr"><span><i>n′</i></span><span><i>P</i></span></span>　<span style="white-space:nowrap">H→N = <span class="fr"><span><i>n′</i> − 1</span><span><i>P</i></span></span></span><small>H＝主點（量距離的起點）　N＝節點　簡化眼的 H→N 剛好就是曲率半徑 r</small></div>
     <div class="ctls">
       <label class="ctl"><span>全眼屈光力 P</span><input type="range" data-p="P" min="55" max="65" step="0.01" value="60"><output data-o="P" data-unit=" D" data-sign="1"></output></label>
       <div class="ctl segrow"><span>眼內折射率 n′</span><div class="seg" data-p="n"><button type="button" data-v="1.333" class="on">1.333（簡化眼）</button><button type="button" data-v="1.336">1.336（精密）</button></div></div>
     </div>
-    <p class="out">f₁ = <b data-r="f1"></b> mm　f₂ = <b data-r="f2"></b> mm　H→N = <b data-r="hn"></b> mm　N→F₂ = <b data-r="nf"></b> mm</p>
+    <p class="out" data-step="1">f₂ = <b data-r="f2"></b> mm（從 H 往後量到 F₂）</p>
+    <p class="out" data-step="2">f₁ = <b data-r="f1"></b> mm　f₂ = <b data-r="f2"></b> mm</p>
+    <p class="out" data-step="3">f₁ = <b data-r="f1"></b> mm　f₂ = <b data-r="f2"></b> mm　H→N = <b data-r="hn"></b> mm　N→F₂ = <b data-r="nf"></b> mm</p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：單元第 3 課例題「簡化眼的數字怎麼來」</span></h3>
       <p>簡化眼 P = +60 D、n′ = 1.333。求 r、f₁、f₂，和節點到視網膜的距離。</p>
@@ -797,6 +806,10 @@ ol.steps { display: none; }
     update: function (S, P, t) {
       var c = calc3(P), s = S3.s, xH = S3.xH, R = c.hn * s, xF1 = xH + c.f1 * s, xF2 = xH + c.f2 * s, xN = xH + R, k, N = S3.N;
       var xs = xH + R - Math.sqrt(R * R - S3.rho * S3.rho);
+      var st = P.step || 3, v2 = st >= 2, v3 = st >= 3;   // 小步驟：1 只看 f₂、2 加 f₁、3 加節點 N（完整）
+      S.va.concat(S.vb).forEach(function (o) { o.visible = v2; });
+      S.dF1.visible = S.tF1.visible = S.m1.visible = v2;
+      S.gn.visible = S.pg.visible = S.dN.visible = S.tN.visible = S.kN.visible = v3;
       S.cap.scale.setScalar(R); S.cap.position.x = xN;
       for (k = 0; k < N; k++) { L.setTube(S.rin[k], at(S3.xL, S3.rho, k, N), at(xs, S3.rho, k, N)); L.setTube(S.rout[k], at(xs, S3.rho, k, N), [xF2, 0, 0]); }
       for (k = 0; k < 2; k++) {

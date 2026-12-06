@@ -123,6 +123,14 @@ const QUICK0 = '這一格在講什麼？';
       await page.waitForTimeout(1000);
       const c3 = await page.evaluate(() => ({ t: LEARN_UI.pageCtx().text, line: document.querySelector('#aiPanel .aip-page').textContent }));
       ok(`${tag} 捲到第 3 格後 pageCtx 與面板標示跟著換`, /第 3 \/ \d+ 格/.test(c3.t) && /第 3 格/.test(c3.line), c3.t.slice(0, 300));
+      // 小步驟（v214）：第 3 格拆成 2 步，一開始在第 1 步；按「下一步」後 pageCtx 跟著換，只列這一步看得到的拉桿
+      ok(`${tag} 小步驟：pageCtx 帶到第 1 / 2 步，沒顯示的拉桿不列`, /小步驟，學生目前在第 1 \/ 2 步「/.test(c3.t) && !/頂點距離/.test((c3.t.match(/拉桿／選項目前的數值[\s\S]*?依目前數值/) || [''])[0]) && /第 1\/2 步/.test(c3.line), c3.t.slice(0, 900) + ' | ' + c3.line);
+      await frame.evaluate(() => document.querySelector('section[data-scene="s3"] .stepbar [data-go="next"]').click());   // AI 面板疊在外框上，直接在頁內觸發
+      await page.waitForTimeout(1000);
+      const c3b = await page.evaluate(() => { const p = LEARN_UI.pageCtx(); return { t: p.text, label: p.label, n: p.images.length }; });
+      ok(`${tag} 小步驟：按「下一步」後 pageCtx 換成第 2 / 2 步並附截圖`, /小步驟，學生目前在第 2 \/ 2 步「/.test(c3b.t) && /最後一步/.test(c3b.t) && /第 2\/2 步/.test(c3b.label) && c3b.n === 1, c3b.t.slice(0, 900));
+      fs.mkdirSync(path.join(ROOT, 'output', 'physopt3d-steps'), { recursive: true });
+      fs.writeFileSync(path.join(ROOT, 'output', 'physopt3d-steps', `pagectx-u8-s3-step2-${mode}.txt`), c3b.t);
       // 登入按鈕 → 雲端同步視窗疊在外框上；Esc 只關視窗
       await page.click('#aiPanel [data-ai="login"]');
       await page.waitForSelector('.modal-bg');
@@ -167,6 +175,14 @@ const QUICK0 = '這一格在講什麼？';
         const c = await page.evaluate(() => { const p = LEARN_UI.pageCtx(); return p && { lab: p.lab, text: p.text, n: p.images.length }; });
         ok(`${tag} ${pg} 外框內按入口 → pageCtx 有當格、數值、結果、截圖`, c && c.lab && /第 1 \/ \d+ 格「/.test(c.text) && /拉桿／選項目前的數值/.test(c.text) && /依目前數值算出的結果/.test(c.text) && c.n === 1, c && c.text.slice(0, 500));
         if (c) fs.writeFileSync(path.join(OUT, `pagectx-${pg}-s1-${mode}.txt`), c.text);
+        // 小步驟：這一頁第一個有拆步的格子，換到第 2 步 → pageCtx 帶到那一步
+        const sid = await frame.evaluate(() => { const s = [...document.querySelectorAll('section.idea[data-scene]')].find(x => LAB.steps(x.dataset.scene) > 1); if (!s) return null; s.querySelector('.stage').scrollIntoView({ block: 'center', behavior: 'instant' }); LAB.goto(s.dataset.scene); LAB.step(s.dataset.scene, 2); return { id: s.dataset.scene, n: LAB.steps(s.dataset.scene), say: s.querySelector('.stepsay').textContent.trim() }; });
+        if (sid) {
+          await page.waitForTimeout(1000);
+          const cs = await page.evaluate(() => { const p = LEARN_UI.pageCtx(); return p && { text: p.text, n: p.images.length }; });
+          ok(`${tag} ${pg} ${sid.id} 小步驟：pageCtx 帶到第 2 / ${sid.n} 步與這一步的說明`, cs && new RegExp(`小步驟，學生目前在第 2 / ${sid.n} 步「`).test(cs.text) && cs.text.includes(sid.say.slice(0, 12)) && cs.n === 1, cs && cs.text.slice(0, 700));
+          if (cs) fs.writeFileSync(path.join(ROOT, 'output', 'physopt3d-steps', `pagectx-${pg}-${sid.id}-step2-${mode}.txt`), cs.text);
+        } else ok(`${tag} ${pg} 沒有拆步的格子（只有 u6 應該如此）`, pg === 'u6');
         if (pg === 'u6') await page.screenshot({ path: path.join(OUT, `app-u6-ai-${mode}.png`) });
         await page.click('.launch-x'); await page.waitForTimeout(200);
       }

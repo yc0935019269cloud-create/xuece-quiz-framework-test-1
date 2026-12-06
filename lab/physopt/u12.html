@@ -121,13 +121,22 @@ ol.steps { display: none; }
     <h2><span class="no">1</span>繞射與艾里斑（Airy disc）：一個點不會成一個點</h2>
     <p class="take">眼睛再完美，一個光點也會變成一座「小山」。<b>瞳孔越小，山越胖</b>；波長越長，山也越胖。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#ffd166"></i>光的亮度（高度；外環已放大才看得到）</span><span><i style="background:#ff7b7b"></i>第一暗環＝艾里斑的邊</span><span><i style="background:#7bed9f"></i>一顆視錐（約 2.5 μm）</span></div>
-    <div class="formula"><i>θ</i> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>D</i></span></span><small>θ＝艾里斑角半徑（rad）　λ＝波長　D＝瞳孔直徑（都先換成公尺）<br>1 rad ≈ 3438′（分角）　視網膜上的半徑 r ≈ θ × 16.67 mm</small></div>
+    <ol class="steps">
+      <li data-t="光點變成一座山" data-preset='{"lam":550}'>光穿過瞳孔會散開，落在視網膜上變成一座<b>亮度山</b>。拉瞳孔：<b>瞳孔越小，山越胖</b>。</li>
+      <li data-t="山的邊＝第一暗環">山腳第一圈全暗的地方叫<b>第一暗環</b>，它的角半徑 θ = 1.22 λ / D。波長越長，山也越胖。</li>
+      <li data-t="和視錐比大小">把山放到視網膜上，換成 μm，和一顆視錐（約 2.5 μm）比一比有多寬。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#ffd166"></i>光的亮度（高度；外環已放大才看得到）</span><span data-step="2+"><i style="background:#ff7b7b"></i>第一暗環＝艾里斑的邊</span><span data-step="3"><i style="background:#7bed9f"></i>一顆視錐（約 2.5 μm）</span></div>
+    <div class="formula" data-step="1">瞳孔 <i>D</i> 變小 → 山變胖<small>山的寬度用「角度」量：θ＝從山頂到山邊的角度（分角 ′）</small></div>
+    <div class="formula" data-step="2"><i>θ</i> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>D</i></span></span><small>θ＝艾里斑角半徑（rad）　λ＝波長　D＝瞳孔直徑（都先換成公尺）　1 rad ≈ 3438′</small></div>
+    <div class="formula" data-step="3"><i>θ</i> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>D</i></span></span><small>θ＝艾里斑角半徑（rad）　λ＝波長　D＝瞳孔直徑（都先換成公尺）<br>1 rad ≈ 3438′（分角）　視網膜上的半徑 r ≈ θ × 16.67 mm</small></div>
     <div class="ctls">
       <label class="ctl"><span>瞳孔直徑 D</span><input type="range" data-p="D" min="1.5" max="8" step="0.5" value="3"><output data-o="D" data-unit=" mm"></output></label>
-      <label class="ctl"><span>波長 λ</span><input type="range" data-p="lam" min="400" max="700" step="10" value="550"><output data-o="lam" data-unit=" nm"></output></label>
+      <label class="ctl" data-step="2+"><span>波長 λ</span><input type="range" data-p="lam" min="400" max="700" step="10" value="550"><output data-o="lam" data-unit=" nm"></output></label>
     </div>
-    <p class="out">θ = <b data-r="rad"></b> rad = <b data-r="am"></b>′　→　視網膜上半徑 <b data-r="r"></b> μm（直徑 <b data-r="d"></b> μm）</p>
+    <p class="out" data-step="1">山的寬度（角半徑）θ ≈ <b data-r="am"></b>′　（波長先固定 550 nm）</p>
+    <p class="out" data-step="2">θ = <b data-r="rad"></b> rad = <b data-r="am"></b>′</p>
+    <p class="out" data-step="3">θ = <b data-r="rad"></b> rad = <b data-r="am"></b>′　→　視網膜上半徑 <b data-r="r"></b> μm（直徑 <b data-r="d"></b> μm）</p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：110 生普 5</span></h3>
       <p>哪一句<b class="hl">錯</b>？(C)「瞳孔直徑變小，繞射圖案（Airy disc）會變小」　(D)「瞳孔減小到 1.5 mm，解析度會受到限制」</p>
@@ -157,13 +166,22 @@ ol.steps { display: none; }
     <h2><span class="no">2</span>瑞利判準（Rayleigh criterion）：兩點多近還分得開？</h2>
     <p class="take">一座山的<b>山頂</b>，剛好落在另一座山的<b>第一暗環</b>上 → 中間凹下約 26%，<b>剛好分得開</b>。再靠近就看成一個點。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#6ee7ff"></i>眼睛看到的總亮度</span><span><i style="background:#9aa7cc"></i>兩個點各自的艾里斑</span><span><i style="background:#ffd166"></i>兩個點光源（例如雙星）</span></div>
-    <div class="formula"><i>θ</i><sub>最小</sub> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>D</i></span></span><small>最小分辨角＝艾里斑角半徑（同一個式子）　這一格 λ 固定 550 nm　1 rad ≈ 3438′</small></div>
+    <ol class="steps">
+      <li data-t="兩個點、兩座山" data-preset='{"D":3,"sep":1.2}'>兩個點光源（例如雙星），每一個都會變成一座艾里斑小山。拉「兩點相隔」看兩座山怎麼靠近。</li>
+      <li data-t="兩座山相加">眼睛看到的是<b>兩座山加起來</b>的總亮度。中間有凹下去，才分得出是兩個點。</li>
+      <li data-t="瑞利判準" data-preset='{"sep":0.77}'>一座山的山頂剛好落在另一座山的<b>第一暗環</b>＝剛好分得開（凹下約 26%）。瞳孔越小，最小分辨角越大。</li>
+    </ol>
+    <div class="legend"><span data-step="2+"><i style="background:#6ee7ff"></i>眼睛看到的總亮度</span><span><i style="background:#9aa7cc"></i>兩個點各自的艾里斑</span><span><i style="background:#ffd166"></i>兩個點光源（例如雙星）</span></div>
+    <div class="formula" data-step="1">一個點 → 一座山<small>每座山的半徑（到第一暗環）就是第 1 格的 θ　這裡瞳孔先固定 3 mm、λ 550 nm</small></div>
+    <div class="formula" data-step="2">看到的亮度 = 山<sub>1</sub> + 山<sub>2</sub><small>中間凹下去 → 分得開；沒有凹 → 看成一個點</small></div>
+    <div class="formula" data-step="3"><i>θ</i><sub>最小</sub> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>D</i></span></span><small>最小分辨角＝艾里斑角半徑（同一個式子）　這一格 λ 固定 550 nm　1 rad ≈ 3438′</small></div>
     <div class="ctls">
-      <label class="ctl"><span>瞳孔直徑 D</span><input type="range" data-p="D" min="1" max="8" step="0.5" value="3"><output data-o="D" data-unit=" mm"></output></label>
+      <label class="ctl" data-step="3"><span>瞳孔直徑 D</span><input type="range" data-p="D" min="1" max="8" step="0.5" value="3"><output data-o="D" data-unit=" mm"></output></label>
       <label class="ctl"><span>兩點相隔</span><input type="range" data-p="sep" min="0.2" max="2.5" step="0.01" value="1.2"><output data-o="sep" data-unit="′"></output></label>
     </div>
-    <p class="out">最小分辨角 <b data-r="th"></b>′　兩點相隔是它的 <b data-r="ratio"></b> 倍　中間凹下 <b data-r="dip"></b>%　→　<b data-r="verdict"></b></p>
+    <p class="out" data-step="1">兩座山頂相隔 <b data-r="sep"></b>′　每座山的半徑 <b data-r="th"></b>′</p>
+    <p class="out" data-step="2">中間凹下 <b data-r="dip"></b>%　→　<b data-r="verdict"></b></p>
+    <p class="out" data-step="3">最小分辨角 <b data-r="th"></b>′　兩點相隔是它的 <b data-r="ratio"></b> 倍　中間凹下 <b data-r="dip"></b>%　→　<b data-r="verdict"></b></p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：107 師特 37（老師課堂題）</span></h3>
       <p>瞳孔直徑 3 mm、波長 550 nm，兩點最小可被解析的距離是多少？(A) 0.63′ (B) 0.77′ (C) 1.83′ (D) 2.23′</p>
@@ -262,15 +280,22 @@ ol.steps { display: none; }
     <h2><span class="no">5</span>對比（contrast）與 MTF：眼睛把對比「打折」</h2>
     <p class="take"><b>對比</b>＝亮暗差多少。條紋經過眼睛會變淡：<b>MTF</b>（調制轉換函數，modulation transfer function）就是打幾折。條紋越細，折扣越兇。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#ffd166"></i>物體的條紋</span><span><i style="background:#6ee7ff"></i>視網膜上的條紋（變淡）</span><span><i style="background:#b9a2ff"></i>MTF 隨空間頻率下降（示意）</span></div>
-    <div class="formula"><span class="eq"><i>C</i> = <span class="fr"><span><i>L</i><sub>max</sub> − <i>L</i><sub>min</sub></span><span><i>L</i><sub>max</sub> + <i>L</i><sub>min</sub></span></span></span> <span class="eq">影像對比 = MTF × 物體對比</span><small>L<sub>max</sub>＝最亮處亮度　L<sub>min</sub>＝最暗處亮度　C 與 MTF 都在 0～1 之間（只會打折，不會放大）</small></div>
+    <ol class="steps">
+      <li data-t="什麼是對比">只看物體的條紋：最亮和最暗差越多，對比越高。對比 C = (亮 − 暗) ÷ (亮 + 暗)。</li>
+      <li data-t="眼睛把對比打折">條紋經過眼睛到視網膜會變淡：<b>影像對比 = MTF × 物體對比</b>。拉 MTF 看下面的條紋變淡。</li>
+      <li data-t="條紋越細，MTF 越低">MTF 不是固定的：條紋越細（空間頻率越高），MTF 越低，到截止頻率就變成 0。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#ffd166"></i>物體的條紋</span><span data-step="2+"><i style="background:#6ee7ff"></i>視網膜上的條紋（變淡）</span><span data-step="3"><i style="background:#b9a2ff"></i>MTF 隨空間頻率下降（示意）</span></div>
+    <div class="formula" data-step="1"><i>C</i> = <span class="fr"><span><i>L</i><sub>max</sub> − <i>L</i><sub>min</sub></span><span><i>L</i><sub>max</sub> + <i>L</i><sub>min</sub></span></span><small>L<sub>max</sub>＝最亮處亮度　L<sub>min</sub>＝最暗處亮度　C 在 0～1 之間</small></div>
+    <div class="formula" data-step="2+"><span class="eq"><i>C</i> = <span class="fr"><span><i>L</i><sub>max</sub> − <i>L</i><sub>min</sub></span><span><i>L</i><sub>max</sub> + <i>L</i><sub>min</sub></span></span></span> <span class="eq">影像對比 = MTF × 物體對比</span><small>L<sub>max</sub>＝最亮處亮度　L<sub>min</sub>＝最暗處亮度　C 與 MTF 都在 0～1 之間（只會打折，不會放大）</small></div>
     <div class="ctls">
       <label class="ctl"><span>最亮 L<sub>max</sub></span><input type="range" data-p="Lmax" min="50" max="100" step="5" value="80"><output data-o="Lmax" data-unit=" cd/m²"></output></label>
       <label class="ctl"><span>最暗 L<sub>min</sub></span><input type="range" data-p="Lmin" min="0" max="50" step="5" value="20"><output data-o="Lmin" data-unit=" cd/m²"></output></label>
-      <label class="ctl"><span>這個頻率的 MTF</span><input type="range" data-p="MTF" min="0" max="1" step="0.05" value="0.5"><output data-o="MTF"></output></label>
+      <label class="ctl" data-step="2+"><span>這個頻率的 MTF</span><input type="range" data-p="MTF" min="0" max="1" step="0.05" value="0.5"><output data-o="MTF"></output></label>
     </div>
-    <p class="out">物體對比 C = <b data-r="C"></b>　× MTF　→　視網膜影像對比 = <b data-r="Ci"></b>　<b data-r="say"></b></p>
-    <p class="note">PSF（點擴散函數，point spread function）＝一個點在視網膜上的光分布，第 1 格那座山就是最好的 PSF。PSF 越胖 → 細條紋的 MTF 越低。<br>對比敏感度（contrast sensitivity）＝ 1 ÷ 對比閾值；每個頻率都量一次，連起來就是 CSF（對比敏感度函數），倒 U 形、峰值約 3～5 c/deg。</p>
+    <p class="out" data-step="1">物體對比 C = <b data-r="C"></b></p>
+    <p class="out" data-step="2+">物體對比 C = <b data-r="C"></b>　× MTF　→　視網膜影像對比 = <b data-r="Ci"></b>　<b data-r="say"></b></p>
+    <p class="note" data-step="3">PSF（點擴散函數，point spread function）＝一個點在視網膜上的光分布，第 1 格那座山就是最好的 PSF。PSF 越胖 → 細條紋的 MTF 越低。<br>對比敏感度（contrast sensitivity）＝ 1 ÷ 對比閾值；每個頻率都量一次，連起來就是 CSF（對比敏感度函數），倒 U 形、峰值約 3～5 c/deg。</p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：自編練習（單元第 7 課範例）</span></h3>
       <p>條紋 L<sub>max</sub> = 75、L<sub>min</sub> = 25，眼睛在這個頻率的 MTF = 0.3。物體對比、視網膜影像對比各是多少？</p>
@@ -657,7 +682,8 @@ ol.steps { display: none; }
     v = Math.abs(v) / TSTEP; if (v >= TN) return 0; var k = Math.floor(v), f = v - k; return TAB[k] * (1 - f) + TAB[k + 1] * f;
   }
   function dipOf(ratio) { var s = 1.22 * ratio, mid = 2 * A(s / 2), pk = 0; for (var i = 0; i <= 400; i++) { var x = s * i / 400, y = A(x - s / 2) + A(x + s / 2); if (y > pk) pk = y; } return Math.max(0, 1 - mid / pk); }
-  function rayleigh(P) { var th = airy(P.D, 550).am, ratio = P.sep / th, dip = dipOf(ratio); return { th: th, ratio: ratio, dip: dip, v: dip < .005 ? 0 : ratio < .995 ? 1 : ratio < 1.02 ? 2 : 3 }; }
+  /* 小步驟：第 1、2 步瞳孔固定 3 mm（D 拉桿第 3 步才出現）；compute 與 update 都經過這裡 */
+  function rayleigh(P) { var th = airy(P.step < 3 ? 3 : P.D, 550).am, ratio = P.sep / th, dip = dipOf(ratio); return { th: th, ratio: ratio, dip: dip, v: dip < .005 ? 0 : ratio < .995 ? 1 : ratio < 1.02 ? 2 : 3 }; }
   function grating(f) { var period = 60 / f, mar = 30 / f, n = period / CONE; return { period: period, mar: mar, n: n, dec: 1 / mar, sn: 20 * mar, v: n > 2.001 ? 2 : n > 1.999 ? 1 : 0 }; }
   function acuity(m) { return { dec: 1 / m, s6: 6 * m, s20: 20 * m, log: Math.log(m) / Math.LN10, cpd: 30 / m, h: 6000 * Math.tan(5 * m / 60 * Math.PI / 180) }; }
   function contrast(P) { var c = (P.Lmax - P.Lmin) / (P.Lmax + P.Lmin); return { C: c, Ci: c * P.MTF }; }
@@ -680,9 +706,10 @@ ol.steps { display: none; }
 
   /* ---------- 1 艾里斑 ---------- */
   var U1 = .25;                                 // 1 μm = 0.25 場景單位
+  function lam1(P) { return P.step === 1 ? 550 : P.lam; }   // 小步驟：第 1 步波長固定 550 nm（拉桿還沒出現）
   L.scene('s1', {
     camera: { pos: [0, 3.7, 8.6], target: [0, 1.05, 0] },
-    compute: function (P) { var a = airy(P.D, P.lam); return { rad: sci(a.rad), am: L.fmt(a.am, 2), r: L.fmt(a.r, 1), d: L.fmt(2 * a.r, 1) }; },
+    compute: function (P) { var a = airy(P.D, lam1(P)); return { rad: sci(a.rad), am: L.fmt(a.am, 2), r: L.fmt(a.r, 1), d: L.fmt(2 * a.r, 1) }; },
     setup: function (S) {
       S.surf = S.add(surface(7, 7, 110, 110));
       // 視錐馬賽克（六角排列，直徑 2.5 μm）
@@ -691,7 +718,7 @@ ol.steps { display: none; }
         var cx = (i + (j & 1 ? .5 : 0)) * pitch, cz = j * pitch * .866; if (Math.abs(cx) > 3.2 || Math.abs(cz) > 3.2) continue;
         for (var k = 0; k < 16; k++) { var a0 = k / 16 * 2 * Math.PI, a1 = (k + 1) / 16 * 2 * Math.PI; pts.push(new T.Vector3(cx + R * Math.cos(a0), .05, cz + R * Math.sin(a0)), new T.Vector3(cx + R * Math.cos(a1), .05, cz + R * Math.sin(a1))); }
       }
-      S.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: C.green, transparent: true, opacity: .4, depthTest: false })));
+      S.mosaic = S.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: C.green, transparent: true, opacity: .4, depthTest: false })));
       // 第一暗環（半徑 1 的圓，用 scale 調整）
       var rp = []; for (var q = 0; q <= 64; q++) rp.push([Math.cos(q / 64 * 2 * Math.PI), .06, Math.sin(q / 64 * 2 * Math.PI)]);
       S.ring = S.add(L.line(rp, C.red)); S.ring.material.depthTest = false; S.ring.renderOrder = 4;
@@ -705,7 +732,8 @@ ol.steps { display: none; }
       S.key = '';
     },
     update: function (S, P, t) {
-      var a = airy(P.D, P.lam), rs = a.r * U1, key = P.D + '|' + P.lam;
+      var lam = lam1(P), a = airy(P.D, lam), rs = a.r * U1, key = P.D + '|' + lam + '|' + P.step;
+      S.mosaic.visible = !(P.step < 3); S.ring.visible = S.tR.visible = !(P.step < 2);   // 小步驟：1 只有山、2 加暗環、3 加視錐
       if (key !== S.key) {
         S.key = key;
         var g = S.surf.userData.g, pos = g.attributes.position.array, col = g.attributes.color.array;
@@ -731,7 +759,7 @@ ol.steps { display: none; }
   var VERD2 = ['看成一個點（分不開）', '有一點凹，但還不到瑞利判準', '剛好分得開（瑞利判準）', '分得開'];
   L.scene('s2', {
     camera: { pos: [0, 2.1, 6.3], target: [0, 1.25, 0] },
-    compute: function (P) { var r = rayleigh(P); return { th: L.fmt(r.th, 2), ratio: L.fmt(r.ratio, 2), dip: L.fmt(r.dip * 100, 0), verdict: VERD2[r.v] }; },
+    compute: function (P) { var r = rayleigh(P); return { th: L.fmt(r.th, 2), ratio: L.fmt(r.ratio, 2), dip: L.fmt(r.dip * 100, 0), verdict: VERD2[r.v], sep: L.fmt(P.sep, 2) }; },
     setup: function (S) {
       S.surf = S.add(surface(6.6, 3.2, NX, 60));
       S.sum = S.add(polyline(NX + 1, C.ray2, { depthTest: false }));
@@ -744,7 +772,8 @@ ol.steps { display: none; }
       S.key = '';
     },
     update: function (S, P, t) {
-      var r = rayleigh(P), s = r.ratio * 1.22, xa = P.sep * U2 / 2, key = P.D + '|' + P.sep, H = 1.25;
+      var r = rayleigh(P), s = r.ratio * 1.22, xa = P.sep * U2 / 2, key = P.D + '|' + P.sep + '|' + P.step, H = 1.25;
+      S.sum.visible = S.surf.visible = S.tV.visible = !(P.step < 2);   // 小步驟：第 1 步只看兩座各自的山
       function vAt(dx, dz) { return Math.sqrt(dx * dx + dz * dz) / U2 / r.th * 1.22; }
       if (key !== S.key) {
         S.key = key;
@@ -855,20 +884,24 @@ ol.steps { display: none; }
       var fi = L.line([[-1.6, 0, -.6], [1.6, 0, -.6], [1.6, 0, .6], [-1.6, 0, .6], [-1.6, 0, -.6]], C.ray2); gi.add(fi);
       S.tO = S.add(L.text('物體 C', { color: '#ffd166', h: .36 })); S.tI = S.add(L.text('影像', { color: '#6ee7ff', h: .36 }));
       // 右邊：MTF 示意曲線
-      S.add(L.line([[GX0, 0, 0], [GX0 + GW, 0, 0]], C.white, { opacity: .7 })); S.add(L.line([[GX0, 0, 0], [GX0, GH, 0]], C.white, { opacity: .7 }));
+      var gr = S.graph = S.add(new T.Group());   // 小步驟：整張 MTF 圖第 3 步才出現
+      gr.add(L.line([[GX0, 0, 0], [GX0 + GW, 0, 0]], C.white, { opacity: .7 })); gr.add(L.line([[GX0, 0, 0], [GX0, GH, 0]], C.white, { opacity: .7 }));
       var cp = []; for (var i = 0; i <= 60; i++) cp.push([GX0 + GW * i / 60, GH * mtfShape(i / 60), 0]);
-      S.add(L.line(cp, C.violet));
-      var t1 = S.add(L.text('MTF', { color: '#b9a2ff', h: .34 })); t1.position.set(GX0 + .1, GH + .25, 0);
-      var t2 = S.add(L.text('空間頻率 →', { color: '#9aa7cc', h: .26 })); t2.position.set(GX0 + GW / 2, -.3, 0);
-      var t3 = S.add(L.text('截止', { color: '#9aa7cc', h: .26 })); t3.position.set(GX0 + GW, .22, 0);
-      var t4 = S.add(L.text('1', { color: '#9aa7cc', h: .26 })); t4.position.set(GX0 - .15, GH, 0);
+      gr.add(L.line(cp, C.violet));
+      var t1 = L.text('MTF', { color: '#b9a2ff', h: .34 }); t1.position.set(GX0 + .1, GH + .25, 0); gr.add(t1);
+      var t2 = L.text('空間頻率 →', { color: '#9aa7cc', h: .26 }); t2.position.set(GX0 + GW / 2, -.3, 0); gr.add(t2);
+      var t3 = L.text('截止', { color: '#9aa7cc', h: .26 }); t3.position.set(GX0 + GW, .22, 0); gr.add(t3);
+      var t4 = L.text('1', { color: '#9aa7cc', h: .26 }); t4.position.set(GX0 - .15, GH, 0); gr.add(t4);
       S.dot = S.add(L.dot(C.ray2, .08)); S.hl = S.add(L.line([[0, 0, 0], [1, 0, 0]], C.ray2, { dashed: true, opacity: .8 }));
       S.tm = S.add(L.text('0.5', { color: '#6ee7ff', h: .32 })); S.key = '';
     },
     update: function (S, P, t) {
       var c = contrast(P), mean = (P.Lmax + P.Lmin) / 2, amp = (P.Lmax - P.Lmin) / 2, ph = t * .25;
+      // 小步驟：1 只有物體條紋、2 加視網膜影像、3 加 MTF 曲線
+      S.img.parent.visible = S.tI.visible = !(P.step < 2);
+      S.graph.visible = S.dot.visible = S.hl.visible = S.tm.visible = !(P.step < 3);
       wave(S.obj, mean, amp, ph); wave(S.img, mean, amp * P.MTF, ph);
-      var key = P.Lmax + '|' + P.Lmin + '|' + P.MTF;
+      var key = P.Lmax + '|' + P.Lmin + '|' + P.MTF + '|' + P.step;
       if (key !== S.key) {
         S.key = key; var sx = GX0 + GW * invShape(P.MTF), sy = GH * P.MTF;
         S.dot.position.set(sx, sy, 0); L.setLine(S.hl, [[GX0, sy, 0], [sx, sy, 0]]);

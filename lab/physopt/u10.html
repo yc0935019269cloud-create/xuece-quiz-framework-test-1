@@ -122,15 +122,24 @@ ol.steps { display: none; }
     <h2><span class="no">1</span>你看到的瞳孔，是「放大的像」</h2>
     <p class="take">角膜像一片放大鏡。隔著它看瞳孔，看到的是<b>入射瞳</b>：比真的<b>大一點</b>、<b>靠前一點</b>的虛像。</p>
     <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="看到的比較大" data-preset='{"d":3.6,"R":7.8,"n":"1.333"}'>隔著角膜看，<b>入射瞳</b>（藍圈）比<b>真瞳孔</b>（黃圈）<b>大一點</b>、<b>靠前一點</b>。</li>
+      <li data-t="把光反過來走" data-preset='{"d":3.6,"R":7.8,"n":"1.333"}'>把光<b>反過來</b>：從虹膜邊緣出發，走到角膜，從房水進到空氣時<b>折射</b>，再進到你的眼睛。</li>
+      <li data-t="往回延長找像">把空氣中的光<b>往回延長</b>（虛線），交在哪裡，入射瞳就在哪裡——這是角膜後的<b>虛像</b>。</li>
+    </ol>
     <div class="legend"><span><i style="background:#ffd166"></i>真瞳孔（虹膜開口）與眼內的光</span><span><i style="background:#6ee7ff"></i>入射瞳（你看到的）與空氣中的光</span><span><i style="background:#8b5a2b"></i>虹膜</span></div>
-    <div class="formula"><span class="eq"><span class="fr"><span><i>n</i><sub>2</sub></span><span><i>v</i></span></span> = <span class="fr"><span><i>n</i><sub>2</sub> − <i>n</i><sub>1</sub></span><span><i>R</i></span></span> + <span class="fr"><span><i>n</i><sub>1</sub></span><span><i>u</i></span></span></span> <span class="eq"><i>m</i> = <span class="fr"><span><i>n</i><sub>1</sub><i>v</i></span><span><i>n</i><sub>2</sub><i>u</i></span></span></span><small>把光<b>反過來</b>：從虹膜往外走。n₁ = 房水、n₂ = 空氣（1）；u（瞳孔深度）和 R（角膜半徑）都在光的來向 → 都是<b>負</b>。v 算出來是負 → 虛像，在角膜後。</small></div>
+    <div class="formula" data-step="1">看到的瞳孔 ≈ 真瞳孔 × 放大率<small>放大率約 1.13：看起來大約 13%，而且位置往前（比較靠近角膜）。</small></div>
+    <div class="formula" data-step="2">房水（<i>n</i><sub>1</sub> = 1.333）→ 空氣（<i>n</i><sub>2</sub> = 1）<small>光從折射率大的地方走到小的地方，在角膜表面<b>偏折</b>，才進到你的眼睛。</small></div>
+    <div class="formula" data-step="3"><span class="eq"><span class="fr"><span><i>n</i><sub>2</sub></span><span><i>v</i></span></span> = <span class="fr"><span><i>n</i><sub>2</sub> − <i>n</i><sub>1</sub></span><span><i>R</i></span></span> + <span class="fr"><span><i>n</i><sub>1</sub></span><span><i>u</i></span></span></span> <span class="eq"><i>m</i> = <span class="fr"><span><i>n</i><sub>1</sub><i>v</i></span><span><i>n</i><sub>2</sub><i>u</i></span></span></span><small>把光<b>反過來</b>：從虹膜往外走。n₁ = 房水、n₂ = 空氣（1）；u（瞳孔深度）和 R（角膜半徑）都在光的來向 → 都是<b>負</b>。v 算出來是負 → 虛像，在角膜後。</small></div>
     <div class="ctls">
-      <label class="ctl"><span>瞳孔在角膜後</span><input type="range" data-p="d" min="2" max="5" step="0.1" value="3.6"><output data-o="d" data-unit=" mm"></output></label>
-      <label class="ctl"><span>角膜曲率半徑</span><input type="range" data-p="R" min="7" max="8.6" step="0.1" value="7.8"><output data-o="R" data-unit=" mm"></output></label>
+      <label class="ctl" data-step="3"><span>瞳孔在角膜後</span><input type="range" data-p="d" min="2" max="5" step="0.1" value="3.6"><output data-o="d" data-unit=" mm"></output></label>
+      <label class="ctl" data-step="3"><span>角膜曲率半徑</span><input type="range" data-p="R" min="7" max="8.6" step="0.1" value="7.8"><output data-o="R" data-unit=" mm"></output></label>
       <label class="ctl"><span>真瞳孔直徑</span><input type="range" data-p="D" min="2" max="8" step="0.5" value="3"><output data-o="D" data-unit=" mm"></output></label>
-      <div><span class="note">房水折射率　</span><div class="seg" data-p="n"><button type="button" data-v="1.333" class="on">1.333</button><button type="button" data-v="1.33">1.33</button></div></div>
+      <div data-step="3"><span class="note">房水折射率　</span><div class="seg" data-p="n"><button type="button" data-v="1.333" class="on">1.333</button><button type="button" data-v="1.33">1.33</button></div></div>
     </div>
-    <p class="out">入射瞳在角膜後 <b data-r="v"></b> mm（往前 <b data-r="fwd"></b> mm）　放大 <b data-r="m"></b> 倍　→　看起來直徑 <b data-r="D2"></b> mm</p>
+    <p class="out" data-step="1">真瞳孔 <b data-r="D1"></b> mm　→　看起來 <b data-r="D2"></b> mm（大 <b data-r="pct"></b>），往前 <b data-r="fwd"></b> mm</p>
+    <p class="out" data-step="2">光從房水走到空氣，在角膜偏折　→　看起來直徑 <b data-r="D2"></b> mm</p>
+    <p class="out" data-step="3">入射瞳在角膜後 <b data-r="v"></b> mm（往前 <b data-r="fwd"></b> mm）　放大 <b data-r="m"></b> 倍　→　看起來直徑 <b data-r="D2"></b> mm</p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：112 師高 5（老師課堂題）</span></h3>
       <p>瞳孔在角膜後 3.6 mm、直徑 3 mm，房水 n = 1.333，角膜曲率半徑 7.8 mm。從外面看，瞳孔在哪？多大？</p>
@@ -198,12 +207,21 @@ ol.steps { display: none; }
     <h2><span class="no">3</span>Purkinje 影像：眼睛裡的四面鏡子</h2>
     <p class="take">四個面各反射一點光、各成一個像。前三面是<b>凸面鏡</b>（正立虛像）；只有水晶體後表面是<b>凹面鏡</b> → <b>IV 是唯一的倒立實像</b>。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#ffd166"></i>I 角膜前（最亮）</span><span><i style="background:#ffa94d"></i>II 角膜後（暗，幾乎疊在 I）</span><span><i style="background:#6ee7ff"></i>III 水晶體前（最大、最暗、最遠）</span><span><i style="background:#ff7b7b"></i>IV 水晶體後（倒立、最小）</span><span>※ 位置與大小為示意</span></div>
-    <div class="formula">I・II・III：正立虛像　　IV：倒立實像<small>判斷凸凹：站在眼睛外面看那個面往哪邊鼓。往前鼓＝凸面鏡；水晶體後表面往後鼓＝凹面鏡。<br>I 最亮：空氣 → 角膜的折射率差最大（反射約 2.5%）。臨床（角膜弧度儀、Hirschberg）都看 I。</small></div>
+    <ol class="steps">
+      <li data-t="只看 I">先只看<b>角膜前表面</b>：它往前鼓，是<b>凸面鏡</b>。反光 I <b>正立</b>，筆燈往上，它也<b>跟著往上</b>。</li>
+      <li data-t="加上 II、III">角膜後表面、水晶體前表面<b>也往前鼓</b> → 也是凸面鏡：II、III 一樣<b>正立、同方向</b>走。</li>
+      <li data-t="加上 IV">水晶體後表面<b>往後鼓</b> → 從前面看是<b>凹面鏡</b>：IV <b>倒立</b>，筆燈往上它往<b>下</b>。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#ffd166"></i>I 角膜前（最亮）</span><span data-step="2+"><i style="background:#ffa94d"></i>II 角膜後（暗，幾乎疊在 I）</span><span data-step="2+"><i style="background:#6ee7ff"></i>III 水晶體前（最大、最暗、最遠）</span><span data-step="3"><i style="background:#ff7b7b"></i>IV 水晶體後（倒立、最小）</span><span>※ 位置與大小為示意</span></div>
+    <div class="formula" data-step="1">I：凸面鏡 → 正立虛像<small>角膜前表面往前鼓＝凸面鏡，像正立、跟著筆燈走。<br>I 最亮：空氣 → 角膜的折射率差最大（反射約 2.5%）。</small></div>
+    <div class="formula" data-step="2">I・II・III：凸面鏡 → 正立虛像<small>三個面都往前鼓。II 很暗、幾乎疊在 I；III 最大、最暗、最遠。</small></div>
+    <div class="formula" data-step="3">I・II・III：正立虛像　　IV：倒立實像<small>判斷凸凹：站在眼睛外面看那個面往哪邊鼓。往前鼓＝凸面鏡；水晶體後表面往後鼓＝凹面鏡。<br>I 最亮：空氣 → 角膜的折射率差最大（反射約 2.5%）。臨床（角膜弧度儀、Hirschberg）都看 I。</small></div>
     <div class="ctls">
       <label class="ctl"><span>筆燈往上／往下移</span><input type="range" data-p="h" min="-20" max="20" step="5" value="10"><output data-o="h" data-unit="°" data-sign="1"></output></label>
     </div>
-    <p class="out">筆燈 <b data-r="lamp"></b>　→　I、II、III <b data-r="m13"></b>　　IV <b data-r="m4"></b></p>
+    <p class="out" data-step="1">筆燈 <b data-r="lamp"></b>　→　I <b data-r="m13"></b></p>
+    <p class="out" data-step="2">筆燈 <b data-r="lamp"></b>　→　I、II、III <b data-r="m13"></b></p>
+    <p class="out" data-step="3">筆燈 <b data-r="lamp"></b>　→　I、II、III <b data-r="m13"></b>　　IV <b data-r="m4"></b></p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：106 師高 35</span></h3>
       <p>四個 Purkinje 影像中只有一個是倒立的，是哪一個？</p>
@@ -279,14 +297,23 @@ ol.steps { display: none; }
     <h2><span class="no">5</span>瞳孔開多大最清楚？</h2>
     <p class="take">瞳孔<b>小</b>：離焦的模糊圈小（景深大），但<b>繞射斑變大</b>。瞳孔<b>大</b>：剛好相反。折衷下來，最佳約 <b>2.5～3 mm</b>。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#6ee7ff"></i>繞射斑（艾里斑，半徑 θ）</span><span><i style="background:#ffd166"></i>離焦模糊圈（直徑＝模糊角）</span><span>※ 越靠瞳孔邊緣進來的光畫得越暗＝Stiles–Crawford 效應（示意）</span></div>
-    <div class="formula"><span class="eq"><i>θ</i> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>d</i></span></span></span> <span class="eq">模糊角 ≈ <i>d</i> × 離焦度數</span><small>θ：繞射極限（弧度）；λ、d 都換成公尺。1 弧度 = 3438 分角。d 在分母 → <b>瞳孔越小，θ 越大</b>。<br>模糊角：d 用公尺、離焦用 D，得到弧度（例：0.003 × 0.5 = 0.0015 rad ≈ 5 分角）。</small></div>
+    <ol class="steps">
+      <li data-t="只看離焦" data-preset='{"d":3,"lam":550,"df":0.5}'>度數沒矯正好時，光聚不成一點，變成<b>模糊圈</b>。瞳孔<b>越小</b>，光錐越細，模糊圈<b>越小</b>。</li>
+      <li data-t="加上繞射" data-preset='{"d":1.5}'>光穿過小孔會散開成<b>繞射斑</b>。瞳孔<b>越小</b>，繞射斑反而<b>越大</b>（這裡縮到 1.5 mm）。</li>
+      <li data-t="兩個一起取捨" data-preset='{"d":3}'>一個要小瞳孔、一個要大瞳孔 → 折衷約 <b>2.5～3 mm</b> 最清楚。再加上 <b>Stiles–Crawford</b>：從瞳孔邊緣進來的光，感覺起來比較暗。</li>
+    </ol>
+    <div class="legend"><span data-step="2+"><i style="background:#6ee7ff"></i>繞射斑（艾里斑，半徑 θ）</span><span><i style="background:#ffd166"></i>離焦模糊圈（直徑＝模糊角）</span><span data-step="3">※ 越靠瞳孔邊緣進來的光畫得越暗＝Stiles–Crawford 效應（示意）</span></div>
+    <div class="formula" data-step="1">模糊角 ≈ <i>d</i> × 離焦度數<small>d 用公尺、離焦用 D，得到弧度；1 弧度 = 3438 分角（例：0.003 × 0.5 = 0.0015 rad ≈ 5 分角）。<b>瞳孔越小，模糊越小。</b></small></div>
+    <div class="formula" data-step="2"><span class="eq"><i>θ</i> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>d</i></span></span></span><small>θ：繞射極限（弧度）；λ、d 都換成公尺。d 在分母 → <b>瞳孔越小，θ 越大</b>。</small></div>
+    <div class="formula" data-step="3"><span class="eq"><i>θ</i> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>d</i></span></span></span> <span class="eq">模糊角 ≈ <i>d</i> × 離焦度數</span><small>θ：繞射極限（弧度）；λ、d 都換成公尺。1 弧度 = 3438 分角。d 在分母 → <b>瞳孔越小，θ 越大</b>。<br>模糊角：d 用公尺、離焦用 D，得到弧度（例：0.003 × 0.5 = 0.0015 rad ≈ 5 分角）。</small></div>
     <div class="ctls">
       <label class="ctl"><span>瞳孔直徑 d</span><input type="range" data-p="d" min="1" max="8" step="0.5" value="3"><output data-o="d" data-unit=" mm"></output></label>
-      <label class="ctl"><span>波長 λ</span><input type="range" data-p="lam" min="400" max="700" step="10" value="550"><output data-o="lam" data-unit=" nm"></output></label>
+      <label class="ctl" data-step="2+"><span>波長 λ</span><input type="range" data-p="lam" min="400" max="700" step="10" value="550"><output data-o="lam" data-unit=" nm"></output></label>
       <label class="ctl"><span>離焦（沒矯正的度數）</span><input type="range" data-p="df" min="0" max="0.75" step="0.25" value="0.5"><output data-o="df" data-unit=" D"></output></label>
     </div>
-    <p class="out">繞射 θ = <b data-r="th"></b> 分角　　離焦模糊角 ≈ <b data-r="blur"></b> 分角　→　<b data-r="who"></b></p>
+    <p class="out" data-step="1">離焦模糊角 ≈ <b data-r="blur"></b> 分角</p>
+    <p class="out" data-step="2">繞射 θ = <b data-r="th"></b> 分角　　離焦模糊角 ≈ <b data-r="blur"></b> 分角</p>
+    <p class="out" data-step="3">繞射 θ = <b data-r="th"></b> 分角　　離焦模糊角 ≈ <b data-r="blur"></b> 分角　→　<b data-r="who"></b></p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：107 師特 37</span></h3>
       <p>瞳孔直徑 3 mm、波長 550 nm，兩點最小可解析的角度是多少分角？</p>
@@ -706,7 +733,7 @@ ol.steps { display: none; }
     camera: { pos: [-1.4, .9, 6.9], target: [-.5, 0, 0] },
     compute: function (P) {
       var r = pupilCalc(P);
-      return { v: L.fmt(-r.v, 2), fwd: L.fmt(P.d + r.v, 2), m: L.fmt(r.m, 2), D2: L.fmt(r.D2, 2) };
+      return { v: L.fmt(-r.v, 2), fwd: L.fmt(P.d + r.v, 2), m: L.fmt(r.m, 2), D2: L.fmt(r.D2, 2), D1: L.fmt(P.D, 1), pct: L.fmt((r.m - 1) * 100, 0) + '%' };
     },
     setup: function (S) {
       S.sc = .34; S.ax = -.3; S.O = [-3.6, 0, 0];
@@ -727,7 +754,11 @@ ol.steps { display: none; }
     },
     update: function (S, P, t) {
       var r = pupilCalc(P), s = S.sc, Rs = P.R * s, cx = S.ax + Rs, xd = S.ax + P.d * s, xv = S.ax - r.v * s, a = P.D / 2 * s, a2 = r.D2 / 2 * s;
-      var key = [P.d, P.R, P.D, P.n].join(',');
+      var key = [P.d, P.R, P.D, P.n, P.step].join(',');
+      // 小步驟：1＝只比較真瞳孔與入射瞳；2＝加上反向的光路；3＝再加往回延長的虛線（完整動畫）。d、R、n 在 1、2 步由 data-preset 固定
+      var st = P.step || 3;
+      for (var i = 0; i < 2; i++) { S.inR[i].visible = S.outR[i].visible = S.pulse[i].visible = st >= 2; S.back[i].visible = st >= 3; }
+      S.epFill.visible = S.tEp.visible = st !== 2;              // 第 2 步專心看光路：入射瞳只留細圈，第 3 步延長線交到它時再標出來
       if (key !== S.key) {
         S.key = key;
         setCap(S.cornea, S.ax, Rs, -1);
@@ -822,12 +853,14 @@ ol.steps { display: none; }
     setup: function (S) {
       var ax = S.ax = -.6, s = .22;
       S.add(L.axis(-3.6, 2.8));
-      setCap(S.add(cap(.62, C.lens, -1, .4)), ax, 7.8 * s, -1);
-      setCap(S.add(cap(.6, C.lens, -1, .22)), ax + .12, 1.6, -1);
-      setCap(S.add(cap(.45, 0xc4b5fd, -1, .26)), ax + 3.6 * s, 10 * s, -1);
-      setCap(S.add(cap(.81, 0xc4b5fd, 1, .26)), ax + 7.2 * s, 6 * s, 1);
+      // 四個反射面：角膜前、角膜後、水晶體前、水晶體後（存起來，小步驟要分別顯示）
+      S.surf = [S.add(cap(.62, C.lens, -1, .4)), S.add(cap(.6, C.lens, -1, .22)), S.add(cap(.45, 0xc4b5fd, -1, .26)), S.add(cap(.81, 0xc4b5fd, 1, .26))];
+      setCap(S.surf[0], ax, 7.8 * s, -1);
+      setCap(S.surf[1], ax + .12, 1.6, -1);
+      setCap(S.surf[2], ax + 3.6 * s, 10 * s, -1);
+      setCap(S.surf[3], ax + 7.2 * s, 6 * s, 1);
       S.add(L.text('角膜', { color: '#7dd3fc', h: .24 })).position.set(ax - .1, -1.8, 0);
-      S.add(L.text('水晶體', { color: '#c4b5fd', h: .24 })).position.set(ax + 1.2, -1.8, 0);
+      S.tLens = S.add(L.text('水晶體', { color: '#c4b5fd', h: .24 })); S.tLens.position.set(ax + 1.2, -1.8, 0);
       S.lamp = S.add(L.arrow([0, 0, 0], [0, 1, 0], C.white));
       S.tLamp = S.add(L.text('筆燈', { h: .25 }));
       S.inR = S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray, .014)); S.outR = S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray, .01)); S.outR.material.opacity = .5;
@@ -842,6 +875,10 @@ ol.steps { display: none; }
       S.im.forEach(function (o) { o.ar = S.add(L.arrow([0, 0, 0], [0, 1, 0], o.col)); fade(o.ar, o.op); o.t = S.add(L.text(o.name, { color: o.css, h: .25 })); });
     },
     update: function (S, P, t) {
+      // 小步驟：1＝只有角膜前表面與 I；2＝加角膜後、水晶體前與 II、III；3＝加水晶體後與 IV（完整動畫）
+      var st = P.step || 3, upTo = st === 1 ? 1 : st === 2 ? 3 : 4;
+      S.surf.forEach(function (m, i) { m.visible = i < upTo; }); S.tLens.visible = st >= 2;
+      S.im.forEach(function (o, i) { o.ar.visible = o.t.visible = i < upTo; });
       var g = P.h / 20, ly = g * 1.3, lx = -3.1;
       L.setArrow(S.lamp, [lx, ly - .3, 0], [lx, ly + .3, 0]); S.tLamp.position.set(lx, ly + (g >= 0 ? .55 : -.55), 0);
       var hit = [S.ax, 0, 0], A = [lx + .1, ly, 0], B2 = [lx + .1, -ly, 0];
@@ -923,11 +960,14 @@ ol.steps { display: none; }
     },
     update: function (S, P, t) {
       var r = sizeCalc(P), a = P.d / 2 * S.k * 2;                 // 瞳孔半徑（場景單位）
+      // 小步驟：1＝只有離焦模糊圈；2＝加繞射斑（λ 在第 1 步由 data-preset 固定 550 nm）；3＝再加 Stiles–Crawford 亮度（完整動畫）
+      var st = P.step || 3;
+      S.airy.visible = S.tA.visible = st >= 2;
       setRing(S.iris, a, 1.2);
       S.fr.forEach(function (f, i) {
         var z = f[0] * a * .9, y = f[1] * a * .9, rho = Math.max(Math.abs(f[0]), Math.abs(f[1])) * P.d / 2;   // 離瞳孔中心幾 mm
         L.setTube(S.inR[i], [-4.2, y, z], [S.xi, y, z]); L.setTube(S.cv[i], [S.xi, y, z], [S.xf, 0, 0]);
-        var op = Math.max(.2, 1 - .65 * rho / 3);                 // 示意：中心 100%，離中心 3 mm 約剩 35%
+        var op = st < 3 ? 1 : Math.max(.2, 1 - .65 * rho / 3);    // 示意：中心 100%，離中心 3 mm 約剩 35%（第 3 步才有）
         S.inR[i].material.opacity = op; S.cv[i].material.opacity = op;
       });
       var ra = Math.max(.012, r.th * .1), rb = r.blur * .1 / 2;   // 1 分角 = 0.1 場景單位；繞射畫半徑 θ、離焦畫直徑＝模糊角

@@ -191,13 +191,19 @@ ol.steps { display: none; }
     <h2><span class="no">3</span>矯正＝鏡片的焦點對準遠點</h2>
     <p class="take">鏡片把遠方的平行光，變成「好像從<b>遠點</b>來」的光。隱形眼鏡貼在角膜上，度數＝U<sub>c</sub>；眼鏡往前移了 d，焦距要<b>從鏡片量</b>。</p>
     <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="隱形：貼在角膜" data-preset='{"d":0}'>隱形眼鏡<b>貼在角膜上</b>（d = 0）：鏡片的第二焦點對準遠點，所以鏡片度數就等於 U<sub>c</sub>。拉拉桿看度數怎麼跟著遠點變。</li>
+      <li data-t="戴眼鏡：往前移 d" data-preset='{"d":12}'>眼鏡離眼 <b>d</b>，焦距要<b>從鏡片量</b>起：遠點到鏡片＝遠點到角膜 ＋ d。近視眼鏡比隱形深、遠視比隱形淺。</li>
+    </ol>
     <div class="legend"><span><i style="background:#ffd166"></i>平行光</span><span><i style="background:#6ee7ff"></i>過鏡片後的光</span><span><i style="background:#7bed9f"></i>眼鏡</span><span><i style="background:#ff7b7b"></i>遠點＝鏡片的 F₂</span><span>距離為示意比例</span></div>
-    <div class="formula"><i>F<sub>s</sub></i> = <span class="fr"><span>1</span><span><span class="fr"><span>1</span><span><i>U<sub>c</sub></i></span></span> + <i>d</i></span></span><small>U<sub>c</sub>＝角膜平面度數（＝隱形眼鏡）　F<sub>s</sub>＝眼鏡度數　d＝頂點距離（公尺，取正值）</small></div>
+    <div class="formula" data-step="1"><i>F<sub>s</sub></i> = <i>U<sub>c</sub></i><small>鏡片貼在角膜上（d = 0）：F<sub>s</sub>＝隱形度數＝U<sub>c</sub>＝1 / 遠點距離</small></div>
+    <div class="formula" data-step="2"><i>F<sub>s</sub></i> = <span class="fr"><span>1</span><span><span class="fr"><span>1</span><span><i>U<sub>c</sub></i></span></span> + <i>d</i></span></span><small>U<sub>c</sub>＝角膜平面度數（＝隱形眼鏡）　F<sub>s</sub>＝眼鏡度數　d＝頂點距離（公尺，取正值）</small></div>
     <div class="ctls">
       <label class="ctl"><span>隱形度數 U<sub>c</sub></span><input type="range" data-p="Uc" min="-12" max="12" step="0.25" value="-8"><output data-o="Uc" data-unit=" D" data-sign="1" data-fix="2"></output></label>
-      <label class="ctl"><span>頂點距離 d</span><input type="range" data-p="d" min="0" max="20" step="1" value="12"><output data-o="d" data-unit=" mm"></output></label>
+      <label class="ctl" data-step="2"><span>頂點距離 d</span><input type="range" data-p="d" min="0" max="20" step="1" value="12"><output data-o="d" data-unit=" mm"></output></label>
     </div>
-    <p class="out">遠點到角膜 <b data-r="u"></b>　→　遠點到鏡片 <b data-r="f"></b>　→　眼鏡 F<sub>s</sub> = <b data-r="Fs"></b> D（<b data-r="cmp"></b>）</p>
+    <p class="out" data-step="1">遠點到角膜 <b data-r="u"></b>　→　隱形 F<sub>s</sub> = U<sub>c</sub> = <b data-r="Fs"></b> D</p>
+    <p class="out" data-step="2">遠點到角膜 <b data-r="u"></b>　→　遠點到鏡片 <b data-r="f"></b>　→　眼鏡 F<sub>s</sub> = <b data-r="Fs"></b> D（<b data-r="cmp"></b>）</p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：109 師特 9</span></h3>
       <p>戴 −8.00 D 隱形眼鏡可完全矯正。改戴眼鏡（離眼 12 mm），度數約多少？</p>
@@ -264,11 +270,18 @@ ol.steps { display: none; }
     <h2><span class="no">5</span>Knapp 定律：軸性配眼鏡、屈光性配隱形</h2>
     <p class="take">軸性的眼睛，把鏡片放在眼睛的<b>第一焦點 F₁</b>（角膜前 16.67 mm，眼鏡差不多就在那裡），影像就和正視眼<b>一樣大</b>。屈光性反過來，要配<b>隱形</b>。</p>
     <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="軸性＋鏡片在 F₁" data-preset='{"kind":"axial","pos":"f1"}'>軸性的眼睛、鏡片放在 <b>F₁</b>：不管幾度，影像都和正視眼<b>一樣大（100%）</b>。拉拉桿試試看。</li>
+      <li data-t="換鏡片位置" data-preset='{"kind":"axial","pos":"cl"}'>鏡片離開 F₁（改成隱形或 12 mm 眼鏡），影像就<b>不一樣大</b>了。點上面的選項比較看看。</li>
+      <li data-t="換成屈光性" data-preset='{"kind":"refr"}'>換成<b>屈光性</b>（鏡頭不對）：規則反過來，要配<b>隱形</b>才一樣大。</li>
+    </ol>
     <div class="legend"><span><i style="background:#7bed9f"></i>鏡片</span><span><i style="background:#b9a2ff"></i>F₁</span><span><i style="background:#f8fafc"></i>正視眼的影像</span><span><i style="background:#6ee7ff"></i>這隻眼的影像（差距放大 2 倍）</span></div>
-    <div class="formula">軸性 → <b>眼鏡</b>（放在 F₁）　屈光性 → <b>隱形</b><small>F₁ 在角膜前 1/60 m = 16.67 mm。下方的影像比例＝60 ÷ P<sub>e</sub>，P<sub>e</sub> = F<sub>s</sub> + P − d·F<sub>s</sub>·P（第 4 單元的等效屈光力）</small></div>
+    <div class="formula" data-step="1">軸性 ＋ 鏡片在 <b>F₁</b> → 影像＝正視眼的 <b>100%</b><small>F₁ 在角膜前 1/60 m = 16.67 mm，一般眼鏡差不多就在那裡</small></div>
+    <div class="formula" data-step="2">鏡片離開 F₁ → 影像比例＝60 ÷ P<sub>e</sub><small>P<sub>e</sub> = F<sub>s</sub> + P − d·F<sub>s</sub>·P（第 4 單元的等效屈光力）；軸性的 P 固定 60 D</small></div>
+    <div class="formula" data-step="3">軸性 → <b>眼鏡</b>（放在 F₁）　屈光性 → <b>隱形</b><small>F₁ 在角膜前 1/60 m = 16.67 mm。下方的影像比例＝60 ÷ P<sub>e</sub>，P<sub>e</sub> = F<sub>s</sub> + P − d·F<sub>s</sub>·P（第 4 單元的等效屈光力）</small></div>
     <div class="ctls">
-      <div class="seg" data-p="kind"><button type="button" data-v="axial" class="on">軸性</button><button type="button" data-v="refr">屈光性</button></div>
-      <div class="seg" data-p="pos"><button type="button" data-v="cl">隱形（0 mm）</button><button type="button" data-v="spec">眼鏡（12 mm）</button><button type="button" data-v="f1" class="on">眼鏡在 F₁（16.67 mm）</button></div>
+      <div class="seg" data-p="kind" data-step="3"><button type="button" data-v="axial" class="on">軸性</button><button type="button" data-v="refr">屈光性</button></div>
+      <div class="seg" data-p="pos" data-step="2+"><button type="button" data-v="cl">隱形（0 mm）</button><button type="button" data-v="spec">眼鏡（12 mm）</button><button type="button" data-v="f1" class="on">眼鏡在 F₁（16.67 mm）</button></div>
       <label class="ctl"><span>度數 U<sub>c</sub></span><input type="range" data-p="U" min="-10" max="10" step="0.25" value="-5"><output data-o="U" data-unit=" D" data-sign="1" data-fix="2"></output></label>
     </div>
     <p class="out">鏡片度數 <b data-r="Fs"></b> D　→　矯正後影像＝正視眼的 <b data-r="ratio"></b>（<b data-r="verdict"></b>）</p>
@@ -866,7 +879,7 @@ ol.steps { display: none; }
     },
     setup: function (S) { mkCorr(S, .4, .75, .04); },
     update: function (S, P, t) {
-      var key = P.Uc + '|' + P.d;
+      var key = P.Uc + '|' + P.d + '|' + P.step;
       if (S.key !== key) { S.key = key; layCorr(S, { Uc: P.Uc, d: P.d, Fs: fsFromUc(P.Uc, P.d) }); }
       runBeam(S.beam, t);
     }
@@ -913,7 +926,7 @@ ol.steps { display: none; }
       S.b0.position.y = 0;                                  // 高度 1：−0.5 ～ +0.5
     },
     update: function (S, P, t) {
-      var key = P.U + '|' + P.kind + '|' + P.pos;
+      var key = P.U + '|' + P.kind + '|' + P.pos + '|' + P.step;
       if (S.key !== key) {
         S.key = key;
         var d = POS[P.pos] == null ? 12 : POS[P.pos], m = imgRatio(P.kind, P.U, d), e = S.eye;

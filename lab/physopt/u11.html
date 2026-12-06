@@ -104,6 +104,8 @@ ol.steps { display: none; }
 .idea > p.note { margin: 6px 2px 0; }
 .ex p.note { margin-top: 8px; }
 .formula b { font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
+.ctl.segrow { grid-template-columns: minmax(96px, auto) 1fr; }
+@media (max-width: 560px) { .ctl.segrow { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -192,14 +194,23 @@ ol.steps { display: none; }
     <h2><span class="no">3</span>橫向色像差：不從中心看，就有彩色邊</h2>
     <p class="take">視線離開光學中心，鏡片就像一塊<b>稜鏡</b>：藍光偏得多、紅光偏得少，位置<b>左右錯開</b>。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#7bed9f"></i>h：離光學中心多遠</span><span><i style="background:#74b9ff"></i>藍光</span><span><i style="background:#ff7b7b"></i>紅光</span><span>偏折角度已放大</span></div>
-    <div class="formula">TCA = <span class="fr"><span><i>Z</i></span><span><i>ν</i></span></span> = <span class="fr"><span><i>P</i> × <i>h</i></span><span><i>ν</i></span></span><small>Z = P × h＝稜鏡效應（Δ）　<b>h 要用公分</b>　P 取大小</small></div>
+    <ol class="steps">
+      <li data-t="離開光心才會偏" data-preset='{"P":5}'>一條白光穿過正鏡片：<b>從光心穿過不偏</b>，離光心越遠，偏得越多。拉拉看 h。</li>
+      <li data-t="偏多少＝稜鏡度" data-preset='{"P":-7}'>偏多少叫<b>稜鏡效應 Z</b>：Z = P × h（h 用<b>公分</b>）。換成負鏡片，光改成往外偏。</li>
+      <li data-t="稜鏡把藍紅分開">稜鏡會把顏色分開：藍光偏得多、紅光偏得少，錯開的量 <b>TCA = Z ÷ ν</b>。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#7bed9f"></i>h：離光學中心多遠</span><span data-step="1-2"><i style="background:#f8fafc"></i>白光</span><span data-step="3"><i style="background:#74b9ff"></i>藍光</span><span data-step="3"><i style="background:#ff7b7b"></i>紅光</span><span>偏折角度已放大</span></div>
+    <div class="formula" data-step="1"><span style="display:inline-block">過光心 → 不偏</span>　<span style="display:inline-block">離光心越遠 → 偏越多</span><small>正鏡片：光往光心方向偏</small></div>
+    <div class="formula" data-step="2"><i>Z</i> = <i>P</i> × <i>h</i><small>Z＝稜鏡效應（Δ）　<b>h 要用公分</b>　P 取大小</small></div>
+    <div class="formula" data-step="3">TCA = <span class="fr"><span><i>Z</i></span><span><i>ν</i></span></span> = <span class="fr"><span><i>P</i> × <i>h</i></span><span><i>ν</i></span></span><small>Z = P × h＝稜鏡效應（Δ）　<b>h 要用公分</b>　P 取大小</small></div>
     <div class="ctls">
-      <label class="ctl"><span>鏡片度數 P</span><input type="range" data-p="P" min="-12" max="12" step="0.25" value="-7"><output data-o="P" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl" data-step="2+"><span>鏡片度數 P</span><input type="range" data-p="P" min="-12" max="12" step="0.25" value="-7"><output data-o="P" data-unit=" D" data-sign="1"></output></label>
       <label class="ctl"><span>偏離光心 h</span><input type="range" data-p="h" min="0" max="20" step="1" value="12"><output data-o="h" data-unit=" mm"></output></label>
-      <label class="ctl"><span>阿貝數 ν</span><input type="range" data-p="nu" min="20" max="60" step="1" value="30"><output data-o="nu"></output></label>
+      <label class="ctl" data-step="3"><span>阿貝數 ν</span><input type="range" data-p="nu" min="20" max="60" step="1" value="30"><output data-o="nu"></output></label>
     </div>
-    <p class="out">h = <b data-r="hcm"></b> cm　→　Z = <b data-r="Z"></b> Δ　→　TCA = <b data-r="tca"></b> Δ　<span class="note"><b data-r="say"></b></span></p>
+    <p class="out" data-step="1">離光心 <b data-r="hmm"></b> mm　→　光偏了 <b data-r="Z"></b> Δ　<span class="note"><b data-r="say1"></b></span></p>
+    <p class="out" data-step="2">h = <b data-r="hcm"></b> cm　→　Z = <b data-r="Pabs"></b> × <b data-r="hcm"></b> = <b data-r="Z"></b> Δ　<span class="note"><b data-r="say"></b></span></p>
+    <p class="out" data-step="3">h = <b data-r="hcm"></b> cm　→　Z = <b data-r="Z"></b> Δ　→　TCA = <b data-r="tca"></b> Δ　<span class="note"><b data-r="say"></b></span></p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：107 師高 45（老師課堂題）</span></h3>
       <p>戴 −7.00 DS 眼鏡，阿貝數 30，往側邊 12 mm 看東西，色像差多少？</p>
@@ -230,14 +241,24 @@ ol.steps { display: none; }
     <h2><span class="no">4</span>紅綠測試：哪個顏色清楚，焦點就在哪</h2>
     <p class="take">眼睛裡綠光焦點在前、紅光在後。<b>紅清楚 → 加負</b>；<b>綠清楚 → 加正</b>；一樣清楚就是終點。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#7bed9f"></i>綠光（焦點在前）</span><span><i style="background:#ff7b7b"></i>紅光（焦點在後）</span><span><i style="background:#ffa8a8"></i>視網膜</span><span>光圈越小＝越清楚</span></div>
-    <div class="formula">紅清楚 → 加<b>負</b>　　綠清楚 → 加<b>正</b><small>口訣 RAM–GAP：Red Add Minus、Green Add Plus　綠、紅焦點相差約 0.5 D，利用的是<b>縱向</b>色像差</small></div>
+    <ol class="steps">
+      <li data-t="綠前、紅後" data-preset='{"e":0,"add":0,"show":"both"}'>眼睛裡，<b>綠光折得多，焦點在前</b>；紅光折得少，焦點在後。切換看看兩個焦點。</li>
+      <li data-t="貼近的顏色清楚" data-preset='{"e":0.5,"add":0}'>哪個焦點<b>貼近視網膜</b>，視網膜上那個顏色的光圈就小，那個顏色的視標就清楚。</li>
+      <li data-t="加鏡片移焦點">加鏡片會把兩個焦點<b>一起移動</b>：紅清楚加負、綠清楚加正，一樣清楚就是終點。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#7bed9f"></i>綠光（焦點在前）</span><span><i style="background:#ff7b7b"></i>紅光（焦點在後）</span><span><i style="background:#ffa8a8"></i>視網膜</span><span data-step="2+">光圈越小＝越清楚</span></div>
+    <div class="formula" data-step="1"><span style="display:inline-block">綠光折得多 → 焦點在<b>前</b></span>　<span style="display:inline-block">紅光折得少 → 焦點在<b>後</b></span><small>綠、紅焦點相差約 0.5 D（縱向色像差）</small></div>
+    <div class="formula" data-step="2">焦點越貼近視網膜 → 光圈越小 → 視標越清楚<small>這一步只移動焦點，還沒加鏡片</small></div>
+    <div class="formula" data-step="3">紅清楚 → 加<b>負</b>　　綠清楚 → 加<b>正</b><small>口訣 RAM–GAP：Red Add Minus、Green Add Plus　綠、紅焦點相差約 0.5 D，利用的是<b>縱向</b>色像差</small></div>
     <div class="ctls">
-      <label class="ctl"><span>目前焦點位置</span><input type="range" data-p="e" min="-1" max="1" step="0.25" value="0.5"><output data-o="e" data-unit=" D" data-sign="1"></output></label>
-      <label class="ctl"><span>再加上的鏡片</span><input type="range" data-p="add" min="-1" max="1" step="0.25" value="0"><output data-o="add" data-unit=" D" data-sign="1"></output></label>
+      <div class="ctl segrow" data-step="1"><span>看哪個顏色</span><div class="seg" data-p="show"><button type="button" data-v="both" class="on">兩色一起</button><button type="button" data-v="g">只看綠光</button><button type="button" data-v="r">只看紅光</button></div></div>
+      <label class="ctl" data-step="2+"><span>目前焦點位置</span><input type="range" data-p="e" min="-1" max="1" step="0.25" value="0.5"><output data-o="e" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl" data-step="3"><span>再加上的鏡片</span><input type="range" data-p="add" min="-1" max="1" step="0.25" value="0"><output data-o="add" data-unit=" D" data-sign="1"></output></label>
     </div>
-    <p class="note">焦點位置：＋＝在視網膜前（像近視、負度數不夠）；−＝在視網膜後。</p>
-    <p class="out">加鏡片後焦點：<b data-r="pos"></b>　綠光離視網膜 <b data-r="g"></b> D、紅光離 <b data-r="r"></b> D　→　<b data-r="res"></b></p>
+    <p class="note" data-step="2+">焦點位置：＋＝在視網膜前（像近視、負度數不夠）；−＝在視網膜後。</p>
+    <p class="out" data-step="1"><b data-r="s1"></b></p>
+    <p class="out" data-step="2">焦點：<b data-r="pos"></b>　綠光離視網膜 <b data-r="g"></b> D、紅光離 <b data-r="r"></b> D　→　<b data-r="see"></b></p>
+    <p class="out" data-step="3">加鏡片後焦點：<b data-r="pos"></b>　綠光離視網膜 <b data-r="g"></b> D、紅光離 <b data-r="r"></b> D　→　<b data-r="res"></b></p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：110 師高 10（老師課堂題）</span></h3>
       <p>紅綠色標測試的敘述，何者<b class="hl">錯誤</b>？(A) 原理是色像差 (B) 正視者看紅、綠背景的視標一樣清楚 (C) 白內障患者看紅色背景的視標可能較清楚 (D) 紅色背景的視標較清楚，應以正透鏡矯正</p>
@@ -767,11 +788,15 @@ ol.steps { display: none; }
   });
 
   /* ================= 3 橫向色像差：偏離光心＝稜鏡 ================= */
+  /* 小步驟：第 1 步鏡片固定 +5 D（P 拉桿藏起來）；compute 與 update 共用 */
+  var s3P = function (P) { return P.step === 1 ? 5 : P.P; };
   L.scene('s3', {
     camera: { pos: [-.9, 1.3, 7], target: [.1, .45, 0] },
     compute: function (P) {
+      P = Object.assign({}, P, { P: s3P(P) });
       var r = M.tca(P.P, P.h, P.nu);
-      return { hcm: L.fmt(r.hcm, 1), Z: L.fmt(r.Z, 2), tca: L.fmt(r.T, 2), say: r.Z === 0 ? '（沒有稜鏡效應，就沒有彩色邊）' : (P.P > 0 ? '（正鏡片：光往光心方向偏）' : '（負鏡片：光往外偏）') };
+      return { hmm: L.fmt(P.h, 0), Pabs: L.fmt(Math.abs(P.P), 2), say1: P.h === 0 ? '（從光心穿過：不偏）' : '（離光心越遠，偏越多）',
+        hcm: L.fmt(r.hcm, 1), Z: L.fmt(r.Z, 2), tca: L.fmt(r.T, 2), say:r.Z === 0 ? '（沒有稜鏡效應，就沒有彩色邊）' : (P.P > 0 ? '（正鏡片：光往光心方向偏）' : '（負鏡片：光往外偏）') };
     },
     setup: function (S) {
       S.add(L.axis(-3.4, 3));
@@ -790,8 +815,14 @@ ol.steps { display: none; }
       S.lbZ = S.add(text('Z', { color: '#eef2ff', h: .2 }));
       S.lbT = S.add(text('TCA', { color: '#6ee7ff', h: .22 }));
       S.pb = S.add(L.dot(BLUE, .04)); S.pr = S.add(L.dot(RED, .04));
+      S.rw = S.add(L.tube([0, 0, 0], [1, 0, 0], WHITE, .016)); S.dw = S.add(L.dot(WHITE, .07)); S.pw = S.add(L.dot(WHITE, .04));   // 第 1、2 步：一條白光（不分色）
     },
     update: function (S, P, t) {
+      P = Object.assign({}, P, { P: s3P(P) });
+      var col = !P.step || P.step >= 3;
+      [S.rb, S.rr, S.db, S.dr, S.pb, S.pr, S.lbT].forEach(function (o) { o.visible = col; });
+      [S.rw, S.dw, S.pw].forEach(function (o) { o.visible = !col; });
+      S.lbZ.visible = P.step !== 1;
       var r = M.tca(P.P, P.h, P.nu), xl = -1, xs = 2.7, y = P.h * .05;
       S.plus.visible = P.P > 0; S.minus.visible = P.P < 0;
       setTxt(S.lbLens, P.P > 0 ? '正鏡片' : P.P < 0 ? '負鏡片' : '平光（0 D）');
@@ -807,6 +838,9 @@ ol.steps { display: none; }
       setTxt(S.lbT, 'TCA = ' + L.fmt(r.T, 2) + ' Δ'); S.lbT.position.set(3.2, Math.max(yb, yr) + .32, 0);
       var u = (t * .4) % 1, xx = -3.4 + (xs + 3.4) * u, f = xx < xl ? 0 : (xx - xl) / (xs - xl);
       S.pb.position.set(xx, y + (yb - y) * f, .03); S.pr.position.set(xx, y + (yr - y) * f, -.03);
+      var yw = y + m * (xs - xl);                                                  // 白光：平均偏折
+      L.setTube(S.rw, [xl, y, 0], [xs, yw, 0]); S.dw.position.set(xs - .03, yw, .02);
+      S.pw.position.set(xx, y + (yw - y) * f, .03);
     }
   });
 
@@ -829,11 +863,19 @@ ol.steps { display: none; }
     if (win) { x.lineWidth = 10; x.strokeStyle = '#ffd166'; x.strokeRect(5, 5, 246, 150); }
     u.tex.needsUpdate = true;
   }
+  /* 小步驟：第 1 步 e＝0、add＝0；第 2 步 add＝0；第 2 步起兩色都看（compute 與 update 共用） */
+  var s4P = function (P) {
+    var s = P.step || 3;
+    return Object.assign({}, P, { e: s === 1 ? 0 : P.e, add: s < 3 ? 0 : P.add, show: s === 1 ? (P.show || 'both') : 'both' });
+  };
   L.scene('s4', {
     camera: { pos: [-2.1, .9, 5.7], target: [-.6, .3, 0] },
     compute: function (P) {
+      P = s4P(P);
       var d = M.duo(P.e, P.add);
       return {
+        s1: P.show === 'g' ? '只看綠光：焦點在視網膜前 ' + L.fmt(d.g, 2) + ' D（綠光折得多）' : P.show === 'r' ? '只看紅光：焦點在視網膜後 ' + L.fmt(-d.r, 2) + ' D（紅光折得少）' : '綠光焦點在視網膜前 ' + L.fmt(d.g, 2) + ' D、紅光在視網膜後 ' + L.fmt(-d.r, 2) + ' D',
+        see: d.win > 0 ? '紅光較貼近 → 紅色較清楚' : d.win < 0 ? '綠光較貼近 → 綠色較清楚' : '一樣近 → 紅綠一樣清楚',
         pos: d.net > 0 ? '視網膜前 ' + L.fmt(d.net, 2) + ' D' : d.net < 0 ? '視網膜後 ' + L.fmt(-d.net, 2) + ' D' : '剛好在視網膜上',
         g: L.fmt(Math.abs(d.g), 2), r: L.fmt(Math.abs(d.r), 2),
         res: d.win > 0 ? '紅色較清楚 → 加負（減正）' : d.win < 0 ? '綠色較清楚 → 加正（減負）' : '紅綠一樣清楚 → 終點'
@@ -859,6 +901,12 @@ ol.steps { display: none; }
       S.pulse = S.add(L.dot(WHITE, .04));
     },
     update: function (S, P, t) {
+      var step = P.step || 3; P = s4P(P);
+      var showG = P.show !== 'r', showR = P.show !== 'g';
+      S.fg.forEach(function (o) { o.visible = showG; }); S.dg.visible = S.lg.visible = showG;
+      S.fr.forEach(function (o) { o.visible = showR; }); S.dr.visible = S.lr.visible = showR;
+      S.bg.visible = S.br.visible = S.cr.visible = S.cg.visible = step >= 2;
+      S.lbRes.visible = step >= 3;
       var d = M.duo(P.e, P.add), ey = S.ey, xp = -1.05, xr = S.R, r0 = .4, k = .8;
       var xg = xr - d.g * k, xrd = xr - d.r * k;                       // 1 D → 0.8 場景單位；＋在視網膜前
       var end = function (xf) { return r0 * (1 - (xr - xp) / (xf - xp)); };
@@ -873,7 +921,7 @@ ol.steps { display: none; }
       S.bg.position.set(xr + (gFront ? -.02 : -.01), ey, 0); S.br.position.set(xr + (gFront ? -.01 : -.02), ey, 0);
       drawChart(S.cg, Math.abs(d.g) * 16, d.win < 0 ? 1 : 0); drawChart(S.cr, Math.abs(d.r) * 16, d.win > 0 ? 1 : 0);
       setTxt(S.lbRes, d.win > 0 ? '紅清楚 → 加負' : d.win < 0 ? '綠清楚 → 加正' : '一樣清楚＝終點');
-      var u = (t * .4) % 1, x = -3.4 + (xr + 3.4) * u, xf = (xg + xrd) / 2, y = x < xp ? r0 : r0 * (1 - (x - xp) / (xf - xp));
+      var u = (t * .4) % 1, x = -3.4 + (xr + 3.4) * u, xf = showG && showR ? (xg + xrd) / 2 : showG ? xg : xrd, y = x < xp ? r0 : r0 * (1 - (x - xp) / (xf - xp));
       S.pulse.position.set(x, ey + y, 0);
     }
   });

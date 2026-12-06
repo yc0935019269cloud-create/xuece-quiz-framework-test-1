@@ -121,13 +121,22 @@ ol.steps { display: none; }
     <h2><span class="no">1</span>看近＝水晶體變凸，多加幾 D？</h2>
     <p class="take">東西拿近，焦點會跑到視網膜後面。<b>睫狀肌收縮 → 懸韌帶鬆弛 → 水晶體變凸</b>，把焦點拉回來。要加多少？<b>遠點 − 物體</b>。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#ffd166"></i>物體發出的光</span><span><i style="background:#ffe9a8"></i>水晶體（會變凸）</span><span><i style="background:#b9a2ff"></i>睫狀肌（一圈環）</span><span><i style="background:#7bed9f"></i>清楚</span><span><i style="background:#ff7b7b"></i>模糊圈</span></div>
-    <div class="formula"><i>A</i><sub>o</sub> = <i>U</i><sub>F</sub> − <i>U</i><small>Ao 調節需求　UF 遠點聚散度（正視 0、近視負、遠視正）　U = 1 / 物距（公尺，眼前為負）</small></div>
+    <ol class="steps">
+      <li data-t="東西拿近變模糊" data-preset='{"UF":0}'>正視眼、水晶體<b>先不動</b>：東西越近，光越發散，焦點跑到<b>視網膜後面</b>，視網膜上變成一個模糊圈。</li>
+      <li data-t="水晶體變凸對焦" data-preset='{"UF":0}'>開始調節：<b>睫狀肌收縮 → 懸韌帶鬆 → 水晶體變凸</b>，焦點拉回視網膜。正視眼要加 <b>Ao = 1 / 距離</b>。</li>
+      <li data-t="加上本來的度數" data-preset='{"UF":-2}'>本來就有度數（遠點 <b>UF</b>）時：<b>Ao = UF − U</b>。近視的遠點在眼前，看近要加的比正視眼少。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#ffd166"></i>物體發出的光</span><span><i style="background:#ffe9a8"></i>水晶體（會變凸）</span><span data-step="2+"><i style="background:#b9a2ff"></i>睫狀肌（一圈環）</span><span data-step="2+"><i style="background:#7bed9f"></i>清楚</span><span><i style="background:#ff7b7b"></i>模糊圈</span></div>
+    <div class="formula" data-step="1"><i>U</i> = <span class="fr"><span>1</span><span>距離</span></span><small>U 物體的聚散度（D）　距離用公尺，眼前為負</small></div>
+    <div class="formula" data-step="2"><i>A</i><sub>o</sub> = −<i>U</i> = <span class="fr"><span>1</span><span>距離</span></span><small>正視眼：物體的光有多發散，水晶體就要多凸幾 D</small></div>
+    <div class="formula" data-step="3"><i>A</i><sub>o</sub> = <i>U</i><sub>F</sub> − <i>U</i><small>Ao 調節需求　UF 遠點聚散度（正視 0、近視負、遠視正）　U = 1 / 物距（公尺，眼前為負）</small></div>
     <div class="ctls">
-      <label class="ctl"><span>遠點 UF</span><input type="range" data-p="UF" min="-6" max="6" step="0.25" value="0"><output data-o="UF" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl" data-step="3"><span>遠點 UF</span><input type="range" data-p="UF" min="-6" max="6" step="0.25" value="0"><output data-o="UF" data-unit=" D" data-sign="1"></output></label>
       <label class="ctl"><span>物體在眼前</span><input type="range" data-p="d" min="10" max="100" step="0.5" value="25"><output data-o="d" data-unit=" cm"></output></label>
     </div>
-    <p class="out">物體聚散度 U = <b data-r="U"></b> D　→　眼睛要多加 <b data-r="Ao"></b>　（正視眼看同一個距離要 <b data-r="em"></b> D）</p>
+    <p class="out" data-step="1">物體聚散度 U = <b data-r="U"></b> D　→　水晶體不動，差 <b data-r="em"></b> D 對不到焦（模糊）</p>
+    <p class="out" data-step="2">U = <b data-r="U"></b> D　→　正視眼要調節 A<sub>o</sub> = <b data-r="em"></b> D</p>
+    <p class="out" data-step="3">物體聚散度 U = <b data-r="U"></b> D　→　眼睛要多加 <b data-r="Ao"></b>　（正視眼看同一個距離要 <b data-r="em"></b> D）</p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：108 師特 45</span></h3>
       <p>近視 200 度、沒戴眼鏡，要看清楚眼前 12.5 cm 的東西，需要多少調節？</p>
@@ -195,14 +204,25 @@ ol.steps { display: none; }
     <h2><span class="no">3</span>戴框架眼鏡：近視省力、遠視吃力</h2>
     <p class="take">框架鏡片離眼睛十幾 mm。光出了鏡片還要走一小段才到角膜，所以要<b>看遠、看近都換到角膜</b>再相減。結果：<b>近視戴框架比隱形省力，遠視戴框架比隱形吃力</b>。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#ffd166"></i>戴框架：眼睛要出的調節 Ao</span><span><i style="background:#6ee7ff"></i>改戴隱形眼鏡要出的調節</span><span><i style="background:#f8fafc"></i>鏡片平面的需求 As</span></div>
-    <div class="formula"><i>U</i> = <span class="fr"><span><i>V</i><sub>s</sub></span><span>1 − <i>d</i><sub>v</sub><i>V</i><sub>s</sub></span></span>　　<i>A</i><sub>o</sub> = <i>U</i><sub>F</sub> − <i>U</i><small>Vs 光剛離開鏡片的聚散度（看遠 = Ps；看近 = Ps − As）　dv 頂點距離（公尺）　As = 1 / 物到鏡片的距離　UF、U 都是傳到角膜後的值</small></div>
+    <ol class="steps">
+      <li data-t="看遠：走到角膜">物體在無限遠，平行光進鏡片，出來的聚散度就是 <b>Ps</b>；還要再走 <b>dv</b> 才到角膜，到角膜時變成 <b>UF</b>。</li>
+      <li data-t="看近：多了 As">物體拿近，光到鏡片前已經發散 <b>As</b>，出鏡片 <b>Vs = Ps − As</b>，一樣再走 dv 到角膜得到 U。</li>
+      <li data-t="換到角膜再相減">眼睛真正要出的力：看遠、看近<b>都換到角膜</b>再相減，<b>Ao = UF − U</b>（金色長條），和鏡片平面的 As 不一樣。</li>
+      <li data-t="和隱形眼鏡比">改戴隱形（貼在角膜上）要出的調節畫成藍色長條：<b>近視戴框架省力、遠視戴框架吃力</b>。</li>
+    </ol>
+    <div class="legend"><span data-step="1-2"><i style="background:#ffd166"></i>鏡片前後的光</span><span data-step="1-2"><i style="background:#6ee7ff"></i>進到眼睛裡的光</span><span data-step="3+"><i style="background:#ffd166"></i>戴框架：眼睛要出的調節 Ao</span><span data-step="4"><i style="background:#6ee7ff"></i>改戴隱形眼鏡要出的調節</span><span data-step="2+"><i style="background:#f8fafc"></i>鏡片平面的需求 As</span></div>
+    <div class="formula" data-step="1"><i>U</i><sub>F</sub> = <span class="fr"><span><i>P</i><sub>s</sub></span><span>1 − <i>d</i><sub>v</sub><i>P</i><sub>s</sub></span></span><small>看遠：光剛離開鏡片＝Ps　走 dv（公尺）到角膜後＝UF</small></div>
+    <div class="formula" data-step="2"><i>V</i><sub>s</sub> = <i>P</i><sub>s</sub> − <i>A</i><sub>s</sub>　　<i>U</i> = <span class="fr"><span><i>V</i><sub>s</sub></span><span>1 − <i>d</i><sub>v</sub><i>V</i><sub>s</sub></span></span><small>As = 1 / 物到鏡片的距離（公尺）　Vs 光剛離開鏡片的聚散度</small></div>
+    <div class="formula" data-step="3+"><i>U</i> = <span class="fr"><span><i>V</i><sub>s</sub></span><span>1 − <i>d</i><sub>v</sub><i>V</i><sub>s</sub></span></span>　　<i>A</i><sub>o</sub> = <i>U</i><sub>F</sub> − <i>U</i><small>Vs 光剛離開鏡片的聚散度（看遠 = Ps；看近 = Ps − As）　dv 頂點距離（公尺）　As = 1 / 物到鏡片的距離　UF、U 都是傳到角膜後的值</small></div>
     <div class="ctls">
       <label class="ctl"><span>框架度數 Ps</span><input type="range" data-p="Ps" min="-12" max="12" step="0.25" value="-4"><output data-o="Ps" data-unit=" D" data-sign="1"></output></label>
       <label class="ctl"><span>頂點距離 dv</span><input type="range" data-p="dv" min="0" max="16" step="1" value="12"><output data-o="dv" data-unit=" mm"></output></label>
-      <label class="ctl"><span>物體在鏡片前</span><input type="range" data-p="ds" min="10" max="50" step="0.5" value="33.5"><output data-o="ds" data-unit=" cm"></output></label>
+      <label class="ctl" data-step="2+"><span>物體在鏡片前</span><input type="range" data-p="ds" min="10" max="50" step="0.5" value="33.5"><output data-o="ds" data-unit=" cm"></output></label>
     </div>
-    <p class="out">鏡片平面 As = <b data-r="As"></b> D　｜　傳到角膜：看遠 U<sub>F</sub> = <b data-r="UF"></b> D、看近 U = <b data-r="U"></b> D　→　眼睛要出 A<sub>o</sub> = <b data-r="Ao"></b> D（改戴隱形：<b data-r="cl"></b> D）　<b data-r="say"></b></p>
+    <p class="out" data-step="1">光剛出鏡片 = <b data-r="Ps0"></b> D　→　走 dv 到角膜 U<sub>F</sub> = <b data-r="UF"></b> D</p>
+    <p class="out" data-step="2">A<sub>s</sub> = <b data-r="As"></b> D　→　出鏡片 V<sub>s</sub> = <b data-r="Vs"></b> D　→　到角膜 U = <b data-r="U"></b> D</p>
+    <p class="out" data-step="3">看遠 U<sub>F</sub> = <b data-r="UF"></b> D、看近 U = <b data-r="U"></b> D　→　眼睛要出 A<sub>o</sub> = <b data-r="Ao"></b> D（鏡片平面 A<sub>s</sub> = <b data-r="As"></b> D）</p>
+    <p class="out" data-step="4">鏡片平面 As = <b data-r="As"></b> D　｜　傳到角膜：看遠 U<sub>F</sub> = <b data-r="UF"></b> D、看近 U = <b data-r="U"></b> D　→　眼睛要出 A<sub>o</sub> = <b data-r="Ao"></b> D（改戴隱形：<b data-r="cl"></b> D）　<b data-r="say"></b></p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：107 師特 38</span></h3>
       <p>遠視用 +5.00 DS 眼鏡矯正，頂點距離 15 mm，看眼鏡前 25 cm 的針線。「眼鏡調節需求」是多少？</p>
@@ -272,14 +292,24 @@ ol.steps { display: none; }
     <h2><span class="no">5</span>景深：瞳孔越小，清楚的範圍越大</h2>
     <p class="take">視網膜能容忍一個小小的模糊圈，所以不必剛好對焦也算清楚。<b>瞳孔越小 → 光錐越細 → 景深越大</b>。清楚的範圍在遠點、近點兩頭<b>各多出一段 δU</b>。</p>
     <div class="stage"></div>
-    <div class="legend"><span><i style="background:#ffd166"></i>靠調節看清楚（AA）</span><span><i style="background:#6ee7ff"></i>靠景深多出來（兩頭各 δU）</span><span><i style="background:#f8fafc"></i>可容忍的模糊圈</span></div>
-    <div class="formula">遠端 = <i>U</i><sub>F</sub> + <i>δU</i>　　近端 = <i>U</i><sub>F</sub> − <i>AA</i> − <i>δU</i><small>δU 單側景深（總景深的一半，正數）　明視範圍（D）＝ AA ＋ 總景深　遠端算出來 ≥ 0 就是到無限遠<br>焦深（眼內）與景深（眼外）用屈光度表示時一樣大</small></div>
+    <ol class="steps">
+      <li data-t="容忍的模糊圈">視網膜可以容忍一個小模糊圈（白圈）。目標離對焦點一點點，模糊圈<b>比白圈小＝還是清楚</b>；離太多，<b>比白圈大＝模糊</b>。</li>
+      <li data-t="瞳孔小範圍寬">瞳孔越小、光錐越細，模糊圈長得越慢，對焦點<b>前後各多 δU</b> 都還算清楚（藍色段）。</li>
+      <li data-t="接上調節範圍">加上調節：遠點到近點（金色 AA）兩頭<b>各多一段 δU</b>，明視範圍＝AA＋總景深。</li>
+    </ol>
+    <div class="legend"><span data-step="1-2"><i style="background:#b9a2ff"></i>眼睛的對焦點</span><span data-step="1"><i style="background:#7bed9f"></i>模糊圈夠小（清楚）</span><span data-step="1"><i style="background:#ff7b7b"></i>模糊圈太大（模糊）</span><span data-step="3"><i style="background:#ffd166"></i>靠調節看清楚（AA）</span><span data-step="2+"><i style="background:#6ee7ff"></i>靠景深多出來（兩頭各 δU）</span><span><i style="background:#f8fafc"></i>可容忍的模糊圈</span></div>
+    <div class="formula" data-step="1">模糊圈 ≤ 容忍圈 → 清楚<small>瞳孔固定時，離焦（D）越多，模糊圈越大；這一步的瞳孔，離焦 0.5 D 剛好碰到容忍圈</small></div>
+    <div class="formula" data-step="2">清楚範圍 = 對焦點 ± <i>δU</i><small>瞳孔越小 → 光錐越細 → δU 越大　總景深 = 2δU（這一步先不調節，對焦在眼前 100 cm）</small></div>
+    <div class="formula" data-step="3">遠端 = <i>U</i><sub>F</sub> + <i>δU</i>　　近端 = <i>U</i><sub>F</sub> − <i>AA</i> − <i>δU</i><small>δU 單側景深（總景深的一半，正數）　明視範圍（D）＝ AA ＋ 總景深　遠端算出來 ≥ 0 就是到無限遠<br>焦深（眼內）與景深（眼外）用屈光度表示時一樣大</small></div>
     <div class="ctls">
-      <label class="ctl"><span>遠點 UF</span><input type="range" data-p="UF" min="-4" max="2" step="0.25" value="-1"><output data-o="UF" data-unit=" D" data-sign="1"></output></label>
-      <label class="ctl"><span>調節幅度 AA</span><input type="range" data-p="AA" min="0" max="6" step="0.5" value="2.5"><output data-o="AA" data-unit=" D"></output></label>
-      <label class="ctl"><span>單側景深 δU</span><input type="range" data-p="dU" min="0" max="1.5" step="0.25" value="0.5"><output data-o="dU" data-unit=" D"></output></label>
+      <label class="ctl" data-step="1"><span>目標離對焦點</span><input type="range" data-p="off" min="0" max="1.5" step="0.25" value="0.25"><output data-o="off" data-unit=" D"></output></label>
+      <label class="ctl" data-step="3"><span>遠點 UF</span><input type="range" data-p="UF" min="-4" max="2" step="0.25" value="-1"><output data-o="UF" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl" data-step="3"><span>調節幅度 AA</span><input type="range" data-p="AA" min="0" max="6" step="0.5" value="2.5"><output data-o="AA" data-unit=" D"></output></label>
+      <label class="ctl" data-step="2+"><span>單側景深 δU</span><input type="range" data-p="dU" min="0" max="1.5" step="0.25" value="0.5"><output data-o="dU" data-unit=" D"></output></label>
     </div>
-    <p class="out">遠端 <b data-r="Ud"></b> D → <b data-r="far"></b>　｜　近端 <b data-r="Up"></b> D → <b data-r="near"></b>　｜　明視範圍 = <b data-r="rng"></b> D</p>
+    <p class="out" data-step="1">目標離對焦點 <b data-r="off"></b> D　→　模糊圈是容忍圈的 <b data-r="ratio"></b> 倍　→　<b data-r="ok"></b></p>
+    <p class="out" data-step="2">遠端 <b data-r="Ud"></b> D → <b data-r="far"></b>　｜　近端 <b data-r="Up"></b> D → <b data-r="near"></b>　｜　總景深 = <b data-r="rng"></b> D</p>
+    <p class="out" data-step="3">遠端 <b data-r="Ud"></b> D → <b data-r="far"></b>　｜　近端 <b data-r="Up"></b> D → <b data-r="near"></b>　｜　明視範圍 = <b data-r="rng"></b> D</p>
     <div class="ex">
       <h3>例題 1<span class="src">出處：107 師特 39</span></h3>
       <p>屈光度數 −1.00 D，調節幅度 2.50 D，景深 ±0.50 D。明視範圍是多少？</p>
@@ -734,10 +764,12 @@ ol.steps { display: none; }
   }
 
   /* ========== 1 調節需求 ========== */
+  // 小步驟：第 1、2 步是正視眼（UF 固定 0，拉桿藏起來）；compute 與 update 共用
+  function s1UF(P) { return P.step && P.step < 3 ? 0 : P.UF; }
   L.scene('s1', {
     camera: { pos: [0, .9, 6.4], target: [.1, 0, 0] },
     compute: function (P) {
-      var m = M.need(P.UF, P.d);
+      var m = M.need(s1UF(P), P.d);
       return {
         U: L.sgn(m.U, 2),
         Ao: m.Ao > 1e-9 ? L.fmt(m.Ao, 2) + ' D' : Math.abs(m.Ao) <= 1e-9 ? '0 D（物體剛好在遠點，不用調節）' : '0 D（物體比遠點還遠：放鬆也看不清，調節幫不上忙）',
@@ -759,10 +791,13 @@ ol.steps { display: none; }
     },
     update: function (S, P, t) {
       fit(S);
-      var e = S.e, m = M.need(P.UF, P.d), Ao = m.Ao, hp = .27;
+      var st = P.step || 3, UF = s1UF(P), e = S.e, m = M.need(UF, P.d), Ao = m.Ao, hp = .27;
       var xOf = function (d) { return e.xc - (.5 + (d - 10) / 90 * 2.6); };
       var xo = xOf(P.d); S.state.position.set(2.1 - .4 * S.k, 1.4 + .15 * S.k, 0);
-      var s = L.clamp(.5 + .8 * Math.cos(t * 1.1), 0, 1);      // 0 = 放鬆、1 = 調節到位
+      // 小步驟：第 1 步水晶體不動（不調節）；第 2 步起才有睫狀肌與懸韌帶
+      e.cil.visible = S.pulse.visible = st > 1;
+      for (var z = 0; z < 8; z++) S.zon[z].visible = st > 1;
+      var s = st === 1 ? 0 : L.clamp(.5 + .8 * Math.cos(t * 1.1), 0, 1);      // 0 = 放鬆、1 = 調節到位
       var acc = Math.max(0, Ao) * s, rest = Ao - acc;          // rest = 還差幾 D
       setLens(e, acc);
       var xf = e.xr + L.clamp(rest * .09, -.8, .9), f = (e.xr - e.xl) / (xf - e.xl), br = hp * Math.abs(1 - f);
@@ -777,11 +812,11 @@ ol.steps { display: none; }
       var sharp = br < .02;
       S.blur.scale.setScalar(Math.max(br, .035)); S.blur.material.color.setHex(sharp ? C.green : C.red);
       S.foc.position.set(xf, 0, 0); S.foc.visible = !sharp;
-      setT(S, S.state, Ao > 1e-9 ? (sharp ? '水晶體變凸 → 清楚' : s < .05 ? '放鬆：焦點在視網膜後面' : '睫狀肌收縮中…') : Math.abs(Ao) <= 1e-9 ? '不用調節就清楚' : '太遠了：焦點在視網膜前面');
+      setT(S, S.state, st === 1 ? '水晶體不動 → 模糊' : Ao > 1e-9 ? (sharp ? '水晶體變凸 → 清楚' : s < .05 ? '放鬆：焦點在視網膜後面' : '睫狀肌收縮中…') : Math.abs(Ao) <= 1e-9 ? '不用調節就清楚' : '太遠了：焦點在視網膜前面');
       leftText(S, S.olab, '物體 ' + cm(P.d), xo - 1.2, -.3 - .15 * S.k);
-      var showFp = P.UF < 0 && -100 / P.UF >= 10 && -100 / P.UF <= 100;
+      var showFp = UF < 0 && -100 / UF >= 10 && -100 / UF <= 100;
       S.fp.visible = S.fplab.visible = showFp;
-      if (showFp) { var xfp = xOf(-100 / P.UF); S.fp.position.set(xfp, 0, 0); S.fplab.position.set(xfp, .32, 0); }
+      if (showFp) { var xfp = xOf(-100 / UF); S.fp.position.set(xfp, 0, 0); S.fplab.position.set(xfp, .32, 0); }
       var u = (t * .5) % 1, top = ringPt(1, 6, hp, e.xl, 0);
       S.pulse.position.set(xo + (top[0] - xo) * u, top[1] * u, top[2] * u);
     }
@@ -834,7 +869,7 @@ ol.steps { display: none; }
     camera: { pos: [0, .7, 6.6], target: [0, -.1, 0] },
     compute: function (P) {
       var m = M.spec(P.Ps, P.dv, P.ds), df = m.Ao - m.cl;
-      return { As: L.fmt(m.As, 2), UF: L.sgn(m.UF, 2), U: L.sgn(m.U, 2), Ao: L.fmt(m.Ao, 2), cl: L.fmt(m.cl, 2), say: Math.abs(df) < .005 ? '→ 兩種一樣' : df < 0 ? '→ 戴框架比較省力' : '→ 戴框架比較吃力' };
+      return { Ps0: L.sgn(P.Ps, 2), Vs: L.sgn(m.Vs, 2), As: L.fmt(m.As, 2), UF: L.sgn(m.UF, 2), U: L.sgn(m.U, 2), Ao: L.fmt(m.Ao, 2), cl: L.fmt(m.cl, 2), say: Math.abs(df) < .005 ? '→ 兩種一樣' : df < 0 ? '→ 戴框架比較省力' : '→ 戴框架比較吃力' };
     },
     setup: function (S) {
       var cy = S.cy = .75, e = S.e = makeEye(S, 2.25, .72, cy);
@@ -848,7 +883,7 @@ ol.steps { display: none; }
       S.obj = S.add(L.dot(C.ray, .08));
       S.r1 = tubes(S, 6, C.ray, .009); S.r2 = tubes(S, 6, C.ray, .009); S.r3 = tubes(S, 6, C.ray2, .009);
       S.gap = S.add(L.tube([0, 0, 0], [1, 0, 0], C.white, .012)); S.glab = txt(S, '', { color: '#f8fafc', h: .17 });
-      S.b1 = box(S, C.ray); S.b2 = box(S, C.ray2);
+      S.b1 = box(S, C.ray); S.b2 = box(S, C.ray2); S.bs = box(S, C.white, .85);
       S.t1 = txt(S, '', { color: '#ffd166', h: .21 }); S.t2 = txt(S, '', { color: '#6ee7ff', h: .21 });
       S.asl = S.add(L.tube([0, 0, 0], [0, 1, 0], C.white, .014)); S.ast = txt(S, '', { color: '#f8fafc', h: .18 });
       S.pulse = S.add(L.dot(C.white, .04));
@@ -856,20 +891,22 @@ ol.steps { display: none; }
     update: function (S, P, t) {
       fit(S);
       var e = S.e, cy = S.cy, m = M.spec(P.Ps, P.dv, P.ds), d = P.dv / 1000;
-      var xs = e.xc - (.1 + P.dv * .045), xo = xs - (.7 + (P.ds - 10) / 40 * 2.1), hs = .2;
+      // 小步驟：1 看遠（物體在無限遠、平行光）→ 2 看近（物體、As）→ 3 金色 Ao 長條 → 4 藍色隱形長條（完整）
+      var st = P.step || 4, far = st === 1, Vs = far ? P.Ps : m.Vs;
+      var xs = e.xc - (.1 + P.dv * .045), xo = far ? -3.2 : xs - (.7 + (P.ds - 10) / 40 * 2.1), hs = .2;
       // 鏡片
       var pos = P.Ps >= 0; S.plus.visible = pos; S.minus.visible = !pos;
       S.plus.position.set(xs, cy, 0); S.plus.scale.set(.03 + .012 * Math.abs(P.Ps), .5, .5);
       S.minus.position.set(xs, cy, 0); S.minus.scale.set(1, .12 + .025 * Math.abs(P.Ps), 1);
       setT(S, S.llab, '框架 ' + L.sgn(P.Ps, 2) + ' D'); S.llab.position.set(xs, cy + .78, 0);
-      S.obj.position.set(xo, cy, 0);
+      S.obj.position.set(xo, cy, 0); S.obj.visible = !far;
       // 光出了鏡片走到角膜：高度變成 (1 − dv·Vs) 倍（畫面誇大 3 倍）
-      var hc = hs * L.clamp(1 - 3 * d * m.Vs, .35, 1.9);
+      var hc = hs * L.clamp(1 - 3 * d * Vs, .35, 1.9);
       for (var k = 0; k < 6; k++) {
         var a = ringPt(k, 6, hs, xs, cy), b = ringPt(k, 6, hc, e.xl, cy);
-        L.setTube(S.r1[k], [xo, cy, 0], a); L.setTube(S.r2[k], a, b); L.setTube(S.r3[k], b, [e.xr, cy, 0]);
+        L.setTube(S.r1[k], far ? [xo, a[1], a[2]] : [xo, cy, 0], a); L.setTube(S.r2[k], a, b); L.setTube(S.r3[k], b, [e.xr, cy, 0]);
       }
-      setLens(e, m.Ao);
+      setLens(e, st >= 3 ? m.Ao : 0);
       S.gap.visible = S.glab.visible = P.dv > 0;
       L.setTube(S.gap, [xs, cy - .62, 0], [e.xc, cy - .62, 0]); setT(S, S.glab, 'dv ' + L.fmt(P.dv, 0) + ' mm'); S.glab.position.set((xs + e.xc) / 2, cy - .82, 0);
       // 下面兩條：框架 vs 隱形
@@ -879,7 +916,14 @@ ol.steps { display: none; }
       leftText(S, S.t2, '戴隱形 ' + L.fmt(m.cl, 2) + ' D', x0 + L.clamp(m.cl, 0, 12) * kk + .12, y2);
       var xa = x0 + Math.min(m.As, 12) * kk; L.setTube(S.asl, [xa, y2 - .22, 0], [xa, y1 + .22, 0]);
       setT(S, S.ast, 'As ' + L.fmt(m.As, 2)); S.ast.position.set(xa, y1 + .38, 0);
-      var u = (t * .45) % 1, top = ringPt(1, 6, hs, xs, cy), tb = ringPt(1, 6, hc, e.xl, cy), q = u < .5 ? [xo, cy, 0] : u < .75 ? top : tb, w = u < .5 ? top : u < .75 ? tb : [e.xr, cy, 0], v = u < .5 ? u / .5 : u < .75 ? (u - .5) / .25 : (u - .75) / .25;
+      S.b1.visible = S.b1.visible && st >= 3; S.t1.visible = st >= 3;
+      S.b2.visible = S.b2.visible && st >= 4; S.t2.visible = st >= 4;
+      S.asl.visible = st >= 3; S.ast.visible = st >= 2;
+      if (st === 2) {   // 第 2 步還沒有 Ao 長條：As 先畫成一條白色長條
+        setBar(S.bs, x0, y1, Math.min(m.As, 12) * kk, .26);
+        leftText(S, S.ast, '鏡片平面 As ' + L.fmt(m.As, 2) + ' D', xa + .12, y1);
+      } else S.bs.visible = false;
+      var u = (t * .45) % 1, top = ringPt(1, 6, hs, xs, cy), tb = ringPt(1, 6, hc, e.xl, cy), q = u < .5 ? (far ? [xo, top[1], top[2]] : [xo, cy, 0]) : u < .75 ? top : tb, w = u < .5 ? top : u < .75 ? tb : [e.xr, cy, 0], v = u < .5 ? u / .5 : u < .75 ? (u - .5) / .25 : (u - .75) / .25;
       S.pulse.position.set(q[0] + (w[0] - q[0]) * v, q[1] + (w[1] - q[1]) * v, q[2] + (w[2] - q[2]) * v);
     }
   });
@@ -936,11 +980,14 @@ ol.steps { display: none; }
   });
 
   /* ========== 5 景深與明視範圍 ========== */
+  // 小步驟：第 1、2 步不調節（AA = 0），眼睛對焦在眼前 100 cm（UF = −1）；compute 與 update 共用
+  function s5P(P) { return P.step && P.step < 3 ? { UF: -1, AA: 0 } : { UF: P.UF, AA: P.AA }; }
   L.scene('s5', {
     camera: { pos: [0, .9, 6.6], target: [0, .1, 0] },
     compute: function (P) {
-      var m = M.clear(P.UF, P.AA, P.dU);
+      var q = s5P(P), m = M.clear(q.UF, q.AA, P.dU), ratio = P.off / .5;
       return {
+        off: L.fmt(P.off, 2), ratio: L.fmt(ratio, 2), ok: ratio <= 1 + 1e-9 ? '清楚（還在容忍圈裡）' : '模糊（超出容忍圈）',
         Ud: L.sgn(m.far, 2), Up: L.sgn(m.near, 2),
         far: m.far < -1e-9 ? where(m.far) : '無限遠',
         near: m.near < -1e-9 ? where(m.near) : m.far < -1e-9 || m.near > 1e-9 ? '沒有（看不清實物）' : '無限遠',
@@ -960,11 +1007,41 @@ ol.steps { display: none; }
       S.tol = new T.Mesh(new T.RingGeometry(.9, 1, 32), new T.MeshBasicMaterial({ color: C.white, side: T.DoubleSide, transparent: true, depthTest: false }));
       S.tol.rotation.y = -Math.PI / 2; S.tol.position.set(e.xr - .02, 0, 0); S.tol.scale.setScalar(.13); S.add(S.tol);
       S.blur = disc(S, C.green, .9); S.blur.position.set(e.xr - .03, 0, 0);
+      S.fo = S.add(L.dot(C.violet, .08)); S.folab = txt(S, '對焦點 100 cm', { color: '#b9a2ff', h: .18 });
+      // 小步驟 1、2：正面看視網膜上的光斑（放大 3 倍），和容忍圈比大小
+      S.ins = new T.Group(); S.ins.position.set(.1, 1.3, 0); S.add(S.ins);
+      S.insBlur = new T.Mesh(new T.CircleGeometry(1, 36), new T.MeshBasicMaterial({ color: C.green, transparent: true, opacity: .85, depthWrite: false })); S.ins.add(S.insBlur);
+      S.insTol = new T.Mesh(new T.RingGeometry(.92, 1, 48), new T.MeshBasicMaterial({ color: C.white, side: T.DoubleSide, transparent: true, depthTest: false })); S.insTol.scale.setScalar(.39); S.insTol.renderOrder = 3; S.ins.add(S.insTol);
+      S.insLab = txt(S, '視網膜上的光斑（放大）', { color: '#eef2ff', h: .17 });
     },
     update: function (S, P, t) {
       fit(S);
-      var e = S.e, m = M.clear(P.UF, P.AA, P.dU), X = function (U) { return axisX(e.xc, S.span, U); };
-      var Uf = Math.min(P.UF, 0), Un = Math.min(P.UF - P.AA, 0), Ufar = Math.min(m.far, 0), Unear = Math.min(m.near, 0), has = m.near < -1e-9;
+      var st = P.step || 3, q = s5P(P), UF = q.UF, AA = q.AA;
+      var e = S.e, m = M.clear(UF, AA, P.dU), X = function (U) { return axisX(e.xc, S.span, U); };
+      S.fo.visible = S.folab.visible = st < 3;
+      S.fo.position.set(X(UF), 0, 0); S.folab.position.set(X(UF), -.8 - .15 * S.k, 0);
+      S.blur.material.color.setHex(C.green);
+      S.ins.visible = S.insLab.visible = st < 3;
+      S.insLab.position.set(.1, 1.3 + .5 + .1 * S.k, 0);
+      var inset = function (br, ok) { S.insBlur.scale.setScalar(Math.max(Math.min(br, .25) * 3, .04)); S.insBlur.material.color.setHex(ok ? C.green : C.red); };
+      if (st === 1) {
+        // 第 1 步：瞳孔固定、水晶體不動；目標離對焦點 off（D），模糊圈 ∝ off，0.5 D 剛好碰到容忍圈
+        [S.bar, S.ex1, S.ex2, S.e1, S.e2, S.l1, S.l2].forEach(function (o) { o.visible = false; });
+        var pr1 = .1, off = P.off, ok = off <= .5 + 1e-9, br1 = Math.min(.24 * off, .34), xt1 = X(UF - off);
+        setPupil(e, pr1); setLens(e, 0);
+        S.tg.visible = true; S.tg.position.set(xt1, 0, 0);
+        for (var j = 0; j < 6; j++) {
+          var p1 = ringPt(j, 6, pr1, e.xi, 0), a1 = (j + .5) / 6 * Math.PI * 2;
+          S.rin[j].visible = S.rout[j].visible = true;
+          L.setTube(S.rin[j], [xt1, 0, 0], p1); L.setTube(S.rout[j], p1, [e.xr, br1 * Math.cos(a1), br1 * Math.sin(a1)]);
+        }
+        S.blur.visible = true; S.blur.scale.setScalar(Math.max(br1, .025)); S.blur.material.color.setHex(ok ? C.green : C.red);
+        S.plab.visible = true; setT(S, S.plab, ok ? '模糊圈 ≤ 容忍圈 → 清楚' : '模糊圈 > 容忍圈 → 模糊');
+        inset(br1, ok);
+        return;
+      }
+      S.plab.visible = true;
+      var Uf = Math.min(UF, 0), Un = Math.min(UF - AA, 0), Ufar = Math.min(m.far, 0), Unear = Math.min(m.near, 0), has = m.near < -1e-9;
       var seg = function (tube, a, b) { var x1 = X(a), x2 = X(b); tube.visible = has && x2 - x1 > .004; if (tube.visible) L.setTube(tube, [x1, 0, 0], [x2, 0, 0]); };
       seg(S.bar, Uf, Un); seg(S.ex1, Ufar, Uf); seg(S.ex2, Un, Unear);
       S.e1.visible = S.e2.visible = S.l1.visible = S.l2.visible = S.tg.visible = has;
@@ -976,8 +1053,8 @@ ol.steps { display: none; }
       setT(S, S.plab, P.dU >= 1 ? '瞳孔小 → 景深大' : P.dU <= .25 ? '瞳孔大 → 景深小' : '瞳孔中等');
       // 目標在整段清楚範圍來回；超出調節能對準的那一段，模糊圈變大但還在容忍範圍內
       var u = .5 + .5 * Math.sin(t * .8), Ut = Ufar + (Unear - Ufar) * u;
-      var def = Ut > P.UF ? Ut - P.UF : Ut < P.UF - P.AA ? P.UF - P.AA - Ut : 0;
-      setLens(e, L.clamp(P.UF - Ut, 0, P.AA));
+      var def = Ut > UF ? Ut - UF : Ut < UF - AA ? UF - AA - Ut : 0;
+      setLens(e, L.clamp(UF - Ut, 0, AA));
       var br = Math.min(pr * def * 2.4, .13), xt = X(Ut); S.tg.position.set(xt, 0, 0);
       for (var k = 0; k < 6; k++) {
         var p = ringPt(k, 6, pr, e.xi, 0), a = (k + .5) / 6 * Math.PI * 2;
@@ -985,6 +1062,7 @@ ol.steps { display: none; }
         L.setTube(S.rin[k], [xt, 0, 0], p); L.setTube(S.rout[k], p, [e.xr, br * Math.cos(a), br * Math.sin(a)]);
       }
       S.blur.visible = has; S.blur.scale.setScalar(Math.max(br, .025));
+      if (st === 2) inset(br, true);
     }
   });
 
