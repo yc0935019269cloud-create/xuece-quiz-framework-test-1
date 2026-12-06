@@ -1,0 +1,66 @@
+{
+ "at": "2026-12-06T03:59:24.651Z",
+ "checks": [
+  {
+   "name": "desktop：開遊戲時跳出詢問，不默默上傳",
+   "pass": true,
+   "extra": {
+    "rev": 5
+   }
+  },
+  {
+   "name": "desktop：詢問列出雙方等級、經驗、題數",
+   "pass": true
+  },
+  {
+   "name": "desktop：無橫向捲動",
+   "pass": true
+  },
+  {
+   "name": "desktop：選用雲端後本機為 1093 題",
+   "pass": true,
+   "extra": 1093
+  },
+  {
+   "name": "desktop：備份面板列出備份的進度（等級／題數）",
+   "pass": true
+  },
+  {
+   "name": "desktop：無頁面錯誤",
+   "pass": true,
+   "extra": []
+  },
+  {
+   "name": "mobile：開遊戲時跳出詢問，不默默上傳",
+   "pass": true,
+   "extra": {
+    "rev": 5
+   }
+  },
+  {
+   "name": "mobile：詢問列出雙方等級、經驗、題數",
+   "pass": true
+  },
+  {
+   "name": "mobile：無橫向捲動",
+   "pass": true
+  },
+  {
+   "name": "mobile：選用雲端後本機為 1093 題",
+   "pass": true,
+   "extra": 1093
+  },
+  {
+   "name": "mobile：備份面板列出備份的進度（等級／題數）",
+   "pass": true
+  },
+  {
+   "name": "mobile：無頁面錯誤",
+   "pass": true,
+   "extra": []
+  }
+ ],
+ "issues": [],
+ "pass": 12,
+ "total": 12
+}
