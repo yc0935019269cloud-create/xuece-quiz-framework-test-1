@@ -43,10 +43,10 @@ async function boot(page) {
         const ids = ex.map(e => e.id);
         const qs = QB.questions.filter(q => ids.includes(q.exam));
         const byYear = {}; for (let y = 106; y <= 115; y++) byYear[y] = Store.filter({ exams: ids, years: [y] }).length;
-        return { units: ex.map(e => e.id.replace('physopt-teachersite-', '')), years: Object.fromEntries(ex.map(e => [e.id, e.years])),
-          qyears: qs.map(q => [q.n, q.year]), byYear, all: Store.filter({ exams: ids, years: [106, 107, 108, 109, 110, 111, 112, 113, 114, 115] }).length };
+        return { units: [...new Set(ex.map(e => e.id.replace(/^physopt-teachersite-(u\d+)-.*$/, '$1')))], years: Object.fromEntries(ex.map(e => [e.id, e.years])),
+          qyears: qs.map(q => [q.id.replace(/^physopt-teachersite-u\d+-/, ''), q.year]), byYear, all: Store.filter({ exams: ids, years: [106, 107, 108, 109, 110, 111, 112, 113, 114, 115] }).length };
       });
-      check(`${width} 依單元分 u6～u12 七本`, d.units.join(',') === 'u6,u7,u8,u9,u10,u11,u12', d.units);
+      check(`${width} 題本涵蓋 u6～u12 七個單元`, d.units.join(',') === 'u6,u7,u8,u9,u10,u11,u12', d.units);
       const bad = d.qyears.filter(([n, y]) => rawById[n] == null || rawById[n] !== y);
       check(`${width} 273 題每題 year 與網站原始資料一致`, d.qyears.length === 273 && bad.length === 0, { n: d.qyears.length, bad: bad.slice(0, 5) });
       check(`${width} 每本題本帶 years 清單`, Object.values(d.years).every(a => Array.isArray(a) && a.length), d.years);

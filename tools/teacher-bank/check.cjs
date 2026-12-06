@@ -34,7 +34,9 @@ async function boot(page) {
         const ex = QB.exams.filter(e => e.id.startsWith('physopt-teachersite-'));
         return { sets: ex.map(e => ({ id: e.id, n: e.count, optIn: !!e.optIn, path: e.path })), total: ex.reduce((a, e) => a + e.count, 0) };
       });
-      check(`${width} 7 個單元題本、共 273 題`, data.sets.length === 7 && data.total === 273, data);
+      // v219 起每單元依年份分層、每次考試一本（同國考題），共 84 本
+      const units = new Set(data.sets.map(s => s.path[2]));
+      check(`${width} 7 個單元、84 本題本、共 273 題`, units.size === 7 && data.sets.length === 84 && data.total === 273, { units: [...units], sets: data.sets.length, total: data.total });
       check(`${width} 題本皆 optIn`, data.sets.every(s => s.optIn), data.sets.map(s => s.optIn));
       const leak = await page.evaluate(() => Store.filter({ subjects: ['physopt'], exams: [], types: ['single'] }).filter(q => q.exam.startsWith('physopt-teachersite-')).length);
       check(`${width} 不選題本時不混入一般出題`, leak === 0, leak);
@@ -47,13 +49,13 @@ async function boot(page) {
       const node = page.locator(`#fy details[data-key="${TS}"]`);
       check(`${width} 題本樹有「老師抓的」`, await node.count() === 1, await node.count());
       await node.locator(':scope > summary').click();
-      const names = await node.locator(':scope > .st-body .chip[data-v]').allTextContents();
-      check(`${width} 依單元分 7 本`, names.length === 7, names);
+      const names = await node.locator(':scope > .st-body > details.stree > summary .st-name').allTextContents();
+      check(`${width} 第一層依單元分 7 個`, names.length === 7, names);
       const parentPick = (await phys.locator(':scope > summary [data-pick]').getAttribute('data-pick') || '').split(',');
       check(`${width} 生理光學上層全選不含老師抓的`, !parentPick.some(id => id.startsWith('physopt-teachersite-')), parentPick.length);
       await node.locator(':scope > summary [data-pick]').click();
       const picked = await page.locator('#fy .chip.on[data-v]').evaluateAll(es => es.map(e => e.dataset.v));
-      check(`${width} 全選老師抓的 7 本`, picked.length === 7 && picked.every(id => id.startsWith('physopt-teachersite-')), picked);
+      check(`${width} 全選老師抓的 84 本`, picked.length === 84 && picked.every(id => id.startsWith('physopt-teachersite-')), picked.length);
       const cnt = await page.locator('#cnt').textContent();
       check(`${width} 符合條件 273 題`, /符合條件：273 題/.test(cnt), cnt);
       await page.screenshot({ path: path.join(shotDir, `free-pick-${width}.png`), fullPage: false });

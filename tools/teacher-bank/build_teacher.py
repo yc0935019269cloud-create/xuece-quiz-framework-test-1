@@ -449,15 +449,37 @@ def write_banks(recs, uname, ours, set_info):
                   'tags': ['老師抓的', CH_TITLE.get(r['site_chapters'][0], '')]}
             if imgs:
                 qq['img'] = imgs
-            qs.append(qq)
+            qs.append((r['site_id'], r['exam'], int(r['year']), qq))
+        write_unit_sets(u, uname[u], qs)
+
+
+def write_unit_sets(u, uname_u, items):
+    """一個單元的題目依「考試」分本，放在年份層底下，和國考題本同結構：
+    path＝生理光學／老師抓的（國考複習網站）／<單元>／<N> 年；題本 id＝physopt-teachersite-u<單元>-<考試代碼>，
+    題號 n＝該卷題號，所以題目 id（題本 id-n）＝physopt-teachersite-u<單元>-<考試代碼>-<題號>，與 v218 一樣、作答紀錄不斷。
+    items：[(site_id '106060-11', 考試名稱 '106年特考', 年份, 題目 dict)]"""
+    groups = collections.OrderedDict()
+    for site_id, exam, year, qq in items:
+        code, num = site_id.rsplit('-', 1)
+        q = dict(qq)
+        q['n'] = int(num)
+        groups.setdefault((year, code), {'exam': exam, 'qs': []})['qs'].append(q)
+    idx_in_year = collections.Counter()
+    for (year, code) in sorted(groups):
+        g = groups[(year, code)]
+        g['qs'].sort(key=lambda q: q['n'])
+        k = idx_in_year[year]
+        idx_in_year[year] += 1
+        exam_name = g['exam'].replace('年', ' 年', 1)
         data = {'schema': 'xd-bank/1',
-                'set': {'id': f'physopt-teachersite-u{u}', 'subject': 'physopt',
-                        'name': f'【老師抓的・第{ZH[u]}單元】國考複習網站題目',
-                        'path': ['生理光學', '老師抓的（國考複習網站）', uname[u]],
-                        'order': 9700 + u, 'optIn': True,
-                        'source': f'老師的驗光師國考複習網站（{SITE}）「生理光學」章節題目，依題目主題對應到第{ZH[u]}單元；題幹、選項、答案照網站。網站沒有詳解，有同題時附本站詳解。'},
-                'questions': qs}
-        json.dump(data, open(os.path.join(BANK_DIR, f'physopt-teachersite-u{u}.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+                'set': {'id': f'physopt-teachersite-u{u}-{code}', 'subject': 'physopt',
+                        'name': f'【老師抓的・第{ZH[u]}單元】{exam_name}驗光師《視覺光學》',
+                        'year': year,
+                        'path': ['生理光學', '老師抓的（國考複習網站）', uname_u, f'{year} 年'],
+                        'order': 97000 + u * 100 + (year - 100) * 5 + k, 'optIn': True,
+                        'source': f'老師的驗光師國考複習網站（{SITE}）「生理光學」章節題目中，{g["exam"]}《視覺光學》依題目主題對應到第{ZH[u]}單元的題目；題幹、選項、答案照網站。網站沒有詳解，有同題時附本站詳解。'},
+                'questions': g['qs']}
+        json.dump(data, open(os.path.join(BANK_DIR, f'physopt-teachersite-u{u}-{code}.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':
