@@ -294,6 +294,11 @@ def build_bank(pj, args):
                    'ex': q.get('explain') or '', 'tag': '、'.join(q.get('tags') or []), 'group': None, 'labels': 'alpha'}
             if q.get('level') in (1, 2, 3):
                 rec['lv'] = q['level']
+            if q.get('year') is not None:   # 題目自己的國考年份（題本混合多個年份時用；年份篩選以它優先）
+                if isinstance(q['year'], int) and 80 <= q['year'] <= 200:
+                    rec['year'] = q['year']
+                else:
+                    R.err(W, f'year 要是民國年整數（例：106），目前是 {q["year"]!r}')
             if isinstance(q.get('marks'), list):
                 rec['marks'] = q['marks']
             if t in ('single', 'multi'):
@@ -372,7 +377,8 @@ def build_bank(pj, args):
         exams.append({'id': sid, 'subj': st['subject'], 'name': st['name'], 'title': st.get('title') or st['name'],
                       'year': st.get('year'), 'pdf': st.get('source_url') or st.get('pdf'), 'source': st.get('source') or '',
                       'order': st.get('order', 999), 'count': len(out), 'path': st.get('path') or [],
-                      **({'optIn': True} if st.get('optIn') else {})})
+                      **({'optIn': True} if st.get('optIn') else {}),
+                      **({'years': sorted({q['year'] for q in out if q.get('year') is not None})} if any(q.get('year') is not None for q in out) else {})})
         for gid, g in gmap.items():
             ns = [x for x in g['qs'] if isinstance(x, int)]
             groups[f'{sid}:{gid}'] = {'text': g['text'], 'imgs': g['imgs'] if isinstance(g['imgs'], list) else [g['imgs']], 'title': g['title'], 'marks': g.get('marks'), 'range': [min(ns), max(ns)] if ns else [0, 0]}

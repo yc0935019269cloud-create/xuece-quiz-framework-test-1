@@ -42,6 +42,8 @@ const Screens = (() => {
   }
   /* 國考年份：path 裡的「106 年國考」「106 年」（不含「114 學年度」這類課程資料） */
   const yearOf = e => { for (const x of e.path || []) { const m = /^\s*(\d{2,3})\s*年(國考)?\s*$/.exec(String(x)); if (m) return Number(m[1]); } return null; };
+  /* 題本涵蓋的年份：題目各自帶 year 的混合年份題本（老師抓的）用 build 算好的 e.years；其他題本就是 path 上那一年 */
+  const yearsOf = e => Array.isArray(e.years) && e.years.length ? e.years : (y => y == null ? [] : [y])(yearOf(e));
   const allIds = n => [...n.sets.map(s => s.e.id), ...[...n.kids.values()].flatMap(allIds)];
   // 上層「全選」不含 optIn 題本（答案疑義）；只有 optIn 題本的那一層，全選才會選到它們
   const treeIds = n => { const ids = allIds(n), plain = ids.filter(id => !(Store.EX[id] || {}).optIn); return plain.length ? plain : ids; };
@@ -55,7 +57,7 @@ const Screens = (() => {
     const draw = () => {
       const sjs = subjs();
       const yset = new Set(state.years);
-      const inYear = e => !yset.size || yset.has(yearOf(e));
+      const inYear = e => !yset.size || yearsOf(e).some(y => yset.has(y));
       state.exams = state.exams.filter(id => Store.EX[id] && sjs.includes(Store.EX[id].subj) && inYear(Store.EX[id]));
       const sel = new Set(state.exams);
       const pick = ids => { const on = ids.filter(id => sel.has(id)).length;
@@ -63,7 +65,7 @@ const Screens = (() => {
       const chips = sets => `<div class="st-sets">${sets.map(({ e, leaf }) => `<span class="chip ${sel.has(e.id) ? 'on' : ''}" data-v="${e.id}" title="${U.esc(QV.exLabel(e))}">${U.esc(leaf)} <small class="dim">${e.count}</small></span>`).join('')}</div>`;
       // 依年份一次選：點「106 年」＝勾選這個範圍內所有 106 年國考的題本（全部已選時再點＝取消）
       const yearRow = (ex, label) => {
-        const by = new Map(); ex.forEach(e => { const y = yearOf(e); if (y != null) (by.get(y) || by.set(y, []).get(y)).push(e.id); });
+        const by = new Map(); ex.forEach(e => yearsOf(e).forEach(y => (by.get(y) || by.set(y, []).get(y)).push(e.id)));
         if (!by.size) return '';
         return `<div class="st-years st-years-top"><div class="st-ylab">📅 年份 <span class="dim small-t">${label}</span></div><div class="st-ychips">${[...by.keys()].sort((a, b) => a - b).map(y => `<span class="chip ${yset.has(y) ? 'on' : ''}" data-year="${y}" title="${by.get(y).length} 本題本">${y} 年</span>`).join('')}${yset.size ? '<span class="chip" data-year="clear">清除年份</span>' : ''}</div></div>`;
       };
@@ -86,7 +88,7 @@ const Screens = (() => {
         const v = yr.dataset.year;
         // 已經整組（全選）的資料夾，改年份後自動連同新年份的題本一起選，不用重按全選
         const groups = ys => { const ye = new Set(ys), out = new Map(), walk = (n, sj) => { out.set(sj + n.key, treeIds(n)); n.kids.forEach(k => walk(k, sj)); };
-          subjs().forEach(sj => { const ex = SETS.filter(e => e.subj === sj && (!ye.size || ye.has(yearOf(e)))); if (ex.length) walk(setTree(ex), sj); }); return out; };
+          subjs().forEach(sj => { const ex = SETS.filter(e => e.subj === sj && (!ye.size || yearsOf(e).some(y => ye.has(y)))); if (ex.length) walk(setTree(ex), sj); }); return out; };
         const before = groups(state.years), full = [...before].filter(([, ids]) => ids.length && ids.every(id => state.exams.includes(id))).map(([k]) => k);
         if (v === 'clear') state.years = []; else { const y = Number(v), i = state.years.indexOf(y); i >= 0 ? state.years.splice(i, 1) : state.years.push(y); }
         if (full.length) { const add = new Set(state.exams), after = groups(state.years); full.forEach(k => (after.get(k) || []).forEach(id => add.add(id))); state.exams = [...add]; }

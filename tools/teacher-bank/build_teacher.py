@@ -443,7 +443,7 @@ def write_banks(recs, uname, ours, set_info):
                 prev = SITE_BY_ID.get(f'{a}-{int(k) - 1}')
                 if prev:
                     stem = f'（前一題：{prev["s"]}）\n\n' + stem
-            qq = {'n': r['site_id'], 'type': qtype,
+            qq = {'n': r['site_id'], 'type': qtype, 'year': r['year'],
                   'stem': f'【老師抓的｜{r["exam"]} 第 {r["n"]} 題】\n\n' + stem,
                   'choices': r['options'], 'answer': ans, 'explain': ex,
                   'tags': ['老師抓的', CH_TITLE.get(r['site_chapters'][0], '')]}
