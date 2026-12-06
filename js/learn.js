@@ -719,6 +719,9 @@ const LEARN_UI = (() => {
     const formula = arr(c.formula, 400, 4), results = arr(c.results, 400, 6), legend = arr(c.legend, 40, 10), ex = arr(c.examples, 950, 3), take = s(c.take, 400);
     const shot = typeof c.shot === 'string' && c.shot.length < 1500000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.shot) ? c.shot : '';
     const lines = ['【目前的學習頁面】', `單元：${p.title}`, `課程：${l.title}（3D 互動動畫頁）`, `頁面：${unit}`, `學生目前看到的這一格：第 ${idx} / ${total} 格「${title}」`];
+    const st = c.step && typeof c.step === 'object' && (c.step.n | 0) > 1 ? { i: Math.max(1, Math.min(9, c.step.i | 0)), n: Math.min(9, c.step.n | 0), t: s(c.step.title, 40), say: s(c.step.say, 300) } : null;
+    if (st) lines.push(`這一格拆成 ${st.n} 個循序漸進的小步驟，學生目前在第 ${st.i} / ${st.n} 步${st.t ? '「' + st.t + '」' : ''}${st.say ? '：' + st.say : ''}
+（下面的公式、拉桿與結果只列出這一步畫面上看得到的；${st.i < st.n ? '後面步驟才出現的概念先不要搶著講，除非學生問到。' : '這是最後一步，等於完整的動畫。'}）`);
     if (take) lines.push('一句話重點：' + take);
     if (formula.length) lines.push('這一格的公式：\n' + formula.join('\n'));
     if (legend.length) lines.push('動畫圖例：' + legend.join('、'));
@@ -727,7 +730,7 @@ const LEARN_UI = (() => {
     if (ex.length) lines.push('這一格的例題：\n' + ex.join('\n\n'));
     lines.push(shot ? '附圖是這一格 3D 動畫「目前」的畫面截圖（動畫' + (c.paused ? '暫停中' : '播放中，截的是其中一瞬間') + '）。' : '（這次沒有附上 3D 動畫的截圖，只能依上面的文字回答。）');
     return {
-      lab: true, label: `${unit}・第 ${idx} 格「${title}」`, text: lines.join('\n'), images: shot ? [{ src: shot, label: `3D 動畫目前的畫面（第 ${idx} 格「${title}」）` }] : [],
+      lab: true, label: `${unit}・第 ${idx} 格「${title}」${st ? `第 ${st.i}/${st.n} 步` : ''}`, text: lines.join('\n'), images: shot ? [{ src: shot, label: `3D 動畫目前的畫面（第 ${idx} 格「${title}」）` }] : [],
       qid: null, todo: false, subj: p.subject, skip: [], query: [title, take, ...formula].join('\n').slice(0, 1600), quick: LAB_QUICK,
       // 送出前再向 3D 頁要一次最新的數值與截圖（最多等 0.9 秒）
       refresh: () => new Promise(res => { const id = ++labSeq; labWait[id] = res; try { frame.contentWindow.postMessage({ type: 'lab-ai-req', id }, '*'); } catch (e) { res(); } setTimeout(res, 900); }).then(() => labCtx),

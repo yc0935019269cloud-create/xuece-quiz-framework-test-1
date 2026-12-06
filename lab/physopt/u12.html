@@ -71,6 +71,19 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
 .sumup { margin: 26px 0 0; padding: 16px; border: 1px solid var(--gold); border-radius: 16px; }
 .sumup h2 { margin: 0 0 6px; font-size: 20px; }
 .sumup ul { margin: 0; padding-left: 1.3em; }
+/* 小步驟：一格拆成幾個循序漸進的小動畫（section 內放 <ol class="steps">，見下方範例） */
+[hidden] { display: none !important; }
+ol.steps { display: none; }
+.stepbar { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; }
+.stepbar .btn:disabled { opacity: .35; cursor: default; border-color: var(--line); }
+.stepinfo { flex: 1; min-width: 0; text-align: center; font-size: 15px; line-height: 1.35; }
+.stepinfo b { color: var(--gold); margin-right: 6px; white-space: nowrap; }
+.steppips { display: flex; justify-content: center; gap: 6px; margin-top: 4px; }
+.steppips i { width: 26px; height: 6px; border-radius: 3px; background: var(--line); cursor: pointer; }
+.steppips i.done { background: var(--cyan); }
+.steppips i.on { background: var(--gold); }
+.stepsay { margin: 8px 0 0; padding: 10px 12px; border-left: 4px solid var(--gold); background: rgba(255,209,102,.08); border-radius: 0 10px 10px 0; font-size: 17px; }
+.stepsay b { color: var(--gold); }
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .idea { padding: 12px; border-radius: 12px; }
@@ -80,6 +93,8 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
   .top h1 { font-size: 14px; }
   .top { gap: 6px; padding: 8px; }
   .top .btn { padding: 7px 9px; }
+  .stepbar .btn { padding: 7px 8px; font-size: 14px; }
+  .stepinfo { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage.flash { animation: none; } }
 /* LAB-CSS-END */
@@ -357,6 +372,7 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
       else if (el.tagName === 'SELECT') P[k] = el.value;
       else P[k] = parseFloat(el.value);
     });
+    if (sec.steps) P.step = sec.step;
     return P;
   }
   function decimals(el) { var s = String(el.step || '1'); return s.indexOf('.') < 0 ? 0 : s.split('.')[1].length; }
@@ -374,16 +390,48 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
     }
     dirty = true; kick(); aiPush();
   }
-  function setP(sec, vals) {
+  function putP(sec, vals) {
     Object.keys(vals).forEach(function (k) {
       var el = sec.el.querySelector('[data-p="' + k + '"]'); if (!el) return;
       if (el.classList.contains('seg')) el.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(vals[k])); });
       else if (el.type === 'checkbox') el.checked = !!vals[k];
       else el.value = vals[k];
     });
+  }
+  function setP(sec, vals) {
+    // 有小步驟的格子：vals.step 換步驟（先套那一步的 data-preset，再套其餘數值）
+    if (sec.steps && vals.step != null) { sec.step = LAB.clamp(Math.round(+vals.step) || 1, 1, sec.steps.length); var ps = sec.steps[sec.step - 1].set; if (ps) putP(sec, ps); syncStep(sec); }
+    putP(sec, vals);
     refresh(sec);
   }
+  /* ---------- 小步驟：<ol class="steps"><li data-t="短標題" data-preset='{"k":v}'>這一步的一句話</li>…</ol>
+     同一格內任何元素加 data-step="2"、"2-3"、"2+"、"1,3" ＝只在那些步驟顯示；場景用 P.step（1 起算）決定畫什麼 ---------- */
+  function stepHit(spec, n) {
+    return String(spec).split(',').some(function (q) { q = q.trim(); var m = /^(\d+)\+$/.exec(q); if (m) return n >= +m[1]; m = /^(\d+)-(\d+)$/.exec(q); if (m) return n >= +m[1] && n <= +m[2]; return +q === n; });
+  }
+  function syncStep(sec) {
+    var n = sec.step, N = sec.steps.length, st = sec.steps[n - 1], el = sec.el, bar = el.querySelector('.stepbar');
+    el.dataset.stepNow = n;
+    el.querySelectorAll('[data-step]').forEach(function (x) { x.hidden = !stepHit(x.dataset.step, n); });
+    if (!bar) return;
+    bar.querySelector('.stepinfo > span').innerHTML = '<b>第 ' + n + ' ／ ' + N + ' 步</b>' + st.t;
+    bar.querySelectorAll('.steppips i').forEach(function (p, i) { p.className = i + 1 === n ? 'on' : i + 1 < n ? 'done' : ''; });
+    bar.querySelector('[data-go="prev"]').disabled = n <= 1; bar.querySelector('[data-go="next"]').disabled = n >= N;
+    el.querySelector('.stepsay').innerHTML = st.say;
+  }
+  function initSteps(sec) {
+    var ol = sec.el.querySelector('ol.steps'); if (!ol || !ol.children.length) return;
+    sec.steps = Array.prototype.map.call(ol.children, function (li) { var set = null; if (li.dataset.preset) { try { set = JSON.parse(li.dataset.preset); } catch (e) { console.error('data-preset 不是 JSON', li.dataset.preset); } } return { t: li.dataset.t || '', say: li.innerHTML.trim(), set: set }; });
+    sec.step = 1;
+    var pips = sec.steps.map(function (s, i) { return '<i data-go="' + (i + 1) + '" title="第 ' + (i + 1) + ' 步"></i>'; }).join('');
+    ol.insertAdjacentHTML('beforebegin', '<div class="stepbar" role="group" aria-label="小步驟"><button class="btn" type="button" data-go="prev">◀ 上一步</button><div class="stepinfo"><span></span><div class="steppips">' + pips + '</div></div><button class="btn gold" type="button" data-go="next">下一步 ▶</button></div><p class="stepsay" aria-live="polite"></p>');
+    if (sec.steps[0].set) putP(sec, sec.steps[0].set);
+    syncStep(sec);
+  }
   LAB.set = function (id, vals) { if (secs[id]) setP(secs[id], vals); };
+  /* LAB.step(id) 讀目前第幾步（沒有小步驟＝0）；LAB.step(id, n) 換到第 n 步；LAB.steps(id) 總步數 */
+  LAB.step = function (id, n) { var sec = secs[id]; if (!sec || !sec.steps) return 0; if (n != null) setP(sec, { step: n }); return sec.step; };
+  LAB.steps = function (id) { var sec = secs[id]; return sec && sec.steps ? sec.steps.length : 0; };
   LAB.get = function (id) { return secs[id] ? secs[id].P : null; };
 
   /* ---------- WebGL：整頁只用一個 renderer，畫布搬到目前看的那一格 ---------- */
@@ -486,6 +534,7 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
   function ctlList(sec) {
     var out = [];
     sec.el.querySelectorAll('[data-p]').forEach(function (el) {
+      if (el.closest('[hidden]')) return;   // 這個小步驟沒顯示的拉桿不交給 AI
       var row = el.closest('.ctl') || el.closest('label'), sp = row && row.querySelector('span'), name = sp && !sp.contains(el) && txt(sp) ? txt(sp) : (el.getAttribute('aria-label') || '選項 ' + el.dataset.p), val;
       if (el.classList.contains('seg')) { var on = el.querySelector('button.on') || el.querySelector('button'); val = on ? on.textContent.trim() : ''; }
       else if (el.type === 'checkbox') val = el.checked ? '開' : '關';
@@ -508,12 +557,13 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
   LAB.aiCtx = function (noShot) {
     var ids = Object.keys(secs); if (!ids.length) return null;
     var sec = active || secs[ids[0]], el = sec.el, h1 = document.querySelector('.top h1');
-    var all = function (q, max) { return Array.prototype.map.call(el.querySelectorAll(q), function (n) { var t = txt(n); return max && t.length > max ? t.slice(0, max) + '…' : t; }).filter(Boolean); };
+    var all = function (q, max) { return Array.prototype.filter.call(el.querySelectorAll(q), function (n) { return !n.closest('[hidden]'); }).map(function (n) { var t = txt(n); return max && t.length > max ? t.slice(0, max) + '…' : t; }).filter(Boolean); };
+    var stp = sec.steps ? { i: sec.step, n: sec.steps.length, title: sec.steps[sec.step - 1].t, say: txt(el.querySelector('.stepsay')) } : null;
     return {
       v: 1, page: location.pathname.split('/').pop(), unit: h1 ? txt(h1).replace(/^⚡\s*/, '') : document.title,
       id: sec.id, idx: ids.indexOf(sec.id) + 1, total: ids.length, title: txt(el.querySelector('h2')), take: txt(el.querySelector('.take')),
       formula: all('.formula'), legend: all('.legend > span'), controls: ctlList(sec), results: all('.out'), examples: all('.ex', 900),
-      paused: paused, shot: noShot ? '' : shot(sec)
+      step: stp, paused: paused, shot: noShot ? '' : shot(sec)
     };
   };
   function aiPost(act, id) { try { window.parent.postMessage({ type: 'lab-ai', act: act, id: id, ctx: LAB.aiCtx() }, '*'); } catch (e) { } }
@@ -543,10 +593,18 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
       }
       el.addEventListener('input', function (e) { if (e.target.closest('[data-p]')) refresh(sec); });
       el.addEventListener('change', function (e) { if (e.target.closest('[data-p]')) refresh(sec); });
+      initSteps(sec);
       el.addEventListener('click', function (e) {
+        var go = e.target.closest('.stepbar [data-go]');
+        if (go && sec.steps) {
+          var g = go.dataset.go; setP(sec, { step: g === 'prev' ? sec.step - 1 : g === 'next' ? sec.step + 1 : +g }); activate(sec); sec.onscreen = true; kick();
+          if (stage) { stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash'); var r = stage.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
+          return;
+        }
         var sb = e.target.closest('.seg[data-p] button'); if (sb) { sb.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === sb); }); refresh(sec); return; }
         var b = e.target.closest('[data-set]'); if (!b) return;
         var vals = {}; try { vals = JSON.parse(b.dataset.set); } catch (er) { console.error('data-set 不是 JSON', b.dataset.set); }
+        if (sec.steps && vals.step == null) vals.step = sec.steps.length;   // 例題的「看動畫」沒指定步驟＝直接到最後一步（完整動畫）
         setP(sec, vals); activate(sec); sec.onscreen = true; kick();
         if (stage) { stage.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash'); }
       });
