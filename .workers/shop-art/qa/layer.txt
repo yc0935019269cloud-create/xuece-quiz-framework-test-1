@@ -1,0 +1,42 @@
+PASS [1100] default order: pond first, hero and pet last
+PASS [1100] all objects stay at z-index <= 3 (below camp effects)
+PASS [1100] shop item selected: flip, 4 layer buttons and remove
+PASS [1100] item 最前 puts it last in stacking order
+PASS [1100] item 最後 puts it first in stacking order
+PASS [1100] item 往前一層 moves it up
+PASS [1100] item 往後一層 moves it down
+PASS [1100] item flip saved as o.f
+PASS [1100] base object selected: flip and 4 layer buttons, no remove
+PASS [1100] campfire flip uses scale and saves base.fire.f
+PASS [1100] campfire 最前 goes above hero and pet
+PASS [1100] dragging after flip/layer keeps z and f
+PASS [1100] pet flip is a data flag (walk flip still works)
+PASS [1100] selected pet is not lowered in edit mode
+PASS [1100] hero 最後 goes to the back
+PASS [1100] order and flips survive reload
+PASS [1100] hero stays at the back outside edit mode (z-index 2, first in DOM)
+PASS [1100] reset clears base and item layer keys, default order back
+PASS [1100] reset keeps item flip and position
+PASS [390] default order: pond first, hero and pet last
+PASS [390] all objects stay at z-index <= 3 (below camp effects)
+PASS [390] shop item selected: flip, 4 layer buttons and remove
+PASS [390] item 最前 puts it last in stacking order
+PASS [390] item 最後 puts it first in stacking order
+PASS [390] item 往前一層 moves it up
+PASS [390] item 往後一層 moves it down
+PASS [390] item flip saved as o.f
+PASS [390] base object selected: flip and 4 layer buttons, no remove
+PASS [390] campfire flip uses scale and saves base.fire.f
+PASS [390] campfire 最前 goes above hero and pet
+PASS [390] dragging after flip/layer keeps z and f
+PASS [390] pet flip is a data flag (walk flip still works)
+PASS [390] selected pet is not lowered in edit mode
+PASS [390] hero 最後 goes to the back
+PASS [390] order and flips survive reload
+PASS [390] hero stays at the back outside edit mode (z-index 2, first in DOM)
+PASS [390] reset clears base and item layer keys, default order back
+PASS [390] reset keeps item flip and position
+PASS no page errors
+
+39/39 passed
+EXIT 0

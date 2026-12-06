@@ -9,7 +9,8 @@ const DECOR = (() => {
   const NEED = { junk: 1, N: 3, R: 3, SR: 2, SSR: 1 };
   const COST1 = 20, COST10 = 180, PITY_AT = 60, JUNK_REFUND = 2, DUP_SCENE_REFUND = 30, MAX_PLACED = 40;
   const BUY_ITEM = { N: 40, R: 90 }, BUY_SERIES = ['cabin', 'forest', 'academy'];
-  const SCENE_PRICE = { scene_beach: 300, scene_autumn: 300, scene_sakura: 350, scene_snow: 400 };
+  const SCENE_PRICE = { scene_beach: 300, scene_autumn: 300, scene_sakura: 350, scene_snow: 400,
+    scene_terraces: 300, scene_mangrove: 300, scene_canyon: 300, scene_mill: 300, scene_greenhouse: 300, scene_reedlake: 300, scene_aurora: 500, scene_sunpalace: 800 };
   const POOLS = {
     standard: { id: 'standard', name: '冒險者雜貨', desc: '木屋、森林、學院三個系列，外加雜物堆。', series: ['cabin', 'forest', 'academy', 'junk'], scenes: ['scene_library'] },
     seasakura: { id: 'seasakura', name: '海風與櫻', desc: '海濱假日與和風庭園，外加雜物堆。', series: ['seaside', 'sakura', 'junk'], scenes: ['scene_island'] },
@@ -170,7 +171,7 @@ const DECOR = (() => {
   /* ---------- 小工具 ---------- */
   const E = s => U.esc(s);
   function imgHTML(it, silhouette) {
-    return `<span class="dc-img ${silhouette ? 'sil' : ''}" data-name="${E(it.name)}"><img src="${E(it.file)}" alt="${E(it.name)}" draggable="false"></span>`;
+    return `<span class="dc-img ${silhouette ? 'sil' : ''}${it.anim && !silhouette ? ' an-' + it.anim : ''}" data-name="${E(it.name)}"><img src="${E(it.file)}" alt="${E(it.name)}" draggable="false"></span>`;
   }
   function fixImgs(root) {
     if (!root) return;
@@ -179,7 +180,9 @@ const DECOR = (() => {
     root.querySelectorAll('.dc-img img').forEach(im => { if (im.complete && im.naturalWidth === 0) bad(im); });
   }
   const rarTag = r => `<span class="dc-rar r-${r}">${RNAME[r]}</span>`;
-  const sceneThumb = s => `<span class="dc-scene-th" style="${s.file ? `background-image:url('${E(s.file)}')` : ''}" data-id="${E(s.id)}">${s.file ? '' : '<i class="dc-classic"></i>'}<em>${E(s.name)}</em></span>`;
+  /* 第二批場景的特效層（營地與縮圖共用；CSS 在 decor.css「第二批動畫」） */
+  const sceneFx = s => s && s.fx ? `<span class="scene-fx fx-${E(s.fx)}" aria-hidden="true"></span>` : '';
+  const sceneThumb = s => `<span class="dc-scene-th${s.rarity ? ' sr-' + E(s.rarity) : ''}" style="${s.file ? `background-image:url('${E(s.file)}')` : ''}" data-id="${E(s.id)}">${s.file ? '' : '<i class="dc-classic"></i>'}${sceneFx(s)}<em>${E(s.name)}${s.rarity && s.rarity !== 'N' ? ' ' + s.rarity : ''}</em></span>`;
   const TOD_LABELS = { morning: '早晨', day: '白天', dusk: '黃昏', night: '夜晚' };
   const sceneStrip = s => s.tod ? `<span class="dc-tod-strip" aria-label="${E(s.name)} 四個時段">${Object.entries(TOD_LABELS).map(([tod, label]) => `<span class="dc-tod-preview" data-scene="${E(s.id)}" data-time="${tod}"><img loading="lazy" src="${E(s.tod[tod])}" alt="${E(s.name)}・${label}" width="1536" height="384"><span>${label}</span></span>`).join('')}</span>` : '';
   const getHow = id => {
@@ -516,7 +519,7 @@ const DECOR = (() => {
     const d = ensure(), list = data().scenes;
     body.innerHTML = `<div class="dc-scene-grid big">${list.map(s => {
       const own = d.scenes.includes(s.id), pr = SCENE_PRICE[s.id];
-      return `<div class="dc-scene-card ${d.scene === s.id ? 'cur' : ''} ${own ? '' : 'lock'}">${sceneThumb(s)}${sceneStrip(s)}<span class="small-t">${E(s.desc || '')}</span>
+      return `<div class="dc-scene-card ${d.scene === s.id ? 'cur' : ''} ${own ? '' : 'lock'} ${s.rarity ? 'r-' + s.rarity : ''}">${sceneThumb(s)}${sceneStrip(s)}<span class="small-t">${E(s.desc || '')}</span>
         ${own ? `<button class="px-btn small ${d.scene === s.id ? '' : 'gold'}" data-apply="${E(s.id)}" ${d.scene === s.id ? 'disabled' : ''}>${d.scene === s.id ? '使用中' : '套用'}</button>`
           : `<span class="small-t">取得方式：${E(getHow(s.id))}</span>${pr ? `<button class="px-btn small gold" data-buy="${E(s.id)}" ${gems() < pr ? 'disabled' : ''}>購買 ${pr}</button>` : ''}`}</div>`;
     }).join('')}</div>`;
@@ -525,7 +528,7 @@ const DECOR = (() => {
   }
 
   return {
-    screen, mount, sceneFor, ensure, data, sceneModal, setEdit: on => setEdit(on),
+    screen, mount, sceneFor, sceneFx, ensure, data, sceneModal, setEdit: on => setEdit(on),
     POOLS, RATE, NEED, COST1, COST10, PITY_AT, MAX_PLACED,
     draw, buy, price, rates, pity, untilSSR, copies, shards, available, placedCount, ownsScene,
     place, move, flip, remove, clearAll, setScene,

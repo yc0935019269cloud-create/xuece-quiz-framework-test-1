@@ -149,6 +149,142 @@
         "dusk": "assets/decor/scenes/scene_starobs_dusk.png",
         "night": "assets/decor/scenes/scene_starobs_night.png"
       }
+    },
+    {
+      "id": "scene_terraces",
+      "name": "金稻梯田",
+      "desc": "一層一層的稻田像階梯，爬上去的每一階都是一題。",
+      "file": "assets/decor/scenes/scene_terraces_day.png",
+      "ground": 0.18,
+      "night": "self",
+      "tod": {
+        "morning": "assets/decor/scenes/scene_terraces_morning.png",
+        "day": "assets/decor/scenes/scene_terraces_day.png",
+        "dusk": "assets/decor/scenes/scene_terraces_dusk.png",
+        "night": "assets/decor/scenes/scene_terraces_night.png"
+      },
+      "rarity": "N",
+      "fx": "motes",
+      "batch": 2
+    },
+    {
+      "id": "scene_mangrove",
+      "name": "紅樹林水道",
+      "desc": "樹根泡在水裡也站得很穩，就像基礎打好的你。",
+      "file": "assets/decor/scenes/scene_mangrove_day.png",
+      "ground": 0.16,
+      "night": "self",
+      "tod": {
+        "morning": "assets/decor/scenes/scene_mangrove_morning.png",
+        "day": "assets/decor/scenes/scene_mangrove_day.png",
+        "dusk": "assets/decor/scenes/scene_mangrove_dusk.png",
+        "night": "assets/decor/scenes/scene_mangrove_night.png"
+      },
+      "rarity": "N",
+      "fx": "mist",
+      "batch": 2
+    },
+    {
+      "id": "scene_canyon",
+      "name": "赭岩峽谷",
+      "desc": "風在峽谷裡迴響，像有人在念你背過的口訣。",
+      "file": "assets/decor/scenes/scene_canyon_day.png",
+      "ground": 0.16,
+      "night": "self",
+      "tod": {
+        "morning": "assets/decor/scenes/scene_canyon_morning.png",
+        "day": "assets/decor/scenes/scene_canyon_day.png",
+        "dusk": "assets/decor/scenes/scene_canyon_dusk.png",
+        "night": "assets/decor/scenes/scene_canyon_night.png"
+      },
+      "rarity": "N",
+      "fx": "dust",
+      "batch": 2
+    },
+    {
+      "id": "scene_mill",
+      "name": "河畔水磨坊",
+      "desc": "水車慢慢轉，一圈一圈把知識磨得更細。",
+      "file": "assets/decor/scenes/scene_mill_day.png",
+      "ground": 0.18,
+      "night": "self",
+      "tod": {
+        "morning": "assets/decor/scenes/scene_mill_morning.png",
+        "day": "assets/decor/scenes/scene_mill_day.png",
+        "dusk": "assets/decor/scenes/scene_mill_dusk.png",
+        "night": "assets/decor/scenes/scene_mill_night.png"
+      },
+      "rarity": "N",
+      "fx": "motes",
+      "batch": 2
+    },
+    {
+      "id": "scene_greenhouse",
+      "name": "雨後溫室",
+      "desc": "雨剛停，玻璃上的水珠閃閃發亮，植物和你一起長大。",
+      "file": "assets/decor/scenes/scene_greenhouse_day.png",
+      "ground": 0.2,
+      "night": "self",
+      "tod": {
+        "morning": "assets/decor/scenes/scene_greenhouse_morning.png",
+        "day": "assets/decor/scenes/scene_greenhouse_day.png",
+        "dusk": "assets/decor/scenes/scene_greenhouse_dusk.png",
+        "night": "assets/decor/scenes/scene_greenhouse_night.png"
+      },
+      "rarity": "N",
+      "fx": "drops",
+      "batch": 2
+    },
+    {
+      "id": "scene_reedlake",
+      "name": "蘆葦湖畔",
+      "desc": "湖面很靜，靜到聽得見自己翻書的聲音。",
+      "file": "assets/decor/scenes/scene_reedlake_day.png",
+      "ground": 0.14,
+      "night": "self",
+      "tod": {
+        "morning": "assets/decor/scenes/scene_reedlake_morning.png",
+        "day": "assets/decor/scenes/scene_reedlake_day.png",
+        "dusk": "assets/decor/scenes/scene_reedlake_dusk.png",
+        "night": "assets/decor/scenes/scene_reedlake_night.png"
+      },
+      "rarity": "N",
+      "fx": "mist",
+      "batch": 2
+    },
+    {
+      "id": "scene_aurora",
+      "name": "極光石陣",
+      "desc": "極光在古老石陣上流動，傳說能照亮被遺忘的答案。",
+      "file": "assets/decor/scenes/scene_aurora_day.png",
+      "ground": 0.16,
+      "night": "self",
+      "tod": {
+        "morning": "assets/decor/scenes/scene_aurora_morning.png",
+        "day": "assets/decor/scenes/scene_aurora_day.png",
+        "dusk": "assets/decor/scenes/scene_aurora_dusk.png",
+        "night": "assets/decor/scenes/scene_aurora_night.png"
+      },
+      "rarity": "SR",
+      "fx": "aurora",
+      "batch": 2
+    },
+    {
+      "id": "scene_sunpalace",
+      "name": "曜日熔金宮",
+      "desc": "夕陽把整座宮殿熔成金色，只有最堅持的考生找得到入口。",
+      "file": "assets/decor/scenes/scene_sunpalace_day.png",
+      "ground": 0.14,
+      "night": "self",
+      "tod": {
+        "morning": "assets/decor/scenes/scene_sunpalace_morning.png",
+        "day": "assets/decor/scenes/scene_sunpalace_day.png",
+        "dusk": "assets/decor/scenes/scene_sunpalace_dusk.png",
+        "night": "assets/decor/scenes/scene_sunpalace_night.png"
+      },
+      "rarity": "SSR",
+      "fx": "sun",
+      "batch": 2
     }
   ],
   "items": [
@@ -293,6 +429,38 @@
       ]
     },
     {
+      "id": "cabin_spinningwheel",
+      "name": "胡桃木紡車",
+      "desc": "一圈一圈紡出線，也把零碎的筆記紡成一條。",
+      "series": "cabin",
+      "rarity": "N",
+      "file": "assets/decor/items/cabin_spinningwheel.png",
+      "w": 44,
+      "h": 48,
+      "px": [
+        44,
+        48
+      ],
+      "anim": "sway",
+      "batch": 2
+    },
+    {
+      "id": "cabin_cuckooclock",
+      "name": "布穀鳥掛鐘",
+      "desc": "每到整點就探出頭來：該休息一下了！",
+      "series": "cabin",
+      "rarity": "N",
+      "file": "assets/decor/items/cabin_cuckooclock.png",
+      "w": 28,
+      "h": 46,
+      "px": [
+        29,
+        48
+      ],
+      "anim": "sway",
+      "batch": 2
+    },
+    {
       "id": "forest_mush",
       "name": "紅點蘑菇",
       "desc": "很可愛，但千萬別吃。",
@@ -431,6 +599,22 @@
         45,
         48
       ]
+    },
+    {
+      "id": "forest_acornbasket",
+      "name": "橡實藤籃",
+      "desc": "松鼠偷偷存下的冬糧，記得留幾顆給牠。",
+      "series": "forest",
+      "rarity": "N",
+      "file": "assets/decor/items/forest_acornbasket.png",
+      "w": 29,
+      "h": 30,
+      "px": [
+        47,
+        48
+      ],
+      "anim": "bob",
+      "batch": 2
     },
     {
       "id": "acad_books",
@@ -573,6 +757,22 @@
       ]
     },
     {
+      "id": "acad_abacus",
+      "name": "黃銅算盤",
+      "desc": "計算機沒電的時候，它從來不會讓你失望。",
+      "series": "academy",
+      "rarity": "R",
+      "file": "assets/decor/items/acad_abacus.png",
+      "w": 45,
+      "h": 46,
+      "px": [
+        47,
+        48
+      ],
+      "anim": "bob",
+      "batch": 2
+    },
+    {
       "id": "sea_shell",
       "name": "大海螺",
       "desc": "放在耳邊，聽得到海浪聲。",
@@ -711,6 +911,22 @@
         39,
         48
       ]
+    },
+    {
+      "id": "sea_driftwoodmobile",
+      "name": "漂流木吊飾",
+      "desc": "海玻璃隨風輕碰，叮叮噹噹像小小的浪花。",
+      "series": "seaside",
+      "rarity": "R",
+      "file": "assets/decor/items/sea_driftwoodmobile.png",
+      "w": 47,
+      "h": 52,
+      "px": [
+        43,
+        48
+      ],
+      "anim": "sway",
+      "batch": 2
     },
     {
       "id": "jp_cushion",
@@ -853,6 +1069,22 @@
       ]
     },
     {
+      "id": "jp_washbasin",
+      "name": "竹筒手水缽",
+      "desc": "竹筒滴下清水，洗洗手，也洗掉腦袋裡的雜念。",
+      "series": "sakura",
+      "rarity": "R",
+      "file": "assets/decor/items/jp_washbasin.png",
+      "w": 39,
+      "h": 40,
+      "px": [
+        47,
+        48
+      ],
+      "anim": "bob",
+      "batch": 2
+    },
+    {
       "id": "arc_crystal",
       "name": "水晶簇",
       "desc": "紫色水晶會隨心情變亮變暗。",
@@ -991,6 +1223,38 @@
         41,
         48
       ]
+    },
+    {
+      "id": "arc_phoenixcage",
+      "name": "焰羽琉璃龕",
+      "desc": "琉璃裡封著一根永遠不會熄滅的火羽。",
+      "series": "arcane",
+      "rarity": "SR",
+      "file": "assets/decor/items/arc_phoenixcage.png",
+      "w": 46,
+      "h": 74,
+      "px": [
+        30,
+        48
+      ],
+      "anim": "sparkle",
+      "batch": 2
+    },
+    {
+      "id": "arc_orrery",
+      "name": "金環行星儀",
+      "desc": "行星照著軌道慢慢轉，就像一步一步走向考場的你。",
+      "series": "arcane",
+      "rarity": "SSR",
+      "file": "assets/decor/items/arc_orrery.png",
+      "w": 74,
+      "h": 96,
+      "px": [
+        37,
+        48
+      ],
+      "anim": "sparkle",
+      "batch": 2
     },
     {
       "id": "junk_boot",

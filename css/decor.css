@@ -108,3 +108,127 @@
   .dc-table th, .dc-table td { padding: 2px 6px; }
   .camp-head .px-btn { font-size: 13px; padding: 2px 8px; }
 }
+
+/* ===== 第二批動畫（2026-12）：場景特效層、物件待機、抽獎稀有閃光、手繪新夥伴 ===== */
+/* 場景：背景極慢的推鏡漂移（以底邊為軸，地面幾乎不動、天空移動）＋特效層的粒子用不同速度移動＝視差 */
+.scene-bg.drift { transform-origin: 50% 100%; animation: scDrift 32s ease-in-out infinite alternate; will-change: transform; }
+@keyframes scDrift { from { transform: scale(1.005) translateX(.4%); } to { transform: scale(1.035) translateX(-.6%); } }
+.scene-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.dc-scene-th .scene-fx { z-index: 0; }
+.scene-fx::before, .scene-fx::after { content: ''; position: absolute; inset: -20% -10%; pointer-events: none; }
+/* 光塵：暖色小光點緩緩上飄，兩層速度不同 */
+.fx-motes::before { background:
+  radial-gradient(2px 2px at 12% 70%, #fff6c8 60%, transparent 70%), radial-gradient(2px 2px at 28% 52%, #ffe9a0 60%, transparent 70%),
+  radial-gradient(3px 3px at 47% 66%, #fff2b8 55%, transparent 70%), radial-gradient(2px 2px at 63% 45%, #fff6c8 60%, transparent 70%),
+  radial-gradient(2px 2px at 81% 60%, #ffe9a0 60%, transparent 70%), radial-gradient(3px 3px at 92% 38%, #fff2b8 55%, transparent 70%);
+  animation: fxRise 9s linear infinite; opacity: .8; }
+.fx-motes::after { background:
+  radial-gradient(2px 2px at 20% 40%, #fffbe0 60%, transparent 70%), radial-gradient(2px 2px at 38% 78%, #fffbe0 60%, transparent 70%),
+  radial-gradient(2px 2px at 56% 30%, #fffbe0 60%, transparent 70%), radial-gradient(2px 2px at 74% 72%, #fffbe0 60%, transparent 70%);
+  animation: fxRise 14s linear infinite reverse, fxTwinkle 2.6s steps(3) infinite; opacity: .6; }
+@keyframes fxRise { from { transform: translateY(8%); } to { transform: translateY(-8%); } }
+@keyframes fxTwinkle { 50% { opacity: .15; } }
+/* 薄霧：兩條霧帶左右反向飄 */
+.fx-mist::before { background: radial-gradient(40% 9% at 30% 62%, rgba(255,255,255,.28), transparent 70%), radial-gradient(35% 7% at 78% 70%, rgba(255,255,255,.22), transparent 70%); animation: fxSlide 26s ease-in-out infinite alternate; }
+.fx-mist::after { background: radial-gradient(45% 8% at 60% 55%, rgba(230,240,255,.2), transparent 70%); animation: fxSlide 38s ease-in-out infinite alternate-reverse; }
+@keyframes fxSlide { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+/* 風沙：細小沙粒橫向吹過＋淡淡熱霧 */
+.fx-dust::before { background:
+  radial-gradient(2px 1px at 5% 60%, #ffd9a8 60%, transparent 70%), radial-gradient(2px 1px at 25% 72%, #ffcf96 60%, transparent 70%),
+  radial-gradient(2px 1px at 45% 58%, #ffd9a8 60%, transparent 70%), radial-gradient(2px 1px at 65% 76%, #ffcf96 60%, transparent 70%),
+  radial-gradient(2px 1px at 85% 64%, #ffd9a8 60%, transparent 70%);
+  animation: fxBlow 7s linear infinite; opacity: .85; }
+.fx-dust::after { background: linear-gradient(180deg, transparent 40%, rgba(255,190,120,.12) 70%, transparent 90%); animation: fxSlide 18s ease-in-out infinite alternate; }
+@keyframes fxBlow { from { transform: translateX(-10%); } to { transform: translateX(10%); } }
+/* 水珠：玻璃上的亮點閃爍 */
+.fx-drops::before { background:
+  radial-gradient(2px 3px at 9% 22%, #fff 55%, transparent 70%), radial-gradient(2px 3px at 23% 35%, #e8f6ff 55%, transparent 70%),
+  radial-gradient(2px 3px at 41% 18%, #fff 55%, transparent 70%), radial-gradient(2px 3px at 58% 40%, #e8f6ff 55%, transparent 70%),
+  radial-gradient(2px 3px at 74% 26%, #fff 55%, transparent 70%), radial-gradient(2px 3px at 90% 33%, #e8f6ff 55%, transparent 70%);
+  animation: fxTwinkle 3.2s steps(4) infinite, fxDrip 6s linear infinite; }
+.fx-drops::after { background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.14) 48%, transparent 56%); animation: fxSweep 9s ease-in-out infinite; }
+@keyframes fxDrip { from { transform: translateY(-2%); } to { transform: translateY(3%); } }
+@keyframes fxSweep { 0%, 60% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+/* SR 極光：發光的綠紫光帶在天空擺動、變色，星點閃爍 */
+.fx-aurora::before { inset: -10% -20% 45% -20%; background:
+  radial-gradient(60% 40% at 30% 60%, rgba(80,255,170,.55), transparent 70%), radial-gradient(50% 35% at 65% 45%, rgba(90,220,255,.45), transparent 70%),
+  radial-gradient(40% 30% at 85% 65%, rgba(220,120,255,.4), transparent 70%);
+  mix-blend-mode: screen; filter: blur(6px); animation: fxAurora 9s ease-in-out infinite alternate, fxHue 14s linear infinite; }
+.fx-aurora::after { background:
+  radial-gradient(2px 2px at 8% 12%, #fff 60%, transparent 70%), radial-gradient(2px 2px at 22% 28%, #d8fff0 60%, transparent 70%),
+  radial-gradient(2px 2px at 37% 8%, #fff 60%, transparent 70%), radial-gradient(3px 3px at 52% 22%, #e8f4ff 55%, transparent 70%),
+  radial-gradient(2px 2px at 68% 10%, #fff 60%, transparent 70%), radial-gradient(2px 2px at 83% 26%, #d8fff0 60%, transparent 70%),
+  radial-gradient(2px 2px at 95% 14%, #fff 60%, transparent 70%), radial-gradient(2px 2px at 45% 70%, #fff 60%, transparent 70%),
+  radial-gradient(2px 2px at 75% 62%, #e8f4ff 60%, transparent 70%);
+  animation: fxTwinkle 1.8s steps(3) infinite; }
+@keyframes fxAurora { 0% { transform: translateX(-8%) skewX(-8deg) scaleY(.9); opacity: .65; } 50% { opacity: 1; } 100% { transform: translateX(8%) skewX(10deg) scaleY(1.15); opacity: .8; } }
+@keyframes fxHue { to { filter: blur(6px) hue-rotate(60deg); } }
+/* SSR 金光：從太陽放射的光束慢慢轉，金色光點往上飄，整體一明一暗 */
+/* 光束圓心放在畫面上方中間（曜日熔金宮的太陽位置），只照亮天空，往下淡出 */
+.fx-sun::before { inset: auto; left: 60%; top: 4%; width: 110%; aspect-ratio: 1; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,220,120,.34) 0deg 6deg, transparent 6deg 18deg);
+  mix-blend-mode: screen; transform: translate(-50%, -50%); animation: fxSunSpin 40s linear infinite, fxPulse 3s ease-in-out infinite alternate;
+  -webkit-mask-image: radial-gradient(closest-side, #000 10%, transparent 70%); mask-image: radial-gradient(closest-side, #000 10%, transparent 70%); }
+@keyframes fxSunSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+.fx-sun::after { background:
+  radial-gradient(3px 3px at 10% 80%, #ffe680 55%, transparent 70%), radial-gradient(2px 2px at 24% 66%, #fff1a8 60%, transparent 70%),
+  radial-gradient(3px 3px at 39% 84%, #ffd24a 55%, transparent 70%), radial-gradient(2px 2px at 55% 70%, #fff1a8 60%, transparent 70%),
+  radial-gradient(3px 3px at 70% 82%, #ffe680 55%, transparent 70%), radial-gradient(2px 2px at 86% 68%, #fff1a8 60%, transparent 70%),
+  radial-gradient(40% 30% at 55% 20%, rgba(255,200,90,.25), transparent 70%);
+  animation: fxRise 6s linear infinite, fxTwinkle 1.4s steps(3) infinite; }
+@keyframes fxSpin { to { transform: rotate(360deg); } }
+@keyframes fxPulse { from { opacity: .55; } to { opacity: 1; } }
+/* 稀有場景縮圖外框 */
+.dc-scene-card.r-SR { border-color: #b98bff; box-shadow: 0 0 10px #b98bff88; }
+.dc-scene-card.r-SSR { border-color: #ffcf4a; box-shadow: 0 0 14px 2px #ffcf4acc; animation: dcGlow 1.4s steps(4) infinite alternate; }
+.dc-scene-th { overflow: hidden; }
+.dc-scene-th em { z-index: 2; }
+
+/* 物件待機（營地、背包、商店縮圖共用；anim 來自 manifest） */
+.dc-img.an-sway img { transform-origin: 50% 100%; animation: anSway 3.5s ease-in-out infinite; }
+.dc-img.an-bob img { animation: anBob 2.8s ease-in-out infinite; }
+.dc-img.an-sparkle img { animation: anBob 3.3s ease-in-out infinite, anGlow 1.6s steps(4) infinite alternate; }
+.dc-img.an-sparkle::before, .dc-img.an-sparkle::after { content: '✦'; position: absolute; color: #fff4b0; font-size: 12px; line-height: 1; text-shadow: 0 0 4px #ffd84a, 0 0 8px #ffb000; pointer-events: none; animation: anStar 2.2s steps(5) infinite; }
+.dc-img.an-sparkle::before { left: 6%; top: 10%; }
+.dc-img.an-sparkle::after { right: 4%; top: 42%; animation-delay: -1.1s; font-size: 9px; }
+@keyframes anSway { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes anBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4%); } }
+@keyframes anGlow { from { filter: drop-shadow(0 0 1px #ffe28a); } to { filter: drop-shadow(0 0 5px #ffd84a) brightness(1.08); } }
+@keyframes anStar { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 40% { opacity: 1; transform: scale(1.15) rotate(25deg); } 70% { opacity: .6; transform: scale(.8) rotate(45deg); } }
+.camp.editing .dc-img[class*="an-"] img { animation: none; }
+
+/* 抽獎結果：所有獎品浮動，SR 紫色光掃過，SSR 金色光芒旋轉＋星星 */
+.dc-card { position: relative; overflow: hidden; }
+.dc-card > * { position: relative; z-index: 1; }
+.dc-card .dc-card-img .dc-img { animation: dcFloat 2.4s ease-in-out infinite; }
+@keyframes dcFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.dc-card.r-SR::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(220,190,255,.55) 50%, transparent 65%); animation: dcSheen 2.2s ease-in-out infinite; }
+.dc-card.r-SSR::before { content: ''; position: absolute; left: 50%; top: 38%; width: 260%; aspect-ratio: 1; z-index: 0; pointer-events: none; transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(rgba(255,214,90,.42) 0deg 10deg, transparent 10deg 24deg); -webkit-mask-image: radial-gradient(closest-side, #000 15%, transparent 70%); mask-image: radial-gradient(closest-side, #000 15%, transparent 70%); animation: dcRays 6s linear infinite; }
+.dc-card.r-SSR::after { content: '✦　✧　✦'; position: absolute; left: 0; right: 0; top: 6px; z-index: 2; text-align: center; color: #fff6c0; font-size: 14px; letter-spacing: 6px; text-shadow: 0 0 6px #ffcf4a; pointer-events: none; animation: anStar 1.6s steps(5) infinite; }
+.dc-card.r-SR .dc-card-img img { animation: anGlowSR 1.4s steps(4) infinite alternate; }
+.dc-card.r-SSR .dc-card-img img { animation: anGlow 1s steps(4) infinite alternate; }
+@keyframes dcSheen { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(120%); } }
+@keyframes dcRays { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes anGlowSR { from { filter: drop-shadow(0 0 1px #d6b8ff); } to { filter: drop-shadow(0 0 5px #b98bff) brightness(1.06); } }
+
+/* 手繪新夥伴：輕輕呼吸（idle0／idle1 換格之外再加一點伸縮），SR／SSR 有閃光與光暈 */
+.pet-art-new { position: relative; }
+.pet-art-new img { transform-origin: 50% 100%; animation: petBreathe 2.6s ease-in-out infinite; }
+@keyframes petBreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(.985, 1.03); } }
+.pet-art-new.pet-r-SR img { animation: petBreathe 2.2s ease-in-out infinite, anGlowSR 1.6s steps(4) infinite alternate; }
+.pet-art-new.pet-r-SSR img { animation: petBreathe 2.2s ease-in-out infinite, petAura 1.2s steps(4) infinite alternate; }
+@keyframes petAura { from { filter: drop-shadow(0 0 2px #ffcf4a); } to { filter: drop-shadow(0 0 7px #ff9d2a) drop-shadow(0 0 2px #fff2a0) brightness(1.08); } }
+.pet-art-new.pet-r-SR::before, .pet-art-new.pet-r-SR::after, .pet-art-new.pet-r-SSR::before, .pet-art-new.pet-r-SSR::after {
+  content: '✦'; position: absolute; z-index: 2; pointer-events: none; line-height: 1; font-size: 12px; animation: anStar 2s steps(5) infinite; }
+.pet-art-new.pet-r-SR::before, .pet-art-new.pet-r-SR::after { color: #e4fff0; text-shadow: 0 0 4px #4fe0a0, 0 0 8px #2fbf7a; }
+.pet-art-new.pet-r-SSR::before, .pet-art-new.pet-r-SSR::after { color: #fff6c0; text-shadow: 0 0 5px #ffcf4a, 0 0 10px #ff8a1a; }
+.pet-art-new::before { left: 8%; top: 18%; } .pet-art-new::after { right: 6%; top: 46%; animation-delay: -1s !important; }
+.pet-card.pet-rar-SR { border-color: #b98bff; box-shadow: 0 0 10px #b98bff66; }
+.pet-card.pet-rar-SSR { border-color: #ffcf4a; box-shadow: 0 0 14px 2px #ffcf4a99; }
+.pet-card.locked .pet-art-new img { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-bg.drift, .scene-fx::before, .scene-fx::after, .dc-img[class*="an-"] img, .dc-img.an-sparkle::before, .dc-img.an-sparkle::after,
+  .dc-card .dc-card-img .dc-img, .dc-card .dc-card-img img, .dc-card::before, .dc-card::after, .pet-art-new img, .pet-art-new::before, .pet-art-new::after,
+  .dc-scene-card.r-SSR { animation: none !important; }
+}

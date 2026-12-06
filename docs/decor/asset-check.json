@@ -1,8 +1,8 @@
 {
   "ok": true,
   "counts": {
-    "items": 66,
-    "scenes": 8
+    "items": 74,
+    "scenes": 16
   },
   "errors": [],
   "warnings": [],
@@ -68,6 +68,18 @@
       "warnings": []
     },
     {
+      "id": "cabin_spinningwheel",
+      "type": "items",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "cabin_cuckooclock",
+      "type": "items",
+      "errors": [],
+      "warnings": []
+    },
+    {
       "id": "forest_mush",
       "type": "items",
       "errors": [],
@@ -123,6 +135,12 @@
     },
     {
       "id": "forest_spirittree",
+      "type": "items",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "forest_acornbasket",
       "type": "items",
       "errors": [],
       "warnings": []
@@ -188,6 +206,12 @@
       "warnings": []
     },
     {
+      "id": "acad_abacus",
+      "type": "items",
+      "errors": [],
+      "warnings": []
+    },
+    {
       "id": "sea_shell",
       "type": "items",
       "errors": [],
@@ -243,6 +267,12 @@
     },
     {
       "id": "sea_lighthouse",
+      "type": "items",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "sea_driftwoodmobile",
       "type": "items",
       "errors": [],
       "warnings": []
@@ -308,6 +338,12 @@
       "warnings": []
     },
     {
+      "id": "jp_washbasin",
+      "type": "items",
+      "errors": [],
+      "warnings": []
+    },
+    {
       "id": "arc_crystal",
       "type": "items",
       "errors": [],
@@ -363,6 +399,18 @@
     },
     {
       "id": "arc_portal",
+      "type": "items",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "arc_phoenixcage",
+      "type": "items",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "arc_orrery",
       "type": "items",
       "errors": [],
       "warnings": []
@@ -627,6 +675,246 @@
           "day": 266.0,
           "dusk": 266.0,
           "night": 266.0
+        },
+        "pairwiseMedianDeltaPx": {
+          "original/morning": 0.0,
+          "original/day": 0.0,
+          "original/dusk": 0.0,
+          "original/night": 0.0,
+          "morning/day": 0.0,
+          "morning/dusk": 0.0,
+          "morning/night": 0.0,
+          "day/dusk": 0.0,
+          "day/night": 0.0,
+          "dusk/night": 0.0
+        },
+        "tolerancePx": 3
+      }
+    },
+    {
+      "id": "scene_terraces",
+      "type": "scenes",
+      "errors": [],
+      "warnings": [],
+      "alignment": {
+        "anchorRow": 305,
+        "method": "RGB edge detection in 48 column bands; pairwise median absolute row distance",
+        "medianRows": {
+          "original": 305.0,
+          "morning": 305.0,
+          "day": 305.0,
+          "dusk": 305.0,
+          "night": 305.0
+        },
+        "pairwiseMedianDeltaPx": {
+          "original/morning": 0.0,
+          "original/day": 0.0,
+          "original/dusk": 0.0,
+          "original/night": 0.0,
+          "morning/day": 0.0,
+          "morning/dusk": 0.0,
+          "morning/night": 0.0,
+          "day/dusk": 0.0,
+          "day/night": 0.0,
+          "dusk/night": 0.0
+        },
+        "tolerancePx": 3
+      }
+    },
+    {
+      "id": "scene_mangrove",
+      "type": "scenes",
+      "errors": [],
+      "warnings": [],
+      "alignment": {
+        "anchorRow": 308,
+        "method": "RGB edge detection in 48 column bands; pairwise median absolute row distance",
+        "medianRows": {
+          "original": 308.0,
+          "morning": 308.0,
+          "day": 308.0,
+          "dusk": 305.0,
+          "night": 308.0
+        },
+        "pairwiseMedianDeltaPx": {
+          "original/morning": 0.0,
+          "original/day": 0.0,
+          "original/dusk": 0.0,
+          "original/night": 0.0,
+          "morning/day": 0.0,
+          "morning/dusk": 0.0,
+          "morning/night": 0.0,
+          "day/dusk": 0.0,
+          "day/night": 0.0,
+          "dusk/night": 0.0
+        },
+        "tolerancePx": 3
+      }
+    },
+    {
+      "id": "scene_canyon",
+      "type": "scenes",
+      "errors": [],
+      "warnings": [],
+      "alignment": {
+        "anchorRow": 302,
+        "method": "RGB edge detection in 48 column bands; pairwise median absolute row distance",
+        "medianRows": {
+          "original": 302.0,
+          "morning": 302.0,
+          "day": 302.0,
+          "dusk": 302.0,
+          "night": 302.0
+        },
+        "pairwiseMedianDeltaPx": {
+          "original/morning": 0.0,
+          "original/day": 0.0,
+          "original/dusk": 0.0,
+          "original/night": 0.0,
+          "morning/day": 0.0,
+          "morning/dusk": 0.0,
+          "morning/night": 0.0,
+          "day/dusk": 0.0,
+          "day/night": 0.0,
+          "dusk/night": 0.0
+        },
+        "tolerancePx": 3
+      }
+    },
+    {
+      "id": "scene_mill",
+      "type": "scenes",
+      "errors": [],
+      "warnings": [],
+      "alignment": {
+        "anchorRow": 311,
+        "method": "RGB edge detection in 48 column bands; pairwise median absolute row distance",
+        "medianRows": {
+          "original": 311.0,
+          "morning": 311.0,
+          "day": 311.0,
+          "dusk": 311.0,
+          "night": 309.5
+        },
+        "pairwiseMedianDeltaPx": {
+          "original/morning": 0.0,
+          "original/day": 0.0,
+          "original/dusk": 0.0,
+          "original/night": 0.0,
+          "morning/day": 0.0,
+          "morning/dusk": 0.0,
+          "morning/night": 0.0,
+          "day/dusk": 0.0,
+          "day/night": 0.0,
+          "dusk/night": 0.0
+        },
+        "tolerancePx": 3
+      }
+    },
+    {
+      "id": "scene_greenhouse",
+      "type": "scenes",
+      "errors": [],
+      "warnings": [],
+      "alignment": {
+        "anchorRow": 308,
+        "method": "RGB edge detection in 48 column bands; pairwise median absolute row distance",
+        "medianRows": {
+          "original": 308.0,
+          "morning": 308.0,
+          "day": 308.0,
+          "dusk": 306.5,
+          "night": 308.0
+        },
+        "pairwiseMedianDeltaPx": {
+          "original/morning": 0.0,
+          "original/day": 0.0,
+          "original/dusk": 0.0,
+          "original/night": 0.0,
+          "morning/day": 0.0,
+          "morning/dusk": 0.0,
+          "morning/night": 0.0,
+          "day/dusk": 0.0,
+          "day/night": 0.0,
+          "dusk/night": 0.0
+        },
+        "tolerancePx": 3
+      }
+    },
+    {
+      "id": "scene_reedlake",
+      "type": "scenes",
+      "errors": [],
+      "warnings": [],
+      "alignment": {
+        "anchorRow": 317,
+        "method": "RGB edge detection in 48 column bands; pairwise median absolute row distance",
+        "medianRows": {
+          "original": 317.0,
+          "morning": 317.0,
+          "day": 317.0,
+          "dusk": 317.0,
+          "night": 317.0
+        },
+        "pairwiseMedianDeltaPx": {
+          "original/morning": 0.0,
+          "original/day": 0.0,
+          "original/dusk": 0.0,
+          "original/night": 0.0,
+          "morning/day": 0.0,
+          "morning/dusk": 0.0,
+          "morning/night": 0.0,
+          "day/dusk": 0.0,
+          "day/night": 0.0,
+          "dusk/night": 0.0
+        },
+        "tolerancePx": 3
+      }
+    },
+    {
+      "id": "scene_aurora",
+      "type": "scenes",
+      "errors": [],
+      "warnings": [],
+      "alignment": {
+        "anchorRow": 278,
+        "method": "RGB edge detection in 48 column bands; pairwise median absolute row distance",
+        "medianRows": {
+          "original": 278.0,
+          "morning": 278.0,
+          "day": 278.0,
+          "dusk": 278.0,
+          "night": 278.0
+        },
+        "pairwiseMedianDeltaPx": {
+          "original/morning": 0.0,
+          "original/day": 0.0,
+          "original/dusk": 0.0,
+          "original/night": 0.0,
+          "morning/day": 0.0,
+          "morning/dusk": 0.0,
+          "morning/night": 0.0,
+          "day/dusk": 0.0,
+          "day/night": 0.0,
+          "dusk/night": 0.0
+        },
+        "tolerancePx": 3
+      }
+    },
+    {
+      "id": "scene_sunpalace",
+      "type": "scenes",
+      "errors": [],
+      "warnings": [],
+      "alignment": {
+        "anchorRow": 290,
+        "method": "RGB edge detection in 48 column bands; pairwise median absolute row distance",
+        "medianRows": {
+          "original": 290.0,
+          "morning": 290.0,
+          "day": 290.0,
+          "dusk": 290.0,
+          "night": 290.0
         },
         "pairwiseMedianDeltaPx": {
           "original/morning": 0.0,

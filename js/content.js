@@ -344,6 +344,23 @@ const C = (() => {
     { id: 'fairy', name: '芙芙', kind: '治癒精靈', sprite: 'fairy', cost: 110, voice: ['啦啦～♪', '要休息一下嗎？', '（撒下光點）'], desc: lv => `答對時回復 ${1 + Math.floor(lv / 2)} 生命；擊敗怪物回復 ${lv * 2}` },
     { id: 'fox', name: '阿狐', kind: '幽影狐', sprite: 'fox', cost: 120, voice: ['嚶～', '（尾巴蓬起來）', '嘿嘿～'], desc: lv => `${Math.round(8 + lv * 2.5)}% 機率閃避怪物反擊` }
   ];
+  /* 手繪新夥伴（2026-12 第二批）：圖在 assets/pets/<id>/，只有待機圖衍生的 6 個姿勢，不能換色、不能戴配件。
+     能力沿用既有夥伴（ability），稀有度 SR／SSR 在畫面上有閃光特效。 */
+  [
+    { id: 'quokka', name: '葉葉', kind: '捧葉短尾矮袋鼠', rarity: 'N', ability: 'rat', cost: 80, voice: ['嘻嘻～', '（捧著葉子笑）', '這片葉子給你！'] },
+    { id: 'capybara', name: '泡泡', kind: '泡湯水豚', rarity: 'N', ability: 'slime', cost: 80, voice: ['呼～', '（慢慢眨眼）', '不急不急～'] },
+    { id: 'axolotl', name: '粉粉', kind: '粉鰓六角恐龍', rarity: 'N', ability: 'fairy', cost: 110, voice: ['啵～', '（鰓輕輕搖）', '受傷會好起來的！'] },
+    { id: 'hedgehog', name: '栗栗', kind: '栗果刺蝟', rarity: 'N', ability: 'cat', cost: 80, voice: ['咻咻～', '（縮成一顆栗子）', '刺刺的不要摸太用力喔'] },
+    { id: 'red_panda', name: '小紅', kind: '紅尾小貓熊', rarity: 'R', ability: 'fox', cost: 130, voice: ['嘰～', '（尾巴捲起來）', '躲到我後面！'] },
+    { id: 'penguin', name: '圍圍', kind: '圍巾小企鵝', rarity: 'R', ability: 'dog', cost: 120, voice: ['嘎嘎！', '（搖搖晃晃走過來）', '滑過去撞牠！'] },
+    { id: 'jade_kirin', name: '翠翠', kind: '翠玉麒麟', rarity: 'SR', ability: 'luckycat', cost: 180, voice: ['呦～', '（鬃毛閃著綠光）', '好運會來的。'] },
+    { id: 'solar_phoenix', name: '曜曜', kind: '曜日鳳凰', rarity: 'SSR', ability: 'dragon', cost: 240, voice: ['啾——！', '（翅膀燃起金焰）', '燒光這些難題！'] }
+  ].forEach(n => {
+    const base = PETS.find(b => b.id === n.ability);
+    PETS.push(Object.assign({ sprite: n.id, img: `assets/pets/${n.id}/`, desc: lv => base.desc(lv) }, n));
+  });
+  /* 能力 id：手繪新夥伴沿用既有夥伴的效果 */
+  const petAbility = id => { const p = PETS.find(r => r.id === id); return (p && p.ability) || id; };
   /* 寵物造型（換色），每隻寵物各自購買 */
   const PET_SKINS = {
     cat: [{ id: 'black', name: '黑貓', pal: { body: '#5a5266', belly: '#8a8298', accent: '#3a3444', line: '#3a3040', eye: '#ffe99a', mouth: '#e8d8e8', nose: '#ffb3c1' } }, { id: 'white', name: '白貓', pal: { body: '#ffffff', belly: '#fff6f6', accent: '#e8dde8' } }, { id: 'grey', name: '灰虎斑', pal: { body: '#c8ccd8', belly: '#f2f3f7', accent: '#9aa0b0' } }, { id: 'peach', name: '蜜桃粉', pal: { body: '#ffd0de', belly: '#fff4f8', accent: '#ff9fbf' } }],
@@ -457,5 +474,5 @@ const C = (() => {
   /* 某科目的首領池：mix 主題每次隨機挑一個主題 */
   const bossTheme = subj => { const t = themeOf(subj); return t === 'mix' ? THEME_KEYS[Math.floor(Math.random() * THEME_KEYS.length)] : t; };
   const monPrefix = subj => { const S = SUBJECTS[subj]; return (S && S.words && S.words.length) ? S.words : PREFIX[themeOf(subj)] || PREFIX.mix; };
-  return { addSubject, THEMES, THEME_KEYS, themeOf, bossTheme, monPrefix, SUBJECTS, PREFIX, MONSTERS, BOSSES, VARIANT, RELICS, TALENTS, ITEMS, PETS, PET_MAX, petNeed, UPGRADES, EVENTS, MECHS, TRAITS, ELITE_AFFIX, BOSS_DEFS, DIFFS, GEMS, CLASSES, ALL_SKILLS, PET_SKINS, SKIN_COST, PET_ACCS, CLASS_PERKS, classNeed, NODES, relic, talent, pet, skill, cls };
+  return { addSubject, THEMES, THEME_KEYS, themeOf, bossTheme, monPrefix, SUBJECTS, PREFIX, MONSTERS, BOSSES, VARIANT, RELICS, TALENTS, ITEMS, PETS, PET_MAX, petNeed, petAbility, UPGRADES, EVENTS, MECHS, TRAITS, ELITE_AFFIX, BOSS_DEFS, DIFFS, GEMS, CLASSES, ALL_SKILLS, PET_SKINS, SKIN_COST, PET_ACCS, CLASS_PERKS, classNeed, NODES, relic, talent, pet, skill, cls };
 })();

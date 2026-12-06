@@ -1,0 +1,192 @@
+{
+ "items": [
+  {
+   "id": "cabin_spinningwheel",
+   "px": [
+    44,
+    48
+   ],
+   "w": 44,
+   "h": 48
+  },
+  {
+   "id": "cabin_cuckooclock",
+   "px": [
+    29,
+    48
+   ],
+   "w": 28,
+   "h": 46
+  },
+  {
+   "id": "forest_acornbasket",
+   "px": [
+    47,
+    48
+   ],
+   "w": 29,
+   "h": 30
+  },
+  {
+   "id": "acad_abacus",
+   "px": [
+    47,
+    48
+   ],
+   "w": 45,
+   "h": 46
+  },
+  {
+   "id": "sea_driftwoodmobile",
+   "px": [
+    43,
+    48
+   ],
+   "w": 47,
+   "h": 52
+  },
+  {
+   "id": "jp_washbasin",
+   "px": [
+    47,
+    48
+   ],
+   "w": 39,
+   "h": 40
+  },
+  {
+   "id": "arc_phoenixcage",
+   "px": [
+    30,
+    48
+   ],
+   "w": 46,
+   "h": 74
+  },
+  {
+   "id": "arc_orrery",
+   "px": [
+    37,
+    48
+   ],
+   "w": 74,
+   "h": 96
+  }
+ ],
+ "scenes": [
+  {
+   "id": "scene_terraces",
+   "src": "scene_rice_terraces",
+   "tod": {
+    "morning": "assets/decor/scenes/scene_terraces_morning.png",
+    "day": "assets/decor/scenes/scene_terraces_day.png",
+    "dusk": "assets/decor/scenes/scene_terraces_dusk.png",
+    "night": "assets/decor/scenes/scene_terraces_night.png"
+   }
+  },
+  {
+   "id": "scene_mangrove",
+   "src": "scene_mangrove",
+   "tod": {
+    "morning": "assets/decor/scenes/scene_mangrove_morning.png",
+    "day": "assets/decor/scenes/scene_mangrove_day.png",
+    "dusk": "assets/decor/scenes/scene_mangrove_dusk.png",
+    "night": "assets/decor/scenes/scene_mangrove_night.png"
+   }
+  },
+  {
+   "id": "scene_canyon",
+   "src": "scene_canyon",
+   "tod": {
+    "morning": "assets/decor/scenes/scene_canyon_morning.png",
+    "day": "assets/decor/scenes/scene_canyon_day.png",
+    "dusk": "assets/decor/scenes/scene_canyon_dusk.png",
+    "night": "assets/decor/scenes/scene_canyon_night.png"
+   }
+  },
+  {
+   "id": "scene_mill",
+   "src": "scene_mill",
+   "tod": {
+    "morning": "assets/decor/scenes/scene_mill_morning.png",
+    "day": "assets/decor/scenes/scene_mill_day.png",
+    "dusk": "assets/decor/scenes/scene_mill_dusk.png",
+    "night": "assets/decor/scenes/scene_mill_night.png"
+   }
+  },
+  {
+   "id": "scene_greenhouse",
+   "src": "scene_greenhouse",
+   "tod": {
+    "morning": "assets/decor/scenes/scene_greenhouse_morning.png",
+    "day": "assets/decor/scenes/scene_greenhouse_day.png",
+    "dusk": "assets/decor/scenes/scene_greenhouse_dusk.png",
+    "night": "assets/decor/scenes/scene_greenhouse_night.png"
+   }
+  },
+  {
+   "id": "scene_reedlake",
+   "src": "scene_reedlake",
+   "tod": {
+    "morning": "assets/decor/scenes/scene_reedlake_morning.png",
+    "day": "assets/decor/scenes/scene_reedlake_day.png",
+    "dusk": "assets/decor/scenes/scene_reedlake_dusk.png",
+    "night": "assets/decor/scenes/scene_reedlake_night.png"
+   }
+  },
+  {
+   "id": "scene_aurora",
+   "src": "scene_aurora_ruins",
+   "tod": {
+    "morning": "assets/decor/scenes/scene_aurora_morning.png",
+    "day": "assets/decor/scenes/scene_aurora_day.png",
+    "dusk": "assets/decor/scenes/scene_aurora_dusk.png",
+    "night": "assets/decor/scenes/scene_aurora_night.png"
+   }
+  },
+  {
+   "id": "scene_sunpalace",
+   "src": "scene_sun_palace",
+   "tod": {
+    "morning": "assets/decor/scenes/scene_sunpalace_morning.png",
+    "day": "assets/decor/scenes/scene_sunpalace_day.png",
+    "dusk": "assets/decor/scenes/scene_sunpalace_dusk.png",
+    "night": "assets/decor/scenes/scene_sunpalace_night.png"
+   }
+  }
+ ],
+ "pets": [
+  {
+   "id": "quokka",
+   "eyes": 2
+  },
+  {
+   "id": "capybara",
+   "eyes": 2
+  },
+  {
+   "id": "axolotl",
+   "eyes": 2
+  },
+  {
+   "id": "hedgehog",
+   "eyes": 2
+  },
+  {
+   "id": "red_panda",
+   "eyes": 2
+  },
+  {
+   "id": "penguin",
+   "eyes": 2
+  },
+  {
+   "id": "jade_kirin",
+   "eyes": 2
+  },
+  {
+   "id": "solar_phoenix",
+   "eyes": 2
+  }
+ ]
+}

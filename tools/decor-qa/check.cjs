@@ -142,7 +142,7 @@ const realData = fs.existsSync(path.join(ROOT, 'js/decor-data.js'));
             }));
             return { scenes: scenes.length, checks };
           });
-          ok(`${tag} shop shows four labelled, loadable time variants for all eight scenes`, previews.scenes === 8 && previews.checks.every(Boolean) && await noScroll(), previews);
+          ok(`${tag} shop shows four labelled, loadable time variants for all 16 scenes (8 original + 8 batch-2)`, previews.scenes === 16 && previews.checks.every(Boolean) && await noScroll(), previews);
         }
         await page.screenshot({ path: path.join(OUT, `decor-${width}-shop-${tab}.png`), fullPage: true });
       }
@@ -344,7 +344,7 @@ const realData = fs.existsSync(path.join(ROOT, 'js/decor-data.js'));
       ok(`${tag} self 場景夜晚不再調暗`, (await page.evaluate(() => getComputedStyle(document.querySelector('.scene-bg')).filter)) === 'none');
       const sceneOwnershipBefore = await page.evaluate(() => DECOR.ensure().scenes.slice());
       const imageScenes = await page.evaluate(() => DECOR.data().scenes.filter(s => s.file).map(s => s.id));
-      ok(`${tag} all eight scenes have four time paths in generated data`, imageScenes.length === 8 && await page.evaluate(() => DECOR.data().scenes.filter(s => s.file).every(s => ['morning', 'day', 'dusk', 'night'].every(t => s.tod && s.tod[t]))));
+      ok(`${tag} all 16 scenes have four time paths in generated data`, imageScenes.length === 16 && await page.evaluate(() => DECOR.data().scenes.filter(s => s.file).every(s => ['morning', 'day', 'dusk', 'night'].every(t => s.tod && s.tod[t]))));
       for (const id of imageScenes) {
         await page.evaluate(id => { const d = DECOR.ensure(); if (!d.scenes.includes(id)) d.scenes.push(id); DECOR.setScene(id); App.go('hub'); }, id);
         for (const time of ['morning', 'day', 'dusk', 'night']) {
@@ -369,7 +369,7 @@ const realData = fs.existsSync(path.join(ROOT, 'js/decor-data.js'));
       await page.evaluate(() => { Store.settings.campTime = 'day'; Store.saveSettings(); DECOR.setScene('scene_beach'); App.go('hub'); }); await page.waitForSelector('.scene-bg');
       await page.screenshot({ path: path.join(OUT, `decor-${width}-camp-beach.png`) });
       await page.click('#decorScene'); await page.waitForSelector('.dc-scene-card');
-      ok(`${tag} 場景視窗列出所有場景，未擁有者不可點`, (await page.$$('.dc-scene-card')).length === 9 && (await page.$$('.dc-scene-card[disabled]')).length >= 5, (await page.$$('.dc-scene-card')).length);
+      ok(`${tag} 場景視窗列出所有場景，未擁有者不可點`, (await page.$$('.dc-scene-card')).length === 17 && (await page.$$('.dc-scene-card[disabled]')).length >= 5, (await page.$$('.dc-scene-card')).length);
       await page.click('.dc-scene-card[data-id="classic"]'); await page.waitForTimeout(250);
       ok(`${tag} 場景視窗可切回經典草原`, await page.evaluate(() => DECOR.ensure().scene === 'classic' && !document.querySelector('.scene-bg')));
       await page.evaluate(() => { DECOR.setScene('scene_beach'); });

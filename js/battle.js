@@ -493,7 +493,7 @@ const RunUI = (() => {
         case 'flee': { SFX.play('miss'); const me = entEl('mon'); if (me) { me.style.transition = 'transform .6s steps(6), opacity .6s'; me.style.transform = 'translateX(160px)'; me.style.opacity = '0'; } floatText('mon', '逃走了！', 'miss'); U.toast(R.s.mon.secret ? '黃金史萊姆溜走了……下次要更快打倒牠！' : '怪物帶著寶物逃走了！'); await U.sleep(600); break; }
         case 'dodge':
           animEnt('mon', 'anim-lunge-l'); await U.sleep(160); SFX.play('miss');
-          floatText('hero', R.petIs('fox') ? '阿狐閃避！' : '閃避！', 'miss'); if (R.petIs('fox')) animEnt('pet', 'anim-cast');
+          floatText('hero', R.petIs('fox') ? Store.petName(R.s.pet) + '閃避！' : '閃避！', 'miss'); if (R.petIs('fox')) animEnt('pet', 'anim-cast');
           await U.sleep(350); break;
         case 'block': if (e.pet) { animEnt('pet', 'anim-cast'); SFX.play('pet'); floatText('pet', '♥', 'heal'); } floatText('hero', e.why + (e.pet ? '，怪物心軟了！' : ' 抵擋！'), 'miss'); SFX.play('miss'); await U.sleep(350); break;
         case 'kill': {

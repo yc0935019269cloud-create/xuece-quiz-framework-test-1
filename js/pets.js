@@ -357,7 +357,11 @@ const PetArt = (() => {
       : (expr === 'happy' || expr === 'wink' || pose) ? 'happy' : frame ? 'idle1' : 'idle0';
     return dir + f + '.png';
   }
+  /* 手繪新夥伴（C.PETS 裡有 img）沒有程式畫的原色外觀，原色＝手繪圖。 */
+  const baseDef = id => (typeof C !== 'undefined' && C.pet && C.pet(id)) || null;
+  const baseArt = id => { const d = baseDef(id); return d && d.img ? { img: d.img } : null; };
   function url(id, skin, acc, frame = 0, expr = 'neutral', pose = '') {
+    if (!(skin && skin.img)) { const b = baseArt(id); if (b) skin = b; }
     if (skin && skin.img) return artFrame(skin.img, frame, expr, pose);
     const key = [id, JSON.stringify(skin || {}), acc || '', frame, expr, pose].join('|');
     if (cache[key]) return cache[key];
@@ -385,7 +389,8 @@ const PetArt = (() => {
   function html(id, size = 48, cls = '', style = '', skin = null, acc = null, opts = {}) {
     const key = id + '|' + JSON.stringify(skin || {}) + '|' + (acc || '');
     if (regIdx[key] === undefined) { regIdx[key] = reg.length; reg.push([id, skin, acc]); }
-    return `<span class="sp pet-sp ${cls}" style="width:${size}px;height:${size}px;${style}" data-panim="${regIdx[key]}" ${opts.still ? 'data-still="1"' : ''}><img class="px" src="${url(id, skin, acc, 0)}" alt=""></span>`;
+    const d = baseDef(id), art = d && d.img && !(skin && skin.pal) ? ` pet-art-new${d.rarity === 'SR' || d.rarity === 'SSR' ? ' pet-r-' + d.rarity : ''}` : '';
+    return `<span class="sp pet-sp ${cls}${art}" style="width:${size}px;height:${size}px;${style}" data-panim="${regIdx[key]}" ${opts.still ? 'data-still="1"' : ''}><img class="px" src="${url(id, skin, acc, 0)}" alt=""></span>`;
   }
   const ACTIONS = [
     { n: 'hop', expr: 'happy', cls: 'pa-hop', fx: '♪', dur: 900 },

@@ -409,7 +409,7 @@ const Screens = (() => {
     scr().innerHTML = `${quick}<div class="panel camp-wrap ${folded ? 'folded' : ''}">
         <div class="camp-head"><h2 style="margin:0">冒險者營地</h2><span class="small-t dim camp-hint">點點看夥伴、勇者、篝火、信箱、花盆和池塘吧！${(Store.settings.campTime || 'auto') === 'auto' ? '（時段：依現在時間）' : ''}</span><span class="grow"></span><button class="px-btn small" id="decorEdit">🛠 布置營地</button><button class="px-btn small" id="decorScene">🖼 場景</button><button class="px-btn small" id="decorShop">🛍 商店</button><button class="px-btn small" id="campFold" aria-expanded="${!folded}">${folded ? '▸ 展開營地' : '▾ 收起營地'}</button></div>
         <div class="camp tod-${tod}${dsc ? ' scene-img' : ''}" id="camp" data-night="${dsc ? (dsc.tod ? 'tod' : dsc.night) : 'orig'}" style="--ground:url(${groundURL()})">
-          ${dsc ? `<div class="scene-bg" style="background-image:url('${U.esc(dsc.file)}')"></div>` : ''}
+          ${dsc ? `<div class="scene-bg${dsc.fx ? ' drift' : ''}" style="background-image:url('${U.esc(dsc.file)}')"></div>${DECOR.sceneFx ? DECOR.sceneFx(dsc) : ''}` : ''}
           <div class="sky">${stars}<div class="celestial"></div><div class="cloud c1"></div><div class="cloud c2"></div></div>
           <div class="hill" style="background-image:url(${hillURL()})"></div><div class="ground"></div>
           <div class="camp-obj camp-board" id="cBoard" data-base="board" title="每日任務"><span class="camp-art board-art"></span></div>
@@ -818,9 +818,9 @@ const Screens = (() => {
       const own = p.pets[pt.id], active = p.activePet === pt.id;
       const lv = own ? own.lv : 1;
       const feedCost = 5 + lv * 3;
-      const card = U.h(`<div class="panel pet-card ${active ? 'active' : ''} ${own ? '' : 'locked'}">
+      const card = U.h(`<div class="panel pet-card ${active ? 'active' : ''} ${own ? '' : 'locked'} ${pt.rarity ? 'pet-rar-' + pt.rarity : ''}">
         <div class="pet-stage">${Store.petHTML(pt.id, 108, own ? 'anim-float' : '')}</div>
-        <b class="gold-t">${U.esc(Store.petName(pt.id))}</b> <span class="dim">${pt.kind}</span>
+        <b class="gold-t">${U.esc(Store.petName(pt.id))}</b> <span class="dim">${pt.kind}</span>${pt.rarity ? ` <span class="dc-rar r-${pt.rarity}">${pt.rarity}</span>` : ''}
         <div>${own ? `Lv.${lv}${lv >= C.PET_MAX ? '（滿級）' : ''}` : '未解鎖'}</div>
         ${own && lv < C.PET_MAX ? `<div class="bar xp" style="height:12px"><i style="width:${U.pct(own.xp, C.petNeed(lv))}%"></i></div>` : ''}
         <p class="small-t">${pt.desc(lv)}</p>
@@ -862,7 +862,7 @@ const Screens = (() => {
     const accInfo = aid => aid ? C.PET_ACCS.find(a => a.id === aid) : { id: '', name: '不戴', cost: 0 };
     const skinInfo = sid => (C.PET_SKINS[id] || []).find(s => s.id === sid);
     const skinCost = sid => (skinInfo(sid) || {}).cost || C.SKIN_COST;
-    const isArt = sid => !!(skinInfo(sid) || {}).img;
+    const isArt = sid => !!(skinInfo(sid) || {}).img || (!sid && !!(C.pet(id) || {}).img);
     const draw = () => {
       const skins = [{ id: '', name: '原色' }].concat(C.PET_SKINS[id] || []);
       // Drawn skins cannot wear accessories: keep only an accessory the player already owns, and do not charge for one.
@@ -879,7 +879,7 @@ const Screens = (() => {
           <div class="row">名字：<input class="px-in" id="pnm" maxlength="8" value="${U.esc(Store.petName(id))}"><button class="px-btn small" id="pnb">改名</button></div>
           <div class="try-bar mt">
             <div><b class="gold-t">試穿中</b>：${skinName(trySkin)}${needSkin ? '<span class="tag ng">未擁有</span>' : ''}${isArt(trySkin) ? '' : `・${accInfo(tryAcc).name}${needAcc ? '<span class="tag ng">未擁有</span>' : ''}`}</div>
-            ${isArt(trySkin) && skinInfo(trySkin).desc ? `<div class="small-t dim">${U.esc(skinInfo(trySkin).desc)}</div>` : ''}
+            ${isArt(trySkin) && (skinInfo(trySkin) || {}).desc ? `<div class="small-t dim">${U.esc(skinInfo(trySkin).desc)}</div>` : ''}
             <div class="row mt">
               ${wearing ? '<span class="tag ok">目前穿著</span>'
                 : cost ? `<button class="px-btn gold small" id="buy" ${p.gems < cost ? 'disabled' : ''}>購買並穿上（${cost} 魂晶）</button>`

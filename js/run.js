@@ -47,7 +47,7 @@ class Run {
   has(id) { return this.s.relics.includes(id); }
   get remaining() { return this.abyss ? Infinity : this.s.queue.length - this.s.qi; }
   petLv() { const pp = Store.profile.pets[this.s.pet]; return pp ? pp.lv : 0; }
-  petIs(id) { return this.s.pet === id && Store.profile.pets[id]; }
+  petIs(id) { return C.petAbility(this.s.pet) === id && Store.profile.pets[this.s.pet]; }
 
   heal(n) { const p = this.p; const before = p.hp; p.hp = Math.min(p.maxHp, p.hp + Math.round(n)); return p.hp - before; }
   damage(n, raw) { const p = this.p; p.hp = Math.max(0, p.hp - Math.round(n)); if (raw && p.hp <= 0) p.hp = 1; return n; }
@@ -543,7 +543,7 @@ class Run {
         if (this.has('hourglass') && !s.bf.hourglass) { s.bf.hourglass = true; ev.push({ t: 'block', why: '時之沙漏' }); continue; }
         if (this.has('shell') && Math.random() < 0.2) { ev.push({ t: 'block', why: '墨潮貝殼' }); continue; }
         if (s.bf.dodgeNext || Math.random() < dodge) { ev.push({ t: 'dodge' }); continue; }
-        if (this.petIs('cat') && Math.random() < (10 + this.petLv() * 3) / 100) { ev.push({ t: 'block', why: Store.petName('cat') + '撒嬌', pet: true }); continue; }
+        if (this.petIs('cat') && Math.random() < (10 + this.petLv() * 3) / 100) { ev.push({ t: 'block', why: Store.petName(this.s.pet) + (this.s.pet === 'cat' ? '撒嬌' : '擋下反擊'), pet: true }); continue; }
         let taken = d;
         if (this.has('omamori') && p.hp < p.maxHp * 0.3) taken = Math.max(1, Math.round(taken * 0.7));
         if (s.shield > 0) { const a = Math.min(s.shield, taken); s.shield -= a; taken -= a; }
