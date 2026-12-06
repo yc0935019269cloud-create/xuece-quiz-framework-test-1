@@ -1,14 +1,17 @@
 // 生理光學第 6～12 單元「3D 動畫看懂這單元」頁面與 launch 課的檢查。
-// 執行：$env:NODE_PATH='E:\NEWTEST\skull-atlas-3d\node_modules'; node tools/physopt3d-qa/check.cjs [u6 u7 … | _template] [--no-app]
+// 執行：$env:NODE_PATH='E:\NEWTEST\skull-atlas-3d\node_modules'; node tools/physopt3d-qa/check.cjs [u6 u7 … final-a … | _template] [--no-app]
 // 檢查（每頁 × 1100px／390px）：沒有 console／頁面錯誤、每一格 WebGL 畫布不是空白、每支拉桿會改變顯示的數字、
-// 每顆「看動畫」按鈕把拉桿設成例題數值、沒有橫向捲動；App：7 個單元的 launch 課開外框、關閉、舊課不受影響。
+// 每顆「看動畫」按鈕把拉桿設成例題數值、沒有橫向捲動；App：7 個單元的 launch 課開外框、關閉、舊課不受影響；
+// 期末考點總整理（physopt-final）的 4 個 launch 課（a-3d～d-3d → final-a～d.html，第一課不是 launch 課）同樣檢查。
 // 結果：docs/physopt3d/qa.json；截圖：output/playwright/physopt3d-*.png。獨立 context，備份並還原 localStorage。
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), url = require('url');
 const ROOT = path.resolve(__dirname, '..', '..');
 const args = process.argv.slice(2), NOAPP = args.includes('--no-app');
-const PAGES = args.filter(a => !a.startsWith('--')).length ? args.filter(a => !a.startsWith('--')) : ['u6', 'u7', 'u8', 'u9', 'u10', 'u11', 'u12'];
+const PAGES = args.filter(a => !a.startsWith('--')).length ? args.filter(a => !a.startsWith('--')) : ['u6', 'u7', 'u8', 'u9', 'u10', 'u11', 'u12', 'final-a', 'final-b', 'final-c', 'final-d'];
 const UNITS = { u6: 'physopt-u6-wave', u7: 'physopt-u7-eye', u8: 'physopt-u8-refraction', u9: 'physopt-u9-accommodation', u10: 'physopt-u10-pupil', u11: 'physopt-u11-aberration', u12: 'physopt-u12-quality' };
+// 期末考點總整理：一個單元 4 個 launch 課（課 id → 頁面），第一課是文字課
+const FINAL = { unit: 'physopt-final', lessons: { 'a-3d': 'final-a', 'b-3d': 'final-b', 'c-3d': 'final-c', 'd-3d': 'final-d' } };
 const fileURL = rel => url.pathToFileURL(path.join(ROOT, rel)).href;
 const SHOT = path.join(ROOT, 'output', 'playwright');
 const checks = []; let pass = 0, fail = 0;
@@ -45,7 +48,8 @@ const canvasStat = () => {
         secs: [...document.querySelectorAll('section.idea[data-scene]')].map(s => ({ id: s.dataset.scene, stage: !!s.querySelector('.stage'), formula: !!s.querySelector('.formula'), take: !!s.querySelector('.take'), ex: s.querySelectorAll('.ex').length, see: s.querySelectorAll('[data-set]').length, ranges: s.querySelectorAll('input[type=range][data-p]').length, ctl: s.querySelectorAll('[data-p]').length })),
       }));
       // 格數上限：一般 5 格；u6 補了第 5、6 課（7 格），上限 12（2026-12-05 派工卡 physopt-u6-3d）。其他頁不變。
-      const maxSec = ({ u6: 12 })[pg] || 5;
+      // final-a（期末複習單元六～九）6 格（2026-12-06 期末考點總整理規格）。
+      const maxSec = ({ u6: 12, 'final-a': 6 })[pg] || 5;
       ok(`${tag} 3～${maxSec} 個核心觀念`, info.secs.length >= 3 && info.secs.length <= maxSec, info.secs.length);
       ok(`${tag} 有標題與回到課程`, info.back && /單元/.test(info.title), info.title);
       let nSl = 0, nEx = 0;
@@ -124,6 +128,12 @@ const canvasStat = () => {
           D.last = { p: units[0], l: LEARN_UI.packs.find(x => x.id === units[0]).lessons.filter(l => !l.launch)[1].id };
           localStorage.setItem(k, JSON.stringify(D));
         }, Object.values(UNITS));
+        // 期末考點總整理：同樣模擬第一個文字課已完成、第二個文字課進行中（不改 D.last）
+        await page.evaluate(id => {
+          const k = SKEY('learn'), D = JSON.parse(localStorage.getItem(k) || '{}'), p = LEARN_UI.packs.find(x => x.id === id); if (!p) return;
+          const ls = p.lessons.filter(l => !l.launch); D.les[id + '/' + ls[0].id] = { i: 0, done: 1, best: 3 }; D.les[id + '/' + ls[1].id] = { i: 2, done: 0, best: 0, run: { ok: 1, n: 1, sub: 0, pk: {}, t0: Date.now() } };
+          localStorage.setItem(k, JSON.stringify(D));
+        }, FINAL.unit);
         await page.reload();
         await page.waitForFunction(() => typeof App !== 'undefined' && document.querySelector('#screen .panel'));
         await page.evaluate(() => VOL.set('muted', true));
@@ -151,6 +161,62 @@ const canvasStat = () => {
           const after = await page.evaluate(id => ({ ov: !!document.querySelector('.launch-ov'), list: !!document.querySelector('#lBack'), seen: document.querySelector('.lles-launch')?.textContent.includes('已看過'), les: JSON.parse(localStorage.getItem(SKEY('learn'))).les[id + '/l0-3d'], last: JSON.parse(localStorage.getItem(SKEY('learn'))).last, ovf: document.documentElement.style.overflow }), unit);
           ok(`${tag} 關閉（${how}）回到課程列表`, !after.ov && after.list && after.ovf !== 'hidden', JSON.stringify(after));
           ok(`${tag} 記成已看過、不改「繼續上次的課」`, after.seen && after.les && after.les.done === 1 && after.last.l !== 'l0-3d', JSON.stringify(after));
+        }
+
+        // ---------- 期末考點總整理：4 個 launch 課（第一課不是 launch 課） ----------
+        {
+          const unit = FINAL.unit, ftag = `app ${mode} ${unit}`;
+          const info = await page.evaluate(id => { const p = LEARN_UI.packs.find(x => x.id === id); return p && { first: { id: p.lessons[0].id, launch: p.lessons[0].launch || null }, lessons: p.lessons.map((l, i) => ({ i, id: l.id, launch: l.launch || null })) }; }, unit);
+          ok(`${ftag} 單元存在`, !!info); 
+          if (info) {
+            ok(`${ftag} 第一課是文字課（不是 launch 課）`, !info.first.launch, JSON.stringify(info.first));
+            const keys = Object.keys(FINAL.lessons);
+            for (const [k, lid] of keys.entries()) {
+              const pg = FINAL.lessons[lid], tag = `${ftag} ${lid}`, L = info.lessons.find(x => x.id === lid);
+              ok(`${tag} launch 課存在、路徑是 lab/physopt/${pg}.html`, L && L.launch === `lab/physopt/${pg}.html`, JSON.stringify(L));
+              if (!L) continue;
+              await page.evaluate(id => App.go('learn', { pack: id }), unit);
+              const row = await page.evaluate(i => { const r = document.querySelectorAll('.lles')[i]; return r && { n: r.querySelector('.lles-n').textContent, t: r.querySelector('b').textContent, launchRow: r.classList.contains('lles-launch'), btn: r.querySelector('[data-play]').dataset.play }; }, L.i);
+              ok(`${tag} 課程列表顯示 ⚡`, row && row.n === '⚡' && row.launchRow && row.btn === String(L.i) && /3D/.test(row.t), JSON.stringify(row));
+              // 打開前記下其他課的進度與「繼續上次的課」
+              const before = await page.evaluate(() => { const D = JSON.parse(localStorage.getItem(SKEY('learn'))); return { les: D.les || {}, last: D.last }; });
+              const rowsBefore = await page.evaluate(() => [...document.querySelectorAll('.lles')].map(r => ({ n: r.querySelector('.lles-n').textContent, done: r.classList.contains('done'), btn: r.querySelector('[data-play]').textContent, tag: r.querySelector('.tag, .gold-t')?.textContent || '' })));
+              await page.click(`[data-play="${L.i}"]`);
+              const fr = await page.waitForSelector('.launch-ov iframe', { timeout: 5000 }).then(() => true, () => false);
+              ok(`${tag} 點 launch 課 → 外框`, fr); if (!fr) continue;
+              const want = fileURL(`lab/physopt/${pg}.html`);
+              // 等外框導到這一頁（file:// 跨來源，不能從父頁讀 iframe 的 location，改看 Playwright 的 frame 清單）
+              let frame = null;
+              for (let t = 0; t < 40 && !frame; t++) { frame = page.frames().find(f => f.parentFrame() === page.mainFrame() && f.url() === want) || null; if (!frame) await page.waitForTimeout(200); }
+              const fready = frame ? await frame.waitForFunction(() => window.LAB && LAB.ready, null, { timeout: 15000 }).then(() => true, () => false) : false;
+              ok(`${tag} 外框載入 ${pg}.html（非 sandbox srcdoc）`, fready && await page.evaluate(src => { const f = document.querySelector('.launch-ov iframe'); return !f.hasAttribute('sandbox') && !f.hasAttribute('srcdoc') && f.getAttribute('src') === src && !!document.querySelector('.launch-ov a[target=_blank]') && !!document.querySelector('.launch-ov .launch-x'); }, `lab/physopt/${pg}.html`));
+              if (fready) { await frame.waitForTimeout(400); const cs = await frame.evaluate(canvasStat); ok(`${tag} 外框內畫布有內容`, cs.colors >= 4, JSON.stringify(cs)); }
+              const box = await page.evaluate(() => { const r = document.querySelector('.launch-ov').getBoundingClientRect(); return r.width >= innerWidth - 1 && r.height >= innerHeight - 1 && document.documentElement.scrollWidth <= innerWidth + 1; });
+              ok(`${tag} 外框全螢幕`, box);
+              if (mode === 'desktop') await page.screenshot({ path: path.join(SHOT, `physopt3d-app-${pg}.png`) });
+              // 三種關閉方式輪流：頁面內「回到課程」、✕、Esc（4 課 × 2 寬度都會輪到）
+              const how = ['back', 'x', 'esc'][(k + (mode === 'mobile' ? 1 : 0)) % 3];
+              if (how === 'back' && fready) await frame.click('#back'); else if (how === 'x' || how === 'back') await page.click('.launch-x'); else await page.keyboard.press('Escape');
+              await page.waitForTimeout(250);
+              const after = await page.evaluate(({ id, lid }) => { const D = JSON.parse(localStorage.getItem(SKEY('learn'))); const row = [...document.querySelectorAll('.lles')].find(r => r.querySelector('[data-play]') && LEARN_UI.packs.find(x => x.id === id).lessons[+r.querySelector('[data-play]').dataset.play].id === lid); return { ov: !!document.querySelector('.launch-ov'), list: !!document.querySelector('#lBack'), seen: !!row && row.textContent.includes('已看過'), les: D.les, last: D.last, ovf: document.documentElement.style.overflow }; }, { id: unit, lid });
+              ok(`${tag} 關閉（${how}）回到課程列表`, !after.ov && after.list && after.ovf !== 'hidden', JSON.stringify({ ov: after.ov, list: after.list, ovf: after.ovf }));
+              const lk = unit + '/' + lid, mine = after.les[lk];
+              ok(`${tag} 記成已看過`, after.seen && mine && mine.done === 1, JSON.stringify({ seen: after.seen, mine }));
+              const changed = Object.keys({ ...before.les, ...after.les }).filter(x => x !== lk && JSON.stringify(before.les[x]) !== JSON.stringify(after.les[x]));
+              ok(`${tag} 不改其他課的進度、不改「繼續上次的課」`, !changed.length && JSON.stringify(before.last) === JSON.stringify(after.last), JSON.stringify({ changed, before: before.last, after: after.last }));
+              const rowsAfter = await page.evaluate(() => [...document.querySelectorAll('.lles')].map(r => ({ n: r.querySelector('.lles-n').textContent, done: r.classList.contains('done'), btn: r.querySelector('[data-play]').textContent, tag: r.querySelector('.tag, .gold-t')?.textContent || '' })));
+              const diffRows = rowsAfter.map((r, i) => i === L.i ? null : JSON.stringify(r) === JSON.stringify(rowsBefore[i]) ? null : i).filter(x => x !== null);
+              ok(`${tag} 課程列表其他課的編號與狀態不變`, rowsAfter.length === rowsBefore.length && !diffRows.length, JSON.stringify({ diffRows, before: rowsBefore.length, after: rowsAfter.length }));
+            }
+            // 文字課的編號跳過 launch 課；種下的進度照常顯示
+            await page.evaluate(id => App.go('learn', { pack: id }), unit);
+            const nums = await page.evaluate(id => { const p = LEARN_UI.packs.find(x => x.id === id); return [...document.querySelectorAll('.lles')].map((r, i) => ({ id: p.lessons[i].id, launch: !!p.lessons[i].launch, n: r.querySelector('.lles-n').textContent, done: r.classList.contains('done'), btn: r.querySelector('[data-play]').textContent, tag: r.querySelector('.tag, .gold-t')?.textContent || '' })); }, unit);
+            const texts = nums.filter(r => !r.launch);
+            ok(`${ftag} 文字課編號 1..N 連續（跳過 launch 課）`, texts.every((r, i) => r.n === String(i + 1)) && nums.filter(r => r.launch).every(r => r.n === '⚡'), JSON.stringify(nums.map(r => r.n)));
+            ok(`${ftag} 文字課狀態：第 1 課重溫、第 2 課進行中`, texts[0] && texts[0].done && /重溫/.test(texts[0].btn) && texts[1] && /進行中 2\//.test(texts[1].tag) && /繼續/.test(texts[1].btn), JSON.stringify(texts.slice(0, 2)));
+            const lp = await page.evaluate(id => { const a = LEARN_UI.lessonPacks.find(x => x.id === id), p = LEARN_UI.packs.find(x => x.id === id); return a && { noLaunch: a.lessons.every(l => !l.launch), n: a.lessons.length, total: p.lessons.length, launches: p.lessons.filter(l => l.launch).length }; }, unit);
+            ok(`${ftag} lessonPacks 不含 launch 課`, lp && lp.noLaunch && lp.n === lp.total - lp.launches && lp.launches === 4, JSON.stringify(lp));
+          }
         }
         // 舊課照常能開；進度統計不含 launch 課；知識筆記、複習、營地不出錯
         const tail = await page.evaluate(async unit => {

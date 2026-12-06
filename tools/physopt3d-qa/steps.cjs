@@ -9,7 +9,9 @@
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), url = require('url');
 const ROOT = path.resolve(__dirname, '..', '..');
-const EXPECT = { _template: { s1: 2 }, u6: {}, u7: { s3: 3 }, u8: { s3: 2, s5: 3 }, u9: { s1: 3, s3: 4, s5: 3 }, u10: { s1: 3, s3: 3, s5: 3 }, u11: { s3: 3, s4: 3 }, u12: { s1: 3, s2: 3, s5: 3 } };
+const EXPECT = { _template: { s1: 2 }, u6: {}, u7: { s3: 3 }, u8: { s3: 2, s5: 3 }, u9: { s1: 3, s3: 4, s5: 3 }, u10: { s1: 3, s3: 3, s5: 3 }, u11: { s3: 3, s4: 3 }, u12: { s1: 3, s2: 3, s5: 3 },
+  // 期末考點總整理（2026-12-06，依各頁 <ol class="steps"> 實際步數）
+  'final-a': { s1: 3, s2: 3, s3: 5, s6: 3 }, 'final-b': { s1: 3, s2: 3, s3: 3, s4: 5, s5: 3 }, 'final-c': { s1: 3, s2: 3, s3: 3, s4: 3, s5: 4 }, 'final-d': { s1: 3, s2: 4, s3: 3 } };
 const args = process.argv.slice(2), NOSHOT = args.includes('--no-shot');
 const sel = args.filter(a => !a.startsWith('--')), PAGES = sel.length ? sel : Object.keys(EXPECT);
 const fileURL = rel => url.pathToFileURL(path.join(ROOT, rel)).href;

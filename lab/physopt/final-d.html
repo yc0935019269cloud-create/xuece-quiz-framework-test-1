@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>期末快速複習：幾何光學回頭考｜生理光學</title>
+<style>
+/* LAB-CSS-BEGIN（7 頁共用，請勿個別修改；要改請改 _template.html 再同步） */
+:root { --bg:#0b1020; --panel:#141b33; --panel2:#1b2444; --line:#2b3763; --text:#eef2ff; --dim:#9aa7cc; --gold:#ffd166; --cyan:#6ee7ff; --red:#ff7b7b; --green:#7bed9f; --violet:#b9a2ff; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+button, input, select { font: inherit; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(11,16,32,.94); border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 16px; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 10px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--cyan); }
+.btn.gold { background: var(--gold); color: #1b1300; border-color: var(--gold); font-weight: 700; }
+.top .askai { flex: none; border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
+.aitip { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30; max-width: 520px; margin: 0 auto; padding: 10px 14px; background: var(--panel2); border: 1px solid var(--cyan); border-radius: 12px; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+.aitip a { color: var(--cyan); }
+.nav { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; position: sticky; top: 49px; z-index: 19; background: rgba(11,16,32,.94); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { flex: none; color: var(--dim); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+.nav a.on { color: #1b1300; background: var(--gold); border-color: var(--gold); }
+main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
+.hero { padding: 18px 4px 4px; }
+.hero h2 { margin: 0 0 4px; font-size: 24px; }
+.hero p { margin: 0; color: var(--dim); }
+.idea { margin: 22px 0 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 100px; }
+.idea > h2 { margin: 0 0 2px; font-size: 21px; }
+.idea > h2 .no { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 8px; border-radius: 50%; background: var(--gold); color: #1b1300; font-size: 17px; vertical-align: 2px; }
+.take { margin: 4px 0 12px; font-size: 18px; }
+.take b, .ex b.hl, .formula b { color: var(--gold); }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; background: #070b18 center / cover no-repeat; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.stage .pp { position: absolute; right: 8px; bottom: 8px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20,27,51,.85); color: var(--text); cursor: pointer; }
+.stage .hint { position: absolute; left: 10px; bottom: 8px; z-index: 2; font-size: 12px; color: var(--dim); pointer-events: none; }
+.stage .nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--dim); }
+.stage.flash { animation: flash .7s; }
+@keyframes flash { 0% { box-shadow: 0 0 0 0 var(--gold); } 40% { box-shadow: 0 0 0 5px var(--gold); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 2px 0; font-size: 13px; color: var(--dim); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.formula { margin: 14px 0 6px; padding: 12px 10px; text-align: center; font-size: clamp(22px, 5.6vw, 34px); line-height: 1.35; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; background: var(--panel2); border-radius: 12px; overflow-wrap: anywhere; }
+.formula small { display: block; margin-top: 4px; font: 14px/1.5 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--dim); }
+.formula i, .ex i.v { font-style: italic; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .25em .05em; }
+.fr > span:last-child { padding: .05em .25em 0; }
+.ctls { display: grid; gap: 8px; margin: 12px 0 4px; }
+.ctl { display: grid; grid-template-columns: minmax(96px, auto) 1fr minmax(84px, auto); align-items: center; gap: 10px; }
+.ctl > span:first-child { color: var(--dim); font-size: 15px; }
+.ctl output { text-align: right; font-variant-numeric: tabular-nums; color: var(--cyan); font-weight: 700; white-space: nowrap; }
+.ctl input[type=range] { width: 100%; min-width: 0; accent-color: var(--gold); height: 28px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.seg button.on { background: var(--cyan); border-color: var(--cyan); color: #04202a; font-weight: 700; }
+.out { margin: 10px 0 0; padding: 10px 12px; border-left: 4px solid var(--cyan); background: rgba(110,231,255,.08); border-radius: 0 10px 10px 0; font-size: 17px; }
+.out b { color: var(--cyan); font-variant-numeric: tabular-nums; }
+.ex { margin: 14px 0 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; background: rgba(255,209,102,.05); }
+.ex h3 { margin: 0 0 4px; font-size: 16px; color: var(--gold); }
+.ex .src { font-size: 13px; color: var(--dim); font-weight: 400; margin-left: 6px; }
+.ex p { margin: 4px 0; }
+.ex ol { margin: 6px 0; padding-left: 1.4em; }
+.ex li { margin: 3px 0; }
+.ex .ans { font-weight: 700; color: var(--green); }
+.ex .see { margin-top: 6px; }
+.ex details > summary { cursor: pointer; color: var(--cyan); margin: 6px 0; }
+.note { color: var(--dim); font-size: 14px; }
+.sumup { margin: 26px 0 0; padding: 16px; border: 1px solid var(--gold); border-radius: 16px; }
+.sumup h2 { margin: 0 0 6px; font-size: 20px; }
+.sumup ul { margin: 0; padding-left: 1.3em; }
+/* 小步驟：一格拆成幾個循序漸進的小動畫（section 內放 <ol class="steps">，見下方範例） */
+[hidden] { display: none !important; }
+ol.steps { display: none; }
+.stepbar { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; }
+.stepbar .btn:disabled { opacity: .35; cursor: default; border-color: var(--line); }
+.stepinfo { flex: 1; min-width: 0; text-align: center; font-size: 15px; line-height: 1.35; }
+.stepinfo b { color: var(--gold); margin-right: 6px; white-space: nowrap; }
+.steppips { display: flex; justify-content: center; gap: 6px; margin-top: 4px; }
+.steppips i { width: 26px; height: 6px; border-radius: 3px; background: var(--line); cursor: pointer; }
+.steppips i.done { background: var(--cyan); }
+.steppips i.on { background: var(--gold); }
+.stepsay { margin: 8px 0 0; padding: 10px 12px; border-left: 4px solid var(--gold); background: rgba(255,209,102,.08); border-radius: 0 10px 10px 0; font-size: 17px; }
+.stepsay b { color: var(--gold); }
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .idea { padding: 12px; border-radius: 12px; }
+  .stage { aspect-ratio: 3 / 2; }
+  .ctl { grid-template-columns: 1fr auto; }
+  .ctl input[type=range] { grid-column: 1 / -1; grid-row: 2; }
+  .top h1 { font-size: 14px; }
+  .top { gap: 6px; padding: 8px; }
+  .top .btn { padding: 7px 9px; }
+  .stepbar .btn { padding: 7px 8px; font-size: 14px; }
+  .stepinfo { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage.flash { animation: none; } }
+/* LAB-CSS-END */
+</style>
+<style>
+/* 這一頁自己的樣式 */
+.tag { display: inline-block; margin: 2px 0 8px; padding: 1px 10px; font-size: 13px; line-height: 1.6; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; }
+.quote { margin: 0 0 10px; padding: 6px 10px; font-size: 14px; color: var(--dim); border-left: 3px solid var(--line); }
+table.memo { width: 100%; border-collapse: collapse; margin: 12px 0 0; font-size: 15px; table-layout: fixed; }
+table.memo th, table.memo td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+table.memo th { background: var(--panel2); color: var(--dim); font-weight: 600; }
+table.memo td:first-child { color: var(--gold); }
+table.memo b { color: var(--cyan); }
+.skip { margin: 12px 0 0; color: var(--dim); font-size: 15px; }
+.why { margin: 0 0 12px; padding: 8px 12px; font-size: 15px; line-height: 1.65; background: rgba(110,231,255,.06); border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; }
+.why b { color: var(--cyan); }
+@media (max-width: 560px) { table.memo { font-size: 13.5px; } table.memo th, table.memo td { padding: 4px 5px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="btn" id="back" type="button">← 回到課程</button>
+  <h1>⚡ 期末快速複習：幾何光學回頭考（單元三～五）</h1>
+</header>
+<nav class="nav" id="nav" aria-label="核心觀念"></nav>
+<main>
+  <div class="hero">
+    <h2>期末約 1/3 回頭考幾何光學，先掃這 3 件事</h2>
+    <p>每一格：先看動畫 → 一句話 → 公式／必背表 → 拉拉桿 → 老師考過的題目。</p>
+    <p class="note">符號照教材：<b>左負右正</b>（光由左往右）；算屈光力或聚散度時，半徑、焦距、物距、像距用<b>公尺</b>，結果是 <b>D</b>；稜鏡度與稜鏡效應的<b>離軸距離用公分</b>。</p>
+  </div>
+
+  <!-- 1 薄透鏡 -->
+  <section class="idea" id="s1" data-scene="s1" data-short="薄透鏡">
+    <h2><span class="no">1</span>薄透鏡：先列 U、P，再算 V</h2>
+    <p class="take">先把已知寫成帶正負號的數字（<b>U、P</b>），再用 <b>V = U + P</b>；算完用口訣驗算：<b>1 倍焦距分實像／虛像，2 倍焦距分放大／縮小</b>。</p>
+    <p class="tag">🧑‍🏫 老師說要記｜出處：9/22 逐字稿第 4–5 行；9/9 00:25:31–00:26:37</p>
+    <p class="quote">老師原話：「一倍的焦距它決定它是實像還是虛像，兩倍的焦距決定像放大還是縮小……考試的時候可以用，可以去對照你算出來的放大率」</p>
+    <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="列已知：U 與 P">物體發出的光到透鏡時有多發散？<b>U = 1 / u</b>（u 換成公尺，物在左邊為負）。透鏡自己的度數是 <b>P</b>。先把這兩個數字寫下來。</li>
+      <li data-t="V = U + P 找像">透鏡只做一件事：把聚散度<b>加上 P</b>。V &gt; 0 光會聚、在右邊成<b>實像</b>；V &lt; 0 光發散、在左邊看到<b>虛像</b>；像距 v = 1 / V。</li>
+      <li data-t="口訣驗算">正透鏡＋實物：物距比 <b>f</b> 遠是實像、比 f 近是虛像；物距比 <b>2f</b> 遠縮小、剛好 2f 等大、在 f～2f 放大。用它檢查算出來的 m = U / V。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#ffd166"></i>物體與入射光</span><span data-step="2+"><i style="background:#6ee7ff"></i>出射光與像（虛線＝反向延長）</span><span><i style="background:#b9a2ff"></i>焦點 F、2F</span><span data-step="3"><i style="background:#7bed9f"></i>目前物體所在的區域</span><span>（以焦距為刻度示意，高度示意）</span></div>
+    <div class="formula" data-step="1"><i>U</i> = <span class="fr"><span>1</span><span><i>u</i></span></span><small>U 入射聚散度（D）；u 物距（公尺；物在透鏡左方＝負，所以實物的 U 一定是負的＝發散）；P 透鏡屈光力（D；凸透鏡＋、凹透鏡−）</small></div>
+    <div class="formula" data-step="2"><i>V</i> = <i>U</i> + <i>P</i>　→　<i>v</i> = <span class="fr"><span>1</span><span><i>V</i></span></span><small>V 出射聚散度（D）；v 像距（公尺，透鏡右方＋、左方−）。V &gt; 0 右方實像；V &lt; 0 左方虛像；V = 0 像在無限遠</small></div>
+    <div class="formula" data-step="3"><i>m</i> = <span class="fr"><span><i>U</i></span><span><i>V</i></span></span>　像高 = <i>m</i> × 物高<small>m 橫向放大率（沒有單位）：m &lt; 0 倒立、m &gt; 0 正立；|m| &gt; 1 放大、&lt; 1 縮小</small></div>
+    <p class="why"><b>聚散度</b>＝光走到某個位置時「有多會聚或多發散」，數字＝1 ÷ 距離（公尺），單位 D；正＝會聚、負＝發散。<b>U</b> 是光進透鏡前的聚散度，<b>V</b> 是出透鏡後的聚散度。為什麼是相加：透鏡的度數 P 就是它能把光「多彎折」多少，所以出去的 = 進來的 + 透鏡加的。</p>
+    <p class="why" data-step="3">口訣為什麼成立（f = 1/P）：物剛好在 f → U = −P → V = 0，光平行出去、不成像，所以 f 是實像／虛像的分界；物剛好在 2f → U = −P/2 → V = +P/2 → m = −1，像和物一樣大，所以 2f 是放大／縮小的分界。</p>
+    <table class="memo" data-step="3">
+      <tr><th style="width:34%">物在哪（正透鏡＋實物）</th><th>成什麼像</th></tr>
+      <tr><td>比 2f 遠</td><td>倒立・<b>縮小</b>・實像</td></tr>
+      <tr><td>剛好 2f</td><td>倒立・<b>等大</b>・實像（像也在對側 2f）</td></tr>
+      <tr><td>f 與 2f 之間</td><td>倒立・<b>放大</b>・實像</td></tr>
+      <tr><td>剛好 f</td><td>不成像（出射光平行）</td></tr>
+      <tr><td>比 f 近</td><td>正立・放大・<b>虛像</b>（放大鏡）</td></tr>
+    </table>
+    <div class="ctls">
+      <label class="ctl"><span>物距 u</span><input type="range" data-p="u" min="-60" max="-2" step="1" value="-30"><output data-o="u" data-unit=" cm"></output></label>
+      <label class="ctl"><span>透鏡度數 P</span><input type="range" data-p="P" min="5" max="20" step="0.5" value="8"><output data-o="P" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl" data-step="3"><span>物高</span><input type="range" data-p="O" min="1" max="30" step="1" value="10"><output data-o="O" data-unit=" cm"></output></label>
+    </div>
+    <p class="out" data-step="1">u = <b data-r="um"></b> m　→　U = 1/u = <b data-r="U"></b> D；P = <b data-r="Pd"></b> D</p>
+    <p class="out" data-step="2">V = U + P = <b data-r="V"></b> D　→　v = 1/V = <b data-r="v"></b></p>
+    <p class="out" data-step="3">U = <b data-r="U"></b> D、P = <b data-r="Pd"></b> D、V = <b data-r="V"></b> D<br>f = <b data-r="f"></b>、2f = <b data-r="f2"></b>：<b data-r="zone"></b><br>v = <b data-r="v"></b>　m = U/V = <b data-r="m"></b>　像高 = <b data-r="I"></b></p>
+    <div class="ex">
+      <h3>例題 1（正著算：已知 u、P 求像）<span class="src">出處：老師期中考 第 11 題</span></h3>
+      <p>一個高度為 20 公分的物體，放在一個+20.00 D 的凸透鏡前方 10 公分，其成像何者正確？（A）與物體在鏡片的同側，為正立虛像，高度 20 公分（B）與物體在鏡片的同側，為正立虛像，高度 10 公分（C）與物體在鏡片的對側，為正立實像，高度 20 公分（D）與物體在鏡片的對側，為倒立實像，高度 20 公分</p>
+      <ol>
+        <li>列已知：P = +20.00 D；u = −10 cm = −0.10 m；物高 20 cm。</li>
+        <li>U = 1 / u = 1 / (−0.10 m) = −10.00 D。</li>
+        <li>V = U + P = −10.00 + 20.00 = +10.00 D（正的 → 會聚 → 實像）。</li>
+        <li>v = 1 / V = 1 / 10.00 = +0.10 m = +10 cm（透鏡右方＝物體的對側）。</li>
+        <li>m = U / V = −10.00 / +10.00 = −1（倒立、等大）；像高 = −1 × 20 cm = −20 cm（倒立 20 cm）。</li>
+        <li>口訣驗算：f = 1/20 m = 5 cm，物距 10 cm 剛好是 2f → 倒立・等大・實像，和算出來的 m = −1 一致。</li>
+      </ol>
+      <p class="ans">答：（D）與物體在鏡片的對側，為倒立實像，高度 20 公分</p>
+      <button class="btn gold see" type="button" data-set='{"u":-10,"P":20,"O":20}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2（反著問：已知物、像位置，用口訣判像）<span class="src">出處：老師期中考補考 第 12 題（原題 109 年第一次特考 第 11 題）</span></h3>
+      <p>當一物體放置在透鏡前 20 公分處，影像位在透鏡後 40 公分處，下列何者錯誤？（原題：109 年第一次特考 第 11 題）（A）透鏡度數為+7.50 D（B）影像為實像（real image）（C）影像為直立像（erect image）（D）影像比物體大</p>
+      <ol>
+        <li>列已知：物在透鏡前 → u = −20 cm = −0.20 m；像在透鏡後 → v = +40 cm = +0.40 m。</li>
+        <li>U = 1 / u = 1 / (−0.20 m) = −5.00 D；V = 1 / v = 1 / (+0.40 m) = +2.50 D。</li>
+        <li>V = U + P 移項：P = V − U = 2.50 − (−5.00) = +7.50 D（A 對）。</li>
+        <li>口訣：f = 1 / 7.50 m ≈ 13.3 cm、2f ≈ 26.7 cm；物距 20 cm 落在 f～2f 之間 → 倒立・放大・實像（B、D 對）。</li>
+        <li>用 m 驗算：m = U / V = −5.00 / +2.50 = −2（負號＝倒立、2 倍＝放大），和口訣一致。</li>
+        <li>所以「直立像」是錯的。</li>
+      </ol>
+      <p class="ans">答：（C）影像為直立像</p>
+      <button class="btn gold see" type="button" data-set='{"u":-20,"P":7.5,"O":10}'>▶ 看動畫</button>
+    </div>
+  </section>
+
+  <!-- 2 厚透鏡三個屈光力 -->
+  <section class="idea" id="s2" data-scene="s2" data-short="厚透鏡">
+    <h2><span class="no">2</span>厚透鏡的三個屈光力：Pe、Pv、Pf</h2>
+    <p class="take">兩個面先各算 P₁、P₂；整片等於多強是 <b>Pe = P₁ + P₂ − d̄P₁P₂</b>；從後表面量的 <b>Pv</b> 分母用 <b>P₁</b>，從前表面量的 <b>Pf</b> 分母用 <b>P₂</b>。</p>
+    <p class="tag">📌 依期中範圍選的複習｜老師點名的是幾何光學會回頭考（1125-2 00:12:26）</p>
+    <p class="note">矩陣是期中計算題必考；期末老師沒有再明講考不考，這裡只複習選擇題算法（三個屈光力）。</p>
+    <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="兩個面">厚透鏡＝兩個折射面，中間隔一段玻璃。平行光先被<b>第一面 P₁</b> 折一次，在玻璃裡走一段，再被<b>第二面 P₂</b> 折一次。只把 P₁ + P₂ 相加是薄透鏡的近似。</li>
+      <li data-t="等效屈光力 Pe">把入射光和出射光延長，交在 <b>H₂（第二主平面）</b>：整片鏡片「等於」一片放在 H₂ 的薄透鏡。<b>Pe = P₁ + P₂ − d̄P₁P₂</b>，焦距 f<sub>e</sub> = 1/Pe 從 H₂ 量到 F₂。</li>
+      <li data-t="後頂點 Pv">驗度儀、眼鏡處方量的是 <b>Pv</b>：平行光從前面進來，從<b>後表面</b>量到 F₂。光先碰第一面，所以分母用 <b>P₁</b>：Pv = Pe / (1 − d̄P₁)。</li>
+      <li data-t="前頂點 Pf">反過來問：光要從 <b>F₁</b> 出發，出去才會平行。從<b>前表面</b>量到 F₁。把光倒過來想，先碰的是第二面，所以分母用 <b>P₂</b>：Pf = Pe / (1 − d̄P₂)。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#ffd166"></i>光線</span><span><i style="background:#7dd3fc"></i>厚透鏡（厚度畫成約化厚度 d̄，曲率示意）</span><span data-step="2"><i style="background:#7bed9f"></i>H₂ 與 f<sub>e</sub></span><span data-step="3"><i style="background:#ffd166"></i>f<sub>v</sub>（從後表面量）</span><span data-step="4"><i style="background:#ff7b7b"></i>f<sub>f</sub>（從前表面量）</span></div>
+    <div class="formula" data-step="1"><i>P</i><sub>1</sub> = <span class="fr"><span><i>n</i> − 1</span><span><i>r</i><sub>1</sub></span></span>　<i>P</i><sub>2</sub> = <span class="fr"><span>1 − <i>n</i></span><span><i>r</i><sub>2</sub></span></span><small>P₁、P₂ 前、後表面屈光力（D）；n 鏡片折射率；r₁、r₂ 前、後表面曲率半徑（公尺，球心在表面右邊＝正）；薄透鏡近似 P ≈ P₁ + P₂（忽略厚度）</small></div>
+    <div class="formula" data-step="2"><i>P</i><sub>e</sub> = <i>P</i><sub>1</sub> + <i>P</i><sub>2</sub> − <i>d̄</i><i>P</i><sub>1</sub><i>P</i><sub>2</sub><small>Pe 等效屈光力（D）；d 鏡片中心厚度、d̄ = d / n 約化厚度（都用公尺，d̄ 一定是正的）。雙凸／雙凹（P₁P₂ &gt; 0）厚度項是減；彎月形（P₁P₂ &lt; 0）厚度項變成「加」</small></div>
+    <div class="formula" data-step="3"><i>P</i><sub>v</sub> = <span class="fr"><span><i>P</i><sub>e</sub></span><span>1 − <i>d̄</i><i>P</i><sub>1</sub></span></span><small>Pv 後頂點屈光力（D）：分母用 P₁——平行光先被第一面折，再走過厚度</small></div>
+    <div class="formula" data-step="4"><i>P</i><sub>f</sub> = <span class="fr"><span><i>P</i><sub>e</sub></span><span>1 − <i>d̄</i><i>P</i><sub>2</sub></span></span><small>Pf 前頂點屈光力（中和力，D）：分母用 P₂——把光倒過來想，先碰到第二面；U₁ 是射進前表面的聚散度，要讓出射平行需 U₁ = −Pf</small></div>
+    <p class="why">為什麼要扣 d̄P₁P₂：屈光力＝光在高度 h 射入、被折的角度 ÷ h。第一面把光折向光軸，光在玻璃裡走一段 d̄ 後，到第二面時高度變成 h(1 − d̄P₁)，第二面能折的量就跟著變，所以不能直接 P₁ + P₂。為什麼有三個數字：三個都對，只是「從哪裡量焦距」不同——主平面、後表面、前表面。</p>
+    <table class="memo">
+      <tr><th style="width:24%">力量</th><th>回答什麼</th><th style="width:36%">公式</th></tr>
+      <tr><td>Pe 等效</td><td>整片等於多強的薄透鏡（從主平面量）</td><td>P₁ + P₂ − d̄P₁P₂</td></tr>
+      <tr><td>Pv 後頂點</td><td>平行光進來，從後表面量（處方、驗度儀）</td><td>Pe / (1 − d̄<b>P₁</b>)</td></tr>
+      <tr><td>Pf 前頂點</td><td>要平行出去，從前表面量（中和力）</td><td>Pe / (1 − d̄<b>P₂</b>)</td></tr>
+    </table>
+    <div class="ctls">
+      <label class="ctl"><span>第一面 P₁</span><input type="range" data-p="P1" min="2" max="20" step="0.25" value="12"><output data-o="P1" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl"><span>第二面 P₂</span><input type="range" data-p="P2" min="-2" max="6" step="0.25" value="-2"><output data-o="P2" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl" data-step="2+"><span>約化厚度 d̄</span><input type="range" data-p="db" min="1" max="15" step="0.25" value="10"><output data-o="db" data-unit=" mm"></output></label>
+    </div>
+    <p class="out" data-step="1">兩個面：P₁ = <b data-r="P1"></b> D、P₂ = <b data-r="P2"></b> D　→　薄透鏡近似 P₁ + P₂ = <b data-r="sum"></b> D（還沒算厚度）</p>
+    <p class="out" data-step="2">d̄ = <b data-r="dbm"></b> m　→　Pe = <b data-r="Pe3"></b> D（f<sub>e</sub> = <b data-r="fe"></b>，從 H₂ 量）</p>
+    <p class="out" data-step="3">Pe = <b data-r="Pe"></b> D　→　Pv = <b data-r="Pv"></b> D（f<sub>v</sub> = <b data-r="fv"></b>，從後表面量）</p>
+    <p class="out" data-step="4">Pe = <b data-r="Pe"></b> D　→　Pf = <b data-r="Pf"></b> D（f<sub>f</sub> = <b data-r="ff"></b>，從前表面量）；出射平行要 U₁ = <b data-r="U1"></b> D</p>
+    <div class="ex">
+      <h3>例題 1（正著算三個力量）<span class="src">出處：老師課堂題（單元四講義例題・重點 5、7、8）</span></h3>
+      <p>已知 P₁ = +16.00 D、P₂ = −2.00 D、d̄ = 0.00750 m。求 Pe、Pv、Pf，並寫出可使出射光平行的 U₁。</p>
+      <ol>
+        <li>兩個面已經給了：P₁ = +16.00 D、P₂ = −2.00 D；約化厚度 d̄ = 0.00750 m（已經是 d/n、已經是公尺）。</li>
+        <li>厚度項：d̄P₁P₂ = 0.00750 × 16 × (−2) = −0.24 D。</li>
+        <li>Pe = P₁ + P₂ − d̄P₁P₂ = 16 − 2 − (−0.24) = +14.24 D（P₁P₂ &lt; 0，厚度項變成加）。</li>
+        <li>Pv 分母用 P₁：1 − d̄P₁ = 1 − 0.00750 × 16 = 0.880 → Pv = 14.24 / 0.880 = +16.18 D。</li>
+        <li>Pf 分母用 P₂：1 − d̄P₂ = 1 − 0.00750 × (−2) = 1.015 → Pf = 14.24 / 1.015 = +14.03 D。</li>
+        <li>出射光要平行：U₁ = −Pf = −14.03 D（物在前頂點前方 1/14.03 m ≈ 7.13 cm）。</li>
+      </ol>
+      <p class="ans">答：Pe = +14.24 D、Pv = +16.18 D、Pf = +14.03 D、U₁ = −14.03 D</p>
+      <button class="btn gold see" type="button" data-set='{"P1":16,"P2":-2,"db":7.5}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2（反著問：已知 Pe 求厚度）<span class="src">出處：113 師高 21</span></h3>
+      <p>在空氣中的一個雙凸厚透鏡，其前表面屈光力為+2 D，後表面屈光力為+5D，透鏡折射率為1.6，等效屈光力為+6.875 D，則透鏡的厚度為何？（A）2 cm（B）3 cm（C）4 cm（D）5 cm</p>
+      <ol>
+        <li>列已知：P₁ = +2 D、P₂ = +5 D、n = 1.6、Pe = +6.875 D；要求的是真正的厚度 d。</li>
+        <li>代 Pe = P₁ + P₂ − d̄P₁P₂：6.875 = 2 + 5 − d̄ × 2 × 5 = 7 − 10d̄。</li>
+        <li>移項：10d̄ = 7 − 6.875 = 0.125 → d̄ = 0.0125 m（雙凸 P₁P₂ &gt; 0，厚度讓 Pe 變小，合理）。</li>
+        <li>d̄ 是約化厚度，換回真正厚度：d = d̄ × n = 0.0125 × 1.6 = 0.02 m = 2 cm。（忘了乘 n 會得到 1.25 cm，不在選項。）</li>
+      </ol>
+      <p class="ans">答：（A）2 cm</p>
+      <button class="btn gold see" type="button" data-set='{"step":2,"P1":2,"P2":5,"db":12.5}'>▶ 看動畫</button>
+    </div>
+  </section>
+
+  <!-- 3 稜鏡 -->
+  <section class="idea" id="s3" data-scene="s3" data-short="稜鏡偏移">
+    <h2><span class="no">3</span>稜鏡偏移：稜鏡度、δ ≈ (n − 1)A、稜鏡效應</h2>
+    <p class="take"><b>1 公尺外偏 1 公分＝1Δ</b>；薄稜鏡偏向角 <b>δ ≈ (n − 1)A</b>；透鏡偏心的<b>稜鏡效應</b>（Prentice 規則）<b>Z = c × F</b>（也寫成 Z = P·h），<b>c 用公分</b>。光偏基底、像偏頂端。</p>
+    <p class="tag">🧑‍🏫 老師說會考｜出處：1125-2 00:12:26–00:13:04；10/7 [02:07]、[15:16]</p>
+    <p class="quote">老師原話：「稜鏡的偏移會順勢考進去，所以大家是逃不掉的」「大家要記得它的角度變化是頂角乘上 n 之間的差」「記得除了稜鏡角是公分之外，其他全部都換成公尺來算」</p>
+    <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="稜鏡度的定義">稜鏡把光推偏：在 <b>1 公尺</b>外偏 <b>1 公分</b>，就是 <b>1Δ</b>。所以 Z = 偏移（cm）÷ 距離（m）＝ 100 × 偏移 ÷ 距離（同單位）。</li>
+      <li data-t="偏多少：δ ≈ (n − 1)A">光往<b>基底</b>（厚的那邊）偏，偏折角 <b>δ ≈ (n − 1)A</b>：頂角乘上「n 減 1」。眼睛沿光線往回看，影像往<b>頂端</b>跑。</li>
+      <li data-t="透鏡偏心：Z = c × F">視線沒有穿過光學中心，就像多戴一片稜鏡：<b>Z = c（公分）× F（D）</b>。正透鏡基底朝光學中心，負透鏡基底背對光學中心。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#ffd166"></i>光線</span><span><i style="background:#7dd3fc"></i>稜鏡／透鏡</span><span data-step="2"><i style="background:#b9a2ff"></i>看到的影像方向（虛線）</span><span data-step="3"><i style="background:#ff7b7b"></i>等效稜鏡的基底方向</span><span>（偏移與角度放大畫，示意）</span></div>
+    <div class="formula" data-step="1"><i>Z</i>（Δ）= <span class="fr"><span>偏移（cm）</span><span>距離（m）</span></span><small>Z 稜鏡度（Δ）；偏移用公分、距離用公尺（兩個同單位時寫成 Z = 100 × 偏移 ÷ 距離）。1Δ＝1 m 外偏 1 cm；Z = 100 tanδ，小角度 1° ≈ 1.75Δ</small></div>
+    <div class="formula" data-step="2"><i>δ</i> ≈ (<i>n</i> − 1) <i>A</i><small>δ 偏向角（度）；n 稜鏡折射率；A 頂角（度）。空氣中薄稜鏡、小角度的近似（精確的最小偏向角是 2·arcsin[n·sin(A/2)] − A，頂角小時兩者幾乎一樣）；和光從哪個高度進來無關；光一定往基底偏</small></div>
+    <div class="formula" data-step="3"><i>Z</i>（Δ）= <i>c</i>（cm）× |<i>F</i>|（D）<small>稜鏡效應（Prentice 規則）：c 視線離光學中心的距離（公分，5 mm 要寫成 0.5 cm）；F 透鏡度數（D，取絕對值算大小）；基底方向另外判斷：正透鏡基底朝光學中心、負透鏡背對光學中心</small></div>
+    <p class="why"><b>稜鏡度 Δ</b>＝稜鏡把光推偏多少，用「1 公尺外偏了幾公分」來數。<b>頂角 A</b>＝稜鏡尖端那個角；<b>基底</b>＝稜鏡厚的那一邊。為什麼是 n − 1：光會偏是因為玻璃和空氣（n = 1）的折射率不同，差越大偏越多。為什麼偏心的透鏡會有稜鏡效應：透鏡在高度 h 處把光折的量＝h × P，離光學中心越遠、度數越強，光被折得越多，就像多戴了一片稜鏡。</p>
+    <table class="memo">
+      <tr><th style="width:30%">要算什麼</th><th>公式／規則</th></tr>
+      <tr><td>稜鏡度</td><td>Z = 100 × 偏移 ÷ 距離（同單位）；<b>1 m 偏 1 cm = 1Δ</b></td></tr>
+      <tr><td>薄稜鏡偏向角</td><td>δ ≈ (n − 1)A（薄稜鏡近似）；光偏基底、<b>像偏頂端</b></td></tr>
+      <tr><td>透鏡偏心（稜鏡效應）</td><td>Z = c × F，<b>c 用公分</b>；正透鏡基底朝光學中心、負透鏡相反</td></tr>
+      <tr><td>稜鏡效益（≠ 稜鏡效應）</td><td>教材另一個名詞，一行帶過：L/(L + l)；看遠、隱形眼鏡 ≈ 100%，戴眼鏡看近會打折</td></tr>
+    </table>
+    <div class="ctls">
+      <label class="ctl" data-step="1"><span>距離</span><input type="range" data-p="L" min="0.5" max="5" step="0.5" value="2"><output data-o="L" data-unit=" m"></output></label>
+      <label class="ctl" data-step="1"><span>偏移</span><input type="range" data-p="y" min="0" max="40" step="1" value="4"><output data-o="y" data-unit=" cm"></output></label>
+      <label class="ctl" data-step="2"><span>頂角 A</span><input type="range" data-p="A" min="2" max="30" step="0.5" value="6"><output data-o="A" data-unit="°"></output></label>
+      <label class="ctl" data-step="2"><span>折射率 n</span><input type="range" data-p="n" min="1.4" max="1.9" step="0.01" value="1.5"><output data-o="n"></output></label>
+      <label class="ctl" data-step="3"><span>透鏡度數 F</span><input type="range" data-p="F" min="-10" max="10" step="0.25" value="-5"><output data-o="F" data-unit=" D" data-sign="1"></output></label>
+      <label class="ctl" data-step="3"><span>視線在光心上方 c</span><input type="range" data-p="c" min="-10" max="10" step="0.5" value="4"><output data-o="c" data-unit=" mm" data-sign="1"></output></label>
+    </div>
+    <p class="out" data-step="1">Z = 偏移 ÷ 距離 = <b data-r="Zdef"></b></p>
+    <p class="out" data-step="2">δ ≈ (n − 1)A = <b data-r="delta"></b>　≈ <b data-r="Zdel"></b>（Z = 100 tanδ）</p>
+    <p class="out" data-step="3">c = <b data-r="ccm"></b>　→　Z = c × |F| = <b data-r="Zp"></b>，<b data-r="base"></b></p>
+    <div class="ex">
+      <h3>例題 1（偏向角 δ ≈ (n − 1)A）<span class="src">出處：老師期中考補考 第 25 題（原題 110 師高 25）</span></h3>
+      <p>光線在空氣中經過一折射率為 1.6，頂角（apical angle）為 8° 的薄稜鏡時，其最小偏向角（minimal angle of deviation）為何？（原題：110 年高考 第 25 題）（A）12.8°（B）4.8°（C）2°（D）0.8°</p>
+      <ol>
+        <li>列已知：n = 1.6、A = 8°，在空氣中的薄稜鏡。</li>
+        <li>n − 1 = 1.6 − 1 = 0.6。</li>
+        <li>薄稜鏡近似：δ ≈ (n − 1)A = 0.6 × 8° = 4.8°。（12.8° 是忘了減 1，直接 1.6 × 8°。）精確最小偏向角 2·arcsin(1.6·sin 4°) − 8° ≈ 4.82°，仍是 B。</li>
+        <li>（補充，題目沒問）換成稜鏡度：Z = 100 × tan 4.8° ≈ 8.40Δ——角度和稜鏡度是同一個偏折的兩種單位。</li>
+      </ol>
+      <p class="ans">答：（B）4.8°</p>
+      <button class="btn gold see" type="button" data-set='{"step":2,"A":8,"n":1.6}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2（稜鏡效應 Z = c × F，c 用公分）<span class="src">出處：106 生特 16</span></h3>
+      <p>將一+4.00DS 球面透鏡的光心向下移5 mm，則在視軸處產生的稜鏡效果為何？（公式：PΔ=CF，稜鏡度=Δ）（A）20Δ（基底朝下）（B）2Δ（基底朝下）（C）2Δ（基底朝上）（D）20Δ（基底朝上）</p>
+      <ol>
+        <li>光心往下移 5 mm → 視線在光心<b>上方</b> 5 mm。</li>
+        <li>換成公分：c = 5 mm = 0.5 cm（稜鏡用公分）。</li>
+        <li>Z = c × F = 0.5 × 4.00 = 2.00Δ。（20Δ 是把 5 mm 直接當 5 代入。）</li>
+        <li>方向：正透鏡的基底朝光學中心；光心在視線下方 → 基底朝下。</li>
+      </ol>
+      <p class="ans">答：（B）2Δ（基底朝下）</p>
+      <button class="btn gold see" type="button" data-set='{"step":3,"F":4,"c":5}'>▶ 看動畫</button>
+    </div>
+  </section>
+
+  <div class="sumup">
+    <h2>一分鐘總整理</h2>
+    <ul>
+      <li>薄透鏡：先列 U = 1/u、P，再 V = U + P、v = 1/V、m = U/V；用「1 倍焦距分實虛、2 倍焦距分大小」驗算。</li>
+      <li>厚透鏡：Pe = P₁ + P₂ − d̄P₁P₂（d̄ = d/n）；Pv 分母用 P₁、Pf 分母用 P₂；處方與驗度儀量 Pv。</li>
+      <li>稜鏡：1 m 偏 1 cm = 1Δ；薄稜鏡 δ ≈ (n − 1)A；透鏡偏心的稜鏡效應 Z = c(cm) × F；光偏基底、像偏頂端。</li>
+    </ul>
+    <p class="skip">🚫 不用花時間：光闌（國考不太考）、行列式／反矩陣／相空間守恆（不用背）、厚稜鏡出射高度項（很少考）、合成稜鏡公式 100·Δn·g/D（不用背）；矩陣在國考題幾乎用不到。</p>
+  </div>
+</main>
+
+<script src="../../vendor/three/three.min.js"></script>
+<script>
+/* LAB-CORE-BEGIN（7 頁共用，請勿個別修改；要改請改 _template.html 再同步） */
+(function () {
+  'use strict';
+  var T = window.THREE;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var defs = {}, secs = {}, active = null, renderer = null, canvas = null, raf = 0, last = 0, clock = 0, paused = !!reduce, dirty = true, glFail = false, ro = null;
+  var LAB = window.LAB = { THREE: T, frames: 0, ready: false, reduce: !!reduce };
+  LAB.C = { bg: 0x070b18, ray: 0xffd166, ray2: 0x6ee7ff, lens: 0x7dd3fc, red: 0xff7b7b, green: 0x7bed9f, blue: 0x74b9ff, violet: 0xb9a2ff, white: 0xf8fafc, dim: 0x64748b, axis: 0x475569, retina: 0xffa8a8 };
+
+  /* ---------- 小工具 ---------- */
+  LAB.fmt = function (x, d) { if (!isFinite(x)) return x > 0 ? '∞' : x < 0 ? '−∞' : '—'; var s = Number(x).toFixed(d == null ? 2 : d); if (/^-0(\.0*)?$/.test(s)) s = s.slice(1); return s.replace('-', '−'); };
+  LAB.sgn = function (x, d) { var s = LAB.fmt(x, d); return (x > 0 && s.charAt(0) !== '−' && isFinite(x) ? '+' : '') + s; };
+  LAB.clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+  function V(p) { return new T.Vector3(p[0], p[1], p[2] || 0); }
+  /* 折線：pts = [[x,y,z], …]；opt: {opacity, dashed} */
+  LAB.line = function (pts, color, opt) {
+    opt = opt || {};
+    var g = new T.BufferGeometry().setFromPoints(pts.map(V));
+    var m = opt.dashed ? new T.LineDashedMaterial({ color: color, dashSize: opt.dash || .12, gapSize: opt.gap || .1, transparent: true, opacity: opt.opacity == null ? 1 : opt.opacity })
+      : new T.LineBasicMaterial({ color: color, transparent: true, opacity: opt.opacity == null ? 1 : opt.opacity });
+    var l = new T.Line(g, m); if (opt.dashed) l.computeLineDistances(); return l;
+  };
+  LAB.setLine = function (l, pts) { l.geometry.dispose(); l.geometry = new T.BufferGeometry().setFromPoints(pts.map(V)); if (l.material.isLineDashedMaterial) l.computeLineDistances(); };
+  /* 粗一點的光線（圓管）：兩點之間 */
+  LAB.tube = function (a, b, color, r) { var m = new T.Mesh(new T.CylinderGeometry(r || .012, r || .012, 1, 8), new T.MeshBasicMaterial({ color: color, transparent: true })); LAB.setTube(m, a, b); return m; };
+  LAB.setTube = function (m, a, b) { var A = V(a), B = V(b), d = B.clone().sub(A), len = d.length() || 1e-6; m.position.copy(A).addScaledVector(d, .5); m.scale.set(1, len, 1); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); };
+  LAB.dot = function (color, r) { return new T.Mesh(new T.SphereGeometry(r || .05, 20, 14), new T.MeshBasicMaterial({ color: color })); };
+  /* 文字標籤（永遠面向鏡頭）；h = 場景單位的字高 */
+  LAB.text = function (str, opt) {
+    opt = opt || {};
+    var c = document.createElement('canvas'), tex = new T.CanvasTexture(c);
+    var sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    sp.userData = { c: c, tex: tex, color: opt.color || '#eef2ff', h: opt.h || .22 }; sp.renderOrder = 10;
+    LAB.setText(sp, str); return sp;
+  };
+  LAB.setText = function (sp, str) {
+    var u = sp.userData; if (u.str === str) return; u.str = str;
+    var c = u.c, x = c.getContext('2d'), fs = 56, font = '700 ' + fs + 'px "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif';
+    x.font = font; var w = Math.ceil(x.measureText(str).width) + 16;
+    var nw = Math.max(16, w); if (c.width !== nw || c.height !== fs + 20) u.tex.dispose();   // 畫布大小變了要丟掉舊貼圖，否則 WebGL 不會更新
+    c.width = nw; c.height = fs + 20; x = c.getContext('2d'); x.font = font; x.textBaseline = 'middle'; x.fillStyle = u.color; x.fillText(str, 8, c.height / 2);
+    u.tex.needsUpdate = true; sp.scale.set(u.h * c.width / c.height, u.h, 1);
+  };
+  /* 透鏡：壓扁的半透明球；光軸沿 x */
+  LAB.lens = function (h, thick, color) { var m = new T.Mesh(new T.SphereGeometry(1, 32, 20), new T.MeshPhongMaterial({ color: color || LAB.C.lens, transparent: true, opacity: .35, shininess: 90, depthWrite: false })); m.scale.set(thick || .12, h || 1, h || 1); return m; };
+  LAB.axis = function (x0, x1) { return LAB.line([[x0, 0, 0], [x1, 0, 0]], LAB.C.axis, { dashed: true, opacity: .8 }); };
+  LAB.arrow = function (from, to, color) { var a = V(from), d = V(to).sub(a), len = d.length() || 1e-6; return new T.ArrowHelper(d.normalize(), a, len, color, Math.min(.18, len * .3), Math.min(.1, len * .18)); };
+  LAB.setArrow = function (ar, from, to) { var a = V(from), d = V(to).sub(a), len = d.length() || 1e-6; ar.position.copy(a); ar.setDirection(d.normalize()); ar.setLength(len, Math.min(.18, len * .3), Math.min(.1, len * .18)); };
+
+  /* ---------- 場景註冊 ---------- */
+  /* def = { camera:{pos:[x,y,z], target:[x,y,z], fov, orbit}, animated, setup(S), update(S,P,t), compute(P) } */
+  LAB.scene = function (id, def) { defs[id] = def; };
+
+  function readP(sec) {
+    var P = {};
+    sec.el.querySelectorAll('[data-p]').forEach(function (el) {
+      var k = el.dataset.p;
+      if (el.classList.contains('seg')) { var on = el.querySelector('button.on') || el.querySelector('button'); P[k] = on ? on.dataset.v : ''; }
+      else if (el.type === 'checkbox') P[k] = el.checked ? 1 : 0;
+      else if (el.tagName === 'SELECT') P[k] = el.value;
+      else P[k] = parseFloat(el.value);
+    });
+    if (sec.steps) P.step = sec.step;
+    return P;
+  }
+  function decimals(el) { var s = String(el.step || '1'); return s.indexOf('.') < 0 ? 0 : s.split('.')[1].length; }
+  function refresh(sec) {
+    var P = sec.P = readP(sec);
+    sec.el.querySelectorAll('output[data-o]').forEach(function (o) {
+      var inp = sec.el.querySelector('input[data-p="' + o.dataset.o + '"]'); if (!inp) return;
+      var v = parseFloat(inp.value), d = o.dataset.fix != null ? +o.dataset.fix : decimals(inp);
+      o.textContent = (o.dataset.sign ? LAB.sgn(v, d) : LAB.fmt(v, d)) + (o.dataset.unit || '');
+    });
+    var def = defs[sec.id];
+    if (def && def.compute) {
+      var R = {}; try { R = def.compute(P, sec.el) || {}; } catch (e) { console.error(e); }
+      Object.keys(R).forEach(function (k) { sec.el.querySelectorAll('[data-r="' + k + '"]').forEach(function (n) { n.textContent = R[k]; }); });
+    }
+    dirty = true; kick(); aiPush();
+  }
+  function putP(sec, vals) {
+    Object.keys(vals).forEach(function (k) {
+      var el = sec.el.querySelector('[data-p="' + k + '"]'); if (!el) return;
+      if (el.classList.contains('seg')) el.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(vals[k])); });
+      else if (el.type === 'checkbox') el.checked = !!vals[k];
+      else el.value = vals[k];
+    });
+  }
+  function setP(sec, vals) {
+    // 有小步驟的格子：vals.step 換步驟（先套那一步的 data-preset，再套其餘數值）
+    if (sec.steps && vals.step != null) { sec.step = LAB.clamp(Math.round(+vals.step) || 1, 1, sec.steps.length); var ps = sec.steps[sec.step - 1].set; if (ps) putP(sec, ps); syncStep(sec); }
+    putP(sec, vals);
+    refresh(sec);
+  }
+  /* ---------- 小步驟：<ol class="steps"><li data-t="短標題" data-preset='{"k":v}'>這一步的一句話</li>…</ol>
+     同一格內任何元素加 data-step="2"、"2-3"、"2+"、"1,3" ＝只在那些步驟顯示；場景用 P.step（1 起算）決定畫什麼 ---------- */
+  function stepHit(spec, n) {
+    return String(spec).split(',').some(function (q) { q = q.trim(); var m = /^(\d+)\+$/.exec(q); if (m) return n >= +m[1]; m = /^(\d+)-(\d+)$/.exec(q); if (m) return n >= +m[1] && n <= +m[2]; return +q === n; });
+  }
+  function syncStep(sec) {
+    var n = sec.step, N = sec.steps.length, st = sec.steps[n - 1], el = sec.el, bar = el.querySelector('.stepbar');
+    el.dataset.stepNow = n;
+    el.querySelectorAll('[data-step]').forEach(function (x) { x.hidden = !stepHit(x.dataset.step, n); });
+    if (!bar) return;
+    bar.querySelector('.stepinfo > span').innerHTML = '<b>第 ' + n + ' ／ ' + N + ' 步</b>' + st.t;
+    bar.querySelectorAll('.steppips i').forEach(function (p, i) { p.className = i + 1 === n ? 'on' : i + 1 < n ? 'done' : ''; });
+    bar.querySelector('[data-go="prev"]').disabled = n <= 1; bar.querySelector('[data-go="next"]').disabled = n >= N;
+    el.querySelector('.stepsay').innerHTML = st.say;
+  }
+  function initSteps(sec) {
+    var ol = sec.el.querySelector('ol.steps'); if (!ol || !ol.children.length) return;
+    sec.steps = Array.prototype.map.call(ol.children, function (li) { var set = null; if (li.dataset.preset) { try { set = JSON.parse(li.dataset.preset); } catch (e) { console.error('data-preset 不是 JSON', li.dataset.preset); } } return { t: li.dataset.t || '', say: li.innerHTML.trim(), set: set }; });
+    sec.step = 1;
+    var pips = sec.steps.map(function (s, i) { return '<i data-go="' + (i + 1) + '" title="第 ' + (i + 1) + ' 步"></i>'; }).join('');
+    ol.insertAdjacentHTML('beforebegin', '<div class="stepbar" role="group" aria-label="小步驟"><button class="btn" type="button" data-go="prev">◀ 上一步</button><div class="stepinfo"><span></span><div class="steppips">' + pips + '</div></div><button class="btn gold" type="button" data-go="next">下一步 ▶</button></div><p class="stepsay" aria-live="polite"></p>');
+    if (sec.steps[0].set) putP(sec, sec.steps[0].set);
+    syncStep(sec);
+  }
+  LAB.set = function (id, vals) { if (secs[id]) setP(secs[id], vals); };
+  /* LAB.step(id) 讀目前第幾步（沒有小步驟＝0）；LAB.step(id, n) 換到第 n 步；LAB.steps(id) 總步數 */
+  LAB.step = function (id, n) { var sec = secs[id]; if (!sec || !sec.steps) return 0; if (n != null) setP(sec, { step: n }); return sec.step; };
+  LAB.steps = function (id) { var sec = secs[id]; return sec && sec.steps ? sec.steps.length : 0; };
+  LAB.get = function (id) { return secs[id] ? secs[id].P : null; };
+
+  /* ---------- WebGL：整頁只用一個 renderer，畫布搬到目前看的那一格 ---------- */
+  function initGL() {
+    if (renderer || glFail) return !!renderer;
+    try {
+      if (!T) throw new Error('three.js 沒有載入');
+      canvas = document.createElement('canvas');
+      renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(LAB.C.bg, 1);
+      canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); });
+      canvas.addEventListener('webglcontextrestored', function () { dirty = true; kick(); });
+      bindOrbit();
+    } catch (e) {
+      glFail = true; renderer = null; console.warn('WebGL 無法使用：', e && e.message);
+      Object.keys(secs).forEach(function (id) { var st = secs[id].stage; if (st && !st.querySelector('.nogl')) st.insertAdjacentHTML('beforeend', '<div class="nogl">這台裝置現在無法顯示 3D 動畫；下面的公式、拉桿與例題仍然可以用。</div>'); });
+    }
+    return !!renderer;
+  }
+  function build(sec) {
+    if (sec.S) return;
+    var def = defs[sec.id] || {}, cam = def.camera || {};
+    var scene = new T.Scene(), camera = new T.PerspectiveCamera(cam.fov || 40, 16 / 9, .05, 200);
+    var pos = cam.pos || [0, .8, 6], tg = cam.target || [0, 0, 0];
+    camera.position.set(pos[0], pos[1], pos[2]); camera.lookAt(tg[0], tg[1], tg[2]);
+    scene.add(new T.AmbientLight(0xffffff, .75)); var dl = new T.DirectionalLight(0xffffff, .9); dl.position.set(2, 4, 5); scene.add(dl);
+    var S = sec.S = { scene: scene, camera: camera, THREE: T, target: new T.Vector3(tg[0], tg[1], tg[2]), home: { pos: pos.slice(), tg: tg.slice() }, add: function (o) { scene.add(o); return o; } };
+    try { if (def.setup) def.setup(S, sec.P); } catch (e) { console.error(e); }
+  }
+  function size() {
+    if (!active || !renderer) return;
+    var w = active.stage.clientWidth, h = active.stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    var cam = active.S.camera; cam.aspect = w / h;
+    // 直式／窄畫面：自動拉遠，讓橫向的光路不會被裁掉
+    var def = defs[active.id] || {}, base = (def.camera && def.camera.fov) || 40, need = 16 / 9;
+    cam.fov = cam.aspect < need ? 2 * Math.atan(Math.tan(base * Math.PI / 360) * need / cam.aspect) * 180 / Math.PI : base;
+    cam.updateProjectionMatrix(); dirty = true;
+  }
+  function activate(sec) {
+    if (active === sec) return;
+    if (!initGL()) { active = sec; markNav(); aiPush(); return; }
+    if (active && active.stage && canvas.parentNode === active.stage) { try { active.stage.style.backgroundImage = 'url(' + canvas.toDataURL('image/jpeg', .8) + ')'; } catch (e) { } }
+    active = sec; build(sec);
+    sec.stage.insertBefore(canvas, sec.stage.firstChild);
+    if (ro) { ro.disconnect(); ro.observe(sec.stage); }
+    size(); dirty = true; markNav(); kick(); aiPush();
+  }
+  function markNav() { document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('on', !!active && a.getAttribute('href') === '#' + active.id); }); }
+  function frame(now) {
+    raf = 0;
+    if (!active || !renderer || document.hidden || !active.S) return;
+    var def = defs[active.id] || {}, moving = !paused && def.animated !== false;
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    if (moving) clock += dt;
+    if (moving || dirty) {
+      dirty = false;
+      try { if (def.update) def.update(active.S, active.P, clock); } catch (e) { console.error(e); }
+      renderer.render(active.S.scene, active.S.camera); LAB.frames++;
+    }
+    if (moving && active.onscreen) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && active && renderer && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  LAB.render = function () { dirty = true; kick(); };
+
+  /* 拖曳旋轉：滑鼠兩個方向都可以；觸控左右滑＝旋轉、上下滑＝捲動頁面；雙擊回到原本視角 */
+  function bindOrbit() {
+    var drag = null;
+    canvas.addEventListener('pointerdown', function (e) {
+      if (!active || !active.S) return; var def = defs[active.id] || {}; if (def.camera && def.camera.orbit === false) return;
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, touch: e.pointerType === 'touch' }; try { canvas.setPointerCapture(e.pointerId); } catch (er) { }
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id || !active || !active.S) return;
+      var S = active.S, off = S.camera.position.clone().sub(S.target), sph = new T.Spherical().setFromVector3(off);
+      sph.theta -= (e.clientX - drag.x) * .008; if (!drag.touch) sph.phi = LAB.clamp(sph.phi - (e.clientY - drag.y) * .008, .25, Math.PI - .25);
+      drag.x = e.clientX; drag.y = e.clientY;
+      S.camera.position.copy(S.target).add(new T.Vector3().setFromSpherical(sph)); S.camera.lookAt(S.target); dirty = true; kick();
+    });
+    var end = function (e) { if (drag && e.pointerId === drag.id) drag = null; };
+    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+    canvas.addEventListener('dblclick', function () { if (!active || !active.S) return; var S = active.S, h = S.home; S.camera.position.set(h.pos[0], h.pos[1], h.pos[2]); S.camera.lookAt(S.target); dirty = true; kick(); });
+  }
+
+  /* ---------- 問 AI：把「目前這一格」的文字、拉桿數值、算出的結果與畫面截圖交給外層網頁的 AI 助教（js/ai.js）。這一頁自己不連外、不放金鑰 ---------- */
+  var embedded = false, aiOn = false, aiTimer = 0;
+  try { embedded = !!window.parent && window.parent !== window; } catch (e) { }
+  function txt(el) {
+    if (!el) return '';
+    var c = el.cloneNode(true);
+    c.querySelectorAll('button, .no, .pp, .hint, canvas').forEach(function (n) { n.remove(); });
+    Array.prototype.slice.call(c.querySelectorAll('.fr')).reverse().forEach(function (f) { var a = f.children[0], b = f.children[1]; f.replaceWith(document.createTextNode('(' + (a ? a.textContent : '') + ')/(' + (b ? b.textContent : '') + ')')); });
+    c.querySelectorAll('sup').forEach(function (n) { n.insertAdjacentText('beforebegin', '^'); });
+    c.querySelectorAll('sub').forEach(function (n) { n.insertAdjacentText('beforebegin', '_'); });
+    c.querySelectorAll('small, li, p, h3, summary, br, div').forEach(function (n) { n.insertAdjacentText('beforebegin', '\n'); });
+    return c.textContent.replace(/[ \t 　]+/g, ' ').replace(/ *\n\s*/g, '\n').trim();
+  }
+  function ctlList(sec) {
+    var out = [];
+    sec.el.querySelectorAll('[data-p]').forEach(function (el) {
+      if (el.closest('[hidden]')) return;   // 這個小步驟沒顯示的拉桿不交給 AI
+      var row = el.closest('.ctl') || el.closest('label'), sp = row && row.querySelector('span'), name = sp && !sp.contains(el) && txt(sp) ? txt(sp) : (el.getAttribute('aria-label') || '選項 ' + el.dataset.p), val;
+      if (el.classList.contains('seg')) { var on = el.querySelector('button.on') || el.querySelector('button'); val = on ? on.textContent.trim() : ''; }
+      else if (el.type === 'checkbox') val = el.checked ? '開' : '關';
+      else if (el.tagName === 'SELECT') val = el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : el.value;
+      else { var o = sec.el.querySelector('output[data-o="' + el.dataset.p + '"]'); val = o && o.textContent ? o.textContent.trim() : el.value; if (el.type === 'range') val += '（可調範圍 ' + el.min + ' ～ ' + el.max + '）'; }
+      out.push({ key: el.dataset.p, name: name, value: val });
+    });
+    return out;
+  }
+  function shot(sec) {
+    if (!renderer || !canvas || canvas.parentNode !== sec.stage || !sec.S) return '';
+    try {
+      var def = defs[sec.id] || {}; if (def.update) def.update(sec.S, sec.P, clock); renderer.render(sec.S.scene, sec.S.camera);   // 先照目前數值重畫一張，截到的才是現在的畫面
+      var w = canvas.width, h = canvas.height, src = canvas; if (!w || !h) return '';
+      if (w > 1280) { var k = document.createElement('canvas'); k.width = 1280; k.height = Math.round(h * 1280 / w); k.getContext('2d').drawImage(canvas, 0, 0, k.width, k.height); src = k; }
+      return src.toDataURL('image/jpeg', .85);
+    } catch (e) { return ''; }
+  }
+  /* 回傳目前這一格的資訊（除錯也可以直接在主控台呼叫 LAB.aiCtx()）；noShot = true 不截圖 */
+  LAB.aiCtx = function (noShot) {
+    var ids = Object.keys(secs); if (!ids.length) return null;
+    var sec = active || secs[ids[0]], el = sec.el, h1 = document.querySelector('.top h1');
+    var all = function (q, max) { return Array.prototype.filter.call(el.querySelectorAll(q), function (n) { return !n.closest('[hidden]'); }).map(function (n) { var t = txt(n); return max && t.length > max ? t.slice(0, max) + '…' : t; }).filter(Boolean); };
+    var stp = sec.steps ? { i: sec.step, n: sec.steps.length, title: sec.steps[sec.step - 1].t, say: txt(el.querySelector('.stepsay')) } : null;
+    return {
+      v: 1, page: location.pathname.split('/').pop(), unit: h1 ? txt(h1).replace(/^⚡\s*/, '') : document.title,
+      id: sec.id, idx: ids.indexOf(sec.id) + 1, total: ids.length, title: txt(el.querySelector('h2')), take: txt(el.querySelector('.take')),
+      formula: all('.formula'), legend: all('.legend > span'), controls: ctlList(sec), results: all('.out'), examples: all('.ex', 900),
+      step: stp, paused: paused, shot: noShot ? '' : shot(sec)
+    };
+  };
+  function aiPost(act, id) { try { window.parent.postMessage({ type: 'lab-ai', act: act, id: id, ctx: LAB.aiCtx() }, '*'); } catch (e) { } }
+  function aiPush() { if (!aiOn || !embedded || !LAB.ready) return; clearTimeout(aiTimer); aiTimer = setTimeout(function () { aiPost('ctx'); }, 350); }
+  LAB.askAI = function () {
+    if (embedded) { aiOn = true; aiPost('open'); return; }
+    var t = document.querySelector('.aitip'); if (t) t.remove();
+    document.body.insertAdjacentHTML('beforeend', '<div class="aitip" role="status">💬 AI 助教要從「刷題地牢」的課程裡打開這一頁才能用：<a href="../../index.html">回到刷題地牢</a> → 學習模式 → 生理光學 → 這個單元的「3D 動畫」課。</div>');
+    t = document.querySelector('.aitip'); setTimeout(function () { if (t && t.parentNode) t.remove(); }, 9000);
+  };
+  window.addEventListener('message', function (e) { if (!embedded || e.source !== window.parent || !e.data || e.data.type !== 'lab-ai-req') return; aiOn = true; aiPost('ctx', e.data.id); });
+
+  /* ---------- 啟動 ---------- */
+  LAB.back = function () { if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'lab-close' }, '*'); } catch (e) { } } else location.href = '../../index.html'; };
+  LAB.goto = function (id) { var sec = secs[id]; if (!sec) return; activate(sec); sec.onscreen = true; kick(); };
+  LAB.init = function () {
+    if (LAB.ready) return;
+    var nav = document.getElementById('nav');
+    document.querySelectorAll('section.idea[data-scene]').forEach(function (el, i) {
+      var id = el.dataset.scene, stage = el.querySelector('.stage'), sec = secs[id] = { id: id, el: el, stage: stage, P: {}, onscreen: false, ratio: 0 };
+      if (!el.id) el.id = id;
+      if (nav) nav.insertAdjacentHTML('beforeend', '<a href="#' + el.id + '">' + (i + 1) + ' ' + (el.dataset.short || '') + '</a>');
+      if (stage) {
+        stage.insertAdjacentHTML('beforeend', '<span class="hint">拖曳可旋轉</span><button type="button" class="pp" aria-label="暫停或播放動畫"></button>');
+        stage.querySelector('.pp').addEventListener('click', function () { paused = !paused; syncPP(); dirty = true; kick(); });
+        var def = defs[id] || {}; if (def.camera && def.camera.orbit === false) stage.querySelector('.hint').remove();
+      }
+      el.addEventListener('input', function (e) { if (e.target.closest('[data-p]')) refresh(sec); });
+      el.addEventListener('change', function (e) { if (e.target.closest('[data-p]')) refresh(sec); });
+      initSteps(sec);
+      el.addEventListener('click', function (e) {
+        var go = e.target.closest('.stepbar [data-go]');
+        if (go && sec.steps) {
+          var g = go.dataset.go; setP(sec, { step: g === 'prev' ? sec.step - 1 : g === 'next' ? sec.step + 1 : +g }); activate(sec); sec.onscreen = true; kick();
+          if (stage) { stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash'); var r = stage.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
+          return;
+        }
+        var sb = e.target.closest('.seg[data-p] button'); if (sb) { sb.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === sb); }); refresh(sec); return; }
+        var b = e.target.closest('[data-set]'); if (!b) return;
+        var vals = {}; try { vals = JSON.parse(b.dataset.set); } catch (er) { console.error('data-set 不是 JSON', b.dataset.set); }
+        if (sec.steps && vals.step == null) vals.step = sec.steps.length;   // 例題的「看動畫」沒指定步驟＝直接到最後一步（完整動畫）
+        setP(sec, vals); activate(sec); sec.onscreen = true; kick();
+        if (stage) { stage.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash'); }
+      });
+      refresh(sec);
+    });
+    function syncPP() { document.querySelectorAll('.stage .pp').forEach(function (b) { b.textContent = paused ? '▶' : '⏸'; }); }
+    syncPP();
+    var back = document.getElementById('back'); if (back) back.addEventListener('click', LAB.back);
+    var top = document.querySelector('.top');
+    if (top && !document.getElementById('askai')) { top.insertAdjacentHTML('beforeend', '<button class="btn askai" id="askai" type="button" aria-label="問 AI 助教：這一格在講什麼">💬 問 AI</button>'); document.getElementById('askai').addEventListener('click', LAB.askAI); }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && window.parent !== window) LAB.back(); });
+    if (window.ResizeObserver) ro = new ResizeObserver(function () { size(); kick(); }); else window.addEventListener('resize', function () { size(); kick(); });
+    var ids = Object.keys(secs);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { var sec = secs[en.target.parentNode.dataset.scene]; if (sec) { sec.ratio = en.isIntersecting ? en.intersectionRatio : 0; sec.onscreen = en.isIntersecting; } });
+        var best = null; ids.forEach(function (id) { var s = secs[id]; if (s.ratio > 0 && (!best || s.ratio > best.ratio + .05)) best = s; });
+        if (best) activate(best);
+        if (active && active.onscreen) kick(); else stop();
+      }, { threshold: [0, .15, .3, .5, .7, .9] });
+      ids.forEach(function (id) { if (secs[id].stage) io.observe(secs[id].stage); });
+    } else if (ids.length) { secs[ids[0]].onscreen = true; activate(secs[ids[0]]); }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else { dirty = true; kick(); } });
+    window.addEventListener('pagehide', function () {
+      stop();
+      ids.forEach(function (id) { var S = secs[id].S; if (S) S.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); var m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(function (x) { if (x.map) x.map.dispose(); x.dispose(); }); }); secs[id].S = null; });
+      if (renderer) { renderer.dispose(); renderer = null; } active = null;
+    });
+    LAB.ready = true;
+  };
+  Object.defineProperty(LAB, 'active', { get: function () { return active ? active.id : null; } });
+  Object.defineProperty(LAB, 'paused', { get: function () { return paused; } });
+})();
+/* LAB-CORE-END */
+</script>
+<script>
+/* ===== 這一頁的場景（期末快速複習：幾何光學回頭考） =====
+ * 座標：光軸沿 x，光由左往右；y 向上；z 朝觀眾。compute(P) 只算數字；update(S,P,t) 只畫，兩者同一組算式。 */
+(function () {
+  var L = LAB, C = L.C, T = L.THREE;
+  function shapeOf(pts) { var sh = new T.Shape(); sh.moveTo(pts[0][0], pts[0][1]); for (var i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]); return sh; }
+  function fill(pts, color, op) { return new T.Mesh(new T.ShapeGeometry(shapeOf(pts)), new T.MeshBasicMaterial({ color: color, transparent: true, opacity: op == null ? .3 : op, side: T.DoubleSide, depthWrite: false })); }
+  function setFill(m, pts) { m.geometry.dispose(); m.geometry = new T.ShapeGeometry(shapeOf(pts)); }
+  /* 從 (x0,y0) 以斜率 k 畫到 x1，碰到 |y| = ym 就停 */
+  function seg(x0, y0, k, x1, ym) {
+    var y1 = y0 + k * (x1 - x0);
+    if (Math.abs(y1) > ym && k !== 0) { var yb = y1 > 0 ? ym : -ym; x1 = x0 + (yb - y0) / k; y1 = yb; }
+    return [[x0, y0, 0], [x1, y1, 0]];
+  }
+  /* 從 p 往 q 畫，超出方框（|x| ≤ xm、|y| ≤ ym）就截斷 */
+  function clipTo(p, q, xm, ym) {
+    var s = 1, dx = q[0] - p[0], dy = q[1] - p[1];
+    if (Math.abs(q[0]) > xm && dx) s = Math.min(s, ((q[0] > 0 ? xm : -xm) - p[0]) / dx);
+    if (Math.abs(q[1]) > ym && dy) s = Math.min(s, ((q[1] > 0 ? ym : -ym) - p[1]) / dy);
+    s = L.clamp(s, 0, 1); return [[p[0], p[1], 0], [p[0] + dx * s, p[1] + dy * s, 0]];
+  }
+  /* 手機窄畫面：3D 文字標籤放大 1.5 倍（只改大小，不改位置） */
+  function bigText(S) {
+    var k = window.innerWidth < 560 ? 1.5 : 1;
+    S.scene.traverse(function (o) { var u = o.userData; if (o.isSprite && u && u.c && u.h) o.scale.set(u.h * k * u.c.width / u.c.height, u.h * k, 1); });
+  }
+  function scene(id, def) { var up = def.update; def.update = function (S, P, t) { up(S, P, t); bigText(S); }; L.scene(id, def); }
+  function ends(m, pts) { L.setTube(m, pts[0], pts[1]); }
+  /* 量距離用的括號：兩端短直線＋中間線＋標籤 */
+  function bracket(S, color) {
+    var b = { line: S.add(L.line([[0, 0, 0], [1, 0, 0]], color)), a: S.add(L.line([[0, 0, 0], [0, 1, 0]], color)), b: S.add(L.line([[0, 0, 0], [0, 1, 0]], color)), t: S.add(L.text('', { color: '#' + color.toString(16).padStart(6, '0'), h: .26 })) };
+    b.set = function (x0, x1, y, str, show) {
+      [b.line, b.a, b.b, b.t].forEach(function (o) { o.visible = show; }); if (!show) return;
+      L.setLine(b.line, [[x0, y, 0], [x1, y, 0]]); L.setLine(b.a, [[x0, y - .09, 0], [x0, y + .09, 0]]); L.setLine(b.b, [[x1, y - .09, 0], [x1, y + .09, 0]]);
+      L.setText(b.t, str); b.t.position.set((x0 + x1) / 2, y - .24, 0);
+    };
+    return b;
+  }
+
+  /* ---------- 1 薄透鏡：V = U + P 與成像區域口訣 ---------- */
+  function thin(P) {
+    var f = 100 / P.P, U = 100 / P.u, V = U + P.P, flat = Math.abs(V) < 1e-9;
+    var a = Math.abs(P.u), eps = 1e-6 * f, zi;
+    if (Math.abs(a - 2 * f) < eps) zi = 'm2'; else if (a > 2 * f) zi = 0; else if (Math.abs(a - f) < eps) zi = 'm1'; else if (a > f) zi = 1; else zi = 2;
+    return { f: f, U: U, V: V, flat: flat, v: flat ? Infinity : 100 / V, m: flat ? NaN : U / V, zi: zi };
+  }
+  var ZONE = { 0: '物在 2f 外 → 倒立・縮小・實像', m2: '物剛好在 2f → 倒立・等大・實像', 1: '物在 f～2f → 倒立・放大・實像', m1: '物剛好在 f → 不成像（出射光平行）', 2: '物在 f 內 → 正立・放大・虛像' };
+  scene('s1', {
+    camera: { pos: [0, .15, 7.4], target: [0, .1, 0] },
+    compute: function (P) {
+      var r = thin(P), I = r.m * P.O;
+      return {
+        um: L.sgn(P.u / 100, 2), U: L.sgn(r.U, 2), Pd: L.sgn(P.P, 2), V: L.sgn(r.V, 2),
+        v: r.flat ? '無限遠（不成像）' : L.sgn(r.v, 1) + ' cm（' + (r.v > 0 ? '透鏡右方・實像' : '透鏡左方・虛像') + '）',
+        f: L.fmt(r.f, 1) + ' cm', f2: L.fmt(2 * r.f, 1) + ' cm', zone: ZONE[r.zi],
+        m: r.flat ? '—（像在無限遠）' : L.sgn(r.m, 2),
+        I: r.flat ? '—' : L.sgn(I, 1) + ' cm（' + (I < 0 ? '倒立 ' : '正立 ') + L.fmt(Math.abs(I), 1) + ' cm）'
+      };
+    },
+    setup: function (S) {
+      S.add(L.axis(-3.5, 3.5));
+      S.lens = S.add(L.lens(1.3, .1));
+      S.bands = [C.violet, C.ray, C.green].map(function (c) { var m = S.add(new T.Mesh(new T.PlaneGeometry(1, .34), new T.MeshBasicMaterial({ color: c, transparent: true, opacity: .25, depthWrite: false }))); return m; });
+      S.bandT = ['縮小實像', '放大實像', '虛像'].map(function (s) { return S.add(L.text(s, { color: '#eef2ff', h: .22 })); });
+      S.fm = []; S.fl = [];
+      ['2F₁', 'F₁', 'F₂', '2F₂'].forEach(function (s) { S.fm.push(S.add(L.dot(C.violet, .05))); S.fl.push(S.add(L.text(s, { color: '#b9a2ff', h: .24 }))); });
+      S.obj = S.add(L.arrow([-2, 0, 0], [-2, .55, 0], C.ray));
+      S.img = S.add(L.arrow([2, 0, 0], [2, -.55, 0], C.ray2));
+      S.rin = []; S.rout = []; S.rv = [];
+      for (var k = 0; k < 3; k++) { S.rin.push(S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray))); S.rout.push(S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray2))); S.rv.push(S.add(L.line([[0, 0, 0], [1, 0, 0]], C.ray2, { dashed: true, opacity: .85 }))); }
+      S.tU = S.add(L.text('', { color: '#ffd166', h: .27 }));
+      S.tV = S.add(L.text('', { color: '#6ee7ff', h: .27 }));
+      S.tZ = S.add(L.text('', { color: '#7bed9f', h: .3 }));
+      S.tFar = S.add(L.text('像在畫面外（很遠或很大）', { color: '#9aa7cc', h: .22 }));
+      S.pulse = S.add(L.dot(C.white, .04));
+    },
+    update: function (S, P, t) {
+      var st = P.step || 3, r = thin(P), xoF = P.u / r.f, k = Math.min(1, 3 / Math.abs(xoF)), xo = xoF * k, ho = .55, XM = 3.5, YM = 1.9;
+      var xi = r.flat ? Infinity : r.v / r.f * k, hi = r.flat ? 0 : r.m * ho, out = st >= 2;
+      L.setArrow(S.obj, [xo, 0, 0], [xo, ho, 0]);
+      [-2, -1, 1, 2].forEach(function (q, i) {
+        var hit = (r.zi === 'm2' && q === -2) || (r.zi === 'm1' && q === -1);
+        S.fm[i].position.set(q * k, 0, 0); S.fm[i].scale.setScalar(st === 3 && hit ? 2.2 : 1); S.fm[i].material.color.setHex(st === 3 && hit ? C.green : C.violet);
+        S.fl[i].position.set(q * k, -.3, 0); S.fl[i].visible = Math.abs(q) === 1 || k >= .45;
+      });
+      // 區域色帶（第 3 步）
+      var edges = [[-XM, -2 * k], [-2 * k, -k], [-k, 0]];
+      S.bands.forEach(function (b, i) { var e = edges[i]; b.visible = st === 3; b.scale.x = Math.max(.001, e[1] - e[0]); b.position.set((e[0] + e[1]) / 2, -1.62, -.01); b.material.opacity = r.zi === i ? .85 : .18; S.bandT[i].visible = st === 3 && e[1] - e[0] >= .8; S.bandT[i].position.set((e[0] + e[1]) / 2, -1.62, .01); });
+      // 三條主要光線：平行光軸 → 過 F₂；過光學中心不偏；過 F₁ → 平行光軸
+      var yC = Math.abs(xo + k) > .03 ? ho * k / (xo + k) : NaN, hasC = isFinite(yC) && Math.abs(yC) < YM;
+      ends(S.rin[0], [[xo, ho, 0], [0, ho, 0]]);
+      ends(S.rin[1], [[xo, ho, 0], [0, 0, 0]]);
+      S.rin[2].visible = hasC; if (hasC) ends(S.rin[2], [[xo, ho, 0], [0, yC, 0]]);
+      S.rout.forEach(function (m) { m.visible = out; }); S.rout[2].visible = out && hasC;
+      if (out) {
+        ends(S.rout[0], seg(0, ho, -ho / k, XM, YM));
+        ends(S.rout[1], seg(0, 0, ho / xo, XM, YM));
+        if (hasC) ends(S.rout[2], [[0, yC, 0], [XM, yC, 0]]);
+      }
+      var virt = out && !r.flat && r.v < 0, img = [xi, hi];
+      S.rv.forEach(function (l) { l.visible = virt; });
+      if (virt) {
+        L.setLine(S.rv[0], clipTo([0, ho], img, XM, YM));
+        L.setLine(S.rv[1], clipTo([xo, ho], img, XM, YM));
+        S.rv[2].visible = hasC; if (hasC) L.setLine(S.rv[2], clipTo([0, yC], img, XM, YM));
+      }
+      var showImg = out && !r.flat && Math.abs(xi) <= XM && Math.abs(hi) <= YM && Math.abs(hi) > .02;
+      S.img.visible = showImg; if (showImg) L.setArrow(S.img, [xi, 0, 0], [xi, hi, 0]);
+      S.tFar.visible = out && !showImg; S.tFar.position.set(1.9, -1.15, 0);
+      L.setText(S.tU, 'U = ' + L.sgn(r.U, 2) + ' D'); S.tU.position.set(L.clamp(xo / 2, -2.6, -.9), ho + .42, 0);
+      S.tV.visible = out; L.setText(S.tV, r.flat ? 'V = 0（出射平行）' : 'V = ' + L.sgn(r.V, 2) + ' D'); S.tV.position.set(1.9, 1.45, 0);
+      S.tZ.visible = st === 3; L.setText(S.tZ, ZONE[r.zi]); S.tZ.position.set(-.6, 1.95, 0);
+      // 光點沿第一條光線走
+      var p = (t * .3) % 1, x1 = out ? XM : 0;
+      if (p < .5 || !out) { var q = out ? p * 2 : p; S.pulse.position.set(xo + (0 - xo) * q, ho, 0); }
+      else { var q2 = (p - .5) * 2, pts = seg(0, ho, -ho / k, x1, YM); S.pulse.position.set(pts[1][0] * q2, ho + (pts[1][1] - ho) * q2, 0); }
+    }
+  });
+
+  /* ---------- 2 厚透鏡三個屈光力 ---------- */
+  function thick(P) {
+    var d = P.db / 1000, Pe = P.P1 + P.P2 - d * P.P1 * P.P2;
+    return { d: d, Pe: Pe, Pv: Pe / (1 - d * P.P1), Pf: Pe / (1 - d * P.P2) };
+  }
+  scene('s2', {
+    camera: { pos: [0, .1, 7.4], target: [0, .05, 0] },
+    compute: function (P) {
+      var r = thick(P);
+      return {
+        P1: L.sgn(P.P1, 2), P2: L.sgn(P.P2, 2), sum: L.sgn(P.P1 + P.P2, 2), dbm: L.fmt(r.d, 5),
+        Pe: L.sgn(r.Pe, 2), Pe3: L.sgn(r.Pe, 3), Pv: L.sgn(r.Pv, 2), Pf: L.sgn(r.Pf, 2), U1: L.sgn(-r.Pf, 2),
+        fe: L.sgn(100 / r.Pe, 2) + ' cm', fv: L.sgn(100 / r.Pv, 2) + ' cm', ff: L.sgn(-100 / r.Pf, 2) + ' cm'
+      };
+    },
+    setup: function (S) {
+      S.add(L.axis(-3.5, 3.5));
+      S.lensF = S.add(fill([[0, 0], [1, 0], [1, 1]], C.lens, .3));
+      S.lensL = S.add(L.line([[0, 0, 0], [1, 0, 0]], C.lens));
+      S.fw = []; S.bw = [];
+      for (var i = 0; i < 2; i++) {
+        S.fw.push([S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray)), S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray)), S.add(L.tube([0, 0, 0], [1, 0, 0], C.ray))]);
+        S.bw.push([S.add(L.tube([0, 0, 0], [1, 0, 0], C.red)), S.add(L.tube([0, 0, 0], [1, 0, 0], C.red)), S.add(L.tube([0, 0, 0], [1, 0, 0], C.red))]);
+      }
+      S.ext = [0, 1, 2, 3].map(function () { return S.add(L.line([[0, 0, 0], [1, 0, 0]], C.green, { dashed: true, opacity: .9 })); });
+      S.H2 = S.add(L.line([[0, -1, 0], [0, 1, 0]], C.green, { dashed: true }));
+      S.H1 = S.add(L.line([[0, -1, 0], [0, 1, 0]], C.red, { dashed: true, opacity: .5 }));
+      S.F2 = S.add(L.dot(C.violet, .06)); S.F1 = S.add(L.dot(C.violet, .06));
+      S.V1 = S.add(L.dot(C.red, .055)); S.V2 = S.add(L.dot(C.ray, .055));
+      S.tF2 = S.add(L.text('F₂', { color: '#b9a2ff', h: .26 })); S.tF1 = S.add(L.text('F₁', { color: '#b9a2ff', h: .26 }));
+      S.tH2 = S.add(L.text('H₂', { color: '#7bed9f', h: .26 })); S.tH1 = S.add(L.text('H₁', { color: '#ff7b7b', h: .24 }));
+      S.tP1 = S.add(L.text('P₁', { color: '#7dd3fc', h: .28 })); S.tP2 = S.add(L.text('P₂', { color: '#7dd3fc', h: .28 }));
+      S.tV2 = S.add(L.text('後表面', { color: '#ffd166', h: .22 })); S.tV1 = S.add(L.text('前表面', { color: '#ff7b7b', h: .22 }));
+      S.tK = S.add(L.text('', { color: '#eef2ff', h: .28 }));
+      S.bE = bracket(S, C.green); S.bV = bracket(S, C.ray); S.bF = bracket(S, C.red);
+      S.pulse = S.add(L.dot(C.white, .04));
+    },
+    update: function (S, P, t) {
+      var st = P.step || 4, r = thick(P), d = r.d, P1 = P.P1, P2 = P.P2, fv = 1 / r.Pv, ffm = 1 / r.Pf;
+      var k = Math.min(2.7 / (Math.max(fv, ffm) + d / 2), 1.3 / d), XM = 3.5, YM = 1.9;
+      var xV1 = -d / 2 * k, xV2 = d / 2 * k, xF2 = xV2 + fv * k, xH2 = xV2 - d * P1 / r.Pe * k, xF1 = xV1 - ffm * k, xH1 = xV1 + d * P2 / r.Pe * k;
+      // 鏡片外形（約化厚度、曲率示意）
+      var H = 1, a1 = L.clamp(P1 * .012, -.22, .22), a2 = L.clamp(-P2 * .012, -.22, .22), Tk = xV2 - xV1;
+      if (a1 - a2 > 0 && Tk + (a2 - a1) * H * H < .04) { var s = Math.max(0, (Tk - .04) / ((a1 - a2) * H * H)); a1 *= s; a2 *= s; }
+      var key = [a1, a2, xV1, xV2].map(function (x) { return x.toFixed(4); }).join();
+      if (S.key !== key) {
+        S.key = key; var pts = [], i, y;
+        for (i = 0; i <= 16; i++) { y = -H + 2 * H * i / 16; pts.push([xV1 + a1 * y * y, y]); }
+        for (i = 16; i >= 0; i--) { y = -H + 2 * H * i / 16; pts.push([xV2 + a2 * y * y, y]); }
+        setFill(S.lensF, pts); L.setLine(S.lensL, pts.concat([pts[0]]).map(function (p) { return [p[0], p[1], 0]; }));
+      }
+      var fwd = st <= 3, hs = [.7, -.7];
+      hs.forEach(function (h, i) {
+        var h2 = h * (1 - d * P1), xe = xV1 + a1 * h * h, xx = xV2 + a2 * h2 * h2, R = S.fw[i];
+        R.forEach(function (m) { m.visible = fwd; });
+        if (fwd) { ends(R[0], [[-XM, h, 0], [xe, h, 0]]); ends(R[1], [[xe, h, 0], [xx, h2, 0]]); ends(R[2], seg(xx, h2, -h2 / (xF2 - xx), XM, YM)); }
+        var h1 = h * (1 - d * P2), xe1 = xV1 + a1 * h1 * h1, xx1 = xV2 + a2 * h * h, B = S.bw[i];
+        B.forEach(function (m) { m.visible = st === 4; });
+        if (st === 4) { ends(B[0], [[xF1, 0, 0], [xe1, h1, 0]]); ends(B[1], [[xe1, h1, 0], [xx1, h, 0]]); ends(B[2], [[xx1, h, 0], [XM, h, 0]]); }
+        // 第 2 步：入射光、出射光延長交在 H₂
+        var e1 = S.ext[i * 2], e2 = S.ext[i * 2 + 1];
+        e1.visible = e2.visible = st === 2;
+        if (st === 2) { L.setLine(e1, [[xe, h, 0], [xH2, h, 0]]); L.setLine(e2, [[xx, h2, 0], [xH2, h2 * (xF2 - xH2) / (xF2 - xx), 0]]); }
+      });
+      S.H2.visible = st === 2 || st === 3; S.H2.material.opacity = st === 2 ? 1 : .3; L.setLine(S.H2, [[xH2, -1.1, 0], [xH2, 1.1, 0]]);
+      S.tH2.visible = st === 2; S.tH2.position.set(xH2, 1.5, 0);
+      S.H1.visible = st === 4; L.setLine(S.H1, [[xH1, -1.1, 0], [xH1, 1.1, 0]]);
+      S.tH1.visible = st === 4; S.tH1.position.set(xH1, 1.5, 0);
+      S.F2.visible = S.tF2.visible = fwd; S.F2.position.set(xF2, 0, 0); S.tF2.position.set(xF2, -.3, 0);
+      S.F1.visible = S.tF1.visible = st === 4; S.F1.position.set(xF1, 0, 0); S.tF1.position.set(xF1, -.3, 0);
+      S.V2.visible = S.tV2.visible = st === 3; S.V2.position.set(xV2, 0, .01); S.tV2.position.set(xV2 + .35, .3, 0);
+      S.V1.visible = S.tV1.visible = st === 4; S.V1.position.set(xV1, 0, .01); S.tV1.position.set(xV1 - .35, .3, 0);
+      S.tP1.position.set(xV1 - .32, 1.15, 0); S.tP2.position.set(xV2 + .32, 1.15, 0);
+      S.bE.set(xH2, xF2, -1.3, '1/Pe（從 H₂ 量）', st === 2);
+      S.bV.set(xV2, xF2, -1.3, '1/Pv（從後表面量）', st === 3);
+      S.bF.set(xF1, xV1, -1.3, '1/Pf（從前表面量）', st === 4);
+      L.setText(S.tK, st === 1 ? '兩個面：P₁、P₂' : st === 2 ? 'Pe = ' + L.sgn(r.Pe, 3) + ' D' : st === 3 ? 'Pv = ' + L.sgn(r.Pv, 2) + ' D' : 'Pf = ' + L.sgn(r.Pf, 2) + ' D');
+      S.tK.position.set(-2.2, 1.7, 0);
+      // 光點沿第一條光線走
+      var p = (t * .3) % 1;
+      if (fwd) { var h = .7, h2 = h * (1 - d * P1), xe = xV1 + a1 * h * h, xx = xV2 + a2 * h2 * h2, o = seg(xx, h2, -h2 / (xF2 - xx), XM, YM)[1]; S.pulse.position.set(p < .55 ? -XM + (xe + XM) * p / .55 : xx + (o[0] - xx) * (p - .55) / .45, p < .55 ? h : h2 + (o[1] - h2) * (p - .55) / .45, 0); }
+      else { var hb = .7 * (1 - d * P2), xb = xV1 + a1 * hb * hb; S.pulse.position.set(p < .5 ? xF1 + (xb - xF1) * p * 2 : xb + (XM - xb) * (p - .5) * 2, p < .5 ? hb * p * 2 : .7, 0); }
+    }
+  });
+
+  /* ---------- 3 稜鏡偏移 ---------- */
+  function prism(P) {
+    var delta = (P.n - 1) * P.A, ccm = P.c / 10, Zp = Math.abs(ccm) * Math.abs(P.F), up = P.F > 0 ? P.c < 0 : P.c > 0;
+    return { Zdef: P.y / P.L, delta: delta, Zdel: 100 * Math.tan(delta * Math.PI / 180), ccm: ccm, Zp: Zp, none: Zp < 1e-9, up: up };
+  }
+  scene('s3', {
+    camera: { pos: [0, .1, 7.4], target: [0, .05, 0] },
+    compute: function (P) {
+      var r = prism(P);
+      return {
+        Zdef: L.fmt(P.y, 0) + ' cm ÷ ' + L.fmt(P.L, 1) + ' m = ' + L.fmt(r.Zdef, 2) + 'Δ',
+        delta: L.fmt(r.delta, 2) + '°', Zdel: L.fmt(r.Zdel, 2) + 'Δ',
+        ccm: (P.c < 0 ? '光心下方 ' : '光心上方 ') + L.fmt(Math.abs(P.c), 1) + ' mm = ' + L.fmt(Math.abs(r.ccm), 2) + ' cm',
+        Zp: L.fmt(Math.abs(r.ccm), 2) + ' × ' + L.fmt(Math.abs(P.F), 2) + ' = ' + L.fmt(r.Zp, 2) + 'Δ',
+        base: r.none ? '沒有稜鏡效應（視線穿過光學中心或平光）' : '基底朝' + (r.up ? '上' : '下') + (P.F > 0 ? '（正透鏡：朝光學中心）' : '（負透鏡：背對光學中心）')
+      };
+    },
+    setup: function (S) {
+      var g1 = S.g1 = S.add(new T.Group()), g2 = S.g2 = S.add(new T.Group()), g3 = S.g3 = S.add(new T.Group());
+      var add = function (g, o) { g.add(o); return o; };
+      // 第 1 步：稜鏡 → 牆上的光點
+      var tri = [[-2.6, .95], [-2.95, -.45], [-2.25, -.45]];
+      add(g1, fill(tri, C.lens, .35)); add(g1, L.line(tri.concat([tri[0]]).map(function (p) { return [p[0], p[1], 0]; }), C.lens));
+      add(g1, L.line([[2.7, -1.5, 0], [2.7, 1.5, 0]], C.white, { opacity: .7 }));
+      S.a_in = add(g1, L.tube([-3.6, .3, 0], [-2.6, .3, 0], C.ray));
+      S.a_out = add(g1, L.tube([-2.6, .3, 0], [2.7, 0, 0], C.ray));
+      S.a_str = add(g1, L.line([[-2.6, .3, 0], [2.7, .3, 0]], C.dim, { dashed: true }));
+      S.a_spot = add(g1, L.dot(C.ray, .07));
+      S.a_bL = bracket({ add: function (o) { return add(g1, o); } }, C.ray2);
+      S.a_ty = add(g1, L.text('', { color: '#ff7b7b', h: .26 }));
+      S.a_t = add(g1, L.text('', { color: '#eef2ff', h: .3 }));
+      // 第 2 步：真實頂角的稜鏡、δ
+      S.b_fill = add(g2, fill([[0, 0], [1, 0], [1, 1]], C.lens, .35)); S.b_line = add(g2, L.line([[0, 0, 0], [1, 0, 0]], C.lens));
+      S.b_r = [add(g2, L.tube([0, 0, 0], [1, 0, 0], C.ray)), add(g2, L.tube([0, 0, 0], [1, 0, 0], C.ray)), add(g2, L.tube([0, 0, 0], [1, 0, 0], C.ray))];
+      S.b_ext = add(g2, L.line([[0, 0, 0], [1, 0, 0]], C.dim, { dashed: true }));
+      S.b_img = add(g2, L.line([[0, 0, 0], [1, 0, 0]], C.violet, { dashed: true }));
+      S.b_star = add(g2, L.text('★ 看到的影像', { color: '#b9a2ff', h: .26 }));
+      S.b_eye = add(g2, L.text('眼', { color: '#eef2ff', h: .3 }));
+      S.b_ap = add(g2, L.text('頂端', { color: '#7dd3fc', h: .24 })); S.b_bs = add(g2, L.text('基底', { color: '#7dd3fc', h: .24 }));
+      S.b_d = add(g2, L.text('', { color: '#ffd166', h: .28 }));
+      // 第 3 步：透鏡偏心
+      S.c_plus = add(g3, L.lens(1.35, .13));
+      S.c_minus = add(g3, fill([[-.06, 0], [-.2, 1.35], [.2, 1.35], [.06, 0], [.2, -1.35], [-.2, -1.35]], C.lens, .35));
+      S.c_oc = add(g3, L.dot(C.white, .055)); S.c_toc = add(g3, L.text('光學中心', { color: '#eef2ff', h: .22 }));
+      S.c_in = add(g3, L.tube([0, 0, 0], [1, 0, 0], C.ray)); S.c_out = add(g3, L.tube([0, 0, 0], [1, 0, 0], C.ray));
+      S.c_ax = add(g3, L.line([[0, 0, 0], [1, 0, 0]], C.dim, { dashed: true }));
+      S.c_pr = add(g3, fill([[0, 0], [1, 0], [1, 1]], C.red, .85));
+      S.c_tb = add(g3, L.text('', { color: '#ff7b7b', h: .26 }));
+      S.c_bc = bracket({ add: function (o) { return add(g3, o); } }, C.green);
+      S.c_bcl = add(g3, L.text('', { color: '#7bed9f', h: .26 }));
+      S.c_t = add(g3, L.text('', { color: '#eef2ff', h: .3 }));
+      S.pulse = S.add(L.dot(C.white, .04));
+    },
+    update: function (S, P, t) {
+      var st = P.step || 3, r = prism(P), p = (t * .3) % 1;
+      S.g1.visible = st === 1; S.g2.visible = st === 2; S.g3.visible = st === 3;
+      if (st === 1) {
+        var yd = Math.min(1.6, r.Zdef / 100 * 5.3 * 4);               // 偏移放大 4 倍畫（示意）
+        L.setTube(S.a_out, [-2.6, .3, 0], [2.7, .3 - yd, 0]); S.a_spot.position.set(2.7, .3 - yd, 0);
+        S.a_bL.set(-2.6, 2.7, -1.45, '距離 ' + L.fmt(P.L, 1) + ' m', true);
+        L.setText(S.a_ty, '偏 ' + L.fmt(P.y, 0) + ' cm'); S.a_ty.position.set(3.25, .3 - yd / 2, 0);
+        L.setText(S.a_t, 'Z = ' + L.fmt(r.Zdef, 2) + 'Δ'); S.a_t.position.set(0, 1.6, 0);
+        S.pulse.position.set(p < .2 ? -3.6 + p * 5 : -2.6 + 5.3 * (p - .2) / .8, p < .2 ? .3 : .3 - yd * (p - .2) / .8, 0);
+      } else if (st === 2) {
+        var cx = -.7, ya = 1.15, yb = -.85, tA = Math.tan(P.A * Math.PI / 360), hw = (ya - yb) * tA, d = r.delta * Math.PI / 180, y0 = .15;
+        var poly = [[cx, ya], [cx - hw, yb], [cx + hw, yb]]; setFill(S.b_fill, poly); L.setLine(S.b_line, poly.concat([poly[0]]).map(function (q) { return [q[0], q[1], 0]; }));
+        var xl = cx - (ya - y0) * tA, a = d / 2, cs = Math.cos(a), sn = Math.sin(a), s = 2 * (ya - y0) * tA / (cs - sn * tA), xr = xl + s * cs, yr = y0 - s * sn;
+        var xe = 3.0, ye = yr - Math.tan(d) * (xe - xr);
+        L.setTube(S.b_r[0], [-3.6, y0, 0], [xl, y0, 0]); L.setTube(S.b_r[1], [xl, y0, 0], [xr, yr, 0]); L.setTube(S.b_r[2], [xr, yr, 0], [xe, ye, 0]);
+        L.setLine(S.b_ext, [[xl, y0, 0], [xe, y0, 0]]);
+        var xs = -3.3, ys = ye + Math.tan(d) * (xe - xs); if (ys > 1.8) { xs = xe - (1.8 - ye) / Math.tan(d); ys = 1.8; }
+        L.setLine(S.b_img, [[xe, ye, 0], [xs, ys, 0]]);   // 眼睛沿光線往回看 → 影像往頂端
+        S.b_star.position.set(Math.max(xs + .6, -2.7), Math.min(ys + .28, 1.95), 0);
+        S.b_eye.position.set(xe + .25, ye, 0);
+        S.b_ap.position.set(cx + .45, ya + .05, 0); S.b_bs.position.set(cx, yb - .28, 0);
+        L.setText(S.b_d, 'δ ≈ (n − 1)A = ' + L.fmt(r.delta, 2) + '°'); S.b_d.position.set(1.4, y0 + .45, 0);
+        S.pulse.position.set(p < .4 ? -3.6 + (xl + 3.6) * p / .4 : xr + (xe - xr) * (p - .4) / .6, p < .4 ? y0 : yr + (ye - yr) * (p - .4) / .6, 0);
+      } else {
+        var yc = P.c * .1, F = P.F, fD = F ? L.clamp(8 / Math.abs(F), .9, 3.2) : 0, xe2 = 3.4, ye2;
+        S.c_plus.visible = F >= 0; S.c_plus.scale.x = F === 0 ? .03 : .13; S.c_minus.visible = F < 0;
+        if (F > 0) ye2 = yc - yc / fD * xe2; else if (F < 0) ye2 = yc + yc / fD * xe2; else ye2 = yc;
+        ye2 = L.clamp(ye2, -1.9, 1.9);
+        L.setTube(S.c_in, [-3.4, yc, 0], [0, yc, 0]); L.setTube(S.c_out, [0, yc, 0], [xe2, ye2, 0]);
+        L.setLine(S.c_ax, [[0, yc, 0], [xe2, yc, 0]]);
+        S.c_toc.position.set(.75, -.22, 0);
+        var show = !r.none, ps = .26, px = -.65, sgn = r.up ? 1 : -1;
+        S.c_pr.visible = show; S.c_tb.visible = show;
+        if (show) setFill(S.c_pr, [[px, yc - sgn * ps], [px - ps, yc + sgn * ps], [px + ps, yc + sgn * ps]]);   // 三角形：底邊（基底）朝上或朝下
+        L.setText(S.c_tb, show ? '基底朝' + (r.up ? '上' : '下') : ''); S.c_tb.position.set(px - .2, yc + (r.up ? .55 : -.55), 0);
+        S.c_bc.set(-1.9, -1.9, 0, '', false);
+        L.setLine(S.c_bc.line, [[-1.9, 0, 0], [-1.9, yc, 0]]); S.c_bc.line.visible = Math.abs(yc) > .02;
+        L.setText(S.c_bcl, 'c = ' + L.fmt(Math.abs(r.ccm), 2) + ' cm'); S.c_bcl.position.set(-2.6, yc / 2 - (yc >= 0 ? .12 : -.12), 0);
+        L.setText(S.c_t, 'Z = c × F = ' + L.fmt(r.Zp, 2) + 'Δ'); S.c_t.position.set(1.6, 1.75, 0);
+        S.pulse.position.set(p < .5 ? -3.4 + 3.4 * p * 2 : xe2 * (p - .5) * 2, p < .5 ? yc : yc + (ye2 - yc) * (p - .5) * 2, 0);
+      }
+    }
+  });
+  L.init();
+})();
+</script>
+</body>
+</html>

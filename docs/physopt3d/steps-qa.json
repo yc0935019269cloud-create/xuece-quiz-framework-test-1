@@ -1,5 +1,5 @@
 {
- "date": "2026-12-06T03:24:27.691Z",
+ "date": "2026-12-06T16:21:04.644Z",
  "pages": [
   "_template",
   "u6",
@@ -8,9 +8,13 @@
   "u9",
   "u10",
   "u11",
-  "u12"
+  "u12",
+  "final-a",
+  "final-b",
+  "final-c",
+  "final-d"
  ],
- "pass": 1054,
+ "pass": 2326,
  "fail": 0,
  "summary": {
   "_template 1280": {
@@ -53,6 +57,26 @@
    "steps": 9,
    "errors": 0
   },
+  "final-a 1280": {
+   "stepped": 4,
+   "steps": 14,
+   "errors": 0
+  },
+  "final-b 1280": {
+   "stepped": 5,
+   "steps": 17,
+   "errors": 0
+  },
+  "final-c 1280": {
+   "stepped": 5,
+   "steps": 16,
+   "errors": 0
+  },
+  "final-d 1280": {
+   "stepped": 3,
+   "steps": 10,
+   "errors": 0
+  },
   "_template 390": {
    "stepped": 1,
    "steps": 2,
@@ -91,6 +115,26 @@
   "u12 390": {
    "stepped": 3,
    "steps": 9,
+   "errors": 0
+  },
+  "final-a 390": {
+   "stepped": 4,
+   "steps": 14,
+   "errors": 0
+  },
+  "final-b 390": {
+   "stepped": 5,
+   "steps": 17,
+   "errors": 0
+  },
+  "final-c 390": {
+   "stepped": 5,
+   "steps": 16,
+   "errors": 0
+  },
+  "final-d 390": {
+   "stepped": 3,
+   "steps": 10,
    "errors": 0
   }
  },
@@ -2205,6 +2249,2550 @@
    "ok": true
   },
   {
+   "name": "final-a 1280 LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 拆步的格子與步數和計畫一致",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 沒拆的格子沒有步驟列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 看動畫 #1 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s1 看動畫 #2 → 第 1 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s2 看動畫 #2 → 第 1 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 1 步：步驟列顯示第 1 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 2 步：步驟列顯示第 2 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 3 步：步驟列顯示第 3 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 4 步：步驟列顯示第 4 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 4 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 4 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 4 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 4 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 4 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 4 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 4 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 4 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 4 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 5 步：步驟列顯示第 5 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 5 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 5 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 5 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 5 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 5 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 5 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 5 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 5 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 第 5 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 「上一步」回到第 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 看動畫 #1 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s3 看動畫 #2 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 s6 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-a 1280 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 拆步的格子與步數和計畫一致",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 沒拆的格子沒有步驟列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s1 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s2 看動畫 #2 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s3 看動畫 #2 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 1 步：步驟列顯示第 1 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 2 步：步驟列顯示第 2 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 3 步：步驟列顯示第 3 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 4 步：步驟列顯示第 4 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 4 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 4 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 4 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 4 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 4 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 4 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 4 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 4 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 4 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 5 步：步驟列顯示第 5 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 5 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 5 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 5 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 5 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 5 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 5 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 5 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 5 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 第 5 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 「上一步」回到第 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s4 看動畫 #2 → 第 5 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 看動畫 #1 → 第 1 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 s5 看動畫 #2 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-b 1280 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 拆步的格子與步數和計畫一致",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 沒拆的格子沒有步驟列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s1 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s2 看動畫 #2 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s3 看動畫 #2 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s4 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 1 步：步驟列顯示第 1 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 2 步：步驟列顯示第 2 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 3 步：步驟列顯示第 3 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 4 步：步驟列顯示第 4 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 4 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 4 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 4 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 4 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 4 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 4 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 4 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 4 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 第 4 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 「上一步」回到第 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 s5 看動畫 #1 → 第 4 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-c 1280 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 拆步的格子與步數和計畫一致",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 沒拆的格子沒有步驟列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s1 看動畫 #2 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 1 步：步驟列顯示第 1 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 2 步：步驟列顯示第 2 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 3 步：步驟列顯示第 3 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 4 步：步驟列顯示第 4 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 4 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 4 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 4 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 4 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 4 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 4 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 4 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 4 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 第 4 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 「上一步」回到第 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 看動畫 #1 → 第 4 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s2 看動畫 #2 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 看動畫 #1 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 s3 看動畫 #2 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-d 1280 沒有錯誤",
+   "ok": true
+  },
+  {
    "name": "_template 390 LAB 啟動",
    "ok": true
   },
@@ -4310,6 +6898,2550 @@
   },
   {
    "name": "u12 390 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 拆步的格子與步數和計畫一致",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 沒拆的格子沒有步驟列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 看動畫 #1 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s1 看動畫 #2 → 第 1 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s2 看動畫 #2 → 第 1 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 1 步：步驟列顯示第 1 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 2 步：步驟列顯示第 2 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 3 步：步驟列顯示第 3 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 4 步：步驟列顯示第 4 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 4 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 4 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 4 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 4 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 4 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 4 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 4 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 4 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 4 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 5 步：步驟列顯示第 5 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 5 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 5 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 5 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 5 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 5 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 5 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 5 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 5 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 第 5 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 「上一步」回到第 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 看動畫 #1 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s3 看動畫 #2 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 s6 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-a 390 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 拆步的格子與步數和計畫一致",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 沒拆的格子沒有步驟列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s1 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s2 看動畫 #2 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s3 看動畫 #2 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 1 步：步驟列顯示第 1 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 2 步：步驟列顯示第 2 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 3 步：步驟列顯示第 3 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 4 步：步驟列顯示第 4 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 4 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 4 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 4 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 4 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 4 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 4 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 4 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 4 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 4 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 5 步：步驟列顯示第 5 ／ 5 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 5 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 5 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 5 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 5 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 5 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 5 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 5 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 5 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 第 5 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 「上一步」回到第 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s4 看動畫 #2 → 第 5 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 看動畫 #1 → 第 1 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 s5 看動畫 #2 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-b 390 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 拆步的格子與步數和計畫一致",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 沒拆的格子沒有步驟列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s1 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s2 看動畫 #2 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s3 看動畫 #2 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s4 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 1 步：步驟列顯示第 1 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 2 步：步驟列顯示第 2 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 3 步：步驟列顯示第 3 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 4 步：步驟列顯示第 4 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 4 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 4 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 4 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 4 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 4 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 4 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 4 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 4 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 第 4 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 「上一步」回到第 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 s5 看動畫 #1 → 第 4 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-c 390 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 拆步的格子與步數和計畫一致",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 沒拆的格子沒有步驟列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 看動畫 #1 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s1 看動畫 #2 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 1 步：步驟列顯示第 1 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 2 步：步驟列顯示第 2 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 3 步：步驟列顯示第 3 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 4 步：步驟列顯示第 4 ／ 4 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 4 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 4 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 4 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 4 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 4 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 4 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 4 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 4 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 第 4 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 「上一步」回到第 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 看動畫 #1 → 第 4 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s2 看動畫 #2 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 1 步：步驟列顯示第 1 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 1 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 1 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 1 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 1 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 1 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 1 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 1 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 1 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 2 步：步驟列顯示第 2 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 2 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 2 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 2 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 2 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 2 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 2 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 2 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 2 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 2 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 3 步：步驟列顯示第 3 ／ 3 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 3 步：上一步／下一步按鈕狀態",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 3 步：有說明且和上一步不同",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 3 步：畫布非空白",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 3 步：畫面和上一步不一樣",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 3 步：有看得到的控制、公式與結果列",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 3 步：看得到的結果沒有空白／NaN",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 3 步：aiCtx 帶到這一步、只列看得到的控制",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 3 步：步驟列沒有超出畫面",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 第 3 步：看得到的拉桿都會改變看得到的結果",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 「上一步」回到第 2 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 點進度條第一格回到第 1 步",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 看動畫 #1 → 第 2 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 s3 看動畫 #2 → 第 3 步、數值為例題值",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-d 390 沒有錯誤",
    "ok": true
   }
  ]

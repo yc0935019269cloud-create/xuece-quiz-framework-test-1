@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>期末快速複習：單元十・十二｜生理光學</title>
+<style>
+/* LAB-CSS-BEGIN（7 頁共用，請勿個別修改；要改請改 _template.html 再同步） */
+:root { --bg:#0b1020; --panel:#141b33; --panel2:#1b2444; --line:#2b3763; --text:#eef2ff; --dim:#9aa7cc; --gold:#ffd166; --cyan:#6ee7ff; --red:#ff7b7b; --green:#7bed9f; --violet:#b9a2ff; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.7 "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+button, input, select { font: inherit; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: rgba(11,16,32,.94); border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 16px; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 10px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--cyan); }
+.btn.gold { background: var(--gold); color: #1b1300; border-color: var(--gold); font-weight: 700; }
+.top .askai { flex: none; border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
+.aitip { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 30; max-width: 520px; margin: 0 auto; padding: 10px 14px; background: var(--panel2); border: 1px solid var(--cyan); border-radius: 12px; font-size: 15px; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+.aitip a { color: var(--cyan); }
+.nav { display: flex; gap: 6px; padding: 8px 12px; overflow-x: auto; position: sticky; top: 49px; z-index: 19; background: rgba(11,16,32,.94); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { flex: none; color: var(--dim); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; font-size: 14px; }
+.nav a.on { color: #1b1300; background: var(--gold); border-color: var(--gold); }
+main { max-width: 980px; margin: 0 auto; padding: 8px 12px 80px; }
+.hero { padding: 18px 4px 4px; }
+.hero h2 { margin: 0 0 4px; font-size: 24px; }
+.hero p { margin: 0; color: var(--dim); }
+.idea { margin: 22px 0 0; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 100px; }
+.idea > h2 { margin: 0 0 2px; font-size: 21px; }
+.idea > h2 .no { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-right: 8px; border-radius: 50%; background: var(--gold); color: #1b1300; font-size: 17px; vertical-align: 2px; }
+.take { margin: 4px 0 12px; font-size: 18px; }
+.take b, .ex b.hl, .formula b { color: var(--gold); }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; background: #070b18 center / cover no-repeat; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.stage .pp { position: absolute; right: 8px; bottom: 8px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20,27,51,.85); color: var(--text); cursor: pointer; }
+.stage .hint { position: absolute; left: 10px; bottom: 8px; z-index: 2; font-size: 12px; color: var(--dim); pointer-events: none; }
+.stage .nogl { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--dim); }
+.stage.flash { animation: flash .7s; }
+@keyframes flash { 0% { box-shadow: 0 0 0 0 var(--gold); } 40% { box-shadow: 0 0 0 5px var(--gold); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 2px 0; font-size: 13px; color: var(--dim); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.formula { margin: 14px 0 6px; padding: 12px 10px; text-align: center; font-size: clamp(22px, 5.6vw, 34px); line-height: 1.35; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; background: var(--panel2); border-radius: 12px; overflow-wrap: anywhere; }
+.formula small { display: block; margin-top: 4px; font: 14px/1.5 "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--dim); }
+.formula i, .ex i.v { font-style: italic; }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .15em; line-height: 1.15; }
+.fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .25em .05em; }
+.fr > span:last-child { padding: .05em .25em 0; }
+.ctls { display: grid; gap: 8px; margin: 12px 0 4px; }
+.ctl { display: grid; grid-template-columns: minmax(96px, auto) 1fr minmax(84px, auto); align-items: center; gap: 10px; }
+.ctl > span:first-child { color: var(--dim); font-size: 15px; }
+.ctl output { text-align: right; font-variant-numeric: tabular-nums; color: var(--cyan); font-weight: 700; white-space: nowrap; }
+.ctl input[type=range] { width: 100%; min-width: 0; accent-color: var(--gold); height: 28px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.seg button.on { background: var(--cyan); border-color: var(--cyan); color: #04202a; font-weight: 700; }
+.out { margin: 10px 0 0; padding: 10px 12px; border-left: 4px solid var(--cyan); background: rgba(110,231,255,.08); border-radius: 0 10px 10px 0; font-size: 17px; }
+.out b { color: var(--cyan); font-variant-numeric: tabular-nums; }
+.ex { margin: 14px 0 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 12px; background: rgba(255,209,102,.05); }
+.ex h3 { margin: 0 0 4px; font-size: 16px; color: var(--gold); }
+.ex .src { font-size: 13px; color: var(--dim); font-weight: 400; margin-left: 6px; }
+.ex p { margin: 4px 0; }
+.ex ol { margin: 6px 0; padding-left: 1.4em; }
+.ex li { margin: 3px 0; }
+.ex .ans { font-weight: 700; color: var(--green); }
+.ex .see { margin-top: 6px; }
+.ex details > summary { cursor: pointer; color: var(--cyan); margin: 6px 0; }
+.note { color: var(--dim); font-size: 14px; }
+.sumup { margin: 26px 0 0; padding: 16px; border: 1px solid var(--gold); border-radius: 16px; }
+.sumup h2 { margin: 0 0 6px; font-size: 20px; }
+.sumup ul { margin: 0; padding-left: 1.3em; }
+/* 小步驟：一格拆成幾個循序漸進的小動畫（section 內放 <ol class="steps">，見下方範例） */
+[hidden] { display: none !important; }
+ol.steps { display: none; }
+.stepbar { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; }
+.stepbar .btn:disabled { opacity: .35; cursor: default; border-color: var(--line); }
+.stepinfo { flex: 1; min-width: 0; text-align: center; font-size: 15px; line-height: 1.35; }
+.stepinfo b { color: var(--gold); margin-right: 6px; white-space: nowrap; }
+.steppips { display: flex; justify-content: center; gap: 6px; margin-top: 4px; }
+.steppips i { width: 26px; height: 6px; border-radius: 3px; background: var(--line); cursor: pointer; }
+.steppips i.done { background: var(--cyan); }
+.steppips i.on { background: var(--gold); }
+.stepsay { margin: 8px 0 0; padding: 10px 12px; border-left: 4px solid var(--gold); background: rgba(255,209,102,.08); border-radius: 0 10px 10px 0; font-size: 17px; }
+.stepsay b { color: var(--gold); }
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .idea { padding: 12px; border-radius: 12px; }
+  .stage { aspect-ratio: 3 / 2; }
+  .ctl { grid-template-columns: 1fr auto; }
+  .ctl input[type=range] { grid-column: 1 / -1; grid-row: 2; }
+  .top h1 { font-size: 14px; }
+  .top { gap: 6px; padding: 8px; }
+  .top .btn { padding: 7px 9px; }
+  .stepbar .btn { padding: 7px 8px; font-size: 14px; }
+  .stepinfo { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .stage.flash { animation: none; } }
+/* LAB-CSS-END */
+</style>
+<style>
+/* final-c：單元十・十二 瞳孔與影像品質 */
+.tag { display: inline-block; margin: 2px 6px 8px 0; padding: 1px 10px; font-size: 13px; line-height: 1.5; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; }
+.en { color: var(--cyan); font-weight: 400; }
+.idea > h2 .en { font-size: .82em; }
+.formula .eq { display: inline-block; margin: 2px .5em; }
+table.memo { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 12px 0 4px; font-size: 15px; line-height: 1.5; }
+table.memo th, table.memo td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; overflow-wrap: anywhere; word-break: normal; }
+table.memo th { background: var(--panel2); color: var(--gold); font-weight: 700; }
+table.memo td b { color: var(--gold); }
+table.memo .k { width: 22%; }
+#s5[data-step-now="2"] tr.t1 td, #s5[data-step-now="3"] tr.t2 td, #s5[data-step-now="4"] tr.t3 td { background: rgba(255,209,102,.16); }
+.gloss { margin: 26px 0 0; padding: 16px; background: var(--panel); border: 1px solid var(--cyan); border-radius: 16px; }
+.gloss h2 { margin: 0 0 4px; font-size: 20px; }
+.gloss table.memo { font-size: 14.5px; }
+.gloss table.memo td:nth-child(2) { color: var(--cyan); }
+.why { margin: 6px 0 10px; padding: 8px 12px; border-left: 3px solid var(--cyan); background: rgba(110,231,255,.06); border-radius: 0 10px 10px 0; font-size: 15.5px; line-height: 1.65; }
+.why b { color: var(--cyan); }
+.skip { margin: 12px 0 0; color: var(--dim); }
+.skip b { color: var(--red); }
+@media (max-width: 560px) {
+  table.memo { font-size: 14px; }
+  table.memo th, table.memo td { padding: 5px 5px; }
+  .gloss { padding: 12px; }
+  .gloss table.memo { font-size: 13.5px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="btn" id="back" type="button">← 回到課程</button>
+  <h1>⚡ 期末快速複習：單元十・十二 瞳孔與影像品質</h1>
+</header>
+<nav class="nav" id="nav" aria-label="核心觀念"></nav>
+<main>
+  <div class="hero">
+    <h2>這個單元只要抓 5 件事＋一張中英名詞表</h2>
+    <p>🧑‍🏫 老師說會考：專有名詞「在考試的比重上，其實是有非常非常多題的」，中英文都要背（出處：1202-1 00:28:42–00:28:56、00:35:04–00:35:10）。</p>
+  </div>
+
+  <!-- ================= 1 繞射・艾里斑・瑞利判準 ================= -->
+  <section class="idea" id="s1" data-scene="s1" data-short="繞射・瑞利">
+    <h2><span class="no">1</span>繞射 <span class="en">diffraction</span> → 艾里斑 <span class="en">Airy disk</span> → 瑞利判準 <span class="en">Rayleigh criterion</span></h2>
+    <p class="tag">🧑‍🏫 老師說會考（中英名詞）｜出處：1202-1 00:35:04–00:36:42</p><p class="tag">🧑‍🏫 老師說要記：瑞利判準｜出處：報告四-2 單元十二名詞清單</p>
+    <p class="take">光穿過瞳孔會<b>繞射</b>，一個點變成一座亮山＝<b>艾里斑</b>。<b>瑞利判準：一個點的亮心，剛好落在另一個點的第一暗環上</b> → 剛好分得開。</p>
+    <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="一個點光源" data-preset='{"D":3,"sep":1.6}'>一個點光源經過瞳孔<b>繞射 diffraction</b>，在視網膜上變成一座亮山。山腳第一圈全暗的地方叫<b>第一暗環</b>；暗環以內的中央亮盤＝<b>艾里斑 Airy disk</b>，連外圈很暗的亮環一起叫<b>艾里繞射圖案</b>。瞳孔越小，山越胖。</li>
+      <li data-t="兩個點靠近" data-preset='{"sep":1.6}'>兩個點光源（例如雙星），各自變成一座山；眼睛看到的是<b>兩座山加起來</b>。中間有凹下去，才看得出是兩個點。拉「兩點相隔」讓它們靠近。</li>
+      <li data-t="剛好可分辨" data-preset='{"D":3,"sep":0.77}'><b>瑞利判準 Rayleigh criterion</b>：左邊那座山的<b>第一暗環（紅圈）</b>剛好通過右邊那座山的<b>亮心</b> → 剛好分得開（中間凹下約 26%）。再靠近，凹陷變淺、未達瑞利判準；要再更近，凹陷才消失、看成一個點。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#ffd166"></i>點光源</span><span><i style="background:#ff7b7b"></i>第一暗環（艾里斑的邊）</span><span data-step="2+"><i style="background:#9aa7cc"></i>各自的艾里斑</span><span data-step="2+"><i style="background:#6ee7ff"></i>眼睛看到的總亮度</span><span>※ 外圈亮環已放大才看得到（示意）</span></div>
+    <div class="formula" data-step="1"><i>θ</i> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>D</i></span></span><small>θ＝艾里斑角半徑（亮心到第一暗環的張角），單位 rad，要再換成分角　λ＝光的波長（m）　D＝瞳孔直徑（m）　1.22＝圓孔繞射的常數　λ 大或 D 小 → θ 大</small></div>
+    <div class="formula" data-step="2">看到的亮度 = 山<sub>1</sub> + 山<sub>2</sub><small>中間凹下去 → 分得開；沒凹 → 看成一個點　（λ 固定 550 nm）</small></div>
+    <div class="formula" data-step="3"><i>θ</i><sub>最小</sub> = 1.22 <span class="fr"><span><i>λ</i></span><span><i>D</i></span></span><small>最小分辨角＝艾里斑角半徑（同一個式子）　rad → 分角：× 180/π × 60（1° = 60′）</small></div>
+    <p class="why"><b>繞射</b>＝光是波，穿過有限大的孔（瞳孔）時會往旁邊散開一點，所以一個點不可能成像成一個點。<b>為什麼瞳孔小反而糊？</b>θ = 1.22 λ/D 裡 D 在分母：孔越小，光散得越開，艾里斑越大。兩座光山靠太近會糊成一座，所以艾里斑的大小決定眼睛最多能分開多近的兩點（最小分辨角）。</p>
+    <div class="ctls">
+      <label class="ctl"><span>瞳孔直徑 D</span><input type="range" data-p="D" min="1" max="8" step="0.5" value="3"><output data-o="D" data-unit=" mm"></output></label>
+      <label class="ctl" data-step="2+"><span>兩點相隔</span><input type="range" data-p="sep" min="0.2" max="2.5" step="0.01" value="1.6"><output data-o="sep" data-unit="′"></output></label>
+    </div>
+    <p class="out" data-step="1">艾里斑角半徑 θ = <b data-r="th"></b>′（λ 550 nm）</p>
+    <p class="out" data-step="2">兩點相隔 <b data-r="sep"></b>′、每座山半徑 <b data-r="th"></b>′　→　中間凹下 <b data-r="dip"></b>%　→　<b data-r="verdict"></b></p>
+    <p class="out" data-step="3">最小分辨角 θ = <b data-r="rad"></b> rad = <b data-r="th"></b>′　兩點相隔是它的 <b data-r="ratio"></b> 倍　→　<b data-r="verdict"></b></p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：107 師特 37（老師課堂題）</span></h3>
+      <p>當瞳孔直徑為 3 mm 及光的波長為 550 nm，可以分開艾瑞盤頂點（peaks of Airy disc）的最小距離，即兩點最小可被解析的距離為多少？(A) 0.63 分角　(B) 0.77 分角　(C) 1.83 分角　(D) 2.23 分角</p>
+      <ol>
+        <li>單位換公尺：λ = 550×10⁻⁹ m，D = 3×10⁻³ m</li>
+        <li>λ ÷ D = 1.83×10⁻⁴</li>
+        <li>× 1.22 → θ = 2.24×10⁻⁴ rad</li>
+        <li>換分角：× 180/π × 60（≈ 3438）→ 0.77′</li>
+      </ol>
+      <p class="ans">答：(B) 0.77 分角（0.63 是忘了乘 1.22）</p>
+      <button class="btn gold see" type="button" data-set='{"D":3,"sep":0.77}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：106 師高（花東補考）26（老師課堂題）</span></h3>
+      <p>有關於艾里盤（Airy disc）的敘述何者正確？(A) 光源的光波長越短，艾里盤的影像越大　(B) 瞳孔越小，艾里盤的影像越大　(C) 眼睛的焦距越小，艾里盤的影像越大　(D) 艾里盤中間為暗區</p>
+      <ol>
+        <li>先認名詞：Airy disc＝艾里斑，是<b class="hl">繞射</b>造成的光山。</li>
+        <li>公式 θ = 1.22 λ/D：λ 在分子、瞳孔直徑 D 在分母。</li>
+        <li>(A) 波長變短 → θ 變小 → 艾里斑變<b class="hl">小</b>，錯。</li>
+        <li>(B) 瞳孔變小 → θ 變大 → 艾里斑變<b class="hl">大</b>，對。</li>
+        <li>(C) 視網膜上的大小 ≈ 焦距 × θ：焦距變小 → 艾里斑變<b class="hl">小</b>，錯。</li>
+        <li>(D) 艾里斑就是中央的<b class="hl">亮盤</b>（光最集中的地方），暗環在它外圍，錯。</li>
+      </ol>
+      <p class="ans">答：(B)</p>
+    </div>
+  </section>
+
+  <!-- ================= 2 MAR・Snellen・小數視力・logMAR ================= -->
+  <section class="idea" id="s2" data-scene="s2" data-short="視力寫法">
+    <h2><span class="no">2</span>最小分辨角 <span class="en">MAR</span>、Snellen 視力、小數（萬國）視力、<span class="en">logMAR</span></h2>
+    <p class="tag">🧑‍🏫 老師說要記：MAR 單位是分角，1° = 60′｜出處：1202-2 00:10:14–00:10:21</p><p class="tag">🧑‍🏫 老師說要記：logMAR 每字 0.02｜出處：報告四-2 單元十二名詞清單</p>
+    <p class="take">全部先換成 <b>MAR</b>（minimum angle of resolution，單位<b>分角 ′</b>，1° = 60′）：<b>小數 = 1 / MAR</b>、<b>logMAR = log MAR</b>。logMAR 表<b>每個字 0.02</b>，跨行認出的字也算。</p>
+    <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="E 視標：5′ 與 1′" data-preset='{"mar":1}'>標準 E 字是 5 × 5 格：<b>整個字張 5′、一個筆畫張 1′</b>。病人剛好認得出的字，筆畫張的角度就是他的 <b>MAR</b>（單位分角，1° = 60′）。</li>
+      <li data-t="換成 Snellen／小數" data-preset='{"mar":2}'>MAR 變大 → 要更大的字才看得到 → 視力越差。<b>小數（萬國）視力 = 1 / MAR</b>；Snellen 分母 = 6 × MAR（或 20 × MAR）；<b>logMAR = log MAR</b>，越小越好。</li>
+      <li data-t="logMAR 逐字計分" data-preset='{"row":0.5,"a":3,"b":2}'>logMAR 表每行 5 個字、相鄰兩行差 0.1 → <b>每個字 0.02</b>。從最大字往下、<b>連續每行全對的最後一行</b>開始，之後每讀對一個字就減 0.02；<b>跨行認出的字也算</b>（等於「首行＋0.1」− 0.02 × 全部讀對字數）。</li>
+    </ol>
+    <div class="legend"><span data-step="1-2"><i style="background:#ffd166"></i>病人剛好看得到的 E（整字 5 × MAR）</span><span data-step="1-2"><i style="background:#ff7b7b"></i>一個筆畫的張角＝MAR</span><span data-step="1-2">※ 角度已放大（示意）</span><span data-step="3"><i style="background:#7bed9f"></i>讀對的字</span><span data-step="3"><i style="background:#475569"></i>讀錯的字</span></div>
+    <div class="formula" data-step="1">整字 = 5 × MAR　筆畫 = MAR<small>MAR 單位：分角（′）　1° = 60′　（3438 不用背：由 1° = 60′、π = 180° 推）</small></div>
+    <div class="formula" data-step="2"><span class="eq">小數 = <span class="fr"><span>1</span><span>MAR</span></span></span> <span class="eq">logMAR = log MAR</span><small>MAR 單位分角（′）　小數視力＝萬國視力（同一個東西，越大越好）　logMAR 越小越好（0＝視力 1.0，可以是負的）　log 是以 10 為底　Snellen 6/(6 × MAR)＝20/(20 × MAR)</small></div>
+    <div class="formula" data-step="3">logMAR = 從頂行起連續全對的最後一行 − 0.02 × 之後讀對的字數<small>＝（首行 + 0.1）− 0.02 × 全部讀對字數　每行 5 字、兩行差 0.1 → 每字 0.02（不是 0.01）　跨行認出的字也算　中間漏字後某行又全對，不能從那行起算（111 師高視光 2：1.1 − 36 × 0.02 = 0.38）</small></div>
+    <p class="why"><b>MAR（最小分辨角）</b>＝病人剛好看得出的最小細節（E 字一個筆畫）對眼睛張的角度，越小視力越好。<b>Snellen 視力</b>寫成「測試距離／標準距離」，例如 6/12＝這行字正常人在 12 m 就看得出，病人要走到 6 m；分母越大視力越差。<b>小數（萬國）視力</b>＝把 Snellen 分數除出來（6/12 = 0.5）。三種寫法其實是同一個 MAR 換來換去。<b>為什麼每字 0.02？</b>logMAR 表相鄰兩行差 0.1、每行 5 個字 → 0.1 ÷ 5 = 0.02。</p>
+    <div class="ctls">
+      <label class="ctl" data-step="1-2"><span>MAR</span><input type="range" data-p="mar" min="0.5" max="10" step="0.5" value="1"><output data-o="mar" data-unit="′"></output></label>
+      <label class="ctl" data-step="3"><span>從頂行連續全對到</span><input type="range" data-p="row" min="0.2" max="1" step="0.1" value="0.5"><output data-o="row"></output></label>
+      <label class="ctl" data-step="3"><span>下一行讀對</span><input type="range" data-p="a" min="0" max="4" step="1" value="3"><output data-o="a" data-unit=" 個"></output></label>
+      <label class="ctl" data-step="3"><span>再下一行讀對</span><input type="range" data-p="b" min="0" max="5" step="1" value="2"><output data-o="b" data-unit=" 個"></output></label>
+    </div>
+    <p class="out" data-step="1">筆畫 MAR = <b data-r="mar"></b>′　整字 = <b data-r="whole"></b>′（= <b data-r="deg"></b>°）</p>
+    <p class="out" data-step="2">MAR <b data-r="mar"></b>′　→　小數（萬國）<b data-r="dec"></b>　Snellen <b data-r="s6"></b>＝<b data-r="s20"></b>　logMAR <b data-r="log"></b></p>
+    <p class="out" data-step="3">連續全對到 <b data-r="row"></b>，之後讀對 <b data-r="n"></b> 個　→　logMAR = <b data-r="row2"></b> − <b data-r="n2"></b> × 0.02 = <b data-r="lm"></b></p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：108 師高視光 11（老師課堂題）</span></h3>
+      <p>使用 logMAR 視力表檢測視力，患者可辨認 logMAR 0.9 該行以及所有更大的視標；0.8 該行可辨認 3 個，0.7 該行可辨認 1 個；更小視標則無法辨認。則該患者的 logMAR 視力值為何？(A) 0.78　(B) 0.82　(C) 0.84　(D) 0.86</p>
+      <ol>
+        <li>從最大字起連續全對的最後一行：0.9</li>
+        <li>之後讀對：0.8 行 3 個＋0.7 行 1 個（跨行的也算）＝ 4 個</li>
+        <li>每個字 0.02：4 × 0.02 = 0.08</li>
+        <li>logMAR = 0.9 − 0.08 = 0.82</li>
+      </ol>
+      <p class="ans">答：(B) 0.82</p>
+      <button class="btn gold see" type="button" data-set='{"row":0.9,"a":3,"b":1}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：112 師高 33（老師課堂題）</span></h3>
+      <p>Snellen chart 之視力為 6/30 的患者，其萬國視力、最小分辨角及 logMAR 值分別為多少？（log1 = 0，log2 = 0.3，log5 = 0.7，log10 = 1）(A) 0.2、5.0、0.3　(B) 0.2、5.0、0.7　(C) 0.2、0.2、0.7　(D) 5.0、0.2、0.7</p>
+      <ol>
+        <li>萬國（小數）視力＝Snellen 分數除出來：6 ÷ 30 = 0.2</li>
+        <li>最小分辨角 MAR = 1 ÷ 小數視力 = 1 ÷ 0.2 = 5.0′（單位分角；1° = 60′，所以 5′ = 5/60 ° ≈ 0.083°）</li>
+        <li>logMAR = log MAR = log 5 = 0.7</li>
+        <li>對選項：(A) logMAR 錯用 log 2；(C) MAR 不是 0.2；(D) 小數視力與 MAR 顛倒。</li>
+      </ol>
+      <p class="ans">答：(B) 0.2、5.0、0.7</p>
+      <button class="btn gold see" type="button" data-set='{"step":2,"mar":5}'>▶ 看動畫</button>
+    </div>
+  </section>
+
+  <!-- ================= 3 空間頻率 ================= -->
+  <section class="idea" id="s3" data-scene="s3" data-short="空間頻率">
+    <h2><span class="no">3</span>空間頻率 <span class="en">spatial frequency</span>（cycles/degree，cpd）</h2>
+    <p class="tag">🧑‍🏫 老師說要記：視力 1.0 = 30 cpd、2.0 = 60 cpd｜出處：1202-1 00:11:08–00:11:22</p>
+    <p class="take">空間頻率＝<b>1° 裡有幾個週期</b>（一亮一暗＝一個週期）。直接背：<b>視力 1.0 ＝ 30 cpd、視力 2.0 ＝ 60 cpd</b>（老師：「或是你倒過來記 30，因為這個東西會非常非常頻繁的出現」）。</p>
+    <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="一個週期＝一亮一暗" data-preset='{"f":30}'>放大鏡看兩個週期：視力 1.0 的 MAR＝1′，所以一條亮紋 1′、一條暗紋 1′ → <b>一個週期＝一亮一暗＝2′</b>。</li>
+      <li data-t="1° 有 30 個週期" data-preset='{"f":30}'>1° = 60′，一個週期 2′ → 60′ ÷ 2′ = <b>30 個週期</b> → <b>視力 1.0 ＝ 30 cpd</b>。</li>
+      <li data-t="視力 2.0 ＝ 60 cpd" data-preset='{"f":60}'>視力 2.0：MAR 0.5′ → 一個週期 1′ → 1° 裡有 <b>60 個週期</b> → <b>60 cpd</b>。口訣：cpd ＝ 30 × 小數視力。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#f8fafc"></i>亮紋</span><span><i style="background:#334155"></i>暗紋</span><span><i style="background:#ff7b7b"></i>一個週期（一亮一暗）</span><span data-step="2+"><i style="background:#ffd166"></i>1° = 60′</span></div>
+    <div class="formula" data-step="1">一個週期 = 一亮 + 一暗 = 2 × MAR<small>算 MAR 看「一條紋」；算空間頻率看「一個週期」（兩條紋）——最容易搞錯</small></div>
+    <div class="formula" data-step="2+"><span class="eq">cpd = <span class="fr"><span>60′</span><span>一個週期</span></span> = <span class="fr"><span>30</span><span>MAR</span></span></span> <span class="eq">= 30 × 小數視力</span><small>cpd＝每 1° 幾個週期　60′＝1°　一個週期與 MAR 單位都是分角（′）　1.0 → 30 cpd　2.0 → 60 cpd（直接背）</small></div>
+    <p class="why"><b>空間頻率</b>＝用黑白條紋測眼睛時，條紋有多細；單位 cpd（cycles per degree）＝在 1° 的視角裡塞了幾組「一亮一暗」。數字越大條紋越細，看得到越細的條紋視力越好。<b>為什麼 1.0 ＝ 30？</b>視力 1.0 的 MAR 是 1′，一條紋 1′、一組亮暗就是 2′，而 1° = 60′，60 ÷ 2 = 30 組。</p>
+    <div class="ctls">
+      <label class="ctl"><span>空間頻率</span><input type="range" data-p="f" min="10" max="60" step="5" value="30"><output data-o="f" data-unit=" cpd"></output></label>
+    </div>
+    <p class="out" data-step="1">一條紋 = MAR = <b data-r="mar"></b>′　一個週期（一亮一暗）= <b data-r="period"></b>′</p>
+    <p class="out" data-step="2+">60′ ÷ <b data-r="period"></b>′ = <b data-r="f"></b> 個週期 → <b data-r="f2"></b> cpd　＝　小數視力 <b data-r="dec"></b>　＝　Snellen <b data-r="sn"></b></p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：113 師高視光 3（老師課堂題）</span></h3>
+      <p>對比敏感度的光柵敏感度上限（grating acuity limit），或稱截止頻率（cutoff frequency）為 30 cycles per degree，對應的 Snellen 視力為：(A) 20/15　(B) 20/20　(C) 20/40　(D) 20/60</p>
+      <ol>
+        <li>一個週期 = 60′ ÷ 30 = 2′</li>
+        <li>一個週期有一亮一暗兩條紋 → 一條紋 = 2′ ÷ 2 = 1′ = MAR</li>
+        <li>MAR 1′ → 小數 1.0 → Snellen 20/(20 × 1) = 20/20</li>
+      </ol>
+      <p class="ans">答：(B) 20/20（30 cpd ＝ 視力 1.0）</p>
+      <button class="btn gold see" type="button" data-set='{"f":30}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：107 師特視光 3</span></h3>
+      <p>下列四種形式的視力值，從最差到最好的視力表現順序為何？①20/30 ②0.8 ③LogMAR 0.2 ④15 cpd（cycles per degree）(A) ①&lt;②&lt;③&lt;④　(B) ①&lt;③&lt;④&lt;②　(C) ③&lt;①&lt;②&lt;④　(D) ④&lt;③&lt;①&lt;②</p>
+      <ol>
+        <li>全部換成小數視力（越大越好）。</li>
+        <li>① 20/30 = 20 ÷ 30 ≈ 0.67</li>
+        <li>② 0.8（本來就是小數視力）</li>
+        <li>③ logMAR 0.2 → MAR = 10<sup>0.2</sup> ≈ 1.58′ → 小數 = 1 ÷ 1.58 ≈ 0.63</li>
+        <li>④ 15 cpd：cpd = 30 × 小數視力 → 小數 = 15 ÷ 30 = 0.5</li>
+        <li>由差到好：0.5（④）&lt; 0.63（③）&lt; 0.67（①）&lt; 0.8（②）</li>
+      </ol>
+      <p class="ans">答：(D) ④&lt;③&lt;①&lt;②</p>
+      <button class="btn gold see" type="button" data-set='{"f":15}'>▶ 看動畫（15 cpd）</button>
+    </div>
+  </section>
+
+  <!-- ================= 4 PSF → MTF → 截止頻率；最佳瞳孔 ================= -->
+  <section class="idea" id="s4" data-scene="s4" data-short="PSF・MTF">
+    <h2><span class="no">4</span>點擴散函數 <span class="en">PSF</span> → 調制轉換函數 <span class="en">MTF</span> → 截止頻率 <span class="en">cutoff frequency</span>；最佳瞳孔 2.5～3.0 mm</h2>
+    <p class="tag">🧑‍🏫 老師說會考：PSF、MTF 中英文｜出處：1202-1 00:25:22–00:25:30、00:27:52–00:28:11</p><p class="tag">🧑‍🏫 老師說要記：最佳瞳孔 2.5～3.0 mm｜出處：1202-2 00:08:58–00:09:04；1202-1 00:11:04–00:11:08</p>
+    <p class="take"><b>PSF</b>（point spread function）＝一個點在視網膜上的光分布；<b>MTF</b>（modulation transfer function）＝眼睛把條紋對比打幾折，<b>MTF = 0 的頻率＝截止頻率</b>。瞳孔<b>太小繞射大、太大像差大</b> → 最清楚約 <b>2.5～3.0 mm</b>。</p>
+    <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="PSF：一個點變一座山" data-preset='{"D":3}'><b>點擴散函數 PSF</b>：把一個點光源丟進眼睛，在視網膜上攤成一座光山。山越集中，影像越清楚。拉瞳孔看山的寬度變化。</li>
+      <li data-t="MTF 與截止頻率" data-preset='{"D":3}'><b>調制轉換函數 MTF</b>＝影像對比 ÷ 物體對比。條紋越細（頻率越高），MTF 越低；降到 <b>MTF = 0</b> 的那個頻率就是<b>截止頻率 cutoff frequency</b>，再細的條紋都變成一片灰。</li>
+      <li data-t="瞳孔多大最清楚" data-preset='{"D":2.5}'>瞳孔<b>太小</b>：繞射大（θ = 1.22 λ/D 變大）；瞳孔<b>太大</b>：像差大。兩個加起來，最清楚約 <b>2.5～3.0 mm</b>。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#ffd166"></i>PSF 光山（示意）</span><span data-step="2"><i style="background:#b9a2ff"></i>MTF 曲線（形狀為示意）</span><span data-step="2"><i style="background:#6ee7ff"></i>視網膜上的條紋（變淡）</span><span data-step="3"><i style="background:#6ee7ff"></i>繞射（D 小 → 大）</span><span data-step="3"><i style="background:#ff9f43"></i>像差（示意）</span><span data-step="3"><i style="background:#ff7b7b"></i>合計</span></div>
+    <div class="formula" data-step="1">PSF：一個點 → 一座光山<small>point spread function（點擴散函數）　只有繞射時 PSF ＝ 艾里繞射圖案（中央亮盤是艾里斑；最好的 PSF）</small></div>
+    <div class="formula" data-step="2">MTF = <span class="fr"><span>影像對比</span><span>物體對比</span></span><small>modulation transfer function（調制轉換函數）　對比＝(L<sub>max</sub> − L<sub>min</sub>) ÷ (L<sub>max</sub> + L<sub>min</sub>)，L＝亮度　MTF 在 0～1 之間，只會打折、不會放大　MTF = 0 的頻率 = 截止頻率 cutoff frequency</small></div>
+    <div class="formula" data-step="3">最佳瞳孔 ≈ 2.5～3.0 mm<small>太小 → 繞射 θ = 1.22 λ/D 變大；太大 → 像差變大</small></div>
+    <p class="why"><b>PSF</b>：只有繞射時 PSF 就是艾里繞射圖案（中央是艾里斑）；再加上像差、散射，光山會變胖、變歪。光山越集中，影像越清楚。<b>MTF 為什麼頻率越高越低？</b>任何物體都是很多點疊起來，每點都被攤成一座光山；條紋細到亮暗間距比光山還窄時，亮處的光被糊到暗處，起伏變小、對比就被打折，最後 MTF = 0（截止頻率），條紋變成一片灰。<b>最佳瞳孔</b>：小瞳孔被繞射拖累（D 在分母），大瞳孔被像差拖累，兩者合計在 2.5～3.0 mm 最清楚。</p>
+    <div class="ctls">
+      <label class="ctl"><span>瞳孔直徑 D</span><input type="range" data-p="D" min="1" max="8" step="0.5" value="3"><output data-o="D" data-unit=" mm"></output></label>
+    </div>
+    <p class="out" data-step="1">瞳孔 <b data-r="D"></b> mm：繞射造成的光山半徑（艾里斑）θ = <b data-r="th"></b>′</p>
+    <p class="out" data-step="2">瞳孔 <b data-r="D"></b> mm：θ = <b data-r="th"></b>′　→　光山越胖，細條紋的 MTF 越低（示意曲線跟著往左縮）</p>
+    <p class="out" data-step="3">瞳孔 <b data-r="D"></b> mm：繞射 θ = <b data-r="th"></b>′　→　<b data-r="verdict"></b></p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：110 生普 5</span></h3>
+      <p>若以光的波動性解釋瞳孔大小（pupil size）的光學性質，下列敘述何者錯誤？(A) 瞳孔大小會影響視覺靈敏度（visual acuity）是由於繞射現象　(B) 光源經過直徑 3 mm 瞳孔後會在視網膜上產生繞射圖案　(C) 當瞳孔直徑變小，則繞射圖案（Airy disc）會變小　(D) 若瞳孔直徑減小至 1.5 mm，則辨識兩物點的解析度會受到限制</p>
+      <ol>
+        <li>看公式 θ = 1.22 λ/D：D 在<b class="hl">分母</b> → 瞳孔變小，θ 變<b class="hl">大</b> → (C)「會變小」錯。</li>
+        <li>驗證 (D)：1.22 × 550×10⁻⁹ m ÷ 1.5×10⁻³ m = 4.47×10⁻⁴ rad</li>
+        <li>換分角：× 180/π × 60 = 1.54′（是 3 mm 的 2 倍），比 1′ 還大 → 解析度受限，(D) 對。</li>
+        <li>1.5 mm 比最佳的 2.5～3.0 mm 小 → 落在「繞射主導」那一邊。</li>
+      </ol>
+      <p class="ans">答：(C)——瞳孔變小，艾里斑變大</p>
+      <button class="btn gold see" type="button" data-set='{"D":1.5}'>▶ 看動畫</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">自編題（題庫沒有 PSF／MTF 名詞的國考原題；國考常只寫英文）</span></h3>
+      <p>下列敘述何者正確？(A) point spread function（PSF）＝影像對比 ÷ 物體對比　(B) modulation transfer function（MTF）降到 0 的頻率稱為 cutoff frequency（截止頻率）　(C) MTF 的中文是「點擴散函數」　(D) PSF 是各空間頻率的對比敏感度</p>
+      <ol>
+        <li>先把英文翻成中文：PSF＝點擴散函數、MTF＝調制轉換函數、cutoff frequency＝截止頻率。</li>
+        <li>(A) 影像對比 ÷ 物體對比是 <b class="hl">MTF</b>，不是 PSF → 錯。</li>
+        <li>(B) MTF ＝ 0 的頻率＝截止頻率 → 對。</li>
+        <li>(C) MTF 是「調制轉換函數」，點擴散函數是 PSF → 錯。</li>
+        <li>(D) 各頻率的對比敏感度連成的線是 <b class="hl">CSF</b>；PSF 是一個點在視網膜上的光分布 → 錯。</li>
+      </ol>
+      <p class="ans">答：(B)</p>
+    </div>
+  </section>
+
+  <!-- ================= 5 CSF 與異常三型 ================= -->
+  <section class="idea" id="s5" data-scene="s5" data-short="CSF 三型">
+    <h2><span class="no">5</span>對比敏感度函數 <span class="en">CSF</span>：倒 U 型＋異常三型</h2>
+    <p class="tag">🧑‍🏫 老師說要記：CSF 異常背三型就好｜出處：1202-1 00:34:23–00:34:58</p><p class="tag">🧑‍🏫 老師說要記：CSF 倒 U、側抑制、Pelli-Robson｜出處：報告四-2 單元十二名詞清單</p>
+    <p class="take"><b>CSF</b>（contrast sensitivity function）是<b>倒 U 型</b>；低頻下降來自<b>神經側抑制 lateral inhibition</b>。三型：<b>一高、二全、三中低</b>（第三型視力表正常）。<b>第四型不用背</b>（老師：「應該大概就是背三，目前只有三型就好了」）。</p>
+    <div class="stage"></div>
+    <ol class="steps">
+      <li data-t="正常 CSF：倒 U">每個空間頻率量一次對比敏感度（＝ 1 ÷ 對比閾值），連起來是<b>倒 U 型</b>。低頻那頭往下掉＝<b>神經側抑制 lateral inhibition</b>；高頻那頭掉到底＝視力表量到的極限。<b>Pelli-Robson 表</b>：字一樣大、對比越來越淡。</li>
+      <li data-t="第一型：高頻下降">第一型：<b>只有高頻下降</b> → 視力表變差。原因：<b>屈光不正未矯正、弱視</b>（離焦，細節先糊）。</li>
+      <li data-t="第二型：全頻下降">第二型：<b>所有頻率都下降</b>。原因：<b>白內障、角膜水腫等介質混濁</b>（散射，對比整個變低）。</li>
+      <li data-t="第三型：中低頻下降">第三型：<b>中、低頻下降，高頻正常 → 視力表正常</b>，最容易漏掉。原因：<b>青光眼、視神經炎、多發性硬化</b>（視神經、視路）。</li>
+    </ol>
+    <div class="legend"><span><i style="background:#f8fafc"></i>正常 CSF（形狀為示意）</span><span data-step="2+"><i style="background:#ffd166"></i>這一型的 CSF</span><span data-step="2+"><i style="background:#ff7b7b"></i>掉下去的部分</span><span><i style="background:#6ee7ff"></i>視力表只量高頻那一端</span></div>
+    <div class="formula">對比敏感度 = <span class="fr"><span>1</span><span>對比閾值</span></span><small>對比閾值 contrast threshold＝剛好看得見的最低對比　CSF＝每個空間頻率的對比敏感度連成的線</small></div>
+    <table class="memo">
+      <thead><tr><th class="k">型</th><th>哪裡下降</th><th>常見原因</th></tr></thead>
+      <tbody>
+        <tr class="t1"><td><b>第一型</b></td><td>只有<b>高頻</b>（視力表變差）</td><td>屈光不正未矯正、弱視</td></tr>
+        <tr class="t2"><td><b>第二型</b></td><td><b>全部</b>頻率</td><td>白內障、角膜水腫等介質混濁</td></tr>
+        <tr class="t3"><td><b>第三型</b></td><td><b>中、低頻</b>；視力表<b>正常</b></td><td>青光眼、視神經炎、多發性硬化</td></tr>
+      </tbody>
+    </table>
+    <p class="note">※ 第四型不用背（老師：「目前只有三型就好了」；考題出現「第四型」多半是錯誤選項）。</p>
+    <p class="why"><b>對比閾值</b>＝條紋淡到剛好還看得見的最低對比；<b>對比敏感度</b>＝1 ÷ 對比閾值，越淡也看得到＝越敏感。每種粗細（空間頻率）量一次、連成線就是 <b>CSF</b>。<b>為什麼高頻掉？</b>條紋太細，光學（MTF）與視錐排列跟不上。<b>為什麼低頻也掉？</b>視網膜神經節細胞的感受野是「中心興奮、周邊抑制」，很寬的條紋讓中心和周邊同時受光、互相抵銷＝<b>側抑制</b>。<b>為什麼第三型視力表正常？</b>視力表只量 CSF 最右邊（高頻）那一點，第三型掉的是中低頻，視力表量不到。</p>
+    <div class="ctls">
+      <label class="ctl"><span>疊上正常曲線對照</span><input type="checkbox" data-p="nrm" checked></label>
+    </div>
+    <p class="out">目前：<b data-r="who"></b></p>
+    <div class="ex">
+      <h3>例題 1<span class="src">出處：109 師高視光 7（老師課堂題）</span></h3>
+      <p>視力對比敏感度的檢查中，將對比敏感度異常分類型，下列敘述何者正確？(A) 第一型對比度缺失（type Ⅰ CS loss）指所有空間頻率都下降，例如：白內障患者　(B) 第二型對比度缺失（type Ⅱ CS loss）指低空間頻率下降，例如：屈光不正未矯正　(C) 第三型對比度缺失（type Ⅲ CS loss）指低空間頻率下降，通常視力不受影響　(D) 第四型對比度缺失（type Ⅳ CS loss）指高空間頻率都下降，例如：弱視患者</p>
+      <ol>
+        <li>(A) 所有頻率下降＝<b class="hl">第二型</b>（白內障），不是第一型 → 錯。</li>
+        <li>(B) 屈光不正未矯正只有<b class="hl">高頻</b>下降＝第一型 → 錯。</li>
+        <li>(C) 第三型：中、低頻下降、高頻正常；視力表只量高頻端 → 視力通常正常 → 對。</li>
+        <li>(D) 弱視是高頻下降＝第一型；「第四型」不用背，這裡是錯誤選項 → 錯。</li>
+      </ol>
+      <p class="ans">答：(C)</p>
+      <button class="btn gold see" type="button" data-set='{"step":4}'>▶ 看動畫（第三型）</button>
+    </div>
+    <div class="ex">
+      <h3>例題 2<span class="src">出處：112 師高視光 6</span></h3>
+      <p>有關Pelli-Robson 對比敏感度測試之敘述，下列何者錯誤？(A) 採用Sloan 字體作為視標，測試距離為1 m　(B) 可量測的對比敏感度範圍為0.00 至-2.25 log　(C) 視標大小由上而下逐漸變小，直到受測者無法辨識為止　(D) 適用於偵測低空間頻率（low spatial frequency）對比敏感度之喪失</p>
+      <ol>
+        <li>抓關鍵：Pelli-Robson 表＝<b class="hl">字一樣大、對比越來越淡</b>（每 3 個字一組，下一組對比降 0.15 log）。</li>
+        <li>(C) 說「視標大小由上而下變小」→ 那是 logMAR／Snellen 視力表的設計 → <b class="hl">錯</b>，選它。</li>
+        <li>(A) Sloan 字體、1 m → 對。</li>
+        <li>(B) 16 組 × 每組 0.15 log：範圍 15 × 0.15 = 2.25 log，數字沒錯；但原題名詞與負號不一致——log 對比敏感度是 0.00～+2.25，負值只能解讀為 log 對比閾值。本題要選的明確錯誤仍是 (C)。</li>
+        <li>(D) 字很大 → 測的是<b class="hl">低空間頻率</b>；CSF 低頻端本來就受側抑制影響，第三型（中低頻下降）的人 Pelli-Robson 會變差、視力表卻正常 → 對。</li>
+      </ol>
+      <p class="ans">答：(C)</p>
+    </div>
+  </section>
+
+  <!-- ================= 中英名詞對照必背表（K12-1） ================= -->
+  <div class="gloss" id="gloss">
+    <h2>📖 中英名詞對照必背表（16 個）</h2>
+    <p class="tag">🧑‍🏫 老師說會考：國考有時寫中文、有時寫英文、有時兩個都寫｜出處：1202-1 00:35:04–00:36:42；1202-2 00:02:51–00:03:03</p>
+    <table class="memo">
+      <thead><tr><th>中文</th><th>English／縮寫</th><th>白話定義</th></tr></thead>
+      <tbody>
+        <tr><td>繞射</td><td>diffraction</td><td>光是波，穿過小孔（瞳孔）會往旁邊散開；孔越小散得越開。</td></tr>
+        <tr><td>艾里斑</td><td>Airy disk（disc）</td><td>圓孔繞射圖案中、第一暗環以內的中央亮盤（含外圈明暗環的整體叫艾里繞射圖案）；角半徑 θ = 1.22 λ/D。</td></tr>
+        <tr><td>瑞利判準</td><td>Rayleigh criterion</td><td>一個點的亮心剛好落在另一個點的第一暗環上，就是剛好分得開的兩點。</td></tr>
+        <tr><td>最小分辨角</td><td>MAR（minimum angle of resolution）</td><td>剛好看得出的最小細節（E 字一個筆畫）對眼睛張的角度，單位分角（1° = 60′），越小越好。</td></tr>
+        <tr><td>Snellen 視力</td><td>Snellen acuity</td><td>寫成「測試距離／正常人看得到這行字的距離」，如 6/6、20/20；分母越大視力越差。</td></tr>
+        <tr><td>小數（萬國）視力</td><td>decimal acuity</td><td>把 Snellen 分數除出來的數（6/12 = 0.5）＝ 1 / MAR，越大越好；小數視力就是萬國視力。</td></tr>
+        <tr><td>logMAR</td><td>logMAR</td><td>MAR 取 log（以 10 為底），越小越好；logMAR 表每個字 0.02，跨行認出的字也算。</td></tr>
+        <tr><td>空間頻率</td><td>spatial frequency（cycles/degree，cpd）</td><td>條紋有多細：1° 視角裡有幾組「一亮一暗」；視力 1.0 = 30 cpd、2.0 = 60 cpd。</td></tr>
+        <tr><td>對比（度）</td><td>contrast</td><td>亮暗差多少：(L<sub>max</sub> − L<sub>min</sub>) ÷ (L<sub>max</sub> + L<sub>min</sub>)，L 是亮度，0～1。</td></tr>
+        <tr><td>點擴散函數（函式）</td><td>PSF（point spread function）</td><td>一個點光源在視網膜上攤開的光分布；只有繞射時就是艾里繞射圖案（中央為艾里斑），越集中越清楚。</td></tr>
+        <tr><td>調制轉換函數（函式）</td><td>MTF（modulation transfer function）</td><td>影像對比 ÷ 物體對比＝眼睛把條紋的對比打幾折；條紋越細 MTF 越低。</td></tr>
+        <tr><td>截止頻率</td><td>cutoff frequency</td><td>截止頻率 f<sub>c</sub> 處 MTF(f<sub>c</sub>) = 0；比它更細的條紋只剩一片灰。</td></tr>
+        <tr><td>對比閾值</td><td>contrast threshold</td><td>條紋淡到剛好還看得見的最低對比；越低越好。</td></tr>
+        <tr><td>對比敏感度函數（函式）</td><td>CSF（contrast sensitivity function）</td><td>每個空間頻率的對比敏感度（＝ 1 ÷ 對比閾值）連成的線，形狀是倒 U 型。</td></tr>
+        <tr><td>神經側抑制</td><td>lateral inhibition</td><td>神經節細胞感受野「中心興奮、周邊抑制」，寬條紋讓兩者抵銷 → CSF 低頻端下降。</td></tr>
+        <tr><td>Pelli-Robson 對比敏感度表</td><td>Pelli-Robson chart</td><td>字全部一樣大、每 3 個字一組對比變淡（降 0.15 log），1 m 測，主要測低空間頻率。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sumup">
+    <h2>一分鐘總整理</h2>
+    <ul>
+      <li><b>繞射 diffraction → 艾里斑 Airy disk</b>：θ = 1.22 λ/D；<b>瑞利判準 Rayleigh criterion</b>＝亮心落在另一點的第一暗環。3 mm、550 nm → 0.77′。</li>
+      <li><b>MAR</b> 單位分角（1° = 60′）；小數（萬國）= 1/MAR、logMAR = log MAR；E 字整字 5′、筆畫 1′；logMAR 每字 0.02，跨行也算。</li>
+      <li><b>空間頻率 spatial frequency</b>：一週期＝一亮一暗＝2 × MAR；<b>1.0 = 30 cpd、2.0 = 60 cpd</b>。</li>
+      <li><b>PSF</b>＝一點的光分布；<b>MTF</b>＝對比打幾折，<b>截止頻率</b> f<sub>c</sub> 處 MTF(f<sub>c</sub>) = 0；最佳瞳孔 <b>2.5～3.0 mm</b>（小→繞射、大→像差）。</li>
+      <li><b>CSF</b> 倒 U（低頻降＝側抑制 lateral inhibition；Pelli-Robson 測）；一型高頻（屈光不正、弱視）、二型全頻（白內障、角膜水腫）、三型中低頻且視力正常（青光眼、視神經炎、多發性硬化）。</li>
+    </ul>
+    <p class="skip"><b>🚫 不用花時間：</b>3438 這個數字（由 1° = 60′、π = 180° 推就好）、MTF 曲線到底縮減多少的數值、CSF 第四型。</p>
+  </div>
+</main>
+
+<script src="../../vendor/three/three.min.js"></script>
+<script>
+/* LAB-CORE-BEGIN（7 頁共用，請勿個別修改；要改請改 _template.html 再同步） */
+(function () {
+  'use strict';
+  var T = window.THREE;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var defs = {}, secs = {}, active = null, renderer = null, canvas = null, raf = 0, last = 0, clock = 0, paused = !!reduce, dirty = true, glFail = false, ro = null;
+  var LAB = window.LAB = { THREE: T, frames: 0, ready: false, reduce: !!reduce };
+  LAB.C = { bg: 0x070b18, ray: 0xffd166, ray2: 0x6ee7ff, lens: 0x7dd3fc, red: 0xff7b7b, green: 0x7bed9f, blue: 0x74b9ff, violet: 0xb9a2ff, white: 0xf8fafc, dim: 0x64748b, axis: 0x475569, retina: 0xffa8a8 };
+
+  /* ---------- 小工具 ---------- */
+  LAB.fmt = function (x, d) { if (!isFinite(x)) return x > 0 ? '∞' : x < 0 ? '−∞' : '—'; var s = Number(x).toFixed(d == null ? 2 : d); if (/^-0(\.0*)?$/.test(s)) s = s.slice(1); return s.replace('-', '−'); };
+  LAB.sgn = function (x, d) { var s = LAB.fmt(x, d); return (x > 0 && s.charAt(0) !== '−' && isFinite(x) ? '+' : '') + s; };
+  LAB.clamp = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
+  function V(p) { return new T.Vector3(p[0], p[1], p[2] || 0); }
+  /* 折線：pts = [[x,y,z], …]；opt: {opacity, dashed} */
+  LAB.line = function (pts, color, opt) {
+    opt = opt || {};
+    var g = new T.BufferGeometry().setFromPoints(pts.map(V));
+    var m = opt.dashed ? new T.LineDashedMaterial({ color: color, dashSize: opt.dash || .12, gapSize: opt.gap || .1, transparent: true, opacity: opt.opacity == null ? 1 : opt.opacity })
+      : new T.LineBasicMaterial({ color: color, transparent: true, opacity: opt.opacity == null ? 1 : opt.opacity });
+    var l = new T.Line(g, m); if (opt.dashed) l.computeLineDistances(); return l;
+  };
+  LAB.setLine = function (l, pts) { l.geometry.dispose(); l.geometry = new T.BufferGeometry().setFromPoints(pts.map(V)); if (l.material.isLineDashedMaterial) l.computeLineDistances(); };
+  /* 粗一點的光線（圓管）：兩點之間 */
+  LAB.tube = function (a, b, color, r) { var m = new T.Mesh(new T.CylinderGeometry(r || .012, r || .012, 1, 8), new T.MeshBasicMaterial({ color: color, transparent: true })); LAB.setTube(m, a, b); return m; };
+  LAB.setTube = function (m, a, b) { var A = V(a), B = V(b), d = B.clone().sub(A), len = d.length() || 1e-6; m.position.copy(A).addScaledVector(d, .5); m.scale.set(1, len, 1); m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); };
+  LAB.dot = function (color, r) { return new T.Mesh(new T.SphereGeometry(r || .05, 20, 14), new T.MeshBasicMaterial({ color: color })); };
+  /* 文字標籤（永遠面向鏡頭）；h = 場景單位的字高 */
+  LAB.text = function (str, opt) {
+    opt = opt || {};
+    var c = document.createElement('canvas'), tex = new T.CanvasTexture(c);
+    var sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    sp.userData = { c: c, tex: tex, color: opt.color || '#eef2ff', h: opt.h || .22 }; sp.renderOrder = 10;
+    LAB.setText(sp, str); return sp;
+  };
+  LAB.setText = function (sp, str) {
+    var u = sp.userData; if (u.str === str) return; u.str = str;
+    var c = u.c, x = c.getContext('2d'), fs = 56, font = '700 ' + fs + 'px "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif';
+    x.font = font; var w = Math.ceil(x.measureText(str).width) + 16;
+    var nw = Math.max(16, w); if (c.width !== nw || c.height !== fs + 20) u.tex.dispose();   // 畫布大小變了要丟掉舊貼圖，否則 WebGL 不會更新
+    c.width = nw; c.height = fs + 20; x = c.getContext('2d'); x.font = font; x.textBaseline = 'middle'; x.fillStyle = u.color; x.fillText(str, 8, c.height / 2);
+    u.tex.needsUpdate = true; sp.scale.set(u.h * c.width / c.height, u.h, 1);
+  };
+  /* 透鏡：壓扁的半透明球；光軸沿 x */
+  LAB.lens = function (h, thick, color) { var m = new T.Mesh(new T.SphereGeometry(1, 32, 20), new T.MeshPhongMaterial({ color: color || LAB.C.lens, transparent: true, opacity: .35, shininess: 90, depthWrite: false })); m.scale.set(thick || .12, h || 1, h || 1); return m; };
+  LAB.axis = function (x0, x1) { return LAB.line([[x0, 0, 0], [x1, 0, 0]], LAB.C.axis, { dashed: true, opacity: .8 }); };
+  LAB.arrow = function (from, to, color) { var a = V(from), d = V(to).sub(a), len = d.length() || 1e-6; return new T.ArrowHelper(d.normalize(), a, len, color, Math.min(.18, len * .3), Math.min(.1, len * .18)); };
+  LAB.setArrow = function (ar, from, to) { var a = V(from), d = V(to).sub(a), len = d.length() || 1e-6; ar.position.copy(a); ar.setDirection(d.normalize()); ar.setLength(len, Math.min(.18, len * .3), Math.min(.1, len * .18)); };
+
+  /* ---------- 場景註冊 ---------- */
+  /* def = { camera:{pos:[x,y,z], target:[x,y,z], fov, orbit}, animated, setup(S), update(S,P,t), compute(P) } */
+  LAB.scene = function (id, def) { defs[id] = def; };
+
+  function readP(sec) {
+    var P = {};
+    sec.el.querySelectorAll('[data-p]').forEach(function (el) {
+      var k = el.dataset.p;
+      if (el.classList.contains('seg')) { var on = el.querySelector('button.on') || el.querySelector('button'); P[k] = on ? on.dataset.v : ''; }
+      else if (el.type === 'checkbox') P[k] = el.checked ? 1 : 0;
+      else if (el.tagName === 'SELECT') P[k] = el.value;
+      else P[k] = parseFloat(el.value);
+    });
+    if (sec.steps) P.step = sec.step;
+    return P;
+  }
+  function decimals(el) { var s = String(el.step || '1'); return s.indexOf('.') < 0 ? 0 : s.split('.')[1].length; }
+  function refresh(sec) {
+    var P = sec.P = readP(sec);
+    sec.el.querySelectorAll('output[data-o]').forEach(function (o) {
+      var inp = sec.el.querySelector('input[data-p="' + o.dataset.o + '"]'); if (!inp) return;
+      var v = parseFloat(inp.value), d = o.dataset.fix != null ? +o.dataset.fix : decimals(inp);
+      o.textContent = (o.dataset.sign ? LAB.sgn(v, d) : LAB.fmt(v, d)) + (o.dataset.unit || '');
+    });
+    var def = defs[sec.id];
+    if (def && def.compute) {
+      var R = {}; try { R = def.compute(P, sec.el) || {}; } catch (e) { console.error(e); }
+      Object.keys(R).forEach(function (k) { sec.el.querySelectorAll('[data-r="' + k + '"]').forEach(function (n) { n.textContent = R[k]; }); });
+    }
+    dirty = true; kick(); aiPush();
+  }
+  function putP(sec, vals) {
+    Object.keys(vals).forEach(function (k) {
+      var el = sec.el.querySelector('[data-p="' + k + '"]'); if (!el) return;
+      if (el.classList.contains('seg')) el.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(vals[k])); });
+      else if (el.type === 'checkbox') el.checked = !!vals[k];
+      else el.value = vals[k];
+    });
+  }
+  function setP(sec, vals) {
+    // 有小步驟的格子：vals.step 換步驟（先套那一步的 data-preset，再套其餘數值）
+    if (sec.steps && vals.step != null) { sec.step = LAB.clamp(Math.round(+vals.step) || 1, 1, sec.steps.length); var ps = sec.steps[sec.step - 1].set; if (ps) putP(sec, ps); syncStep(sec); }
+    putP(sec, vals);
+    refresh(sec);
+  }
+  /* ---------- 小步驟：<ol class="steps"><li data-t="短標題" data-preset='{"k":v}'>這一步的一句話</li>…</ol>
+     同一格內任何元素加 data-step="2"、"2-3"、"2+"、"1,3" ＝只在那些步驟顯示；場景用 P.step（1 起算）決定畫什麼 ---------- */
+  function stepHit(spec, n) {
+    return String(spec).split(',').some(function (q) { q = q.trim(); var m = /^(\d+)\+$/.exec(q); if (m) return n >= +m[1]; m = /^(\d+)-(\d+)$/.exec(q); if (m) return n >= +m[1] && n <= +m[2]; return +q === n; });
+  }
+  function syncStep(sec) {
+    var n = sec.step, N = sec.steps.length, st = sec.steps[n - 1], el = sec.el, bar = el.querySelector('.stepbar');
+    el.dataset.stepNow = n;
+    el.querySelectorAll('[data-step]').forEach(function (x) { x.hidden = !stepHit(x.dataset.step, n); });
+    if (!bar) return;
+    bar.querySelector('.stepinfo > span').innerHTML = '<b>第 ' + n + ' ／ ' + N + ' 步</b>' + st.t;
+    bar.querySelectorAll('.steppips i').forEach(function (p, i) { p.className = i + 1 === n ? 'on' : i + 1 < n ? 'done' : ''; });
+    bar.querySelector('[data-go="prev"]').disabled = n <= 1; bar.querySelector('[data-go="next"]').disabled = n >= N;
+    el.querySelector('.stepsay').innerHTML = st.say;
+  }
+  function initSteps(sec) {
+    var ol = sec.el.querySelector('ol.steps'); if (!ol || !ol.children.length) return;
+    sec.steps = Array.prototype.map.call(ol.children, function (li) { var set = null; if (li.dataset.preset) { try { set = JSON.parse(li.dataset.preset); } catch (e) { console.error('data-preset 不是 JSON', li.dataset.preset); } } return { t: li.dataset.t || '', say: li.innerHTML.trim(), set: set }; });
+    sec.step = 1;
+    var pips = sec.steps.map(function (s, i) { return '<i data-go="' + (i + 1) + '" title="第 ' + (i + 1) + ' 步"></i>'; }).join('');
+    ol.insertAdjacentHTML('beforebegin', '<div class="stepbar" role="group" aria-label="小步驟"><button class="btn" type="button" data-go="prev">◀ 上一步</button><div class="stepinfo"><span></span><div class="steppips">' + pips + '</div></div><button class="btn gold" type="button" data-go="next">下一步 ▶</button></div><p class="stepsay" aria-live="polite"></p>');
+    if (sec.steps[0].set) putP(sec, sec.steps[0].set);
+    syncStep(sec);
+  }
+  LAB.set = function (id, vals) { if (secs[id]) setP(secs[id], vals); };
+  /* LAB.step(id) 讀目前第幾步（沒有小步驟＝0）；LAB.step(id, n) 換到第 n 步；LAB.steps(id) 總步數 */
+  LAB.step = function (id, n) { var sec = secs[id]; if (!sec || !sec.steps) return 0; if (n != null) setP(sec, { step: n }); return sec.step; };
+  LAB.steps = function (id) { var sec = secs[id]; return sec && sec.steps ? sec.steps.length : 0; };
+  LAB.get = function (id) { return secs[id] ? secs[id].P : null; };
+
+  /* ---------- WebGL：整頁只用一個 renderer，畫布搬到目前看的那一格 ---------- */
+  function initGL() {
+    if (renderer || glFail) return !!renderer;
+    try {
+      if (!T) throw new Error('three.js 沒有載入');
+      canvas = document.createElement('canvas');
+      renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(LAB.C.bg, 1);
+      canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); stop(); });
+      canvas.addEventListener('webglcontextrestored', function () { dirty = true; kick(); });
+      bindOrbit();
+    } catch (e) {
+      glFail = true; renderer = null; console.warn('WebGL 無法使用：', e && e.message);
+      Object.keys(secs).forEach(function (id) { var st = secs[id].stage; if (st && !st.querySelector('.nogl')) st.insertAdjacentHTML('beforeend', '<div class="nogl">這台裝置現在無法顯示 3D 動畫；下面的公式、拉桿與例題仍然可以用。</div>'); });
+    }
+    return !!renderer;
+  }
+  function build(sec) {
+    if (sec.S) return;
+    var def = defs[sec.id] || {}, cam = def.camera || {};
+    var scene = new T.Scene(), camera = new T.PerspectiveCamera(cam.fov || 40, 16 / 9, .05, 200);
+    var pos = cam.pos || [0, .8, 6], tg = cam.target || [0, 0, 0];
+    camera.position.set(pos[0], pos[1], pos[2]); camera.lookAt(tg[0], tg[1], tg[2]);
+    scene.add(new T.AmbientLight(0xffffff, .75)); var dl = new T.DirectionalLight(0xffffff, .9); dl.position.set(2, 4, 5); scene.add(dl);
+    var S = sec.S = { scene: scene, camera: camera, THREE: T, target: new T.Vector3(tg[0], tg[1], tg[2]), home: { pos: pos.slice(), tg: tg.slice() }, add: function (o) { scene.add(o); return o; } };
+    try { if (def.setup) def.setup(S, sec.P); } catch (e) { console.error(e); }
+  }
+  function size() {
+    if (!active || !renderer) return;
+    var w = active.stage.clientWidth, h = active.stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    var cam = active.S.camera; cam.aspect = w / h;
+    // 直式／窄畫面：自動拉遠，讓橫向的光路不會被裁掉
+    var def = defs[active.id] || {}, base = (def.camera && def.camera.fov) || 40, need = 16 / 9;
+    cam.fov = cam.aspect < need ? 2 * Math.atan(Math.tan(base * Math.PI / 360) * need / cam.aspect) * 180 / Math.PI : base;
+    cam.updateProjectionMatrix(); dirty = true;
+  }
+  function activate(sec) {
+    if (active === sec) return;
+    if (!initGL()) { active = sec; markNav(); aiPush(); return; }
+    if (active && active.stage && canvas.parentNode === active.stage) { try { active.stage.style.backgroundImage = 'url(' + canvas.toDataURL('image/jpeg', .8) + ')'; } catch (e) { } }
+    active = sec; build(sec);
+    sec.stage.insertBefore(canvas, sec.stage.firstChild);
+    if (ro) { ro.disconnect(); ro.observe(sec.stage); }
+    size(); dirty = true; markNav(); kick(); aiPush();
+  }
+  function markNav() { document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('on', !!active && a.getAttribute('href') === '#' + active.id); }); }
+  function frame(now) {
+    raf = 0;
+    if (!active || !renderer || document.hidden || !active.S) return;
+    var def = defs[active.id] || {}, moving = !paused && def.animated !== false;
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+    if (moving) clock += dt;
+    if (moving || dirty) {
+      dirty = false;
+      try { if (def.update) def.update(active.S, active.P, clock); } catch (e) { console.error(e); }
+      renderer.render(active.S.scene, active.S.camera); LAB.frames++;
+    }
+    if (moving && active.onscreen) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && active && renderer && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  LAB.render = function () { dirty = true; kick(); };
+
+  /* 拖曳旋轉：滑鼠兩個方向都可以；觸控左右滑＝旋轉、上下滑＝捲動頁面；雙擊回到原本視角 */
+  function bindOrbit() {
+    var drag = null;
+    canvas.addEventListener('pointerdown', function (e) {
+      if (!active || !active.S) return; var def = defs[active.id] || {}; if (def.camera && def.camera.orbit === false) return;
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, touch: e.pointerType === 'touch' }; try { canvas.setPointerCapture(e.pointerId); } catch (er) { }
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id || !active || !active.S) return;
+      var S = active.S, off = S.camera.position.clone().sub(S.target), sph = new T.Spherical().setFromVector3(off);
+      sph.theta -= (e.clientX - drag.x) * .008; if (!drag.touch) sph.phi = LAB.clamp(sph.phi - (e.clientY - drag.y) * .008, .25, Math.PI - .25);
+      drag.x = e.clientX; drag.y = e.clientY;
+      S.camera.position.copy(S.target).add(new T.Vector3().setFromSpherical(sph)); S.camera.lookAt(S.target); dirty = true; kick();
+    });
+    var end = function (e) { if (drag && e.pointerId === drag.id) drag = null; };
+    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+    canvas.addEventListener('dblclick', function () { if (!active || !active.S) return; var S = active.S, h = S.home; S.camera.position.set(h.pos[0], h.pos[1], h.pos[2]); S.camera.lookAt(S.target); dirty = true; kick(); });
+  }
+
+  /* ---------- 問 AI：把「目前這一格」的文字、拉桿數值、算出的結果與畫面截圖交給外層網頁的 AI 助教（js/ai.js）。這一頁自己不連外、不放金鑰 ---------- */
+  var embedded = false, aiOn = false, aiTimer = 0;
+  try { embedded = !!window.parent && window.parent !== window; } catch (e) { }
+  function txt(el) {
+    if (!el) return '';
+    var c = el.cloneNode(true);
+    c.querySelectorAll('button, .no, .pp, .hint, canvas').forEach(function (n) { n.remove(); });
+    Array.prototype.slice.call(c.querySelectorAll('.fr')).reverse().forEach(function (f) { var a = f.children[0], b = f.children[1]; f.replaceWith(document.createTextNode('(' + (a ? a.textContent : '') + ')/(' + (b ? b.textContent : '') + ')')); });
+    c.querySelectorAll('sup').forEach(function (n) { n.insertAdjacentText('beforebegin', '^'); });
+    c.querySelectorAll('sub').forEach(function (n) { n.insertAdjacentText('beforebegin', '_'); });
+    c.querySelectorAll('small, li, p, h3, summary, br, div').forEach(function (n) { n.insertAdjacentText('beforebegin', '\n'); });
+    return c.textContent.replace(/[ \t 　]+/g, ' ').replace(/ *\n\s*/g, '\n').trim();
+  }
+  function ctlList(sec) {
+    var out = [];
+    sec.el.querySelectorAll('[data-p]').forEach(function (el) {
+      if (el.closest('[hidden]')) return;   // 這個小步驟沒顯示的拉桿不交給 AI
+      var row = el.closest('.ctl') || el.closest('label'), sp = row && row.querySelector('span'), name = sp && !sp.contains(el) && txt(sp) ? txt(sp) : (el.getAttribute('aria-label') || '選項 ' + el.dataset.p), val;
+      if (el.classList.contains('seg')) { var on = el.querySelector('button.on') || el.querySelector('button'); val = on ? on.textContent.trim() : ''; }
+      else if (el.type === 'checkbox') val = el.checked ? '開' : '關';
+      else if (el.tagName === 'SELECT') val = el.options[el.selectedIndex] ? el.options[el.selectedIndex].text : el.value;
+      else { var o = sec.el.querySelector('output[data-o="' + el.dataset.p + '"]'); val = o && o.textContent ? o.textContent.trim() : el.value; if (el.type === 'range') val += '（可調範圍 ' + el.min + ' ～ ' + el.max + '）'; }
+      out.push({ key: el.dataset.p, name: name, value: val });
+    });
+    return out;
+  }
+  function shot(sec) {
+    if (!renderer || !canvas || canvas.parentNode !== sec.stage || !sec.S) return '';
+    try {
+      var def = defs[sec.id] || {}; if (def.update) def.update(sec.S, sec.P, clock); renderer.render(sec.S.scene, sec.S.camera);   // 先照目前數值重畫一張，截到的才是現在的畫面
+      var w = canvas.width, h = canvas.height, src = canvas; if (!w || !h) return '';
+      if (w > 1280) { var k = document.createElement('canvas'); k.width = 1280; k.height = Math.round(h * 1280 / w); k.getContext('2d').drawImage(canvas, 0, 0, k.width, k.height); src = k; }
+      return src.toDataURL('image/jpeg', .85);
+    } catch (e) { return ''; }
+  }
+  /* 回傳目前這一格的資訊（除錯也可以直接在主控台呼叫 LAB.aiCtx()）；noShot = true 不截圖 */
+  LAB.aiCtx = function (noShot) {
+    var ids = Object.keys(secs); if (!ids.length) return null;
+    var sec = active || secs[ids[0]], el = sec.el, h1 = document.querySelector('.top h1');
+    var all = function (q, max) { return Array.prototype.filter.call(el.querySelectorAll(q), function (n) { return !n.closest('[hidden]'); }).map(function (n) { var t = txt(n); return max && t.length > max ? t.slice(0, max) + '…' : t; }).filter(Boolean); };
+    var stp = sec.steps ? { i: sec.step, n: sec.steps.length, title: sec.steps[sec.step - 1].t, say: txt(el.querySelector('.stepsay')) } : null;
+    return {
+      v: 1, page: location.pathname.split('/').pop(), unit: h1 ? txt(h1).replace(/^⚡\s*/, '') : document.title,
+      id: sec.id, idx: ids.indexOf(sec.id) + 1, total: ids.length, title: txt(el.querySelector('h2')), take: txt(el.querySelector('.take')),
+      formula: all('.formula'), legend: all('.legend > span'), controls: ctlList(sec), results: all('.out'), examples: all('.ex', 900),
+      step: stp, paused: paused, shot: noShot ? '' : shot(sec)
+    };
+  };
+  function aiPost(act, id) { try { window.parent.postMessage({ type: 'lab-ai', act: act, id: id, ctx: LAB.aiCtx() }, '*'); } catch (e) { } }
+  function aiPush() { if (!aiOn || !embedded || !LAB.ready) return; clearTimeout(aiTimer); aiTimer = setTimeout(function () { aiPost('ctx'); }, 350); }
+  LAB.askAI = function () {
+    if (embedded) { aiOn = true; aiPost('open'); return; }
+    var t = document.querySelector('.aitip'); if (t) t.remove();
+    document.body.insertAdjacentHTML('beforeend', '<div class="aitip" role="status">💬 AI 助教要從「刷題地牢」的課程裡打開這一頁才能用：<a href="../../index.html">回到刷題地牢</a> → 學習模式 → 生理光學 → 這個單元的「3D 動畫」課。</div>');
+    t = document.querySelector('.aitip'); setTimeout(function () { if (t && t.parentNode) t.remove(); }, 9000);
+  };
+  window.addEventListener('message', function (e) { if (!embedded || e.source !== window.parent || !e.data || e.data.type !== 'lab-ai-req') return; aiOn = true; aiPost('ctx', e.data.id); });
+
+  /* ---------- 啟動 ---------- */
+  LAB.back = function () { if (window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'lab-close' }, '*'); } catch (e) { } } else location.href = '../../index.html'; };
+  LAB.goto = function (id) { var sec = secs[id]; if (!sec) return; activate(sec); sec.onscreen = true; kick(); };
+  LAB.init = function () {
+    if (LAB.ready) return;
+    var nav = document.getElementById('nav');
+    document.querySelectorAll('section.idea[data-scene]').forEach(function (el, i) {
+      var id = el.dataset.scene, stage = el.querySelector('.stage'), sec = secs[id] = { id: id, el: el, stage: stage, P: {}, onscreen: false, ratio: 0 };
+      if (!el.id) el.id = id;
+      if (nav) nav.insertAdjacentHTML('beforeend', '<a href="#' + el.id + '">' + (i + 1) + ' ' + (el.dataset.short || '') + '</a>');
+      if (stage) {
+        stage.insertAdjacentHTML('beforeend', '<span class="hint">拖曳可旋轉</span><button type="button" class="pp" aria-label="暫停或播放動畫"></button>');
+        stage.querySelector('.pp').addEventListener('click', function () { paused = !paused; syncPP(); dirty = true; kick(); });
+        var def = defs[id] || {}; if (def.camera && def.camera.orbit === false) stage.querySelector('.hint').remove();
+      }
+      el.addEventListener('input', function (e) { if (e.target.closest('[data-p]')) refresh(sec); });
+      el.addEventListener('change', function (e) { if (e.target.closest('[data-p]')) refresh(sec); });
+      initSteps(sec);
+      el.addEventListener('click', function (e) {
+        var go = e.target.closest('.stepbar [data-go]');
+        if (go && sec.steps) {
+          var g = go.dataset.go; setP(sec, { step: g === 'prev' ? sec.step - 1 : g === 'next' ? sec.step + 1 : +g }); activate(sec); sec.onscreen = true; kick();
+          if (stage) { stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash'); var r = stage.getBoundingClientRect(); if (r.top < 60 || r.bottom > innerHeight) stage.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
+          return;
+        }
+        var sb = e.target.closest('.seg[data-p] button'); if (sb) { sb.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b === sb); }); refresh(sec); return; }
+        var b = e.target.closest('[data-set]'); if (!b) return;
+        var vals = {}; try { vals = JSON.parse(b.dataset.set); } catch (er) { console.error('data-set 不是 JSON', b.dataset.set); }
+        if (sec.steps && vals.step == null) vals.step = sec.steps.length;   // 例題的「看動畫」沒指定步驟＝直接到最後一步（完整動畫）
+        setP(sec, vals); activate(sec); sec.onscreen = true; kick();
+        if (stage) { stage.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash'); }
+      });
+      refresh(sec);
+    });
+    function syncPP() { document.querySelectorAll('.stage .pp').forEach(function (b) { b.textContent = paused ? '▶' : '⏸'; }); }
+    syncPP();
+    var back = document.getElementById('back'); if (back) back.addEventListener('click', LAB.back);
+    var top = document.querySelector('.top');
+    if (top && !document.getElementById('askai')) { top.insertAdjacentHTML('beforeend', '<button class="btn askai" id="askai" type="button" aria-label="問 AI 助教：這一格在講什麼">💬 問 AI</button>'); document.getElementById('askai').addEventListener('click', LAB.askAI); }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && window.parent !== window) LAB.back(); });
+    if (window.ResizeObserver) ro = new ResizeObserver(function () { size(); kick(); }); else window.addEventListener('resize', function () { size(); kick(); });
+    var ids = Object.keys(secs);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { var sec = secs[en.target.parentNode.dataset.scene]; if (sec) { sec.ratio = en.isIntersecting ? en.intersectionRatio : 0; sec.onscreen = en.isIntersecting; } });
+        var best = null; ids.forEach(function (id) { var s = secs[id]; if (s.ratio > 0 && (!best || s.ratio > best.ratio + .05)) best = s; });
+        if (best) activate(best);
+        if (active && active.onscreen) kick(); else stop();
+      }, { threshold: [0, .15, .3, .5, .7, .9] });
+      ids.forEach(function (id) { if (secs[id].stage) io.observe(secs[id].stage); });
+    } else if (ids.length) { secs[ids[0]].onscreen = true; activate(secs[ids[0]]); }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else { dirty = true; kick(); } });
+    window.addEventListener('pagehide', function () {
+      stop();
+      ids.forEach(function (id) { var S = secs[id].S; if (S) S.scene.traverse(function (o) { if (o.geometry) o.geometry.dispose(); var m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(function (x) { if (x.map) x.map.dispose(); x.dispose(); }); }); secs[id].S = null; });
+      if (renderer) { renderer.dispose(); renderer = null; } active = null;
+    });
+    LAB.ready = true;
+  };
+  Object.defineProperty(LAB, 'active', { get: function () { return active ? active.id : null; } });
+  Object.defineProperty(LAB, 'paused', { get: function () { return paused; } });
+})();
+/* LAB-CORE-END */
+</script>
+<script>
+/* ===== 期末快速複習：單元十・十二 瞳孔與影像品質 =====
+ * 算式和 tools/final-exam-qa/verify/final-c.py 相同；compute 與 update 共用下面的小函式。
+ * 座標：x 向右、y 向上、z 朝觀眾。 */
+(function () {
+  var L = LAB, C = L.C, T = L.THREE;
+  var ARC = 180 / Math.PI * 60;                 // rad → 分角：1° = 60′、π rad = 180°（≈ 3438，不用背）
+
+  /* ---------- 共用算式與小工具 ---------- */
+  function airy(D, lam) { var th = 1.22 * lam * 1e-9 / (D * 1e-3); return { rad: th, am: th * ARC }; }
+  function J1(x) { var N = 200, s = 0; for (var i = 0; i < N; i++) { var t = (i + .5) * Math.PI / N; s += Math.cos(t - x * Math.sin(t)); } return s / N; }
+  var TAB = null, TSTEP = .01, TN = 2600;       // 艾里圖案強度表：v 以 λ/D 為單位（第一暗環 v = 1.22）
+  function A(v) {
+    if (!TAB) { TAB = new Float32Array(TN + 1); for (var i = 0; i <= TN; i++) { var x = Math.PI * i * TSTEP; TAB[i] = x < 1e-6 ? 1 : Math.pow(2 * J1(x) / x, 2); } }
+    v = Math.abs(v) / TSTEP; if (v >= TN) return 0; var k = Math.floor(v), f = v - k; return TAB[k] * (1 - f) + TAB[k + 1] * f;
+  }
+  function dipOf(ratio) { var s = 1.22 * ratio, mid = 2 * A(s / 2), pk = 0; for (var i = 0; i <= 400; i++) { var x = s * i / 400, y = A(x - s / 2) + A(x + s / 2); if (y > pk) pk = y; } return Math.max(0, 1 - mid / pk); }
+  function trim(x, d) { var s = L.fmt(x, d == null ? 2 : d); return s.indexOf('.') < 0 ? s : s.replace(/0+$/, '').replace(/\.$/, ''); }
+  function sci(x) { var e = Math.floor(Math.log(x) / Math.LN10), m = x / Math.pow(10, e), sup = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' }; if (m.toFixed(2) === '10.00') { m = 1; e++; } return m.toFixed(2) + '×10' + String(e).split('').map(function (c) { return sup[c]; }).join(''); }
+  function ramp(col, i, h) { h = L.clamp(h, 0, 1); col[i] = .05 + .95 * Math.pow(h, .7); col[i + 1] = .09 + .73 * Math.pow(h, .8); col[i + 2] = .3 + .12 * h; }
+  function surface(w, d, sx, sz) {              // 平放的高度圖（y 是高度），帶頂點顏色
+    var g = new T.PlaneGeometry(w, d, sx, sz); g.rotateX(-Math.PI / 2);
+    g.setAttribute('color', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+    var grp = new T.Group();
+    grp.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide })));
+    grp.add(new T.Mesh(g, new T.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: .07 })));
+    grp.userData.g = g; return grp;
+  }
+  function polyline(n, color, opt) {             // 可重複更新頂點的折線
+    opt = opt || {}; var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(n * 3), 3));
+    var l = new T.Line(g, new T.LineBasicMaterial({ color: color, transparent: true, opacity: opt.opacity == null ? 1 : opt.opacity, depthTest: opt.depthTest !== false })); l.renderOrder = opt.depthTest === false ? 5 : 0; l.frustumCulled = false; return l;
+  }
+  function setPoly(l, pts) { var a = l.geometry.attributes.position; for (var i = 0; i < a.count; i++) { var p = pts[Math.min(i, pts.length - 1)]; a.setXYZ(i, p[0], p[1], p[2] || 0); } a.needsUpdate = true; }
+  function circlePts(r, y, n) { var p = []; for (var q = 0; q <= n; q++) p.push([r * Math.cos(q / n * 2 * Math.PI), y, r * Math.sin(q / n * 2 * Math.PI)]); return p; }
+  function stripe(w, h, seg) {                   // 直立的條紋板（頂點顏色）
+    var g = new T.PlaneGeometry(w, h, seg, 1); g.setAttribute('color', new T.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+    return new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide }));
+  }
+  function paintStripe(m, cycles, contrast, ph) { // 正弦條紋：亮度 = 0.5 ± 0.5 × 對比
+    var pos = m.geometry.attributes.position, col = m.geometry.attributes.color, w = m.geometry.parameters.width;
+    for (var i = 0; i < pos.count; i++) { var u = pos.getX(i) / w + .5, v = .5 + .45 * contrast * Math.cos(2 * Math.PI * (u * cycles - ph)), g = .06 + .9 * v; col.setXYZ(i, g, g, g); }
+    col.needsUpdate = true;
+  }
+
+  /* ================= 1 繞射・艾里斑・瑞利判準 ================= */
+  var U1 = .8, NX = 160;                          // 1′ = 0.8 場景單位
+  var VERD1 = ['看成一個點（分不開）', '有一點凹，還不到瑞利判準', '剛好分得開（瑞利判準）', '分得開'];
+  function ray(P) { var th = airy(P.D, 550).am, ratio = P.sep / th, dip = dipOf(ratio); return { th: th, ratio: ratio, dip: dip, v: dip < .005 ? 0 : ratio < .995 ? 1 : ratio < 1.02 ? 2 : 3 }; }
+  L.scene('s1', {
+    camera: { pos: [0, 2.3, 6.4], target: [0, 1.15, 0] },
+    compute: function (P) { var r = ray(P); return { th: L.fmt(r.th, 2), sep: L.fmt(P.sep, 2), dip: L.fmt(r.dip * 100, 0), verdict: VERD1[r.v], ratio: L.fmt(r.ratio, 2), rad: sci(airy(P.D, 550).rad) }; },
+    setup: function (S) {
+      S.surf = S.add(surface(6.6, 3.2, NX, 60));
+      S.sum = S.add(polyline(NX + 1, C.ray2, { depthTest: false }));
+      S.p1 = S.add(polyline(NX + 1, 0x9aa7cc, { depthTest: false, opacity: .85 })); S.p2 = S.add(polyline(NX + 1, 0x9aa7cc, { depthTest: false, opacity: .85 }));
+      S.ring = S.add(L.line(circlePts(1, .04, 72), C.red)); S.ring.material.depthTest = false; S.ring.renderOrder = 6;
+      S.st1 = S.add(L.dot(C.ray, .09)); S.st2 = S.add(L.dot(C.ray, .09));
+      S.b1 = S.add(L.line([[0, 0, 0], [0, 1, 0]], C.ray, { dashed: true, opacity: .5 })); S.b2 = S.add(L.line([[0, 0, 0], [0, 1, 0]], C.ray, { dashed: true, opacity: .5 }));
+      S.hit = S.add(L.dot(C.red, .06)); S.hit.material.depthTest = false; S.hit.renderOrder = 7;
+      S.tA = S.add(L.text('艾里斑 Airy disk', { color: '#ffd166', h: .3 }));
+      S.tR = S.add(L.text('第一暗環', { color: '#ff7b7b', h: .28 }));
+      S.tS = S.add(L.text('相隔', { color: '#ffd166', h: .28 })); S.tV = S.add(L.text('分得開', { color: '#6ee7ff', h: .32 }));
+      S.ph = []; for (var n = 0; n < 6; n++) S.ph.push(S.add(L.dot(C.white, .04)));
+      S.key = '';
+    },
+    update: function (S, P, t) {
+      var st = P.step || 3, r = ray(P), two = st >= 2, xa = two ? P.sep * U1 / 2 : 0, H = 1.25, rr = r.th * U1;
+      function vAt(dx, dz) { return Math.sqrt(dx * dx + dz * dz) / U1 / r.th * 1.22; }
+      function I(x, z) { return two ? A(vAt(x + xa, z)) + A(vAt(x - xa, z)) : A(vAt(x, z)); }
+      S.sum.visible = S.p2.visible = S.st2.visible = S.b2.visible = S.tS.visible = S.tV.visible = two;
+      S.hit.visible = st === 3;
+      var key = P.D + '|' + P.sep + '|' + st;
+      if (key !== S.key) {
+        S.key = key;
+        var g = S.surf.userData.g, pos = g.attributes.position.array, col = g.attributes.color.array;
+        for (var i = 0; i < pos.length; i += 3) { var y = I(pos[i], pos[i + 2]); pos[i + 1] = H * y; ramp(col, i, Math.sqrt(Math.min(1, y))); }
+        g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+        var s0 = [], s1 = [], s2 = [];
+        for (var k = 0; k <= NX; k++) { var x = -3.3 + 6.6 * k / NX, y1 = two ? A(vAt(x + xa, 0)) : A(vAt(x, 0)), y2 = two ? A(vAt(x - xa, 0)) : 0; s0.push([x, H * (y1 + y2) + .02, 0]); s1.push([x, H * y1, 0]); s2.push([x, H * y2, 0]); }
+        setPoly(S.sum, s0); setPoly(S.p1, s1); setPoly(S.p2, s2);
+        S.ring.scale.set(rr, 1, rr); S.ring.position.set(-xa, 0, 0);       // 左邊那座山的第一暗環
+        S.st1.position.set(-xa, 2.55, 0); S.st2.position.set(xa, 2.55, 0);
+        L.setLine(S.b1, [[-xa, 2.55, 0], [-xa, H, 0]]); L.setLine(S.b2, [[xa, 2.55, 0], [xa, H, 0]]);
+        S.hit.position.set(xa, .05, 0);
+        L.setText(S.tA, two ? '兩個艾里斑 Airy disk' : '艾里斑 Airy disk（θ = ' + L.fmt(r.th, 2) + '′）');
+        L.setText(S.tS, '相隔 ' + L.fmt(P.sep, 2) + '′'); L.setText(S.tV, VERD1[r.v]);
+        S.tV.material.color.set(r.v >= 2 ? 0x7bed9f : r.v === 1 ? 0xffd166 : 0xff7b7b);
+        L.setText(S.tR, st === 3 ? '第一暗環通過另一點的亮心' : '第一暗環');
+      }
+      S.tA.position.set(two ? -1.9 : -1.6, 1.85, 0);
+      S.tR.position.set(L.clamp(-xa + rr * .7, -2.2, 2.2), -.35, .9);
+      S.tS.position.set(0, 2.95, 0); S.tV.position.set(1.9, 2.2, 0);
+      var tw = 1 + .25 * Math.sin(t * 5); S.st1.scale.setScalar(tw); S.st2.scale.setScalar(1 + .25 * Math.sin(t * 5 + 2));
+      for (var n = 0; n < S.ph.length; n++) { var u = (t * .5 + n / S.ph.length) % 1, sx = two && n % 2 ? xa : -xa; S.ph[n].position.set(sx, 2.55 - (2.55 - H) * u, 0); }
+    }
+  });
+
+  /* ================= 2 MAR・Snellen・小數・logMAR ================= */
+  function makeE(color) {                       // 標準 E：5×5 格，筆畫 1 格；原點在字的中心
+    var grp = new T.Group(), mat = new T.MeshBasicMaterial({ color: color });
+    [[-2, 0, 1, 5], [.5, 2, 4, 1], [.5, 0, 4, 1], [.5, -2, 4, 1]].forEach(function (b) { var m = new T.Mesh(new T.BoxGeometry(b[2], b[3], .6), mat); m.position.set(b[0], b[1], 0); grp.add(m); });
+    grp.userData.mat = mat; return grp;
+  }
+  function acu(m) { return { dec: 1 / m, s6: 6 * m, s20: 20 * m, log: Math.log(m) / Math.LN10 }; }
+  function lmScore(P) { var n = P.a + P.b; return { n: n, lm: P.row - .02 * n }; }
+  var HE = .36, XE = 2.1, XEYE = -2.6;          // E 的高度 = 0.24 × MAR（示意，角度已誇大）
+  var ROWS = []; for (var rv = 10; rv >= 0; rv--) ROWS.push(rv / 10);
+  function szOf(v) { return .07 * Math.pow(1.17, 10 * v); }   // 每行字的大小（示意；實際相鄰兩行差 1.26 倍）
+  L.scene('s2', {
+    camera: { pos: [0, .9, 6.5], target: [0, .3, 0] },
+    compute: function (P) {
+      var a = acu(P.mar), s = lmScore(P);
+      return { mar: trim(P.mar, 2), whole: trim(5 * P.mar, 2), deg: trim(5 * P.mar / 60, 3), dec: L.fmt(a.dec, 2), s6: '6/' + trim(a.s6, 2), s20: '20/' + trim(a.s20, 1), log: (a.log > .004 ? '+' : '') + L.fmt(a.log, 2),
+        row: L.fmt(P.row, 1), row2: L.fmt(P.row, 1), n: String(s.n), n2: String(s.n), lm: L.fmt(s.lm, 2) };
+    },
+    setup: function (S) {
+      var gE = S.gE = S.add(new T.Group());
+      var eye = new T.Mesh(new T.SphereGeometry(.5, 32, 20), new T.MeshPhongMaterial({ color: 0xf8fafc })); eye.position.set(XEYE - .5, 0, 0); gE.add(eye);
+      var ir = new T.Mesh(new T.SphereGeometry(.2, 20, 14), new T.MeshBasicMaterial({ color: 0x1e3a8a })); ir.position.set(XEYE - .04, 0, 0); ir.scale.set(.5, 1, 1); gE.add(ir);
+      S.E = makeE(C.ray); S.E.rotation.y = -.55; gE.add(S.E);
+      S.a1 = L.tube([0, 0, 0], [1, 0, 0], C.ray, .008); S.a2 = L.tube([0, 0, 0], [1, 0, 0], C.ray, .008); gE.add(S.a1); gE.add(S.a2);
+      S.m1 = L.tube([0, 0, 0], [1, 0, 0], C.red, .012); S.m2 = L.tube([0, 0, 0], [1, 0, 0], C.red, .012); gE.add(S.m1); gE.add(S.m2);
+      S.tSn = L.text('6/6', { color: '#ffd166', h: .44 }); S.tM = L.text('MAR', { color: '#ff7b7b', h: .34 }); S.tD = L.text('整字', { color: '#ffd166', h: .32 }); gE.add(S.tSn); gE.add(S.tM); gE.add(S.tD);
+      S.pulse = L.dot(C.white, .05); gE.add(S.pulse);
+      // logMAR 視力表（第 3 步）
+      var gC = S.gC = S.add(new T.Group()); S.letters = []; S.rowLab = [];
+      var y = 1.72;
+      ROWS.forEach(function (v, j) {
+        var sz = szOf(v), gap = sz * 1.5; y -= sz * .78;
+        var lab = L.text(L.fmt(v, 1), { color: '#9aa7cc', h: .16 }); lab.position.set(-1.75, y, 0); gC.add(lab); S.rowLab.push(lab);
+        var row = [];
+        for (var i = 0; i < 5; i++) { var e = makeE(0x475569); e.scale.setScalar(sz / 5); e.rotation.z = ((i * 7 + j * 3) % 4) * Math.PI / 2; e.position.set(.15 + (i - 2) * gap, y, 0); gC.add(e); row.push(e); }
+        S.letters.push(row); y -= sz * .78;
+      });
+      S.tFull = L.text('全對', { color: '#7bed9f', h: .2 }); S.tA2 = L.text('+3', { color: '#7bed9f', h: .2 }); S.tB2 = L.text('+1', { color: '#7bed9f', h: .2 }); gC.add(S.tFull); gC.add(S.tA2); gC.add(S.tB2);
+      S.tLM = L.text('logMAR', { color: '#ffd166', h: .34 }); S.tLM.position.set(.15, 2.08, 0); gC.add(S.tLM);
+      S.tRule = L.text('每行 5 字、兩行差 0.1 → 每字 0.02', { color: '#6ee7ff', h: .22 }); S.tRule.position.set(.15, -1.5, 0); gC.add(S.tRule);
+      S.key = '';
+    },
+    update: function (S, P, t) {
+      var st = P.step || 3;
+      S.gE.visible = st <= 2; S.gC.visible = st === 3;
+      if (st <= 2) {
+        var a = acu(P.mar), H = HE * P.mar, u = H / 5, e = [XEYE, 0, 0], xf = XE - 2.5 * u * Math.cos(.55);
+        S.E.scale.setScalar(u); S.E.position.set(XE, 0, 0);
+        L.setTube(S.a1, e, [xf, H / 2, 0]); L.setTube(S.a2, e, [xf, -H / 2, 0]);
+        L.setTube(S.m1, e, [xf, 1.5 * u, 0]); L.setTube(S.m2, e, [xf, .5 * u, 0]);   // 上面那條空隙＝一個筆畫寬
+        var key = P.mar + '|' + st;
+        if (S.key !== key) {
+          S.key = key;
+          L.setText(S.tSn, st === 1 ? '整字 ' + trim(5 * P.mar, 2) + '′、筆畫 ' + trim(P.mar, 2) + '′' : '6/' + trim(a.s6, 2) + '＝小數 ' + L.fmt(a.dec, 2));
+          L.setText(S.tM, '筆畫 MAR ' + trim(P.mar, 2) + '′');
+          L.setText(S.tD, st === 1 ? '1° = 60′' : 'logMAR ' + (a.log > .004 ? '+' : '') + L.fmt(a.log, 2));
+        }
+        S.tSn.position.set(L.clamp(XE - .4, -2, 2.2), Math.max(H / 2, .2) + .45, 0); S.tM.position.set(-1.1, .7 + H * .12, 0); S.tD.position.set(-1.3, -1.2, 0);
+        var q = (t * .4) % 1; S.pulse.position.set(xf + (XEYE - xf) * q, u * (1 - q), 0);
+      } else {
+        var key3 = P.row + '|' + P.a + '|' + P.b;
+        if (S.key !== key3) {
+          S.key = key3;
+          var s = lmScore(P), jFull = -1, jA = -1, jB = -1;
+          ROWS.forEach(function (v, j) {
+            var full = v >= P.row - 1e-6, isA = Math.abs(v - (P.row - .1)) < 1e-6, isB = Math.abs(v - (P.row - .2)) < 1e-6;
+            if (Math.abs(v - P.row) < 1e-6) jFull = j; if (isA) jA = j; if (isB) jB = j;
+            S.letters[j].forEach(function (e, i) { var on = full || (isA && i < P.a) || (isB && i < P.b); e.userData.mat.color.set(on ? C.green : 0x475569); });
+            S.rowLab[j].material.color.set(Math.abs(v - P.row) < 1e-6 ? 0x7bed9f : 0x9aa7cc);
+          });
+          var rx = function (j) { return .15 + 3.5 * szOf(ROWS[j]) + .12; };
+          S.tFull.visible = jFull >= 0; if (jFull >= 0) { L.setText(S.tFull, '← 全對到 ' + L.fmt(P.row, 1)); S.tFull.position.set(rx(jFull) + S.tFull.scale.x / 2, S.letters[jFull][0].position.y, 0); }
+          S.tA2.visible = jA >= 0; if (jA >= 0) { L.setText(S.tA2, '+' + P.a + ' 個'); S.tA2.position.set(rx(jA) + S.tA2.scale.x / 2, S.letters[jA][0].position.y, 0); }
+          S.tB2.visible = jB >= 0; if (jB >= 0) { L.setText(S.tB2, '+' + P.b + ' 個（跨行也算）'); S.tB2.position.set(rx(jB) + S.tB2.scale.x / 2, S.letters[jB][0].position.y, 0); }
+          L.setText(S.tLM, 'logMAR = ' + L.fmt(P.row, 1) + ' − ' + s.n + '×0.02 = ' + L.fmt(s.lm, 2));
+        }
+      }
+    }
+  });
+
+  /* ================= 3 空間頻率 ================= */
+  var W3 = 6, PX3 = 2048;                       // 條紋板寬 6 單位＝1°＝60′（0.1 單位＝1′）
+  function grat(f) { var period = 60 / f, mar = period / 2; return { period: period, mar: mar, dec: 1 / mar, sn: 20 * mar }; }
+  function drawBars(cv, cycles) {               // 方波條紋：一亮一暗＝一個週期
+    var x = cv.getContext('2d'), w = cv.width, h = cv.height, sw = w / (2 * cycles);
+    x.fillStyle = '#334155'; x.fillRect(0, 0, w, h); x.fillStyle = '#f8fafc';
+    for (var k = 0; k < cycles; k++) x.fillRect(Math.round(2 * k * sw), 0, Math.round((2 * k + 1) * sw) - Math.round(2 * k * sw), h);
+  }
+  L.scene('s3', {
+    camera: { pos: [0, .5, 7.2], target: [0, .45, 0] },
+    compute: function (P) { var g = grat(P.f); return { mar: trim(g.mar, 2), period: trim(g.period, 2), f: String(P.f), f2: String(P.f), dec: L.fmt(g.dec, 2), sn: '20/' + trim(g.sn, 1) }; },
+    setup: function (S) {
+      S.cv = document.createElement('canvas'); S.cv.width = PX3; S.cv.height = 16; S.tex = new T.CanvasTexture(S.cv); S.tex.generateMipmaps = false; S.tex.minFilter = T.LinearFilter;
+      S.gr = S.add(new T.Mesh(new T.PlaneGeometry(W3, .8), new T.MeshBasicMaterial({ map: S.tex, side: T.DoubleSide }))); S.gr.position.set(0, -.6, 0);
+      // 放大鏡：只看前兩個週期（一亮一暗一亮一暗，每條紋 1 單位寬）
+      S.cv2 = document.createElement('canvas'); S.cv2.width = 512; S.cv2.height = 16; drawBars(S.cv2, 2); var tex2 = new T.CanvasTexture(S.cv2);
+      S.mag = S.add(new T.Mesh(new T.PlaneGeometry(4, .9), new T.MeshBasicMaterial({ map: tex2, side: T.DoubleSide }))); S.mag.position.set(-.6, 1.55, 0);
+      S.magF = S.add(L.line([[-2.62, 1.08, 0], [1.42, 1.08, 0], [1.42, 2.02, 0], [-2.62, 2.02, 0], [-2.62, 1.08, 0]], C.ray2));
+      S.c1 = S.add(L.line([[0, 0, 0], [0, 1, 0]], C.ray2, { dashed: true, opacity: .7 })); S.c2 = S.add(L.line([[0, 0, 0], [0, 1, 0]], C.ray2, { dashed: true, opacity: .7 }));
+      S.tL = S.add(L.text('亮 1′', { color: '#0b1020', h: .24 })); S.tL.position.set(-2.1, 1.55, .01);
+      S.tD = S.add(L.text('暗 1′', { color: '#f8fafc', h: .24 })); S.tD.position.set(-1.1, 1.55, .01);
+      S.per = S.add(L.tube([-2.6, 2.2, 0], [-.6, 2.2, 0], C.red, .025)); S.tPer = S.add(L.text('一個週期 = 2′', { color: '#ff7b7b', h: .3 })); S.tPer.position.set(-1.6, 2.5, 0);
+      S.tMag = S.add(L.text('放大看前 2 個週期', { color: '#6ee7ff', h: .22 })); S.tMag.position.set(2.65, 1.55, 0);
+      // 1° 的量尺與數週期
+      S.deg = S.add(L.tube([-3, -1.2, 0], [3, -1.2, 0], C.ray, .02)); S.dA = S.add(L.tube([-3, -1.12, 0], [-3, -1.28, 0], C.ray, .02)); S.dB = S.add(L.tube([3, -1.12, 0], [3, -1.28, 0], C.ray, .02));
+      S.tDeg = S.add(L.text('1° = 60′', { color: '#ffd166', h: .3 })); S.tDeg.position.set(0, -1.5, 0);
+      S.tCnt = S.add(L.text('60′ ÷ 2′ = 30 個週期', { color: '#ffd166', h: .3 })); S.tCnt.position.set(0, .5, 0);
+      S.hop = S.add(L.dot(C.red, .06)); S.tHop = S.add(L.text('1', { color: '#ff7b7b', h: .22 }));
+      S.key = '';
+    },
+    update: function (S, P, t) {
+      var st = P.step || 3, g = grat(P.f), pw = g.period * .1;          // 一個週期的場景寬度
+      if (S.key !== P.f + '|' + st) {
+        S.key = P.f + '|' + st; drawBars(S.cv, P.f); S.tex.needsUpdate = true;
+        L.setText(S.tL, '亮 ' + trim(g.mar, 2) + '′'); L.setText(S.tD, '暗 ' + trim(g.mar, 2) + '′');
+        L.setText(S.tPer, '一個週期（一亮一暗）= ' + trim(g.period, 2) + '′');
+        L.setText(S.tCnt, '60′ ÷ ' + trim(g.period, 2) + '′ = ' + P.f + ' 個週期 → ' + P.f + ' cpd（視力 ' + L.fmt(g.dec, 1) + '）');
+        L.setLine(S.c1, [[-2.62, 1.08, 0], [-3, -.2, 0]]); L.setLine(S.c2, [[1.42, 1.08, 0], [-3 + 2 * pw, -.2, 0]]);
+      }
+      var two = st >= 2;
+      S.deg.visible = S.dA.visible = S.dB.visible = S.tDeg.visible = S.tCnt.visible = S.hop.visible = S.tHop.visible = two;
+      if (two) {
+        var k = Math.floor(t * 6) % P.f, x = -3 + (k + .5) * pw;
+        S.hop.position.set(x, -.1, 0); L.setText(S.tHop, String(k + 1)); S.tHop.position.set(x, .08, 0);
+      }
+    }
+  });
+
+  /* ================= 4 PSF → MTF → 截止頻率；最佳瞳孔 ================= */
+  var K4 = .0555, U4 = .3;                       // 像差項 K4 × D²（示意，只為畫出「大瞳孔像差變大」）；1′ = 0.3 場景單位
+  var GX0 = .25, GW = 3.0, GY0 = -1.0, GH = 1.75, MX = -2.15;
+  function blurAm(D) { return airy(D, 550).am + K4 * D * D; }      // 示意：繞射 + 像差
+  function verdict4(D) { return D < 2.5 ? '太小：繞射主導（再縮小反而更糊）' : D <= 3 ? '最清楚的範圍（2.5～3.0 mm）' : '太大：像差主導（再放大也更糊）'; }
+  function mtfShape(s) { return s >= 1 ? 0 : 2 / Math.PI * (Math.acos(s) - s * Math.sqrt(1 - s * s)); }   // 只用來畫示意曲線
+  L.scene('s4', {
+    camera: { pos: [-.1, 1.5, 7.4], target: [.05, .35, 0] },
+    compute: function (P) { return { D: trim(P.D, 1), th: L.fmt(airy(P.D, 550).am, 2), verdict: verdict4(P.D) }; },
+    setup: function (S) {
+      S.surf = S.add(surface(2.7, 2.7, 70, 70)); S.surf.position.set(MX, -.95, 0);
+      S.tP = S.add(L.text('PSF 點擴散函數', { color: '#ffd166', h: .26 })); S.tP.position.set(MX, 1.15, 0);
+      S.ph = []; for (var n = 0; n < 7; n++) S.ph.push(S.add(L.dot(n % 2 ? C.white : C.ray, .04)));
+      // 第 2 步：MTF
+      var gM = S.gM = S.add(new T.Group());
+      gM.add(L.line([[GX0, GY0, 0], [GX0 + GW, GY0, 0]], C.white, { opacity: .7 })); gM.add(L.line([[GX0, GY0, 0], [GX0, GY0 + GH, 0]], C.white, { opacity: .7 }));
+      S.mtf = polyline(61, C.violet); gM.add(S.mtf);
+      var t1 = L.text('MTF', { color: '#b9a2ff', h: .26 }); t1.position.set(GX0 + .2, GY0 + GH + .15, 0); gM.add(t1);
+      var t2 = L.text('空間頻率 →', { color: '#9aa7cc', h: .22 }); t2.position.set(GX0 + GW / 2, GY0 - .25, 0); gM.add(t2);
+      var t4 = L.text('1', { color: '#9aa7cc', h: .22 }); t4.position.set(GX0 - .14, GY0 + GH, 0); gM.add(t4);
+      S.cut = L.dot(C.red, .06); gM.add(S.cut); S.tCut = L.text('截止頻率 fc：MTF(fc) = 0', { color: '#ff7b7b', h: .22 }); gM.add(S.tCut);
+      S.scan = L.line([[0, 0, 0], [0, 1, 0]], C.ray2, { dashed: true, opacity: .8 }); gM.add(S.scan); S.sd = L.dot(C.ray2, .06); gM.add(S.sd);
+      S.obj = stripe(2.2, .26, 220); S.obj.position.set(GX0 + 1.85, 1.6, 0); gM.add(S.obj);
+      S.img = stripe(2.2, .26, 220); S.img.position.set(GX0 + 1.85, 1.2, 0); gM.add(S.img);
+      var to = L.text('物體條紋', { color: '#ffd166', h: .2 }); to.position.set(GX0 + .3, 1.6, 0); gM.add(to);
+      var ti = L.text('視網膜上', { color: '#6ee7ff', h: .2 }); ti.position.set(GX0 + .3, 1.2, 0); gM.add(ti);
+      // 第 3 步：瞳孔拔河
+      var gT = S.gT = S.add(new T.Group()), YS = .45;
+      gT.add(L.line([[GX0, GY0, 0], [GX0 + GW, GY0, 0]], C.white, { opacity: .7 })); gT.add(L.line([[GX0, GY0, 0], [GX0, GY0 + GH + .1, 0]], C.white, { opacity: .7 }));
+      var xD = function (D) { return GX0 + GW * (D - 1) / 7; };
+      var band = new T.Mesh(new T.PlaneGeometry(xD(3) - xD(2.5), GH + .1), new T.MeshBasicMaterial({ color: C.ray, transparent: true, opacity: .22, side: T.DoubleSide, depthWrite: false }));
+      band.position.set((xD(2.5) + xD(3)) / 2, GY0 + (GH + .1) / 2, -.01); gT.add(band);
+      var pd = [], pa = [], pt = [];
+      for (var i = 0; i <= 70; i++) { var D = 1 + 7 * i / 70, d = airy(D, 550).am, ab = K4 * D * D; pd.push([xD(D), GY0 + YS * d, 0]); pa.push([xD(D), GY0 + YS * ab, 0]); pt.push([xD(D), GY0 + YS * (d + ab), 0]); }
+      gT.add(L.line(pd, C.ray2)); gT.add(L.line(pa, 0xff9f43)); gT.add(L.line(pt, C.red));
+      var tsum = L.text('合計', { color: '#ff7b7b', h: .2 }); tsum.position.set(xD(7.3) - .1, GY0 + YS * (airy(7.3, 550).am + K4 * 7.3 * 7.3) + .2, 0); gT.add(tsum);
+      var tb = L.text('最清楚 2.5～3.0 mm', { color: '#ffd166', h: .22 }); tb.position.set(xD(2.75) + .55, GY0 + GH + .3, 0); gT.add(tb);
+      var tx = L.text('瞳孔直徑（1～8 mm）→', { color: '#9aa7cc', h: .2 }); tx.position.set(GX0 + GW / 2, GY0 - .25, 0); gT.add(tx);
+      var ty = L.text('模糊程度', { color: '#9aa7cc', h: .2 }); ty.position.set(GX0 + .1, GY0 + GH + .3, 0); gT.add(ty);
+      var tdf = L.text('繞射', { color: '#6ee7ff', h: .2 }); tdf.position.set(xD(1.9) + .1, GY0 + YS * airy(1.9, 550).am - .2, 0); gT.add(tdf);
+      var tab = L.text('像差（示意）', { color: '#ff9f43', h: .2 }); tab.position.set(xD(7.2) - .2, GY0 + YS * K4 * 49 - .45, 0); gT.add(tab);
+      S.vD = L.line([[0, 0, 0], [0, 1, 0]], C.white, { dashed: true, opacity: .8 }); gT.add(S.vD); S.dD = L.dot(C.red, .06); gT.add(S.dD);
+      S.xD = xD; S.YS = YS; S.key = '';
+    },
+    update: function (S, P, t) {
+      var st = P.step || 3, bl = blurAm(P.D), rs = bl * U4, hPk = L.clamp(.42 / rs, .35, 1.5);
+      S.gM.visible = st === 2; S.gT.visible = st === 3;
+      var key = P.D + '|' + st;
+      if (S.key !== key) {
+        S.key = key;
+        var g = S.surf.userData.g, pos = g.attributes.position.array, col = g.attributes.color.array;
+        for (var i = 0; i < pos.length; i += 3) { var rho = Math.sqrt(pos[i] * pos[i] + pos[i + 2] * pos[i + 2]), amp = Math.sqrt(A(1.22 * rho / rs)); pos[i + 1] = hPk * amp; ramp(col, i, amp); }
+        g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+        L.setText(S.tP, st === 1 ? 'PSF 點擴散函數（瞳孔 ' + trim(P.D, 1) + ' mm）' : 'PSF（瞳孔 ' + trim(P.D, 1) + ' mm）');
+        S.fc = L.clamp(.78 * 1.27 / bl, .22, 1);                 // 示意：光山越胖，曲線越早降到 0
+        var c = []; for (var k = 0; k <= 60; k++) { var s = k / 60; c.push([GX0 + GW * s, GY0 + GH * mtfShape(s / S.fc), 0]); }
+        setPoly(S.mtf, c);
+        S.cut.position.set(GX0 + GW * S.fc, GY0, 0); S.tCut.position.set(L.clamp(GX0 + GW * S.fc, GX0 + .9, GX0 + GW - .5), GY0 + .3, 0);
+        var x = S.xD(P.D), yt = GY0 + S.YS * bl; L.setLine(S.vD, [[x, GY0, 0], [x, GY0 + GH + .1, 0]]); S.dD.position.set(x, yt, 0);
+      }
+      // 光子從上方落進光山
+      for (var n = 0; n < S.ph.length; n++) {
+        var u = (t * .45 + n / S.ph.length) % 1, ang = n * 2.4, rr = (n % 4) / 4 * .8 * rs, x1 = MX + rr * Math.cos(ang + 1), z1 = rr * Math.sin(ang + 1), yEnd = -.95 + hPk * Math.sqrt(A(1.22 * rr / rs));
+        S.ph[n].position.set(MX + (x1 - MX) * u, 1.0 + (yEnd - 1.0) * u, z1 * u);
+      }
+      if (st === 2) {                                            // 掃描頻率：越細的條紋，視網膜上越淡
+        var sf = (t * .12) % 1.1, s = Math.min(sf, 1), m = mtfShape(s / S.fc), xs = GX0 + GW * s, cyc = 1.5 + 13 * s;
+        L.setLine(S.scan, [[xs, GY0, 0], [xs, GY0 + GH, 0]]); S.sd.position.set(xs, GY0 + GH * m, 0);
+        paintStripe(S.obj, cyc, 1, t * .2); paintStripe(S.img, cyc, m, t * .2);
+      }
+    }
+  });
+
+  /* ================= 5 CSF 倒 U 與異常三型（曲線形狀為示意） ================= */
+  var X0 = -2.45, XW = 3.8, Y0 = -1.0, YK = .9, LX0 = -.3, LX1 = 1.8, NP = 90;
+  function nrm(x) { return 2.1 - 1.6 * (x - .6) * (x - .6); }                 // x = log10(頻率)
+  function sig(z) { return 1 / (1 + Math.exp(-z)); }
+  function csf(type, x) {
+    var y = nrm(x);
+    if (type === 1) y -= 1.0 * sig((x - .75) * 7);           // 第一型：只掉高頻
+    else if (type === 2) y -= .65;                             // 第二型：全部掉
+    else if (type === 3) y -= .8 * sig(-(x - .75) * 7);      // 第三型：掉中低頻、高頻不變
+    return y;
+  }
+  function px(x) { return X0 + XW * (x - LX0) / (LX1 - LX0); }
+  function py(y) { return Y0 + YK * Math.max(0, y); }
+  function cutX(type) { var lo = .6, hi = LX1 + .5; for (var i = 0; i < 40; i++) { var mid = (lo + hi) / 2; if (csf(type, mid) > 0) lo = mid; else hi = mid; } return lo; }
+  var WHO5 = ['正常 CSF：倒 U 型（低頻下降＝神經側抑制）', '第一型：只有高頻下降 → 屈光不正未矯正、弱視（視力表下降）', '第二型：全部頻率下降 → 白內障、角膜水腫等介質混濁（視力表下降）', '第三型：中、低頻下降、視力表正常 → 青光眼、視神經炎、多發性硬化'];
+  L.scene('s5', {
+    camera: { pos: [.35, .6, 7.2], target: [.35, .25, 0] },
+    compute: function (P) { return { who: WHO5[(P.step || 1) - 1] }; },
+    setup: function (S) {
+      S.add(L.line([[X0, Y0, 0], [X0 + XW, Y0, 0]], C.white, { opacity: .7 })); S.add(L.line([[X0, Y0, 0], [X0, Y0 + YK * 2.35, 0]], C.white, { opacity: .7 }));
+      var ty = S.add(L.text('對比敏感度', { color: '#9aa7cc', h: .22 })); ty.position.set(X0 + .45, Y0 + YK * 2.35 + .2, 0);
+      [['低頻', .0], ['中頻', .65], ['高頻', 1.4]].forEach(function (a) { var tt = S.add(L.text(a[0], { color: '#9aa7cc', h: .2 })); tt.position.set(px(a[1]), Y0 - .22, 0); });
+      var tx = S.add(L.text('空間頻率 →', { color: '#9aa7cc', h: .2 })); tx.position.set(X0 + XW - .35, Y0 - .5, 0);
+      var pn = [], pa = []; for (var i = 0; i <= NP; i++) pn.push([0, 0, 0]);
+      S.lN = S.add(L.line(pn.slice(), C.white, { opacity: .9 })); S.lA = S.add(polyline(NP + 1, C.ray)); S.lA.renderOrder = 6;
+      var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(NP * 18), 3));
+      S.loss = S.add(new T.Mesh(g, new T.MeshBasicMaterial({ color: C.red, transparent: true, opacity: .35, side: T.DoubleSide, depthWrite: false }))); S.loss.frustumCulled = false;
+      S.va = S.add(L.line([[0, 0, 0], [0, 1, 0]], C.ray2)); S.vaD = S.add(L.dot(C.ray2, .07)); S.tVA = S.add(L.text('視力表', { color: '#6ee7ff', h: .22 }));
+      S.tLat = S.add(L.text('低頻下降＝側抑制 lateral inhibition', { color: '#f8fafc', h: .2 })); S.tLat.position.set(px(-.05) + 1.25, py(nrm(-.25)) - .3, 0);
+      S.tU = S.add(L.text('倒 U 型', { color: '#f8fafc', h: .26 })); S.tU.position.set(px(.6), py(2.1) + .25, 0);
+      S.tType = S.add(L.text('', { color: '#ffd166', h: .3 })); S.tType.position.set(px(.6), py(2.1) + .95, 0);
+      // Pelli-Robson（示意）：字一樣大、每 3 個字對比下降一次
+      var gP = S.gP = S.add(new T.Group()), letters = ['HSZ', 'DSN', 'CKR', 'ZVR', 'NDC', 'OSK'];
+      for (var r = 0; r < 3; r++) for (var c = 0; c < 2; c++) {
+        var grp = r * 2 + c, op = Math.max(.08, 1 - grp * .17);
+        for (var k = 0; k < 3; k++) { var sp = L.text(letters[grp][k], { color: '#f8fafc', h: .3 }); sp.material.opacity = op; sp.position.set(1.95 + (c * 3 + k) * .26, 1.15 - r * .45, 0); gP.add(sp); }
+      }
+      var tp = L.text('Pelli-Robson', { color: '#9aa7cc', h: .22 }); tp.position.set(2.6, 1.68, 0); gP.add(tp);
+      var tp2 = L.text('字一樣大、越來越淡', { color: '#9aa7cc', h: .18 }); tp2.position.set(2.6, -.3, 0); gP.add(tp2);
+      var nPts = []; for (var j = 0; j <= NP; j++) { var x = LX0 + (LX1 - LX0) * j / NP; nPts.push([px(x), py(nrm(x)), 0]); } L.setLine(S.lN, nPts);
+      S.key = '';
+    },
+    update: function (S, P, t) {
+      var st = P.step || 1, type = st - 1, key = st + '|' + P.nrm;
+      S.lN.visible = st === 1 || !!P.nrm; S.lA.visible = S.loss.visible = st >= 2; S.gP.visible = st === 1; S.tLat.visible = st === 1; S.tU.visible = st === 1;
+      if (S.key !== key) {
+        S.key = key;
+        var pts = [], arr = S.loss.geometry.attributes.position.array, o = 0;
+        for (var j = 0; j <= NP; j++) { var x = LX0 + (LX1 - LX0) * j / NP; pts.push([px(x), py(csf(type, x)), .01]); }
+        setPoly(S.lA, pts);
+        for (var j2 = 0; j2 < NP; j2++) {
+          var xa = LX0 + (LX1 - LX0) * j2 / NP, xb = LX0 + (LX1 - LX0) * (j2 + 1) / NP, a0 = [px(xa), py(nrm(xa))], a1 = [px(xa), py(csf(type, xa))], b0 = [px(xb), py(nrm(xb))], b1 = [px(xb), py(csf(type, xb))];
+          [a0, a1, b0, b0, a1, b1].forEach(function (p) { arr[o++] = p[0]; arr[o++] = p[1]; arr[o++] = -.01; });
+        }
+        S.loss.geometry.attributes.position.needsUpdate = true;
+        var cx = px(cutX(type)), down = type === 1 || type === 2;
+        L.setLine(S.va, [[cx, Y0, 0], [cx, Y0 + 1.1, 0]]); S.vaD.position.set(cx, Y0, 0);
+        L.setText(S.tVA, type === 0 ? '視力表量這一端' : down ? '視力表：下降' : '視力表：正常');
+        S.tVA.material.color.set(down ? 0xff7b7b : 0x6ee7ff); S.tVA.position.set(Math.min(cx, X0 + XW - .5), Y0 + 1.3, 0);
+        L.setText(S.tType, ['', '第一型：高頻下降', '第二型：全頻下降', '第三型：中低頻下降'][type]); S.tType.visible = type > 0;
+      }
+      S.vaD.scale.setScalar(1 + .3 * Math.sin(t * 4));
+    }
+  });
+
+  L.init();
+})();
+</script>
+</body>
+</html>

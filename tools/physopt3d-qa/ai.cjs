@@ -1,6 +1,6 @@
 // 3D 動畫頁「💬 問 AI」的檢查（v211）。
 // 執行：$env:NODE_PATH='E:\NEWTEST\skull-atlas-3d\node_modules'; node tools/physopt3d-qa/ai.cjs
-// 檢查（1280px／390px）：7 頁都有入口且不蓋到 3D 舞台、單獨開啟時顯示說明；App 內按入口 → AI 助教疊在外框上、
+// 檢查（1280px／390px）：u6～u12 與期末考點總整理 final-a～d 都有入口且不蓋到 3D 舞台、單獨開啟時顯示說明；App 內按入口 → AI 助教疊在外框上、
 // 未登入顯示原本的登入提示、問題框預填快捷問句、pageCtx 帶到目前這一格與拉桿數值與截圖、調拉桿／換格會更新；
 // 模擬登入後送出：攔截 ai-chat 請求（不呼叫真的 AI），確認送出的內容含當格文字、最新數值與截圖。
 // 結果與證據：output/physopt3d-ai/（qa.json、pagectx-*.json、*.png）。獨立 context，備份並還原 localStorage。
@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), url = require('url');
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'output', 'physopt3d-ai');
-const PAGES = ['u6', 'u7', 'u8', 'u9', 'u10', 'u11', 'u12'];
+const PAGES = ['u6', 'u7', 'u8', 'u9', 'u10', 'u11', 'u12', 'final-a', 'final-b', 'final-c', 'final-d'];
 const fileURL = rel => url.pathToFileURL(path.join(ROOT, rel)).href;
 const checks = []; let pass = 0, fail = 0;
 const ok = (name, cond, info) => { checks.push({ name, ok: !!cond, info: cond ? undefined : info }); cond ? pass++ : (fail++, console.log('FAIL', name, info || '')); };
@@ -70,12 +70,14 @@ const QUICK0 = '這一格在講什麼？';
       const open = async (pg, unit) => {
         await page.evaluate(id => App.go('learn', { pack: id }), unit);
         const labURL = fileURL(`lab/physopt/${pg}.html`);
+        // launch 課不一定是第一課（physopt-final 有 4 個 launch 課），依 launch 路徑找它在列表的位置
+        const li = await page.evaluate(({ id, f }) => LEARN_UI.packs.find(p => p.id === id).lessons.findIndex(l => l.launch === f), { id: unit, f: `lab/physopt/${pg}.html` });
         const [frame] = await Promise.all([
           page.waitForEvent('framenavigated', {
             predicate: frame => frame.parentFrame() === page.mainFrame() && frame.url() === labURL,
             timeout: 15000,
           }),
-          page.click('[data-play="0"]'),
+          page.click(`[data-play="${li}"]`),
         ]);
         await frame.waitForFunction(() => window.LAB && LAB.ready, null, { timeout: 15000 });
         await frame.waitForTimeout(500);
@@ -165,7 +167,7 @@ const QUICK0 = '這一格在講什麼？';
       await page.click('.launch-x'); await page.waitForTimeout(300);
       ok(`${tag} 關掉外框後 pageCtx 不再是 3D 頁、launch-on 移除`, await page.evaluate(() => { const p = LEARN_UI.pageCtx(); return (!p || !p.lab) && !document.querySelector('.launch-ov') && !document.documentElement.classList.contains('launch-on'); }));
 
-      // 其他 6 頁：外框內按入口都能帶到當格與控制數值
+      // 其他頁（u6～u12 其餘 6 頁＋final-a～d）：外框內按入口都能帶到當格與控制數值
       for (const pg of PAGES.filter(x => x !== 'u8')) {
         const unit = await page.evaluate(f => LEARN_UI.packs.find(p => p.lessons.some(l => l.launch === f)).id, `lab/physopt/${pg}.html`);
         await page.evaluate(() => AI.toggle(false));

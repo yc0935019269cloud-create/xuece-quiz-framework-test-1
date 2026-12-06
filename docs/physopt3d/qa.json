@@ -1,5 +1,5 @@
 {
- "date": "2026-12-06T03:28:48.619Z",
+ "date": "2026-12-06T16:14:34.944Z",
  "pages": [
   "u6",
   "u7",
@@ -7,9 +7,13 @@
   "u9",
   "u10",
   "u11",
-  "u12"
+  "u12",
+  "final-a",
+  "final-b",
+  "final-c",
+  "final-d"
  ],
- "pass": 837,
+ "pass": 1259,
  "fail": 0,
  "summary": {
   "u6 desktop": {
@@ -54,6 +58,30 @@
    "examples": 10,
    "errors": 0
   },
+  "final-a desktop": {
+   "sections": 6,
+   "sliders": 15,
+   "examples": 11,
+   "errors": 0
+  },
+  "final-b desktop": {
+   "sections": 5,
+   "sliders": 11,
+   "examples": 9,
+   "errors": 0
+  },
+  "final-c desktop": {
+   "sections": 5,
+   "sliders": 8,
+   "examples": 7,
+   "errors": 0
+  },
+  "final-d desktop": {
+   "sections": 3,
+   "sliders": 12,
+   "examples": 6,
+   "errors": 0
+  },
   "u6 mobile": {
    "sections": 12,
    "sliders": 26,
@@ -94,6 +122,30 @@
    "sections": 5,
    "sliders": 9,
    "examples": 10,
+   "errors": 0
+  },
+  "final-a mobile": {
+   "sections": 6,
+   "sliders": 15,
+   "examples": 11,
+   "errors": 0
+  },
+  "final-b mobile": {
+   "sections": 5,
+   "sliders": 11,
+   "examples": 9,
+   "errors": 0
+  },
+  "final-c mobile": {
+   "sections": 5,
+   "sliders": 8,
+   "examples": 7,
+   "errors": 0
+  },
+  "final-d mobile": {
+   "sections": 3,
+   "sliders": 12,
+   "examples": 6,
    "errors": 0
   }
  },
@@ -1552,6 +1604,678 @@
    "ok": true
   },
   {
+   "name": "final-a desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop 3～6 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s1 拉桿 A1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s1 拉桿 A2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s1 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s2 拉桿 n1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s2 拉桿 n2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s2 拉桿 k 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s3 拉桿 x 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s4 拉桿 L 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s5 拉桿 Fc 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s5 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s6 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s6 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s6 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s6 拉桿 UF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s6 拉桿 x0 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s6 拉桿 Ps 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s6 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s6 拉桿 x 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop s6 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "final-a desktop 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s1 拉桿 nF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s1 拉桿 nd 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s1 拉桿 nC 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s1 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s2 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s2 拉桿 h 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s2 拉桿 nu 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s3 拉桿 e 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s4 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s4 拉桿 th 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s5 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "final-b desktop 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s1 拉桿 D 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s1 拉桿 sep 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s2 拉桿 mar 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s2 拉桿 row 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s2 拉桿 a 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s2 拉桿 b 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s3 拉桿 f 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s4 拉桿 D 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "final-c desktop 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s1 拉桿 u 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s1 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s1 拉桿 O 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s2 拉桿 P1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s2 拉桿 P2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s2 拉桿 db 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 拉桿 L 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 拉桿 y 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 拉桿 A 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 拉桿 n 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 拉桿 F 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 拉桿 c 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop 單獨開啟：回到課程 → index.html",
+   "ok": true
+  },
+  {
+   "name": "final-d desktop 沒有錯誤",
+   "ok": true
+  },
+  {
    "name": "app desktop u6 第一課是 launch 課",
    "ok": true
   },
@@ -1773,6 +2497,186 @@
   },
   {
    "name": "app desktop u12 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final 單元存在",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final 第一課是文字課（不是 launch 課）",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final a-3d launch 課存在、路徑是 lab/physopt/final-a.html",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final a-3d 課程列表顯示 ⚡",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final a-3d 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final a-3d 外框載入 final-a.html（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final a-3d 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final a-3d 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final a-3d 關閉（back）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final a-3d 記成已看過",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final a-3d 不改其他課的進度、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final a-3d 課程列表其他課的編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final b-3d launch 課存在、路徑是 lab/physopt/final-b.html",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final b-3d 課程列表顯示 ⚡",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final b-3d 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final b-3d 外框載入 final-b.html（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final b-3d 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final b-3d 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final b-3d 關閉（x）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final b-3d 記成已看過",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final b-3d 不改其他課的進度、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final b-3d 課程列表其他課的編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final c-3d launch 課存在、路徑是 lab/physopt/final-c.html",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final c-3d 課程列表顯示 ⚡",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final c-3d 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final c-3d 外框載入 final-c.html（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final c-3d 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final c-3d 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final c-3d 關閉（esc）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final c-3d 記成已看過",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final c-3d 不改其他課的進度、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final c-3d 課程列表其他課的編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final d-3d launch 課存在、路徑是 lab/physopt/final-d.html",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final d-3d 課程列表顯示 ⚡",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final d-3d 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final d-3d 外框載入 final-d.html（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final d-3d 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final d-3d 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final d-3d 關閉（back）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final d-3d 記成已看過",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final d-3d 不改其他課的進度、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final d-3d 課程列表其他課的編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final 文字課編號 1..N 連續（跳過 launch 課）",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final 文字課狀態：第 1 課重溫、第 2 課進行中",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final lessonPacks 不含 launch 課",
    "ok": true
   },
   {
@@ -3212,6 +4116,662 @@
    "ok": true
   },
   {
+   "name": "final-a mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile 3～6 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s1 拉桿 A1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s1 拉桿 A2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s1 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s2 拉桿 n1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s2 拉桿 n2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s2 拉桿 k 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s3 拉桿 x 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s4 拉桿 L 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s5 拉桿 Fc 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s5 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s6 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s6 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s6 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s6 拉桿 UF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s6 拉桿 x0 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s6 拉桿 Ps 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s6 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s6 拉桿 x 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile s6 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "final-a mobile 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s1 拉桿 nF 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s1 拉桿 nd 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s1 拉桿 nC 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s1 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s2 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s2 拉桿 h 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s2 拉桿 nu 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s3 拉桿 e 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s4 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s4 拉桿 th 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s4 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s5 拉桿 d 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile s5 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "final-b mobile 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s1 拉桿 D 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s1 拉桿 sep 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s2 拉桿 mar 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s2 拉桿 row 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s2 拉桿 a 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s2 拉桿 b 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s3 拉桿 f 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s4 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s4 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s4 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s4 拉桿 D 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s4 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s5 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s5 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s5 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile s5 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "final-c mobile 沒有錯誤",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile LAB 啟動",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile 不連外（沒有 http 請求）",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile 3～5 個核心觀念",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile 有標題與回到課程",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s1 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s1 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s1 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s1 拉桿 u 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s1 拉桿 P 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s1 拉桿 O 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s1 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s1 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s2 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s2 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s2 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s2 拉桿 P1 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s2 拉桿 P2 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s2 拉桿 db 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s2 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s2 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 有舞台／一句話／公式／例題／看動畫／控制",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 畫布不是空白",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 畫面有更新",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 拉桿 L 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 拉桿 y 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 拉桿 A 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 拉桿 n 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 拉桿 F 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 拉桿 c 會改變數字",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 看動畫 #1",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile s3 看動畫 #2",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile 整頁只有一個 WebGL 畫布",
+   "ok": true
+  },
+  {
+   "name": "final-d mobile 沒有錯誤",
+   "ok": true
+  },
+  {
    "name": "app mobile u6 第一課是 launch 課",
    "ok": true
   },
@@ -3433,6 +4993,186 @@
   },
   {
    "name": "app mobile u12 記成已看過、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final 單元存在",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final 第一課是文字課（不是 launch 課）",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final a-3d launch 課存在、路徑是 lab/physopt/final-a.html",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final a-3d 課程列表顯示 ⚡",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final a-3d 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final a-3d 外框載入 final-a.html（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final a-3d 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final a-3d 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final a-3d 關閉（x）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final a-3d 記成已看過",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final a-3d 不改其他課的進度、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final a-3d 課程列表其他課的編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final b-3d launch 課存在、路徑是 lab/physopt/final-b.html",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final b-3d 課程列表顯示 ⚡",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final b-3d 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final b-3d 外框載入 final-b.html（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final b-3d 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final b-3d 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final b-3d 關閉（esc）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final b-3d 記成已看過",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final b-3d 不改其他課的進度、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final b-3d 課程列表其他課的編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final c-3d launch 課存在、路徑是 lab/physopt/final-c.html",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final c-3d 課程列表顯示 ⚡",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final c-3d 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final c-3d 外框載入 final-c.html（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final c-3d 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final c-3d 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final c-3d 關閉（back）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final c-3d 記成已看過",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final c-3d 不改其他課的進度、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final c-3d 課程列表其他課的編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final d-3d launch 課存在、路徑是 lab/physopt/final-d.html",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final d-3d 課程列表顯示 ⚡",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final d-3d 點 launch 課 → 外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final d-3d 外框載入 final-d.html（非 sandbox srcdoc）",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final d-3d 外框內畫布有內容",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final d-3d 外框全螢幕",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final d-3d 關閉（x）回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final d-3d 記成已看過",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final d-3d 不改其他課的進度、不改「繼續上次的課」",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final d-3d 課程列表其他課的編號與狀態不變",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final 文字課編號 1..N 連續（跳過 launch 課）",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final 文字課狀態：第 1 課重溫、第 2 課進行中",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final lessonPacks 不含 launch 課",
    "ok": true
   },
   {
