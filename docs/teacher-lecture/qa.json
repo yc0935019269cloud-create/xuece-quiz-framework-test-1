@@ -1,0 +1,192 @@
+{
+  "checks": [
+    {
+      "name": "1100 16 本老師課堂題、各本題數符合講義",
+      "pass": true,
+      "actual": {
+        "bad": [],
+        "sets": {
+          "physopt-teacher-u1": 5,
+          "physopt-teacher-u2": 6,
+          "physopt-s115b-teacher-u3": 16,
+          "physopt-teacher-u3": 27,
+          "physopt-s115b-teacher-u4": 15,
+          "physopt-teacher-u4": 24,
+          "physopt-teacher-u5": 11,
+          "physopt-teacher-u6": 4,
+          "physopt-s115b-teacher-u7": 6,
+          "physopt-s115b-teacher-u8": 15,
+          "physopt-s115b-teacher-u9": 25,
+          "physopt-s115b-teacher-u10": 8,
+          "physopt-s115c-teacher-u10": 3,
+          "physopt-s115b-teacher-u6b": 10,
+          "physopt-s115c-teacher-u11": 12,
+          "physopt-s115c-teacher-u12": 11
+        }
+      }
+    },
+    {
+      "name": "1100 層級同既有（生理光學／老師課堂題（講義原題））",
+      "pass": true,
+      "actual": [
+        "生理光學/老師課堂題（講義原題）"
+      ]
+    },
+    {
+      "name": "1100 新補簡報例題 49 題",
+      "pass": true,
+      "actual": 49
+    },
+    {
+      "name": "1100 題本樹有「老師課堂題（講義原題）」",
+      "pass": true,
+      "actual": 1
+    },
+    {
+      "name": "1100 節點下 16 本題本",
+      "pass": true,
+      "actual": 16
+    },
+    {
+      "name": "1100 題庫篩選第八單元老師課堂題 15 題",
+      "pass": true,
+      "actual": "共 15 題"
+    },
+    {
+      "name": "1100 從題庫卡片按「練習此題」",
+      "pass": true,
+      "actual": "clicked"
+    },
+    {
+      "name": "1100 填答判對並寫入紀錄",
+      "pass": true,
+      "actual": {
+        "a": 1,
+        "c": 1,
+        "w": 0,
+        "last": 1,
+        "t": 1796563839147
+      }
+    },
+    {
+      "name": "1100 揭曉後詳解含答案來源（講義簡報）",
+      "pass": true,
+      "actual": "題目練習【老師課堂題】第八單元 屈光狀態\n      第 10 題填答\n      ☆ 收藏\n      收藏資料夾\n      ＋ 加入錯題本\n      【老師課堂題｜第八單元 簡報例題・角膜 K 值（簡報標示相關國考：107 年驗光師特考第 31 題；108 年驗光師特考第 36 題）】角膜弧度儀量到角膜前表面曲"
+    },
+    {
+      "name": "1100 開放題可開啟並顯示參考答案",
+      "pass": true,
+      "actual": "題目練習【老師課堂題】第九單元 調節、老花與景深\n      第 25 題非選\n      ☆ 收藏\n      收藏資料夾\n      ＋ 加入錯題本\n      【老師課堂題｜第九單元 簡報例題・超焦距】正視眼總景深 2.00 D（±1.00 D），真正調節幅度 4.00 D。求超焦距，以及整體明視範圍。\n    "
+    },
+    {
+      "name": "1100 整頁橫向不溢出",
+      "pass": true,
+      "actual": {
+        "sw": 1100,
+        "iw": 1100
+      }
+    },
+    {
+      "name": "1100 還原 localStorage",
+      "pass": true
+    },
+    {
+      "name": "390 16 本老師課堂題、各本題數符合講義",
+      "pass": true,
+      "actual": {
+        "bad": [],
+        "sets": {
+          "physopt-teacher-u1": 5,
+          "physopt-teacher-u2": 6,
+          "physopt-s115b-teacher-u3": 16,
+          "physopt-teacher-u3": 27,
+          "physopt-s115b-teacher-u4": 15,
+          "physopt-teacher-u4": 24,
+          "physopt-teacher-u5": 11,
+          "physopt-teacher-u6": 4,
+          "physopt-s115b-teacher-u7": 6,
+          "physopt-s115b-teacher-u8": 15,
+          "physopt-s115b-teacher-u9": 25,
+          "physopt-s115b-teacher-u10": 8,
+          "physopt-s115c-teacher-u10": 3,
+          "physopt-s115b-teacher-u6b": 10,
+          "physopt-s115c-teacher-u11": 12,
+          "physopt-s115c-teacher-u12": 11
+        }
+      }
+    },
+    {
+      "name": "390 層級同既有（生理光學／老師課堂題（講義原題））",
+      "pass": true,
+      "actual": [
+        "生理光學/老師課堂題（講義原題）"
+      ]
+    },
+    {
+      "name": "390 新補簡報例題 49 題",
+      "pass": true,
+      "actual": 49
+    },
+    {
+      "name": "390 題本樹有「老師課堂題（講義原題）」",
+      "pass": true,
+      "actual": 1
+    },
+    {
+      "name": "390 節點下 16 本題本",
+      "pass": true,
+      "actual": 16
+    },
+    {
+      "name": "390 題庫篩選第八單元老師課堂題 15 題",
+      "pass": true,
+      "actual": "共 15 題"
+    },
+    {
+      "name": "390 從題庫卡片按「練習此題」",
+      "pass": true,
+      "actual": "clicked"
+    },
+    {
+      "name": "390 填答判對並寫入紀錄",
+      "pass": true,
+      "actual": {
+        "a": 1,
+        "c": 1,
+        "w": 0,
+        "last": 1,
+        "t": 1796563841763
+      }
+    },
+    {
+      "name": "390 揭曉後詳解含答案來源（講義簡報）",
+      "pass": true,
+      "actual": "題目練習【老師課堂題】第八單元 屈光狀態\n      第 10 題填答\n      ☆ 收藏\n      收藏資料夾\n      ＋ 加入錯題本\n      【老師課堂題｜第八單元 簡報例題・角膜 K 值（簡報標示相關國考：107 年驗光師特考第 31 題；108 年驗光師特考第 36 題）】角膜弧度儀量到角膜前表面曲"
+    },
+    {
+      "name": "390 開放題可開啟並顯示參考答案",
+      "pass": true,
+      "actual": "題目練習【老師課堂題】第九單元 調節、老花與景深\n      第 25 題非選\n      ☆ 收藏\n      收藏資料夾\n      ＋ 加入錯題本\n      【老師課堂題｜第九單元 簡報例題・超焦距】正視眼總景深 2.00 D（±1.00 D），真正調節幅度 4.00 D。求超焦距，以及整體明視範圍。\n    "
+    },
+    {
+      "name": "390 整頁橫向不溢出",
+      "pass": true,
+      "actual": {
+        "sw": 390,
+        "iw": 390
+      }
+    },
+    {
+      "name": "390 還原 localStorage",
+      "pass": true
+    },
+    {
+      "name": "沒有頁面錯誤",
+      "pass": true,
+      "actual": []
+    }
+  ],
+  "errors": [],
+  "passed": 25,
+  "total": 25
+}
