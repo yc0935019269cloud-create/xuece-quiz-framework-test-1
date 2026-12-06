@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-06T03:29:55.087Z",
-  "pass": 154,
+  "at": "2026-12-06T16:50:45.870Z",
+  "pass": 218,
   "fail": 0,
   "checks": [
     {
@@ -172,6 +172,102 @@
       "ok": true
     },
     {
+      "name": "final-a 1280 單獨開啟 有「💬 問 AI」入口、在頂部列內、夠大好按",
+      "ok": true
+    },
+    {
+      "name": "final-a 1280 單獨開啟 入口不蓋到任何一格的 3D 舞台（6 格）",
+      "ok": true
+    },
+    {
+      "name": "final-a 1280 單獨開啟 沒有橫向捲動、標題仍看得到",
+      "ok": true
+    },
+    {
+      "name": "final-a 1280 單獨開啟 單獨開啟時按入口顯示說明",
+      "ok": true
+    },
+    {
+      "name": "final-a 1280 單獨開啟 LAB.aiCtx 有單元、格、公式、控制、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "final-a 1280 單獨開啟 沒有錯誤",
+      "ok": true
+    },
+    {
+      "name": "final-b 1280 單獨開啟 有「💬 問 AI」入口、在頂部列內、夠大好按",
+      "ok": true
+    },
+    {
+      "name": "final-b 1280 單獨開啟 入口不蓋到任何一格的 3D 舞台（5 格）",
+      "ok": true
+    },
+    {
+      "name": "final-b 1280 單獨開啟 沒有橫向捲動、標題仍看得到",
+      "ok": true
+    },
+    {
+      "name": "final-b 1280 單獨開啟 單獨開啟時按入口顯示說明",
+      "ok": true
+    },
+    {
+      "name": "final-b 1280 單獨開啟 LAB.aiCtx 有單元、格、公式、控制、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "final-b 1280 單獨開啟 沒有錯誤",
+      "ok": true
+    },
+    {
+      "name": "final-c 1280 單獨開啟 有「💬 問 AI」入口、在頂部列內、夠大好按",
+      "ok": true
+    },
+    {
+      "name": "final-c 1280 單獨開啟 入口不蓋到任何一格的 3D 舞台（5 格）",
+      "ok": true
+    },
+    {
+      "name": "final-c 1280 單獨開啟 沒有橫向捲動、標題仍看得到",
+      "ok": true
+    },
+    {
+      "name": "final-c 1280 單獨開啟 單獨開啟時按入口顯示說明",
+      "ok": true
+    },
+    {
+      "name": "final-c 1280 單獨開啟 LAB.aiCtx 有單元、格、公式、控制、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "final-c 1280 單獨開啟 沒有錯誤",
+      "ok": true
+    },
+    {
+      "name": "final-d 1280 單獨開啟 有「💬 問 AI」入口、在頂部列內、夠大好按",
+      "ok": true
+    },
+    {
+      "name": "final-d 1280 單獨開啟 入口不蓋到任何一格的 3D 舞台（3 格）",
+      "ok": true
+    },
+    {
+      "name": "final-d 1280 單獨開啟 沒有橫向捲動、標題仍看得到",
+      "ok": true
+    },
+    {
+      "name": "final-d 1280 單獨開啟 單獨開啟時按入口顯示說明",
+      "ok": true
+    },
+    {
+      "name": "final-d 1280 單獨開啟 LAB.aiCtx 有單元、格、公式、控制、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "final-d 1280 單獨開啟 沒有錯誤",
+      "ok": true
+    },
+    {
       "name": "app 1280 開啟外框時還沒有 lab 當頁內容",
       "ok": true
     },
@@ -301,6 +397,38 @@
     },
     {
       "name": "app 1280 u12 s1 小步驟：pageCtx 帶到第 2 / 3 步與這一步的說明",
+      "ok": true
+    },
+    {
+      "name": "app 1280 final-a 外框內按入口 → pageCtx 有當格、數值、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "app 1280 final-a s1 小步驟：pageCtx 帶到第 2 / 3 步與這一步的說明",
+      "ok": true
+    },
+    {
+      "name": "app 1280 final-b 外框內按入口 → pageCtx 有當格、數值、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "app 1280 final-b s1 小步驟：pageCtx 帶到第 2 / 3 步與這一步的說明",
+      "ok": true
+    },
+    {
+      "name": "app 1280 final-c 外框內按入口 → pageCtx 有當格、數值、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "app 1280 final-c s1 小步驟：pageCtx 帶到第 2 / 3 步與這一步的說明",
+      "ok": true
+    },
+    {
+      "name": "app 1280 final-d 外框內按入口 → pageCtx 有當格、數值、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "app 1280 final-d s1 小步驟：pageCtx 帶到第 2 / 3 步與這一步的說明",
       "ok": true
     },
     {
@@ -480,6 +608,102 @@
       "ok": true
     },
     {
+      "name": "final-a 390 單獨開啟 有「💬 問 AI」入口、在頂部列內、夠大好按",
+      "ok": true
+    },
+    {
+      "name": "final-a 390 單獨開啟 入口不蓋到任何一格的 3D 舞台（6 格）",
+      "ok": true
+    },
+    {
+      "name": "final-a 390 單獨開啟 沒有橫向捲動、標題仍看得到",
+      "ok": true
+    },
+    {
+      "name": "final-a 390 單獨開啟 單獨開啟時按入口顯示說明",
+      "ok": true
+    },
+    {
+      "name": "final-a 390 單獨開啟 LAB.aiCtx 有單元、格、公式、控制、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "final-a 390 單獨開啟 沒有錯誤",
+      "ok": true
+    },
+    {
+      "name": "final-b 390 單獨開啟 有「💬 問 AI」入口、在頂部列內、夠大好按",
+      "ok": true
+    },
+    {
+      "name": "final-b 390 單獨開啟 入口不蓋到任何一格的 3D 舞台（5 格）",
+      "ok": true
+    },
+    {
+      "name": "final-b 390 單獨開啟 沒有橫向捲動、標題仍看得到",
+      "ok": true
+    },
+    {
+      "name": "final-b 390 單獨開啟 單獨開啟時按入口顯示說明",
+      "ok": true
+    },
+    {
+      "name": "final-b 390 單獨開啟 LAB.aiCtx 有單元、格、公式、控制、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "final-b 390 單獨開啟 沒有錯誤",
+      "ok": true
+    },
+    {
+      "name": "final-c 390 單獨開啟 有「💬 問 AI」入口、在頂部列內、夠大好按",
+      "ok": true
+    },
+    {
+      "name": "final-c 390 單獨開啟 入口不蓋到任何一格的 3D 舞台（5 格）",
+      "ok": true
+    },
+    {
+      "name": "final-c 390 單獨開啟 沒有橫向捲動、標題仍看得到",
+      "ok": true
+    },
+    {
+      "name": "final-c 390 單獨開啟 單獨開啟時按入口顯示說明",
+      "ok": true
+    },
+    {
+      "name": "final-c 390 單獨開啟 LAB.aiCtx 有單元、格、公式、控制、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "final-c 390 單獨開啟 沒有錯誤",
+      "ok": true
+    },
+    {
+      "name": "final-d 390 單獨開啟 有「💬 問 AI」入口、在頂部列內、夠大好按",
+      "ok": true
+    },
+    {
+      "name": "final-d 390 單獨開啟 入口不蓋到任何一格的 3D 舞台（3 格）",
+      "ok": true
+    },
+    {
+      "name": "final-d 390 單獨開啟 沒有橫向捲動、標題仍看得到",
+      "ok": true
+    },
+    {
+      "name": "final-d 390 單獨開啟 單獨開啟時按入口顯示說明",
+      "ok": true
+    },
+    {
+      "name": "final-d 390 單獨開啟 LAB.aiCtx 有單元、格、公式、控制、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "final-d 390 單獨開啟 沒有錯誤",
+      "ok": true
+    },
+    {
       "name": "app 390 開啟外框時還沒有 lab 當頁內容",
       "ok": true
     },
@@ -609,6 +833,38 @@
     },
     {
       "name": "app 390 u12 s1 小步驟：pageCtx 帶到第 2 / 3 步與這一步的說明",
+      "ok": true
+    },
+    {
+      "name": "app 390 final-a 外框內按入口 → pageCtx 有當格、數值、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "app 390 final-a s1 小步驟：pageCtx 帶到第 2 / 3 步與這一步的說明",
+      "ok": true
+    },
+    {
+      "name": "app 390 final-b 外框內按入口 → pageCtx 有當格、數值、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "app 390 final-b s1 小步驟：pageCtx 帶到第 2 / 3 步與這一步的說明",
+      "ok": true
+    },
+    {
+      "name": "app 390 final-c 外框內按入口 → pageCtx 有當格、數值、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "app 390 final-c s1 小步驟：pageCtx 帶到第 2 / 3 步與這一步的說明",
+      "ok": true
+    },
+    {
+      "name": "app 390 final-d 外框內按入口 → pageCtx 有當格、數值、結果、截圖",
+      "ok": true
+    },
+    {
+      "name": "app 390 final-d s1 小步驟：pageCtx 帶到第 2 / 3 步與這一步的說明",
       "ok": true
     },
     {
