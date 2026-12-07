@@ -11,7 +11,8 @@ const args = process.argv.slice(2), NOAPP = args.includes('--no-app');
 const PAGES = args.filter(a => !a.startsWith('--')).length ? args.filter(a => !a.startsWith('--')) : ['u6', 'u7', 'u8', 'u9', 'u10', 'u11', 'u12', 'final-a', 'final-b', 'final-c', 'final-d'];
 const UNITS = { u6: 'physopt-u6-wave', u7: 'physopt-u7-eye', u8: 'physopt-u8-refraction', u9: 'physopt-u9-accommodation', u10: 'physopt-u10-pupil', u11: 'physopt-u11-aberration', u12: 'physopt-u12-quality' };
 // 期末考點總整理：一個單元 4 個 launch 課（課 id → 頁面），第一課是文字課
-const FINAL = { unit: 'physopt-final', lessons: { 'a-3d': 'final-a', 'b-3d': 'final-b', 'c-3d': 'final-c', 'd-3d': 'final-d' } };
+const FINAL = { unit: 'physopt-final', lessons: { 'a-3d': 'final-a', 'b-3d': 'final-b', 'c-3d': 'final-c', 'd-3d': 'final-d' },
+  other: ['lab/physopt/formula-sheet.html'] };   // 非 3D 的單頁 launch 課（公式總整理，另由 tools/final-exam-qa/formula-check.cjs 檢查）
 const fileURL = rel => url.pathToFileURL(path.join(ROOT, rel)).href;
 const SHOT = path.join(ROOT, 'output', 'playwright');
 const checks = []; let pass = 0, fail = 0;
@@ -214,8 +215,9 @@ const canvasStat = () => {
             const texts = nums.filter(r => !r.launch);
             ok(`${ftag} 文字課編號 1..N 連續（跳過 launch 課）`, texts.every((r, i) => r.n === String(i + 1)) && nums.filter(r => r.launch).every(r => r.n === '⚡'), JSON.stringify(nums.map(r => r.n)));
             ok(`${ftag} 文字課狀態：第 1 課重溫、第 2 課進行中`, texts[0] && texts[0].done && /重溫/.test(texts[0].btn) && texts[1] && /進行中 2\//.test(texts[1].tag) && /繼續/.test(texts[1].btn), JSON.stringify(texts.slice(0, 2)));
-            const lp = await page.evaluate(id => { const a = LEARN_UI.lessonPacks.find(x => x.id === id), p = LEARN_UI.packs.find(x => x.id === id); return a && { noLaunch: a.lessons.every(l => !l.launch), n: a.lessons.length, total: p.lessons.length, launches: p.lessons.filter(l => l.launch).length }; }, unit);
-            ok(`${ftag} lessonPacks 不含 launch 課`, lp && lp.noLaunch && lp.n === lp.total - lp.launches && lp.launches === 4, JSON.stringify(lp));
+            // 3D 頁 launch 課剛好 4 個（a-3d～d-3d）；另外只允許非 3D 的單頁 launch 課（FINAL.other，例：公式總整理）
+            const lp = await page.evaluate(({ id, pages, other }) => { const a = LEARN_UI.lessonPacks.find(x => x.id === id), p = LEARN_UI.packs.find(x => x.id === id); return a && { noLaunch: a.lessons.every(l => !l.launch), n: a.lessons.length, total: p.lessons.length, launches: p.lessons.filter(l => l.launch).length, launches3d: p.lessons.filter(l => pages.includes(l.launch)).length, others: p.lessons.filter(l => l.launch && !pages.includes(l.launch)).map(l => l.launch).filter(u => !other.includes(u)) }; }, { id: unit, pages: Object.values(FINAL.lessons).map(pg => `lab/physopt/${pg}.html`), other: FINAL.other });
+            ok(`${ftag} lessonPacks 不含 launch 課`, lp && lp.noLaunch && lp.n === lp.total - lp.launches && lp.launches3d === 4 && !lp.others.length, JSON.stringify(lp));
           }
         }
         // 舊課照常能開；進度統計不含 launch 課；知識筆記、複習、營地不出錯

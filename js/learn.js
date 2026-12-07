@@ -596,8 +596,8 @@ const LEARN_UI = (() => {
         if (l.launch) return `<div class="lles lles-launch ${st.done ? 'done' : ''}">
           <div class="lles-n">⚡</div>
           <div class="grow"><b>${U.esc(l.title)}</b>
-            <div class="dim small-t">${(l.goals || []).length ? '🎯 ' + l.goals.map(U.esc).join('；') : '點一下直接打開互動動畫頁'}</div></div>
-          <div class="col" style="align-items:flex-end;gap:6px">${st.done ? '<span class="gold-t">已看過</span>' : '<span class="tag">3D 動畫</span>'}
+            <div class="dim small-t">${(l.goals || []).length ? '🎯 ' + l.goals.map(U.esc).join('；') : '點一下直接打開' + (l.launchTag ? '這一頁' : '互動動畫頁')}</div></div>
+          <div class="col" style="align-items:flex-end;gap:6px">${st.done ? '<span class="gold-t">已看過</span>' : `<span class="tag">${U.esc(l.launchTag || '3D 動畫')}</span>`}
             <div class="row"><button class="px-btn gold" data-play="${i}">打開 ▶</button></div></div></div>`;
         const inProg = st.i > 0 && st.i < l.steps.length;
         const state = inProg ? `<span class="tag">進行中 ${st.i}/${l.steps.length}</span>` : st.done ? `<span class="gold-t">${st.rank ? `<i class="lrank r-${st.rank}">${st.rank}</i>` : ''}${stars(st.best || 0)}</span>` : '<span class="tag">未開始</span>';

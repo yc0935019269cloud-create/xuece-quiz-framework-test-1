@@ -1,0 +1,475 @@
+{
+ "date": "2026-12-07T12:41:11.432Z",
+ "src": "tools\\final-exam-qa\\formula",
+ "html": "lab\\physopt\\formula-sheet.html",
+ "expect": {
+  "secs": [
+   {
+    "sec": "teacher",
+    "n": 38
+   },
+   {
+    "sec": "u6",
+    "n": 31
+   },
+   {
+    "sec": "u7",
+    "n": 17
+   },
+   {
+    "sec": "u8",
+    "n": 27
+   },
+   {
+    "sec": "u9",
+    "n": 28
+   },
+   {
+    "sec": "u10",
+    "n": 19
+   },
+   {
+    "sec": "u11",
+    "n": 33
+   },
+   {
+    "sec": "u12",
+    "n": 44
+   }
+  ],
+  "total": 237,
+  "star": 84,
+  "skip": 10
+ },
+ "keyword": {
+  "w": "單位鐵則",
+  "hit": 1
+ },
+ "pdf": {
+  "path": "output\\公式總整理\\公式總整理.pdf",
+  "pages": 41,
+  "bytes": 2161005
+ },
+ "app": true,
+ "pass": 104,
+ "fail": 0,
+ "failed": [],
+ "checks": [
+  {
+   "name": "網頁存在",
+   "ok": true
+  },
+  {
+   "name": "讀得到 JSON 片段",
+   "ok": true
+  },
+  {
+   "name": "desktop 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "desktop 卡片數＝JSON 條數（237）",
+   "ok": true
+  },
+  {
+   "name": "desktop 每節都在、順序與條數一致",
+   "ok": true
+  },
+  {
+   "name": "desktop 老師節在最前面",
+   "ok": true
+  },
+  {
+   "name": "desktop 公式框都在視窗內（237 個）",
+   "ok": true
+  },
+  {
+   "name": "desktop 沒有空白公式框",
+   "ok": true
+  },
+  {
+   "name": "desktop 卡片都在視窗內",
+   "ok": true
+  },
+  {
+   "name": "desktop 分數都有分子與分母（139 個）",
+   "ok": true
+  },
+  {
+   "name": "desktop ★ 徽章數＝star>0 條數（84）",
+   "ok": true
+  },
+  {
+   "name": "desktop 「不用背」徽章數＝skip 條數（10）",
+   "ok": true
+  },
+  {
+   "name": "desktop 條數顯示",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 8 個錨點都存在、數量＝節數",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-teacher 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-teacher 高亮",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u6 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u6 高亮",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u7 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u7 高亮",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u8 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u8 高亮",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u9 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u9 高亮",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u10 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u10 高亮",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u11 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u11 高亮",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u12 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "desktop 目錄 #sec-u12 高亮",
+   "ok": true
+  },
+  {
+   "name": "desktop 搜尋「單位鐵則」可見卡片減少（1／237，預期 1）",
+   "ok": true
+  },
+  {
+   "name": "desktop 搜尋中沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "desktop 清空搜尋恢復全部",
+   "ok": true
+  },
+  {
+   "name": "desktop 沒結果時顯示提示",
+   "ok": true
+  },
+  {
+   "name": "desktop 「清除搜尋與篩選」恢復全部",
+   "ok": true
+  },
+  {
+   "name": "desktop 「只看 ★」只剩老師點名的（84）",
+   "ok": true
+  },
+  {
+   "name": "desktop 「隱藏不用背」少掉 10 條",
+   "ok": true
+  },
+  {
+   "name": "desktop 切換設定存到 localStorage、重新整理後還在",
+   "ok": true
+  },
+  {
+   "name": "desktop 關掉切換恢復全部",
+   "ok": true
+  },
+  {
+   "name": "desktop 鍵盤：/ 聚焦搜尋、Esc 清空",
+   "ok": true
+  },
+  {
+   "name": "print 工具列／目錄／按鈕隱藏",
+   "ok": true
+  },
+  {
+   "name": "print 過濾中的卡片也全部顯示",
+   "ok": true
+  },
+  {
+   "name": "print 白底黑字",
+   "ok": true
+  },
+  {
+   "name": "print ★ 徽章用文字標示（不只靠顏色）",
+   "ok": true
+  },
+  {
+   "name": "print 輸出 PDF（41 頁）",
+   "ok": true
+  },
+  {
+   "name": "desktop 沒有 console／頁面錯誤、沒有外部連線",
+   "ok": true
+  },
+  {
+   "name": "app desktop physopt-final 有「formula」課",
+   "ok": true
+  },
+  {
+   "name": "app desktop 這一課排在 l1 之後、launch 路徑正確",
+   "ok": true
+  },
+  {
+   "name": "app desktop 課程列表：⚡、標籤不是「3D 動畫」",
+   "ok": true
+  },
+  {
+   "name": "app desktop 點了開外框",
+   "ok": true
+  },
+  {
+   "name": "app desktop 外框內載入公式總整理",
+   "ok": true
+  },
+  {
+   "name": "app desktop 外框內卡片數＝237",
+   "ok": true
+  },
+  {
+   "name": "app desktop 外框內沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "app desktop 按「← 回到課程」關外框、回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app desktop 沒有頁面錯誤",
+   "ok": true
+  },
+  {
+   "name": "mobile 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "mobile 卡片數＝JSON 條數（237）",
+   "ok": true
+  },
+  {
+   "name": "mobile 每節都在、順序與條數一致",
+   "ok": true
+  },
+  {
+   "name": "mobile 老師節在最前面",
+   "ok": true
+  },
+  {
+   "name": "mobile 公式框都在視窗內（237 個）",
+   "ok": true
+  },
+  {
+   "name": "mobile 沒有空白公式框",
+   "ok": true
+  },
+  {
+   "name": "mobile 卡片都在視窗內",
+   "ok": true
+  },
+  {
+   "name": "mobile 分數都有分子與分母（139 個）",
+   "ok": true
+  },
+  {
+   "name": "mobile ★ 徽章數＝star>0 條數（84）",
+   "ok": true
+  },
+  {
+   "name": "mobile 「不用背」徽章數＝skip 條數（10）",
+   "ok": true
+  },
+  {
+   "name": "mobile 條數顯示",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 8 個錨點都存在、數量＝節數",
+   "ok": true
+  },
+  {
+   "name": "mobile 長公式在自己的框內橫向捲動（4 個）",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-teacher 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-teacher 高亮",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u6 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u6 高亮",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u7 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u7 高亮",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u8 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u8 高亮",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u9 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u9 高亮",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u10 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u10 高亮",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u11 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u11 高亮",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u12 點了捲到該節",
+   "ok": true
+  },
+  {
+   "name": "mobile 目錄 #sec-u12 高亮",
+   "ok": true
+  },
+  {
+   "name": "mobile 搜尋「單位鐵則」可見卡片減少（1／237，預期 1）",
+   "ok": true
+  },
+  {
+   "name": "mobile 搜尋中沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "mobile 清空搜尋恢復全部",
+   "ok": true
+  },
+  {
+   "name": "mobile 沒結果時顯示提示",
+   "ok": true
+  },
+  {
+   "name": "mobile 「清除搜尋與篩選」恢復全部",
+   "ok": true
+  },
+  {
+   "name": "mobile 「只看 ★」只剩老師點名的（84）",
+   "ok": true
+  },
+  {
+   "name": "mobile 「隱藏不用背」少掉 10 條",
+   "ok": true
+  },
+  {
+   "name": "mobile 切換設定存到 localStorage、重新整理後還在",
+   "ok": true
+  },
+  {
+   "name": "mobile 關掉切換恢復全部",
+   "ok": true
+  },
+  {
+   "name": "mobile 鍵盤：/ 聚焦搜尋、Esc 清空",
+   "ok": true
+  },
+  {
+   "name": "mobile 沒有 console／頁面錯誤、沒有外部連線",
+   "ok": true
+  },
+  {
+   "name": "app mobile physopt-final 有「formula」課",
+   "ok": true
+  },
+  {
+   "name": "app mobile 這一課排在 l1 之後、launch 路徑正確",
+   "ok": true
+  },
+  {
+   "name": "app mobile 課程列表：⚡、標籤不是「3D 動畫」",
+   "ok": true
+  },
+  {
+   "name": "app mobile 點了開外框",
+   "ok": true
+  },
+  {
+   "name": "app mobile 外框內載入公式總整理",
+   "ok": true
+  },
+  {
+   "name": "app mobile 外框內卡片數＝237",
+   "ok": true
+  },
+  {
+   "name": "app mobile 外框內沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "app mobile 按「← 回到課程」關外框、回到課程列表",
+   "ok": true
+  },
+  {
+   "name": "app mobile 沒有頁面錯誤",
+   "ok": true
+  }
+ ]
+}

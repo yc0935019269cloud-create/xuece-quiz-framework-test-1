@@ -589,6 +589,8 @@ def validate_pack(pack, Q, subj_ids, exam_ids=()):
                 R.err(W, f'launch 找不到檔案：{lp}')
             if steps not in (None, []):
                 R.err(W, 'launch 課不能有 steps（要留空陣列或不寫）')
+            if 'launchTag' in L and (not is_str(L['launchTag']) or len(L['launchTag']) > 10):
+                R.err(W, 'launchTag 必須是 10 個字以內的字串（課程列表的標籤，預設「3D 動畫」）')
             L['steps'] = []
             continue
         if not isinstance(steps, list) or not steps:

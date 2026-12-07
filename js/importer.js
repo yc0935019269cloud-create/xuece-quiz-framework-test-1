@@ -366,7 +366,7 @@ const IMP = (() => {
       l.title = str(l.title) || `第 ${li + 1} 課`;
       const base = p.id + '/' + l.id, steps = [];
       // launch 課：點了直接開一個獨立網頁（只接受專案內的相對 .html 路徑），不需要步驟
-      if (l.launch !== undefined) { const u = str(l.launch); if (/^[\w\-./]+\.html$/.test(u) && !/(^\/|\.\.|\/\/)/.test(u)) { outL.push({ id: l.id, title: l.title, launch: u, goals: (l.goals || []).map(str), steps: [] }); return; } W.push(`「${l.title}」的 launch 路徑不正確，已略過`); if (!(l.steps || []).length) return; delete l.launch; }
+      if (l.launch !== undefined) { const u = str(l.launch); if (/^[\w\-./]+\.html$/.test(u) && !/(^\/|\.\.|\/\/)/.test(u)) { const o = { id: l.id, title: l.title, launch: u, goals: (l.goals || []).map(str), steps: [] }; if (typeof l.launchTag === 'string' && l.launchTag.trim()) o.launchTag = str(l.launchTag).slice(0, 10); outL.push(o); return; } W.push(`「${l.title}」的 launch 路徑不正確，已略過`); if (!(l.steps || []).length) return; delete l.launch; }
       (l.steps || []).forEach((s, si) => {
         const where = `「${l.title}」第 ${si + 1} 步`;
         s.type = { 導入: 'intro', 概念: 'card', 檢核: 'check', 範例: 'example', 實戰: 'practice', 回顧: 'recap', 圖解: 'diagram', 互動: 'interactive' }[s.type] || s.type;
