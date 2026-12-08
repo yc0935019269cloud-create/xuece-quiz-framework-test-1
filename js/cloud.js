@@ -94,7 +94,11 @@ const CLOUD = (() => {
   }
   function hasProgress() {
     let les = 0; try { les = Object.keys((LEARN_UI.exportData() || {}).les || {}).length; } catch (e) {}
-    return Object.keys(Store.qs || {}).length > 0 || les > 0;
+    // 只有收藏（含收藏資料夾）或錯題本（含手動加入）也算有進度，不能被當成空白存檔直接用雲端覆蓋
+    const fav = Store.favorites || {};
+    return Object.keys(Store.qs || {}).length > 0 || les > 0
+      || Object.keys(fav.items || {}).length > 0 || (fav.folders || []).length > 0
+      || Object.keys(Store.wrong || {}).length > 0;
   }
 
   /* ---------- 進度量（衝突時用它判斷新舊，不只看存檔時間） ----------

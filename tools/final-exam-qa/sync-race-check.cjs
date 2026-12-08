@@ -187,6 +187,31 @@ for (const delivered of [true, false]) (function () {
   check('3c 事件未送達時匯出也是新版本', !('heroSkin' in e.profile) && !e.qs.qD);
 })();
 
+// 4. 首次登入已有雲端存檔的帳號，本機只有收藏／收藏資料夾／手動錯題：不能當空白存檔直接被雲端覆蓋，要先詢問並備份
+for (const kind of ['收藏', '收藏資料夾', '手動錯題']) (async function () {
+  const w = world();
+  const empty = { profile: { gems: 0, stats: { runs: 0, wins: 0, answered: 0, correct: 0, bestFloor: 0, kills: 0, bosses: 0, gemsEarned: 0, deaths: 0 } }, qs: {}, wrong: {}, favorites: { folders: [], items: {} } };
+  seed(w, empty);
+  const cloudRow = { rev: 3, device: '其他裝置', updated_at: new Date().toISOString(),
+    data: Object.assign(baseSave(), { qs: { qD: { a: 2, c: 2, w: 0, last: 1, t: 1 } }, profile: Object.assign(baseSave().profile, { stats: Object.assign(baseSave().profile.stats, { answered: 2 }) }) }) };
+  const fetchImpl = async (url) => {
+    const body = url.includes('select=rev,device,updated_at') ? [cloudRow] : [];
+    return { ok: true, status: 200, text: async () => JSON.stringify(body) };
+  };
+  w.m.set(SK('cloud'), JSON.stringify({ sess: { at: 't', rt: 'r', exp: Date.now() / 1000 + 9999, uid: 'u', email: 'x@y' } }));   // 已登入、這台還沒同步過（rev 未知）
+  const app = w.page('app', { cloud: true, fetchImpl });
+  if (kind === '收藏') app.Store.setFavorite('qA', true);
+  else if (kind === '收藏資料夾') app.Store.createFavoriteFolder('期末');
+  else app.Store.setWrongbook('qB', true);
+  const asked = [];
+  app.win.U.modal = o => { asked.push(o.title); o.buttons[1].onClick(); };   // 詢問時選「用雲端的進度」
+  await app.CLOUD.sync('manual');
+  const bak = JSON.parse(w.m.get(SK('cloud-bak')) || '[]');
+  const inBak = bak.some(b => { const d = JSON.parse(b.data); return kind === '收藏' ? d.favorites.items.qA : kind === '收藏資料夾' ? d.favorites.folders.length === 1 : d.wrong.qB && d.wrong.qB.manual; });
+  check(`4 首次登入、本機只有${kind}：先詢問`, asked.length === 1, asked);
+  check(`4 首次登入、本機只有${kind}：被雲端取代前已備份`, inBak, { backups: bak.length, reloads: app.reloads });
+})();
+
 setTimeout(() => {
   const fail = results.filter(r => !r.ok).length;
   console.log(`\n${results.length - fail}/${results.length} 通過${REV ? `（版本 ${REV}）` : ''}`);
