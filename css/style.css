@@ -96,9 +96,9 @@ img.px, .px { image-rendering: pixelated; image-rendering: crisp-edges; }
 .mb { margin-bottom: 14px; }
 .small-t { font-size: 13px; }
 .grid { display: grid; gap: 14px; }
-.g2 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.g3 { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
-.g4 { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
 hr.px { border: 0; border-top: 4px dashed var(--hi); margin: 14px 0; }
 
 .bar { height: 16px; background: #120c18; border: 3px solid var(--line); position: relative; overflow: hidden; }
@@ -161,7 +161,9 @@ hr.px { border: 0; border-top: 4px dashed var(--hi); margin: 14px 0; }
 @keyframes cast { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px) rotate(-8deg); filter: brightness(1.6); } }
 
 /* ---------- battle ---------- */
-.battle { display: grid; grid-template-columns: 1fr 300px; gap: 14px; align-items: start; }
+.battle { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+/* 戰鬥欄位不可被詳解裡的程式碼區塊、長標籤撐寬（v233：手機作答後詳解出現時右側被切掉） */
+.battle > * { min-width: 0; }
 .stage {
   position: relative; height: 262px; overflow: hidden;
   border: 4px solid var(--line);
@@ -205,6 +207,8 @@ hr.px { border: 0; border-top: 4px dashed var(--hi); margin: 14px 0; }
 
 .qpanel { margin-top: 12px; }
 .qmeta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; font-size: 14px; }
+/* 長出處標籤（老師抓的・第N單元…）、長考點標籤：換行而不是撐寬 */
+.qmeta > .tag, .explain .tag { max-width: 100%; overflow-wrap: anywhere; }
 .qbox { background: var(--paper); border: 4px solid var(--line); box-shadow: inset 0 0 0 3px #d9ccaa; padding: 10px; }
 .qbox img.qimg { display: block; width: 100%; max-width: 780px; margin: 0 auto 6px; image-rendering: auto; }
 .qbox .qprompt { color: #3b2a1a; font-size: 18px; text-align: center; padding: 12px; }
@@ -224,6 +228,9 @@ details.passage .pbody { max-height: 55vh; overflow: auto; border-bottom: 3px da
 .result-box { margin-top: 12px; }
 .verdict { font-size: 22px; text-align: center; padding: 6px; text-shadow: 2px 2px 0 #000; }
 .explain { background: var(--bg2); border: 4px solid var(--line); padding: 12px 16px; margin-top: 10px; max-height: 60vh; overflow: auto; }
+/* 詳解裡的算式區塊（```）：手機上換行，不撐寬版面 */
+.explain pre, .bank-explanation pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.explain img { max-width: 100%; }
 .side .panel { padding: 12px; margin-bottom: 12px; }
 .stat-line { display: flex; justify-content: space-between; font-size: 14px; padding: 2px 0; border-bottom: 2px dotted #4a3d62; }
 .itemslot { display: flex; align-items: center; gap: 8px; padding: 4px 6px; margin: 4px 0; background: var(--bg2); border: 3px solid var(--line); cursor: pointer; font-size: 14px; }
@@ -403,7 +410,7 @@ input.px-in, select.px-in { background: var(--line); color: var(--text); border:
 
 @media (max-width: 860px) {
   .hub { grid-template-columns: 1fr; }
-  .battle { grid-template-columns: 1fr; }
+  .battle { grid-template-columns: minmax(0, 1fr); }
   .stage { height: 206px; }
   .stage .ent { zoom: .62; bottom: 30px; }
   .stage .ent.hero { left: 22%; }
@@ -1554,7 +1561,7 @@ html.read-light .lp-body .md-table-scroll th, html.read-light .lp-body .md-table
 .menu-tile.purple, .menu-tile.green { --c: var(--panel2); }
 details.ltree { border-left-width: 3px; border-left-color: rgba(90,74,120,.6); }
 details.ltree.d0 { border-left-color: var(--sc, var(--gold)); }
-.ltree-in > .grid.g2, .learn .grid.g2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.ltree-in > .grid.g2, .learn .grid.g2 { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .menu-tile small { color: #c3b6d6; }
 
 /* 營地：最上方快捷列、可收起的營地場景、版面修正 */
