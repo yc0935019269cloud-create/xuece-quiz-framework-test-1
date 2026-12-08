@@ -19,10 +19,10 @@ const LEARN_UI = (() => {
   function load() {
     try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); const b = blank(); return oldLaunchSeen(Object.assign(b, d, { stat: Object.assign(b.stat, d.stat || {}), cfg: Object.assign(b.cfg, d.cfg || {}) })); } catch (e) { return blank(); }
   }
-  /* v229 前這兩課是外框單頁（launch）：打開就寫 done:1、不寫 last。改成課程裡的考點整理頁後，那筆「看過」不算完成，
-     第一次按「完成本課」才拿首次完成獎勵。正式完成（finish／彈珠）一定有 last，不受影響。 */
+  /* v231：這兩課改回外框單頁（launch，同 v228），打開就算「已看過」、不算完成數。
+     v230 曾把 v228 留下的「看過」改成 0；有紀錄（＝打開過）的一律補回已看過。v229／v230 期間按過「完成本課」的紀錄原樣保留。 */
   function oldLaunchSeen(d) {
-    ['physopt-final/points', 'physopt-final/class'].forEach(k => { const st = d.les && d.les[k]; if (st && st.done && !st.last) st.done = 0; });
+    ['physopt-final/points', 'physopt-final/class'].forEach(k => { const st = d.les && d.les[k]; if (st && !st.done) st.done = 1; });
     return d;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { console.warn('learn save failed', e); } }
@@ -681,7 +681,7 @@ const LEARN_UI = (() => {
   function cleanupQ() { if (ctl) { ctl.destroy(); ctl = null; } } // 只拆題目（QV 的鍵盤監聽）
   function cleanup() {
     cleanupQ();
-    if (launchClose) launchClose();
+    if (launchClose && !launchParked) launchClose();   // 從外框按「設定」暫時離開時保留外框（回來還在原位置）
     if (unpinBattle) { unpinBattle(); unpinBattle = null; refreshBattlePin = null; }
     if (keyH) { document.removeEventListener('keydown', keyH); keyH = null; }
     if (cur) { cur = null; pageMoved(); }
@@ -760,6 +760,60 @@ const LEARN_UI = (() => {
     };
   }
   const launchOK = u => typeof u === 'string' && /^[\w\-./]+\.html$/.test(u) && !/(^\/|\.\.|\/\/)/.test(u);
+  /* v231：考點總整理兩頁（外框單頁）在外框列加小工具：設定、計算機、計算紙、AI 助教。工具開在 App 這層、疊在外框上，頁面本身不動。 */
+  const LAUNCH_TOOLS = /^lab\/physopt\/(exam|class)-points\.html$/;
+  let launchParked = false;
+  /* 外框裡的考點頁（同源時可讀；file:// 等讀不到就只帶課名）：取畫面上看得到的考點文字，題目視窗開著時附那一題 */
+  function launchPageCtx(p, l, frame) {
+    let vis = '', modal = '';
+    try {
+      const doc = frame.contentDocument, win = frame.contentWindow, h = win.innerHeight;
+      const stick = doc.querySelector('.stick'), top = stick ? stick.getBoundingClientRect().bottom : 0;
+      vis = [...doc.querySelectorAll('.sec > h2, .hero, .tp, .sec > .lead, .mu, .misc > li')].filter(x => { const r = x.getBoundingClientRect(); return r.height && r.bottom > top && r.top < h; }).map(x => x.innerText.trim()).filter(Boolean).join('\n\n');
+      const m = [...doc.querySelectorAll('.modal-bg, [role="dialog"]')].filter(x => x.getClientRects().length).pop();
+      if (m) modal = m.innerText.trim();
+    } catch (e) { }
+    const lines = ['【目前的學習頁面】', `單元：${p.title}`, `課程：${l.title}（整頁考點整理：考點依出題次數排，每個考點有判斷口訣、代表例題與題號）`];
+    if (vis) lines.push('【畫面上目前顯示的考點】\n' + cut(vis, 8000));
+    if (modal) lines.push('【學生目前打開的題目視窗（還沒作答的題目不要直接給答案）】\n' + cut(modal, 3000));
+    if (!vis && !modal) lines.push('（讀不到頁面上目前顯示的內容，只知道課名。）');
+    return { label: `${l.title}${modal ? '・題目視窗' : ''}`, text: lines.join('\n'), images: [], qid: null, todo: false, subj: p.subject, skip: [], query: cut(modal || vis || l.title, 1600) };
+  }
+  function launchTools(ov, p, l, frame) {
+    const bar = ov.querySelector('.launch-bar'), x = bar.querySelector('.launch-x');
+    const box = U.h(`<div class="launch-tools"><button type="button" class="px-btn small lt-tog" aria-label="小工具" aria-expanded="false" title="小工具">🧰</button><div class="lt-menu">
+      <button type="button" class="px-btn small" data-lt="set" title="設定與存檔">⚙<span class="lt-n">設定</span></button><button type="button" class="px-btn small" data-lt="calc" title="科學計算機">🧮<span class="lt-n">計算機</span></button><button type="button" class="px-btn small" data-lt="pad" title="計算紙">📝<span class="lt-n">計算紙</span></button><button type="button" class="px-btn small" data-lt="ai" title="AI 助教（附目前畫面上的考點）">💬<span class="lt-n">AI 助教</span></button></div></div>`);
+    bar.insertBefore(box, x);
+    const tog = box.querySelector('.lt-tog'), setOpen = on => { box.classList.toggle('open', on); tog.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    tog.addEventListener('click', e => { if (tog.contains(e.target)) setOpen(!box.classList.contains('open')); });
+    ov.addEventListener('pointerdown', e => { if (!box.contains(e.target)) setOpen(false); });
+    box.querySelector('.lt-menu').addEventListener('click', e => {
+      const b = e.target.closest('[data-lt]'); if (!b || !box.contains(b)) return;
+      setOpen(false);
+      const k = b.dataset.lt;
+      if (k === 'calc') Calc.toggle();
+      else if (k === 'pad') PAD.toggle();
+      else if (k === 'ai') {
+        const fresh = () => (labCtx = Object.assign(launchPageCtx(p, l, frame), { refresh: () => Promise.resolve(fresh()) }));
+        fresh(); AI.toggle(true); document.dispatchEvent(new CustomEvent('learnpage'));
+      } else if (k === 'set') parkForSettings(ov, p, l);
+    });
+  }
+  /* 「設定」是整個畫面：外框先藏起來（iframe 不重載、捲動位置不變），左下角出現「回到這一課」 */
+  function parkForSettings(ov, p, l) {
+    const close = launchClose;
+    launchParked = true; ov.classList.add('parked'); document.documentElement.classList.remove('launch-on'); document.documentElement.style.overflow = '';
+    const back = U.h(`<button type="button" class="px-btn launch-back">↩ 回到「${U.esc(l.title.replace(/[：:].*$/, ''))}」</button>`);
+    document.body.appendChild(back);
+    ov._unpark = () => { back.remove(); launchParked = false; ov.classList.remove('parked'); };
+    back.addEventListener('click', () => {
+      if (launchClose !== close) { back.remove(); return; }
+      App.go('learn', PK[p.id] ? { pack: p.id } : undefined);
+      ov._unpark(); document.documentElement.classList.add('launch-on'); document.documentElement.style.overflow = 'hidden';
+      try { ov.querySelector('.launch-frame').focus({ preventScroll: true }); } catch (e) { }
+    });
+    if (window.CUR) window.CUR.save(); window.CUR = null; App.go('settings');
+  }
   function launchOpen(p, l) {
     if (launchClose) launchClose();
     if (!launchOK(l.launch)) { U.toast('這一課的網頁路徑不正確'); return; }
@@ -769,7 +823,7 @@ const LEARN_UI = (() => {
     ov.className = 'launch-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', l.title);
     ov.innerHTML = `<div class="launch-bar"><b class="grow">${U.esc(l.title)}</b><a class="px-btn small" href="${U.esc(l.launch)}" target="_blank" rel="noopener">在新分頁開啟</a><button type="button" class="px-btn small launch-x" aria-label="關閉">✕</button></div><iframe class="launch-frame" src="${U.esc(l.launch)}" title="${U.esc(l.title)}" allow="fullscreen"></iframe>`;
     const frame = ov.querySelector('iframe'), prevFocus = document.activeElement, prevOverflow = document.documentElement.style.overflow;
-    const onKey = e => { if (e.key === 'Escape') { if (e.target && e.target.closest && e.target.closest('#aiPanel, .modal-bg')) return; e.preventDefault(); e.stopPropagation(); close(); } };   // AI 助教或登入視窗裡按 Esc 只關它們自己
+    const onKey = e => { if (e.key === 'Escape') { if (launchParked || (e.target && e.target.closest && e.target.closest('#aiPanel, .modal-bg, #calcPanel, #padPanel'))) return; e.preventDefault(); e.stopPropagation(); close(); } };   // AI 助教或登入視窗裡按 Esc 只關它們自己
     const onMsg = e => {
       if (e.source !== frame.contentWindow || !e.data) return;
       if (e.data.type === 'lab-close') return close();
@@ -783,6 +837,7 @@ const LEARN_UI = (() => {
     function close() {
       if (launchClose !== close) return;
       launchClose = null;
+      if (ov._unpark) ov._unpark();
       document.removeEventListener('keydown', onKey, true); window.removeEventListener('message', onMsg);
       frame.src = 'about:blank'; ov.remove();
       labCtx = null; labWait = {}; document.documentElement.classList.remove('launch-on'); document.dispatchEvent(new CustomEvent('learnpage'));
@@ -791,6 +846,7 @@ const LEARN_UI = (() => {
       if (U.$('#lBack') && PK[p.id] === p && !cur) packView(p);   // 回到課程列表時更新「已看過」
     }
     launchClose = close;
+    if (LAUNCH_TOOLS.test(l.launch)) launchTools(ov, p, l, frame);
     ov.querySelector('.launch-x').addEventListener('click', e => { if (ov.contains(e.target)) close(); });
     document.addEventListener('keydown', onKey, true); window.addEventListener('message', onMsg);
     document.documentElement.style.overflow = 'hidden';
@@ -800,6 +856,7 @@ const LEARN_UI = (() => {
   }
   function play(p, l, restart) {
     if (l.launch) return launchOpen(p, l);
+    if (launchClose) launchClose();   // 外框暫時藏著（去設定）時改上別的課：外框一起關掉
     cleanup();
     const key = lkey(p, l);
     const sheetOnly = l.steps.length > 0 && l.steps.every(s => s.type === 'sheet');

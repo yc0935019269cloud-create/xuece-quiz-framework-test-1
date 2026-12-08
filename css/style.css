@@ -1804,6 +1804,21 @@ html.read-light .nv-audio { background: rgba(0,0,0,.05); }
 .launch-on .aip { z-index: 410; }
 .launch-on .modal-bg { z-index: 420 !important; }
 .launch-on #toastRoot { z-index: 430; }
+/* v231 考點總整理外框的小工具（設定／計算機／計算紙／AI）：放在原有外框列，不蓋住頁面 */
+.launch-on .calc, .launch-on .pad { z-index: 410; }
+.launch-tools { position: relative; flex: none; display: flex; align-items: center; }
+.launch-tools .lt-tog { display: none; }
+.launch-tools .lt-menu { display: flex; gap: 6px; }
+.launch-tools .lt-n { display: none; }
+.launch-ov.parked { visibility: hidden; pointer-events: none; }
+.launch-back { position: fixed; left: 10px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 300; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
+@media (max-width: 640px) {
+  .launch-tools .lt-tog { display: inline-block; }
+  .launch-tools .lt-menu { display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 2; flex-direction: column; align-items: stretch; gap: 4px; padding: 6px; background: var(--panel); border: 3px solid var(--line); box-shadow: 0 6px 14px rgba(0,0,0,.55); }
+  .launch-tools.open .lt-menu { display: flex; }
+  .launch-tools .lt-menu .px-btn { text-align: left; white-space: nowrap; }
+  .launch-tools .lt-n { display: inline; margin-left: 6px; }
+}
 .aip-page { flex-wrap: wrap; }
 .aip-quick { flex: 0 0 100%; display: flex; gap: 4px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
 .aip-quick button { flex: none; }
