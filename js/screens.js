@@ -403,8 +403,8 @@ const Screens = (() => {
     const lastL = LEARN_UI.lastInfo && LEARN_UI.lastInfo();
     const folded = !!Store.settings.campFolded;
     const quick = `<div class="quick-row">
-        ${lastL ? `<button class="px-btn gold qr-main" data-quick="resume"><span>▶</span><span><b>繼續上次的課</b><small>${U.esc(lastL.pack)}・${U.esc(lastL.lesson)}</small></span></button>`
-          : `<button class="px-btn blue qr-main" data-quick="learn"><span>▶</span><span><b>開始學習</b><small>${U.esc(LEARN_UI.tileDesc())}</small></span></button>`}
+        ${lastL ? `<button class="px-btn gold qr-main" data-quick="resume"><span>▶</span><span class="qr-txt"><b>繼續上次的課</b><small>${U.esc(lastL.pack)}・${U.esc(lastL.lesson)}</small></span></button>`
+          : `<button class="px-btn blue qr-main" data-quick="learn"><span>▶</span><span class="qr-txt"><b>開始學習</b><small>${U.esc(LEARN_UI.tileDesc())}</small></span></button>`}
         ${run ? '<button class="px-btn" data-quick="continue">⚔ 繼續遠征</button>' : ''}
         <button class="px-btn" data-quick="bank">📚 題庫</button>
       </div>`;

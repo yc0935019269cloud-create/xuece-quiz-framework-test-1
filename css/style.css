@@ -33,6 +33,8 @@ body {
 button, input, select { font-family: inherit; font-size: inherit; }
 img.px, .px { image-rendering: pixelated; image-rendering: crisp-edges; }
 #app { max-width: 1180px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; }
+/* 手機：任何撐寬的子元素都不可把版面撐大（否則瀏覽器會把整頁縮小）；clip 不建立捲動容器，sticky 頂列不受影響 */
+#app { overflow-x: clip; }
 
 /* ---------- top bar ---------- */
 #topbar {
@@ -1558,7 +1560,8 @@ details.ltree.d0 { border-left-color: var(--sc, var(--gold)); }
 /* 營地：最上方快捷列、可收起的營地場景、版面修正 */
 .quick-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .quick-row .px-btn { display: inline-flex; align-items: center; gap: 8px; }
-.quick-row .qr-main { flex: 1 1 260px; text-align: left; }
+.quick-row .qr-main { flex: 1 1 260px; text-align: left; min-width: 0; max-width: 100%; }
+.quick-row .qr-main .qr-txt { min-width: 0; flex: 1 1 auto; overflow: hidden; }
 .quick-row .qr-main small { display: block; font-size: 12px; color: #fff3c4; opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .camp-wrap.folded .camp, .camp-wrap.folded .camp-bar, .camp-wrap.folded .tod-pick, .camp-wrap.folded .camp-hint { display: none; }
 .camp-wrap.folded { padding: 10px 16px; }
