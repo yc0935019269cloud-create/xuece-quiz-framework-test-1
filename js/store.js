@@ -268,6 +268,17 @@ const Store = (() => {
   function resetAll() { Object.values(K).concat([SKEY('pomo'), SKEY('learn')]).forEach(k => localStorage.removeItem(k)); location.reload(); }
   function saveSettings() { save(K.set, settings); }
 
+  /* 別的頁面（App 外框裡的單頁整理、其他分頁）改了同一份存檔時，把記憶體裡的資料換成新的，
+     避免這邊之後存檔時把對方的收藏／作答紀錄蓋掉；雲端同步讀的 exportAll 也就會帶到。原地更新、物件參照不變。 */
+  function refill(obj, v) { Object.keys(obj).forEach(k => { delete obj[k]; }); Object.assign(obj, v || {}); }
+  window.addEventListener('storage', e => {
+    if (e.storageArea !== localStorage || !e.key) return;
+    if (e.key === K.favorites) { favorites = normalizeFavorites(load(K.favorites, null)); document.dispatchEvent(new Event('favoriteschange')); }
+    else if (e.key === K.qs) refill(qs, load(K.qs, {}));
+    else if (e.key === K.wrong) { refill(wrong, load(K.wrong, {})); document.dispatchEvent(new CustomEvent('wrongbookchange', { detail: {} })); }
+    else if (e.key === K.profile) { const p = load(K.profile, null); if (p && typeof p === 'object') { Object.assign(profile, p); UI_refreshTop && UI_refreshTop(); } }
+  });
+
   let UI_refreshTop = null;
   return {
     get profile() { return profile; }, get qs() { return qs; }, get wrong() { return wrong; }, get settings() { return settings; }, get favorites() { return favorites; },

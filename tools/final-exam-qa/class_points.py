@@ -135,21 +135,8 @@ def build(check_only=False):
         return '<button type="button" class="%s" data-q="%s">%s</button>' % (cls, esc(q), esc(label or short_label(items[q])))
 
     def example_html(qid):
-        it = items[qid]; q = it['q']
-        ch = ''
-        if q.get('choices'):
-            ch = '<ol class="choices">%s</ol>' % ''.join('<li%s><span class="opt">%s</span><div class="ct">%s</div></li>' % (
-                ' data-ans="1"' if 'ABCDE'[k] == q['answer'] else '', 'ABCDE'[k], md(c)) for k, c in enumerate(q['choices']))
-        a = ans_text(q)
-        ak = ('<p class="ans-k">答案：<b>%s</b></p>' % esc(a)) if a is not None else (
-            '<p class="ans-k">參考答案（照題庫原文）</p><div class="ref">%s</div>' % ref_html(q))
-        kind = {'single': '', 'fill': '<span class="tag kind">填答題</span>', 'open': '<span class="tag kind">計算／問答題</span>'}[q['type']]
-        return ('<div class="ex"><div class="ex-h"><span class="tag">代表例題</span>%s<span class="src">%s</span></div>'
-                '<div class="stem">%s</div>%s%s'
-                '<details class="ans"><summary>看答案與詳解</summary><div class="ans-b">%s<div class="expl">%s</div>'
-                '<p class="from">出處：%s<br><span class="qid">題庫 %s</span></p></div></details></div>') % (
-            kind, esc(short_label(it)), md(stem_body(it)), img_html(q), ch, ak, md(text(q.get('explain'))),
-            esc(full_label(it)), esc(qid))
+        it = items[qid]
+        return E.ex_slot(qid, esc(short_label(it)), esc(full_label(it)))
 
     toc = []; secs = []; n_in_topics = 0; rank = 0
     for s in cfg['sections']:
@@ -193,9 +180,7 @@ def build(check_only=False):
     secs.append('<section class="sec" id="b-misc"><h2>🧩 零碎考點速記表<small>%d 題</small></h2>'
                 '<p class="lead">口訣套不到的單獨細節題，一題一行：題目關鍵字 → 答案。按「看題目」看完整題目與詳解。</p>%s</section>' % (len(misc), ''.join(mh)))
 
-    data = {q: qdata(items[q]) for q in sorted(items)}
-    js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    page = template().replace('%%TOC%%', ''.join(toc)).replace('%%SECS%%', '\n'.join(secs)).replace('%%DATA%%', js)
+    page = template().replace('%%TOC%%', ''.join(toc)).replace('%%SECS%%', '\n'.join(secs)).replace('%%APPV%%', E.APPV).replace('%%FONT%%', E.FONT)
     nsingle = sum(1 for i in items.values() if i['q']['type'] == 'single')
     for k, v in {'TOTAL': total, 'NT': ntop, 'NM': len(misc), 'NTOP': n_in_topics, 'NSINGLE': nsingle,
                  'NOTHER': total - nsingle, 'HOTN': HOT, 'COMN': COMMON, 'HOT1': HOT - 1}.items():
@@ -233,37 +218,15 @@ def template():
             '<!-- 本頁由 tools/final-exam-qa/class_points.py 產生，請改 class-points.json／class-points-misc.txt 或題庫後重跑，不要手改 -->')
     t = rep(t, '<h1>🎯 國考考點總整理<small>生理光學期末・單元六～十二</small></h1>',
             '<h1>🧑‍🏫 老師課堂題考點總整理<small>生理光學期末・幾何光學＋單元六～十二</small></h1>')
-    a = t.index('  <div class="hero">'); b = t.index('    <div class="tools">')
+    a = t.index('  <div class="hero">'); b = t.index('  </div>\n  %%SECS%%')
     t = t[:a] + '''  <div class="hero">
     <p><b>用法：先背每個考點的「🔑 判斷口訣」</b>——看到題目裡的關鍵字，就知道選什麼、怎麼算。各區內考點依出現次數由多到少排。</p>
     <p>範圍：題庫「老師課堂題（講義原題）」全部 <b>%%TOTAL%%</b> 題（含各單元習題演練、講義例題與簡報例題，幾何光學單元一～五也在內；單選 %%NSINGLE%% 題、填答與計算問答 %%NOTHER%% 題）。歸成 <b>%%NT%%</b> 個考點（%%NTOP%% 題），每題只算在一個考點；口訣套不到的單獨細節題（%%NM%% 題）放在最下面「零碎考點速記表」。同一題在兩個單元的講義都出現時，兩題都列出。</p>
-    <p>🔥 高頻＝%%HOTN%% 次以上、常考＝%%COMN%%～%%HOT1%% 次。代表例題的答案與詳解要點一下才展開；題號按鈕會開懸浮視窗看完整題目。題目一律照題庫原文；計算／問答題顯示題庫的參考答案。</p>
+    <p>🔥 高頻＝%%HOTN%% 次以上、常考＝%%COMN%%～%%HOT1%% 次。代表例題可以直接作答，作答後才顯示答案與詳解（計算／問答題按「揭曉答案」看題庫參考答案再自評）；題號按鈕會開刷題地牢的「題目練習」視窗。按「☆ 收藏」收進刷題地牢的收藏清單（和 App 同一份，登入雲端同步時會一起同步）。題目一律照題庫原文。</p>
 ''' + t[b:]
     t = rep(t, '<p class="foot">資料來源：題庫 content/bank/physopt（國考題的題幹、選項、答案照考選部試題；老師抓的照老師的國考複習網站）。詳解為本站自編。次數是過去國考的出題次數，不代表期末考一定會考。</p>',
             '<p class="foot">資料來源：題庫 content/bank/physopt 的「老師課堂題（講義原題）」（題目來自老師講義與簡報，出處照題目開頭的標示）。詳解為本站自編。次數是老師課堂題裡的出現次數，不代表期末考一定會考。</p>')
-    a = t.index('  function open(id, btn) {'); b = t.index('  function close() {')
-    t = t[:a] + '''  function open(id, btn) {
-    var q = Q[id]; if (!q) return;
-    last = btn || null;
-    mT.textContent = q.f;
-    var h = '<div class="stem">' + q.s + '</div>' + (q.im || []).map(function (p) { return '<img class="qimg" src="../../' + esc(p) + '" alt="題目附圖">'; }).join('');
-    if (q.c.length) h += '<ol class="choices">' + q.c.map(function (c, k) {
-      var L = 'ABCDE'.charAt(k); return '<li' + (L === q.a ? ' data-ans="1"' : '') + '><span class="opt">' + L + '</span><div class="ct">' + c + '</div></li>';
-    }).join('') + '</ol>';
-    h += '<div class="ans-b">' + (q.k === 'open' ? '<p class="ans-k">參考答案（照題庫原文）</p><div class="ref">' + q.r + '</div>' : '<p class="ans-k">答案：<b>' + esc(q.a) + '</b></p>') +
-      '<div class="expl">' + q.e + '</div><p class="from">出處：' + esc(q.f) + '<br><span class="qid">題庫 ' + esc(q.id) + '（' + esc(q.p) + '）</span></p></div>';
-    mB.innerHTML = h;
-    mdl.hidden = false; document.documentElement.classList.add('mdl-open'); mB.scrollTop = 0; $('#mdlX').focus();
-  }
-''' + t[b:]
     t = rep(t, 'window.EXAM_POINTS = {', 'window.CLASS_POINTS = {')
-    t = rep(t, '</style>', '''.kind { border-color: var(--violet); color: var(--violet); }
-.ref { margin: 0 0 8px; padding: 6px 9px; border: 1px solid rgba(123,237,159,.5); border-radius: 8px; }
-.ref p { margin: 0 0 4px; }
-.ref b { color: var(--green); }
-.qimg { display: block; max-width: 100%; height: auto; margin: 6px 0; border-radius: 8px; background: #fff; }
-.mdl-h b { font-size: 14px; }
-</style>''')
     return t
 
 

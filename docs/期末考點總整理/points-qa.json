@@ -1,11 +1,15 @@
 {
- "date": "2026-12-08T10:38:59.026Z",
- "pass": 447,
+ "date": "2026-12-08T10:54:25.945Z",
+ "pass": 259,
  "fail": 0,
  "failed": [],
  "checks": [
   {
    "name": "網頁存在",
+   "ok": true
+  },
+  {
+   "name": "desktop App 題庫與題目元件載入",
    "ok": true
   },
   {
@@ -17,10 +21,6 @@
    "ok": true
   },
   {
-   "name": "desktop 答案預設全部收起",
-   "ok": true
-  },
-  {
    "name": "desktop 收起時沒有橫向捲動",
    "ok": true
   },
@@ -29,15 +29,11 @@
    "ok": true
   },
   {
-   "name": "desktop 所有題號按鈕都有題目資料",
+   "name": "desktop 頁面 458 題都在 App 題庫（Store.Q）找得到",
    "ok": true
   },
   {
    "name": "desktop 零碎速記 75 行、每行有看題目",
-   "ok": true
-  },
-  {
-   "name": "desktop 懸浮視窗 458 題的題幹／選項／答案＝題庫原文",
    "ok": true
   },
   {
@@ -53,18 +49,6 @@
    "ok": true
   },
   {
-   "name": "desktop u9-demand 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-demand 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-demand 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop c-ca 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -74,18 +58,6 @@
   },
   {
    "name": "desktop c-ca 例題＝physopt-s115b-u6b-113-6",
-   "ok": true
-  },
-  {
-   "name": "desktop c-ca 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop c-ca 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop c-ca 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -101,18 +73,6 @@
    "ok": true
   },
   {
-   "name": "desktop u9-dof 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-dof 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-dof 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u8-axial 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -122,18 +82,6 @@
   },
   {
    "name": "desktop u8-axial 例題＝physopt-s115b-u8-114-32",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-axial 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-axial 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-axial 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -149,18 +97,6 @@
    "ok": true
   },
   {
-   "name": "desktop u9-amp 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-amp 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-amp 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u9-presby 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -170,18 +106,6 @@
   },
   {
    "name": "desktop u9-presby 例題＝physopt-s115b-u9-106-107",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-presby 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-presby 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-presby 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -197,18 +121,6 @@
    "ok": true
   },
   {
-   "name": "desktop c-abbe 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop c-abbe 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop c-abbe 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u7-power 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -218,18 +130,6 @@
   },
   {
    "name": "desktop u7-power 例題＝physopt-teachersite-u7-108110-35",
-   "ok": true
-  },
-  {
-   "name": "desktop u7-power 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u7-power 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u7-power 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -245,18 +145,6 @@
    "ok": true
   },
   {
-   "name": "desktop u8-knapp 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-knapp 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-knapp 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u8-farpoint 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -266,18 +154,6 @@
   },
   {
    "name": "desktop u8-farpoint 例題＝physopt-s115b-u8-111-203",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-farpoint 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-farpoint 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-farpoint 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -293,18 +169,6 @@
    "ok": true
   },
   {
-   "name": "desktop u11-tilt 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-tilt 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-tilt 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u12-csf 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -314,18 +178,6 @@
   },
   {
    "name": "desktop u12-csf 例題＝physopt-s115c-optq-110-1",
-   "ok": true
-  },
-  {
-   "name": "desktop u12-csf 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u12-csf 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u12-csf 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -341,18 +193,6 @@
    "ok": true
   },
   {
-   "name": "desktop u10-purkinje 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u10-purkinje 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u10-purkinje 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u7-model 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -362,18 +202,6 @@
   },
   {
    "name": "desktop u7-model 例題＝physopt-s115b-u7-114-31",
-   "ok": true
-  },
-  {
-   "name": "desktop u7-model 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u7-model 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u7-model 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -389,18 +217,6 @@
    "ok": true
   },
   {
-   "name": "desktop u9-mech 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-mech 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-mech 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u6-reflect 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -410,18 +226,6 @@
   },
   {
    "name": "desktop u6-reflect 例題＝physopt-s115b-u6b-114-12",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-reflect 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-reflect 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-reflect 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -437,18 +241,6 @@
    "ok": true
   },
   {
-   "name": "desktop u8-vertex 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-vertex 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-vertex 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u6-polar 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -458,18 +250,6 @@
   },
   {
    "name": "desktop u6-polar 例題＝physopt-s115b-u6b-114-202",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-polar 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-polar 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-polar 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -485,18 +265,6 @@
    "ok": true
   },
   {
-   "name": "desktop u11-field 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-field 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-field 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u6-scatter 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -506,18 +274,6 @@
   },
   {
    "name": "desktop u6-scatter 例題＝physopt-s115b-u6b-114-15",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-scatter 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-scatter 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-scatter 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -533,18 +289,6 @@
    "ok": true
   },
   {
-   "name": "desktop u11-sa 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-sa 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-sa 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u12-va 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -554,18 +298,6 @@
   },
   {
    "name": "desktop u12-va 例題＝physopt-s115c-u12-112-33",
-   "ok": true
-  },
-  {
-   "name": "desktop u12-va 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u12-va 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u12-va 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -581,18 +313,6 @@
    "ok": true
   },
   {
-   "name": "desktop u6-arcoat 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-arcoat 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-arcoat 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop c-redgreen 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -602,18 +322,6 @@
   },
   {
    "name": "desktop c-redgreen 例題＝physopt-s115b-u6b-113-7",
-   "ok": true
-  },
-  {
-   "name": "desktop c-redgreen 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop c-redgreen 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop c-redgreen 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -629,18 +337,6 @@
    "ok": true
   },
   {
-   "name": "desktop u10-airy 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u10-airy 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u10-airy 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u7-measure 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -650,18 +346,6 @@
   },
   {
    "name": "desktop u7-measure 例題＝physopt-s115b-u8-107-36",
-   "ok": true
-  },
-  {
-   "name": "desktop u7-measure 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u7-measure 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u7-measure 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -677,18 +361,6 @@
    "ok": true
   },
   {
-   "name": "desktop u9-range 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-range 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u9-range 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u11-zernike 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -698,18 +370,6 @@
   },
   {
    "name": "desktop u11-zernike 例題＝physopt-s115c-u11-112-46",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-zernike 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-zernike 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-zernike 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -725,18 +385,6 @@
    "ok": true
   },
   {
-   "name": "desktop u8-aphakia 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-aphakia 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u8-aphakia 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u11-coma 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -746,18 +394,6 @@
   },
   {
    "name": "desktop u11-coma 例題＝physopt-s115c-u11-112-203",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-coma 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-coma 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u11-coma 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -773,18 +409,6 @@
    "ok": true
   },
   {
-   "name": "desktop u10-angle 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u10-angle 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u10-angle 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "desktop u6-tir 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -794,18 +418,6 @@
   },
   {
    "name": "desktop u6-tir 例題＝physopt-teachersite-u6-106060-11",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-tir 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-tir 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "desktop u6-tir 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -821,23 +433,55 @@
    "ok": true
   },
   {
-   "name": "desktop u7-nodal 題幹與題庫原文一致",
+   "name": "desktop 每個代表例題都用 App 題目元件畫出（含收藏、錯題本按鈕）",
    "ok": true
   },
   {
-   "name": "desktop u7-nodal 選項與題庫原文一致",
+   "name": "desktop 作答前不顯示答案與詳解",
    "ok": true
   },
   {
-   "name": "desktop u7-nodal 答案＝題庫且標在正確選項",
+   "name": "desktop 例題題幹＝題庫原文",
    "ok": true
   },
   {
-   "name": "desktop 點一下只展開一題、正確選項變綠",
+   "name": "desktop 例題選項＝題庫原文",
    "ok": true
   },
   {
-   "name": "desktop 全部展開後沒有橫向捲動",
+   "name": "desktop 單選例題作答：答對、顯示詳解、寫進作答紀錄（格式 a/c/w/last/t）",
+   "ok": true
+  },
+  {
+   "name": "desktop 例題按「☆ 收藏」寫進 App 收藏存檔（qg_<題庫>_favorites）",
+   "ok": true
+  },
+  {
+   "name": "desktop 題號開 App「題目練習」視窗：題幹＝題庫、作答前不露答案、有收藏鈕、在畫面內",
+   "ok": true
+  },
+  {
+   "name": "desktop 練習視窗字型為標楷體優先",
+   "ok": true
+  },
+  {
+   "name": "desktop 練習視窗按收藏寫進 App 收藏存檔",
+   "ok": true
+  },
+  {
+   "name": "desktop 練習視窗按 ✕ 關閉",
+   "ok": true
+  },
+  {
+   "name": "desktop 練習視窗 Esc 關閉",
+   "ok": true
+  },
+  {
+   "name": "desktop 練習視窗點背景關閉、頁面恢復捲動",
+   "ok": true
+  },
+  {
+   "name": "desktop 整頁字型（本文、標題、口訣、題目按鈕）為指定標楷體字型串",
    "ok": true
   },
   {
@@ -845,27 +489,7 @@
    "ok": true
   },
   {
-   "name": "desktop 點題號開懸浮視窗：題幹、答案＝題庫",
-   "ok": true
-  },
-  {
-   "name": "desktop 懸浮視窗在畫面內、關閉鈕夠大、背景鎖捲動、內容不橫向超出",
-   "ok": true
-  },
-  {
-   "name": "desktop 按 ✕ 關閉",
-   "ok": true
-  },
-  {
-   "name": "desktop 零碎速記「看題目」開視窗、長內容在視窗內捲動",
-   "ok": true
-  },
-  {
-   "name": "desktop 點背景關閉",
-   "ok": true
-  },
-  {
-   "name": "desktop Esc 關閉",
+   "name": "desktop 零碎速記「看題目」開題目練習視窗",
    "ok": true
   },
   {
@@ -901,15 +525,15 @@
    "ok": true
   },
   {
+   "name": "mobile App 題庫與題目元件載入",
+   "ok": true
+  },
+  {
    "name": "mobile 考點數＝33",
    "ok": true
   },
   {
    "name": "mobile 考點依出現次數由多到少排序",
-   "ok": true
-  },
-  {
-   "name": "mobile 答案預設全部收起",
    "ok": true
   },
   {
@@ -921,15 +545,11 @@
    "ok": true
   },
   {
-   "name": "mobile 所有題號按鈕都有題目資料",
+   "name": "mobile 頁面 458 題都在 App 題庫（Store.Q）找得到",
    "ok": true
   },
   {
    "name": "mobile 零碎速記 75 行、每行有看題目",
-   "ok": true
-  },
-  {
-   "name": "mobile 懸浮視窗 458 題的題幹／選項／答案＝題庫原文",
    "ok": true
   },
   {
@@ -945,18 +565,6 @@
    "ok": true
   },
   {
-   "name": "mobile u9-demand 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-demand 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-demand 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile c-ca 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -966,18 +574,6 @@
   },
   {
    "name": "mobile c-ca 例題＝physopt-s115b-u6b-113-6",
-   "ok": true
-  },
-  {
-   "name": "mobile c-ca 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile c-ca 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile c-ca 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -993,18 +589,6 @@
    "ok": true
   },
   {
-   "name": "mobile u9-dof 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-dof 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-dof 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u8-axial 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1014,18 +598,6 @@
   },
   {
    "name": "mobile u8-axial 例題＝physopt-s115b-u8-114-32",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-axial 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-axial 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-axial 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1041,18 +613,6 @@
    "ok": true
   },
   {
-   "name": "mobile u9-amp 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-amp 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-amp 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u9-presby 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1062,18 +622,6 @@
   },
   {
    "name": "mobile u9-presby 例題＝physopt-s115b-u9-106-107",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-presby 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-presby 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-presby 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1089,18 +637,6 @@
    "ok": true
   },
   {
-   "name": "mobile c-abbe 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile c-abbe 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile c-abbe 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u7-power 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1110,18 +646,6 @@
   },
   {
    "name": "mobile u7-power 例題＝physopt-teachersite-u7-108110-35",
-   "ok": true
-  },
-  {
-   "name": "mobile u7-power 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u7-power 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u7-power 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1137,18 +661,6 @@
    "ok": true
   },
   {
-   "name": "mobile u8-knapp 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-knapp 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-knapp 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u8-farpoint 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1158,18 +670,6 @@
   },
   {
    "name": "mobile u8-farpoint 例題＝physopt-s115b-u8-111-203",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-farpoint 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-farpoint 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-farpoint 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1185,18 +685,6 @@
    "ok": true
   },
   {
-   "name": "mobile u11-tilt 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-tilt 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-tilt 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u12-csf 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1206,18 +694,6 @@
   },
   {
    "name": "mobile u12-csf 例題＝physopt-s115c-optq-110-1",
-   "ok": true
-  },
-  {
-   "name": "mobile u12-csf 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u12-csf 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u12-csf 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1233,18 +709,6 @@
    "ok": true
   },
   {
-   "name": "mobile u10-purkinje 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u10-purkinje 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u10-purkinje 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u7-model 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1254,18 +718,6 @@
   },
   {
    "name": "mobile u7-model 例題＝physopt-s115b-u7-114-31",
-   "ok": true
-  },
-  {
-   "name": "mobile u7-model 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u7-model 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u7-model 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1281,18 +733,6 @@
    "ok": true
   },
   {
-   "name": "mobile u9-mech 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-mech 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-mech 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u6-reflect 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1302,18 +742,6 @@
   },
   {
    "name": "mobile u6-reflect 例題＝physopt-s115b-u6b-114-12",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-reflect 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-reflect 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-reflect 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1329,18 +757,6 @@
    "ok": true
   },
   {
-   "name": "mobile u8-vertex 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-vertex 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-vertex 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u6-polar 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1350,18 +766,6 @@
   },
   {
    "name": "mobile u6-polar 例題＝physopt-s115b-u6b-114-202",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-polar 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-polar 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-polar 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1377,18 +781,6 @@
    "ok": true
   },
   {
-   "name": "mobile u11-field 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-field 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-field 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u6-scatter 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1398,18 +790,6 @@
   },
   {
    "name": "mobile u6-scatter 例題＝physopt-s115b-u6b-114-15",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-scatter 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-scatter 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-scatter 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1425,18 +805,6 @@
    "ok": true
   },
   {
-   "name": "mobile u11-sa 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-sa 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-sa 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u12-va 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1446,18 +814,6 @@
   },
   {
    "name": "mobile u12-va 例題＝physopt-s115c-u12-112-33",
-   "ok": true
-  },
-  {
-   "name": "mobile u12-va 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u12-va 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u12-va 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1473,18 +829,6 @@
    "ok": true
   },
   {
-   "name": "mobile u6-arcoat 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-arcoat 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-arcoat 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile c-redgreen 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1494,18 +838,6 @@
   },
   {
    "name": "mobile c-redgreen 例題＝physopt-s115b-u6b-113-7",
-   "ok": true
-  },
-  {
-   "name": "mobile c-redgreen 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile c-redgreen 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile c-redgreen 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1521,18 +853,6 @@
    "ok": true
   },
   {
-   "name": "mobile u10-airy 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u10-airy 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u10-airy 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u7-measure 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1542,18 +862,6 @@
   },
   {
    "name": "mobile u7-measure 例題＝physopt-s115b-u8-107-36",
-   "ok": true
-  },
-  {
-   "name": "mobile u7-measure 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u7-measure 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u7-measure 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1569,18 +877,6 @@
    "ok": true
   },
   {
-   "name": "mobile u9-range 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-range 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u9-range 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u11-zernike 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1590,18 +886,6 @@
   },
   {
    "name": "mobile u11-zernike 例題＝physopt-s115c-u11-112-46",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-zernike 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-zernike 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-zernike 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1617,18 +901,6 @@
    "ok": true
   },
   {
-   "name": "mobile u8-aphakia 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-aphakia 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u8-aphakia 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u11-coma 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1638,18 +910,6 @@
   },
   {
    "name": "mobile u11-coma 例題＝physopt-s115c-u11-112-203",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-coma 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-coma 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u11-coma 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1665,18 +925,6 @@
    "ok": true
   },
   {
-   "name": "mobile u10-angle 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u10-angle 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u10-angle 答案＝題庫且標在正確選項",
-   "ok": true
-  },
-  {
    "name": "mobile u6-tir 次數＝清單、其他題號數＝次數−1",
    "ok": true
   },
@@ -1686,18 +934,6 @@
   },
   {
    "name": "mobile u6-tir 例題＝physopt-teachersite-u6-106060-11",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-tir 題幹與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-tir 選項與題庫原文一致",
-   "ok": true
-  },
-  {
-   "name": "mobile u6-tir 答案＝題庫且標在正確選項",
    "ok": true
   },
   {
@@ -1713,23 +949,55 @@
    "ok": true
   },
   {
-   "name": "mobile u7-nodal 題幹與題庫原文一致",
+   "name": "mobile 每個代表例題都用 App 題目元件畫出（含收藏、錯題本按鈕）",
    "ok": true
   },
   {
-   "name": "mobile u7-nodal 選項與題庫原文一致",
+   "name": "mobile 作答前不顯示答案與詳解",
    "ok": true
   },
   {
-   "name": "mobile u7-nodal 答案＝題庫且標在正確選項",
+   "name": "mobile 例題題幹＝題庫原文",
    "ok": true
   },
   {
-   "name": "mobile 點一下只展開一題、正確選項變綠",
+   "name": "mobile 例題選項＝題庫原文",
    "ok": true
   },
   {
-   "name": "mobile 全部展開後沒有橫向捲動",
+   "name": "mobile 單選例題作答：答對、顯示詳解、寫進作答紀錄（格式 a/c/w/last/t）",
+   "ok": true
+  },
+  {
+   "name": "mobile 例題按「☆ 收藏」寫進 App 收藏存檔（qg_<題庫>_favorites）",
+   "ok": true
+  },
+  {
+   "name": "mobile 題號開 App「題目練習」視窗：題幹＝題庫、作答前不露答案、有收藏鈕、在畫面內",
+   "ok": true
+  },
+  {
+   "name": "mobile 練習視窗字型為標楷體優先",
+   "ok": true
+  },
+  {
+   "name": "mobile 練習視窗按收藏寫進 App 收藏存檔",
+   "ok": true
+  },
+  {
+   "name": "mobile 練習視窗按 ✕ 關閉",
+   "ok": true
+  },
+  {
+   "name": "mobile 練習視窗 Esc 關閉",
+   "ok": true
+  },
+  {
+   "name": "mobile 練習視窗點背景關閉、頁面恢復捲動",
+   "ok": true
+  },
+  {
+   "name": "mobile 整頁字型（本文、標題、口訣、題目按鈕）為指定標楷體字型串",
    "ok": true
   },
   {
@@ -1737,27 +1005,7 @@
    "ok": true
   },
   {
-   "name": "mobile 點題號開懸浮視窗：題幹、答案＝題庫",
-   "ok": true
-  },
-  {
-   "name": "mobile 懸浮視窗在畫面內、關閉鈕夠大、背景鎖捲動、內容不橫向超出",
-   "ok": true
-  },
-  {
-   "name": "mobile 按 ✕ 關閉",
-   "ok": true
-  },
-  {
-   "name": "mobile 零碎速記「看題目」開視窗、長內容在視窗內捲動",
-   "ok": true
-  },
-  {
-   "name": "mobile 點背景關閉",
-   "ok": true
-  },
-  {
-   "name": "mobile Esc 關閉",
+   "name": "mobile 零碎速記「看題目」開題目練習視窗",
    "ok": true
   },
   {

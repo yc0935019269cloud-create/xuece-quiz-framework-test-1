@@ -18,6 +18,8 @@ CFG = C.CFG
 OUT = os.path.join(ROOT, 'lab', 'physopt', 'exam-points.html')
 MD = os.path.join(ROOT, 'docs', '期末考點總整理', '國考考點清單.md')
 HOT, COMMON = 20, 10   # 🔥 高頻：≥20 題；常考：≥10 題
+APPV = '226'           # 頁面載入的 App 檔案（css/style.css、data/bank.js、js/*.js）快取版本，和 index.html 的 ?v= 一致
+FONT = '"DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", serif'   # 整頁字型（使用者指定；不加字型檔）
 GIST_TAGS = re.compile(r'</?(i|b|sub|sup)>')
 DROP = re.compile(r'^\*\*(網站答案|本站同題|出處|單元對應依據)\*\*|^以下為本站同題的詳解')
 
@@ -127,6 +129,13 @@ def load_misc():
     return out
 
 
+def ex_slot(qid, label, src):
+    """代表例題：只放插槽，頁面載入後用 App 的題目元件（QV.render）畫出來，可作答、可收藏；作答前不顯示答案。"""
+    return ('<div class="ex"><div class="ex-h"><span class="ptag">代表例題</span><span class="src">%s</span></div>'
+            '<div class="qv" data-q="%s"><p class="noex">題目載入中…</p></div>'
+            '<p class="from">出處：%s<br><span class="qid">題庫 %s</span></p></div>') % (label, esc(qid), src, esc(qid))
+
+
 def qdata(it):
     q = it['q']; body, src = explain_parts(it)
     return {'l': head_label(it), 't': bool(it['ts']), 's': md(stem_body(it)), 'c': [md(c) for c in q['choices']],
@@ -193,16 +202,8 @@ def build(check_only=False):
             badge = {'hot': '<span class="badge hot">🔥 高頻</span>', 'common': '<span class="badge common">常考</span>'}.get(lvl, '')
             ex = t.get('example')
             if ex:
-                it = by[ex]; q = it['q']; body, src = explain_parts(it)
-                ch = ''.join('<li%s><span class="opt">%s</span><div class="ct">%s</div></li>' % (
-                    ' data-ans="1"' if 'ABCD'[k] == q['answer'] else '', 'ABCD'[k], md(c)) for k, c in enumerate(q['choices']))
-                exh = ('<div class="ex"><div class="ex-h"><span class="tag">代表例題</span><span class="src">%s</span></div>'
-                       '<div class="stem">%s</div><ol class="choices">%s</ol>'
-                       '<details class="ans"><summary>看答案與詳解</summary><div class="ans-b">'
-                       '<p class="ans-k">答案：<b>%s</b></p><div class="expl">%s</div>'
-                       '<p class="from">出處：%s<br><span class="qid">題庫 %s</span></p></div></details></div>') % (
-                    esc(head_label(it)) + ('・老師抓的' if ex in picked else ''), md(stem_body(it)), ch,
-                    q['answer'], md(body), esc(src or head_label(it)), esc(ex))
+                it = by[ex]; body, src = explain_parts(it)
+                exh = ex_slot(ex, esc(head_label(it)) + ('・老師抓的' if ex in picked else ''), esc(src or head_label(it)))
             else:
                 exh = '<p class="noex">無國考例題</p>'
             others = [q for q in qs if q != ex]
@@ -239,10 +240,7 @@ def build(check_only=False):
     if other and not all(q in seen for q in other):
         secs.append('<p class="other">另有 %d 題不屬於上面任何考點：%s</p>' % (len(other), ''.join(qbtn(q) for q in other)))
 
-    used = set(topic)
-    data = {q: qdata(by[q]) for q in sorted(used)}
-    js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    page = TEMPLATE.replace('%%TOC%%', ''.join(toc)).replace('%%SECS%%', '\n'.join(secs)).replace('%%DATA%%', js)
+    page = TEMPLATE.replace('%%TOC%%', ''.join(toc)).replace('%%SECS%%', '\n'.join(secs)).replace('%%APPV%%', APPV).replace('%%FONT%%', FONT)
     page = page.replace('%%TOTAL%%', str(total)).replace('%%UNIQUE%%', str(unique)).replace('%%DUP%%', str(dup))
     page = page.replace('%%OWN%%', str(n_own)).replace('%%TS%%', str(n_ts)).replace('%%NT%%', str(len(tops)))
     page = page.replace('%%Y0%%', str(years[0])).replace('%%Y1%%', str(years[-1])).replace('%%NM%%', str(len(misc)))
@@ -275,6 +273,7 @@ TEMPLATE = r'''<!doctype html>
 <meta name="color-scheme" content="dark">
 <title>國考考點總整理｜生理光學期末</title>
 <!-- 本頁由 tools/final-exam-qa/exam_points.py 產生，請改 exam-points.json／exam-points-misc.txt 或題庫後重跑，不要手改 -->
+<link rel="stylesheet" href="../../css/style.css?v=%%APPV%%">
 <style>
 :root { --bg:#0b1020; --panel:#141b33; --panel2:#1b2444; --line:#2b3763; --text:#eef2ff; --dim:#9aa7cc; --gold:#ffd166; --cyan:#6ee7ff; --red:#ff7b7b; --green:#7bed9f; --violet:#b9a2ff; --stick: 96px; }
 * { box-sizing: border-box; }
@@ -383,6 +382,17 @@ th { background: var(--panel2); }
   .mdl { padding: 8px; align-items: flex-end; }
   .mdl-box { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
 }
+/* 刷題地牢 App 的題目元件放在本頁 */
+html, body { height: auto; }
+.ptag { font-size: 12px; padding: 0 7px; border-radius: 6px; border: 1px solid var(--cyan); color: var(--cyan); line-height: 1.6; }
+.qv { margin: 4px 0 0; }
+.qv .qmeta { font-size: 13px; }
+.qv .answers { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.qv .answers.txt { flex-direction: column; }
+.qv .result-box { margin-top: 6px; }
+#modalRoot .modal { max-width: min(760px, calc(100vw - 16px)); }
+/* 整頁字型（含題目元件與練習視窗） */
+html, body, body * { font-family: %%FONT%% !important; }
 </style>
 </head>
 <body>
@@ -399,62 +409,61 @@ th { background: var(--panel2); }
   <div class="hero">
     <p><b>用法：先背每個考點的「🔑 判斷口訣」</b>——看到題目裡的關鍵字，就知道選什麼、怎麼算；同一個口訣能判斷這個考點的大部分題目。考點依國考出現次數由多到少排。</p>
     <p>統計範圍：本站生理光學「國考題（期末考範圍）」<b>%%OWN%%</b> 題＋「老師抓的（國考複習網站）」<b>%%TS%%</b> 題（%%Y0%%～%%Y1%% 年）。老師抓的題若和本站同題就不重複算（%%DUP%% 題），實際 <b>%%UNIQUE%%</b> 題，歸成 <b>%%NT%%</b> 個考點，每題只算在一個考點。口訣套不到的單獨細節題（%%NM%% 題）放在最下面「零碎考點速記表」。</p>
-    <p>🔥 高頻＝%%HOTN%% 次以上、常考＝%%COMN%%～%%HOT1%% 次。代表例題的答案與詳解要點一下才展開；題號按鈕會開懸浮視窗看完整題目。題目一律照題庫原文。</p>
-    <div class="tools">
-      <button class="btn" id="tAll" type="button">全部例題答案展開</button>
-    </div>
+    <p>🔥 高頻＝%%HOTN%% 次以上、常考＝%%COMN%%～%%HOT1%% 次。代表例題可以直接作答，作答後才顯示答案與詳解；題號按鈕會開刷題地牢的「題目練習」視窗。按「☆ 收藏」收進刷題地牢的收藏清單（和 App 同一份，登入雲端同步時會一起同步）。題目一律照題庫原文。</p>
   </div>
   %%SECS%%
   <p class="foot">資料來源：題庫 content/bank/physopt（國考題的題幹、選項、答案照考選部試題；老師抓的照老師的國考複習網站）。詳解為本站自編。次數是過去國考的出題次數，不代表期末考一定會考。</p>
 </main>
-<div class="mdl" id="mdl" hidden>
-  <div class="mdl-bg" id="mdlBg"></div>
-  <div class="mdl-box" role="dialog" aria-modal="true" aria-labelledby="mdlT">
-    <div class="mdl-h"><b id="mdlT"></b><button class="mdl-x" id="mdlX" type="button" aria-label="關閉">✕ 關閉</button></div>
-    <div class="mdl-b" id="mdlB"></div>
-  </div>
-</div>
-<script type="application/json" id="qdata">%%DATA%%</script>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<!-- 刷題地牢 App 的題庫、存檔與題目元件（和 index.html 同一批檔案、同一份 localStorage）：代表例題與題號視窗都用 App 原本的元件，收藏、作答紀錄寫進同一份存檔 -->
+<script src="../../data/bank.js?v=%%APPV%%"></script>
+<script src="../../js/util.js?v=%%APPV%%"></script>
+<script src="../../js/sprites.js?v=%%APPV%%"></script>
+<script src="../../js/pets.js?v=%%APPV%%"></script>
+<script src="../../js/audio.js?v=%%APPV%%"></script>
+<script src="../../js/content.js?v=%%APPV%%"></script>
+<script src="../../js/content2.js?v=%%APPV%%"></script>
+<script src="../../js/pet-skins-data.js?v=%%APPV%%"></script>
+<script src="../../js/monsters.js?v=%%APPV%%"></script>
+<script src="../../js/world.js?v=%%APPV%%"></script>
+<script src="../../js/hero-atlas.js?v=%%APPV%%"></script>
+<script src="../../js/heroes.js?v=%%APPV%%"></script>
+<script src="../../js/store.js?v=%%APPV%%"></script>
+<script src="../../js/favorites.js?v=%%APPV%%"></script>
+<script src="../../js/question.js?v=%%APPV%%"></script>
 <script>
 (function () {
   'use strict';
   var $ = function (q, r) { return (r || document).querySelector(q); }, $$ = function (q, r) { return Array.prototype.slice.call((r || document).querySelectorAll(q)); };
-  var Q = JSON.parse($('#qdata').textContent);
   var inFrame = window.parent && window.parent !== window;
   function back() { if (inFrame) { try { window.parent.postMessage({ type: 'lab-close' }, '*'); } catch (e) { } } else location.href = '../../index.html'; }
   $('#back').addEventListener('click', back);
   function setStick() { document.documentElement.style.setProperty('--stick', ($('.stick').offsetHeight + 8) + 'px'); }
   addEventListener('resize', setStick); setStick();
-  $$('details.ans').forEach(function (d) { d.addEventListener('toggle', function () { d.closest('.ex').classList.toggle('show', d.open); }); });
-  var allOpen = false, tAll = $('#tAll');
-  tAll.addEventListener('click', function () {
-    allOpen = !allOpen; tAll.textContent = allOpen ? '全部例題答案收起' : '全部例題答案展開';
-    $$('details.ans').forEach(function (d) { d.open = allOpen; });
-  });
-  // 懸浮視窗
-  var mdl = $('#mdl'), mB = $('#mdlB'), mT = $('#mdlT'), last = null;
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function open(id, btn) {
-    var q = Q[id]; if (!q) return;
-    last = btn || null;
-    mT.textContent = q.l + (q.t ? '・老師抓的' : '');
-    mB.innerHTML = '<div class="stem">' + q.s + '</div><ol class="choices">' + q.c.map(function (c, k) {
-      var L = 'ABCD'.charAt(k); return '<li' + (L === q.a ? ' data-ans="1"' : '') + '><span class="opt">' + L + '</span><div class="ct">' + c + '</div></li>';
-    }).join('') + '</ol><div class="ans-b"><p class="ans-k">答案：<b>' + esc(q.a) + '</b></p><div class="expl">' + q.e + '</div>' +
-      '<p class="from">出處：' + esc(q.f) + '<br><span class="qid">題庫 ' + esc(q.id) + '（' + esc(q.p) + '）</span></p></div>';
-    mdl.hidden = false; document.documentElement.classList.add('mdl-open'); mB.scrollTop = 0; $('#mdlX').focus();
+  var appOK = typeof QV !== 'undefined' && typeof Store !== 'undefined' && Store.Q;
+  // 代表例題：App 的題目元件（可作答、可收藏、加入錯題本）；作答照 App 題庫練習一樣記進作答紀錄。
+  // 一頁有幾十題，所以拿掉每題的數字鍵快捷鍵（避免按一個鍵同時作答所有題），也不讓填答框搶焦點捲動頁面。
+  function mount(slot) {
+    var q = appOK && Store.Q[slot.getAttribute('data-q')];
+    if (!q) { slot.innerHTML = '<p class="noex">題庫載入失敗，請從刷題地牢 App 開啟本頁。</p>'; return; }
+    var ctl = QV.render(slot, q, { mode: 'practice', onAnswer: function (res) { Store.record(q.id, res.ok); try { SFX.play(res.ok ? 'correct' : 'wrong'); } catch (e) { } } });
+    ctl.destroy();
+    $$('input', slot).forEach(function (i) { i.focus = function () { }; setTimeout(function () { delete i.focus; }, 400); });
   }
-  function close() {
-    if (mdl.hidden) return false;
-    mdl.hidden = true; document.documentElement.classList.remove('mdl-open');
-    if (last) { try { last.focus({ preventScroll: true }); } catch (e) { } }
-    return true;
+  $$('.qv[data-q]').forEach(mount);
+  // 題號按鈕：App 的「題目練習」視窗（同題庫練習：先作答、可只看詳解、可收藏）
+  function open(id) {
+    var q = appOK && Store.Q[id]; if (!q) return null;
+    var m = QV.practiceModal(q);
+    m.el.setAttribute('role', 'dialog'); m.el.setAttribute('aria-modal', 'true');
+    return m;
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.qb'); if (b) open(b.getAttribute('data-q'), b); });
-  $('#mdlX').addEventListener('click', close);
-  $('#mdlBg').addEventListener('click', close);
+  function topModal() { var a = $$('#modalRoot > .modal-bg'); return a[a.length - 1] || null; }
+  function close() { var bg = topModal(); if (!bg) return false; var x = bg.querySelector('.close'); if (x) x.click(); else bg.remove(); return true; }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.qb'); if (b) open(b.getAttribute('data-q')); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!close() && inFrame) back(); } });
-  window.EXAM_POINTS = { topics: $$('.tp').length, open: open, close: close, data: Q };
+  window.EXAM_POINTS = { topics: $$('.tp').length, open: open, close: close, app: !!appOK };
 })();
 </script>
 </body>
