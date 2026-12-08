@@ -61,6 +61,10 @@ const QV = (() => {
     const ans = container.querySelector('.answers');
     const resBox = container.querySelector('.result-box');
     let picked = new Set(), locked = false;
+    // nextKey 延遲 250ms 才掛上；在這之前就按了「繼續」或換題時要取消，不然會留下一個永遠拿不掉的 keydown（抓著舊題目的畫面）
+    let nkT = 0;
+    const armNext = () => { clearTimeout(nkT); nkT = setTimeout(() => document.addEventListener('keydown', nextKey), 250); };
+    const dropNext = () => { clearTimeout(nkT); document.removeEventListener('keydown', nextKey); };
     const elim = new Set(opts.elim || []);
 
     function finish(res) {
@@ -88,9 +92,9 @@ const QV = (() => {
       }
       if (opts.onNext) {
         const nb = U.h(`<button class="px-btn gold big next-btn">${opts.nextLabel || '繼續 ▶'}</button>`);
-        nb.onclick = () => { document.removeEventListener('keydown', nextKey); opts.onNext(res); };
+        nb.onclick = () => { dropNext(); opts.onNext(res); };
         row.appendChild(nb);
-        setTimeout(() => document.addEventListener('keydown', nextKey), 250);
+        armNext();
       }
       resBox.appendChild(row);
       resBox.appendChild(exWrap);
@@ -208,9 +212,9 @@ const QV = (() => {
       if (!exWrap.innerHTML) { const b = U.h('<button class="px-btn">查看詳解</button>'); b.onclick = () => { exWrap.innerHTML = explainHTML(q); b.remove(); }; row.appendChild(b); }
       if (opts.onNext) {
         const nb = U.h(`<button class="px-btn gold big next-btn">${opts.nextLabel || '繼續 ▶'}</button>`);
-        nb.onclick = () => { document.removeEventListener('keydown', nextKey); opts.onNext({ ok }); };
+        nb.onclick = () => { dropNext(); opts.onNext({ ok }); };
         row.appendChild(nb);
-        setTimeout(() => document.addEventListener('keydown', nextKey), 250);
+        armNext();
       }
       resBox.appendChild(row); resBox.appendChild(exWrap);
       opts.onAnswer && opts.onAnswer({ ok, picked: mine });
@@ -222,9 +226,9 @@ const QV = (() => {
       const row = U.h('<div class="row mt" style="justify-content:center"></div>');
       if (opts.onNext) {
         const nb = U.h(`<button class="px-btn gold big next-btn">${opts.nextLabel || '繼續 ▶'}</button>`);
-        nb.onclick = () => { document.removeEventListener('keydown', nextKey); opts.onNext({ ok, self: true }); };
+        nb.onclick = () => { dropNext(); opts.onNext({ ok, self: true }); };
         row.appendChild(nb);
-        setTimeout(() => document.addEventListener('keydown', nextKey), 250);
+        armNext();
       }
       resBox.appendChild(row);
       opts.onAnswer && opts.onAnswer({ ok, self: true });
@@ -257,7 +261,7 @@ const QV = (() => {
       canEliminate() { return !locked && (q.type === 'single' || q.type === 'multi') && U.$$('.opt:not(.elim)', ans).some(b => !q.key.includes(b.dataset.l)); },
       timeout() { if (locked || !(q.type === 'single' || q.type === 'multi')) return; picked = new Set(); finish({ ok: false, picked: '', timeout: true }); },
       get locked() { return locked; },
-      destroy() { document.removeEventListener('keydown', onKey); document.removeEventListener('keydown', nextKey); }
+      destroy() { document.removeEventListener('keydown', onKey); dropNext(); }
     };
   }
 

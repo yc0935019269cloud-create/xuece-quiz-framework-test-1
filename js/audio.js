@@ -221,6 +221,9 @@ const AUDIO_ENGINE = (() => {
 
 const SFX = (() => {
   const ac = AUDIO_ENGINE.ac;
+  /* 音效播完就把節點從輸出拔掉。沒拔的話 iOS Safari（WebKit）會讓接在 destination 上的 GainNode 一直留著，
+   * 音訊執行緒每一小段都要算全部，玩越久越卡（重新整理才恢復）。播完才拔，聲音不受影響。 */
+  function free(src, g) { src.onended = () => { try { src.disconnect(); } catch (e) {} try { g.disconnect(); } catch (e) {} }; }
   function tone(freq, dur, type = 'square', vol = 0.08, slide = 0, delay = 0) {
     const k = VOL.sfx(); if (!k) return;
     const c = ac(); if (!c) return;
@@ -230,7 +233,7 @@ const SFX = (() => {
     if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), t + dur);
     g.gain.setValueAtTime(vol * k * 1.4, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(c.destination);
+    o.connect(g); g.connect(c.destination); free(o, g);
     o.start(t); o.stop(t + dur + 0.02);
   }
   function noise(dur, vol = 0.08, delay = 0) {
@@ -239,7 +242,7 @@ const SFX = (() => {
     const n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
     const s = c.createBufferSource(), g = c.createGain();
-    s.buffer = buf; g.gain.value = vol * k * 1.4; s.connect(g); g.connect(c.destination);
+    s.buffer = buf; g.gain.value = vol * k * 1.4; s.connect(g); g.connect(c.destination); free(s, g);
     s.start(c.currentTime + delay);
   }
   const lib = {
@@ -277,7 +280,7 @@ const SFX = (() => {
       o.type = type; o.frequency.setValueAtTime(freq * m, t);
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * a, t + 0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur / m);
-      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+      o.connect(g); g.connect(c.destination); free(o, g); o.start(t); o.stop(t + dur + 0.05);
     });
   }
   const CHIMES = {
@@ -285,7 +288,7 @@ const SFX = (() => {
     musicbox: { name: '音樂盒', len: 1.8, f: (v, t) => [1047, 1319, 1568, 2093, 1568, 2637].forEach((n, i) => bell(n, t + i * 0.17, 0.9, v * 0.7, 'triangle')) },
     harp: { name: '豎琴琶音', len: 1.6, f: (v, t) => [523, 659, 784, 1047, 1319, 1568, 2093].forEach((n, i) => bell(n, t + i * 0.09, 1.3, v * 0.6)) },
     bowl: { name: '頌缽', len: 3.2, f: (v, t) => { bell(262, t, 3.2, v * 1.1); bell(393, t + 0.02, 2.6, v * 0.5); } },
-    birds: { name: '小鳥啾啾', len: 1.5, f: (v, t) => { const c = ac(); if (!c) return; [0, 0.18, 0.36, 0.8, 0.95].forEach(d => { const tt = c.currentTime + t + d, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(2800, tt); o.frequency.exponentialRampToValueAtTime(4200, tt + 0.08); o.frequency.exponentialRampToValueAtTime(3000, tt + 0.13); g.gain.setValueAtTime(0.0001, tt); g.gain.exponentialRampToValueAtTime(v * 0.5, tt + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.14); o.connect(g); g.connect(c.destination); o.start(tt); o.stop(tt + 0.16); }); } },
+    birds: { name: '小鳥啾啾', len: 1.5, f: (v, t) => { const c = ac(); if (!c) return; [0, 0.18, 0.36, 0.8, 0.95].forEach(d => { const tt = c.currentTime + t + d, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(2800, tt); o.frequency.exponentialRampToValueAtTime(4200, tt + 0.08); o.frequency.exponentialRampToValueAtTime(3000, tt + 0.13); g.gain.setValueAtTime(0.0001, tt); g.gain.exponentialRampToValueAtTime(v * 0.5, tt + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, tt + 0.14); o.connect(g); g.connect(c.destination); free(o, g); o.start(tt); o.stop(tt + 0.16); }); } },
     fanfare: { name: '8-bit 過關', len: 1.4, f: (v, t) => [523, 659, 784, 1047, 784, 1047].forEach((n, i) => bell(n, t + i * 0.12, 0.35, v * 0.45, 'square')) }
   };
   function chime(name, vol = 0.6, times = 1) {
