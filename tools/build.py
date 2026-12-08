@@ -31,7 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'content')
 THEMES = ['lit', 'lang', 'math', 'calc', 'hist', 'sci', 'mix']
 QTYPES = ['single', 'multi', 'tf', 'fill', 'open']
-STEP_TYPES = ['intro', 'card', 'check', 'example', 'practice', 'recap', 'diagram', 'interactive', 'letters', 'flashcards', 'trial', 'termlist']
+STEP_TYPES = ['intro', 'card', 'check', 'example', 'practice', 'recap', 'diagram', 'interactive', 'letters', 'flashcards', 'trial', 'termlist', 'sheet']
 CHECK_KINDS = ['single', 'multi', 'tf', 'fill', 'order', 'self', 'name']
 MD_FIELDS = ['body', 'q', 'hint', 'explain', 'problem', 'tip', 'front', 'back', 'desc', 'stem', 'text', 'task', 'html', 'demo']
 ID_RE = r'[A-Za-z0-9][A-Za-z0-9_-]*'
@@ -692,6 +692,16 @@ def validate_pack(pack, Q, subj_ids, exam_ids=()):
                     R.err(SW, 'interactive 需要 html')
                 elif re.search(r'<script[^>]+src=|<link[^>]+href=["\']https?:', s['html'], re.I):
                     R.warn(SW, '互動內容引用了外部檔案，離線時會失效（請改成全部內嵌）')
+            elif t == 'sheet':
+                # 考點整理頁（tools/final-exam-qa/sheet_lessons.py 從獨立頁轉來）：整頁 HTML＋只作用在 .psheet 底下的樣式
+                if not is_str(s.get('html')) or not isinstance(s.get('css', ''), str):
+                    R.err(SW, 'sheet 需要 html（css 可省略）')
+                elif re.search(r'<script|<link[^>]+href=', s['html'], re.I):
+                    R.err(SW, 'sheet 的 html 不能有 script 或外部樣式')
+                else:
+                    for qid in sorted(set(re.findall(r'data-q="([^"]+)"', s['html']))):
+                        if qid not in Q:
+                            R.err(SW, f'題庫沒有這題：{qid}')
             elif t == 'trial':
                 bank = s.get('bank')
                 if not isinstance(bank, list) or not bank:
@@ -746,6 +756,8 @@ def validate_pack(pack, Q, subj_ids, exam_ids=()):
                     R.err(SW, 'recap 需要 points（重點陣列）')
                 for fi, f in enumerate(s.get('flash') or []):
                     check_flash(f, f'{SW}.flash[{fi}]', R)
+        if all(x == 'sheet' for x in types):   # 只有考點整理頁的課（同 launch 課）不套用節奏建議
+            continue
         if pack.get('style') in ('atlas', 'novel'):   # 圖鑑式單元、連載小說：以看圖為主，不套用卡片／檢核題／範例的節奏建議
             continue
         if types[0] != 'intro':

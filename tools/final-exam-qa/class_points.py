@@ -233,4 +233,5 @@ def template():
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
     ap = argparse.ArgumentParser(); ap.add_argument('--check', action='store_true')
-    build(ap.parse_args().check)
+    a = ap.parse_args(); build(a.check)
+    import sheet_lessons; sheet_lessons.build(a.check)   # 同步學習模式原生課（points／class 兩課）

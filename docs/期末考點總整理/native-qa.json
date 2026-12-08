@@ -1,0 +1,524 @@
+{
+ "date": "2026-12-08T13:05:51.147Z",
+ "pass": 129,
+ "fail": 0,
+ "failed": [],
+ "checks": [
+  {
+   "name": "獨立頁 lab/physopt/exam-points.html 仍可開（備援）",
+   "ok": true
+  },
+  {
+   "name": "獨立頁 lab/physopt/class-points.html 仍可開（備援）",
+   "ok": true
+  },
+  {
+   "name": "desktop points 是一般課程（沒有 launch、一步「考點整理」）、順序不變",
+   "ok": true
+  },
+  {
+   "name": "desktop points 課程列表：一般課程列（不是外框頁）",
+   "ok": true
+  },
+  {
+   "name": "desktop points 在 App 課程播放器裡：頂部工具列、☰、離開、完成本課都在；沒有外框",
+   "ok": true
+  },
+  {
+   "name": "desktop points 沒有戰鬥條（只有考點整理的課）",
+   "ok": true
+  },
+  {
+   "name": "desktop points 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "desktop points 考點 33 個、順序＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop points 判斷口訣＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop points 題號按鈕 499 個＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop points 代表例題 33 題＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop points 零碎速記 75 行＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop points 目錄＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop points 作答前不顯示答案與詳解",
+   "ok": true
+  },
+  {
+   "name": "desktop points 內容字型為標楷體（標題、口訣、題目按鈕）",
+   "ok": true
+  },
+  {
+   "name": "desktop points 課程標題列不受影響（不是被強制標楷體）",
+   "ok": true
+  },
+  {
+   "name": "desktop points 在例題按鈕上按 Enter 不會離開／完成本課",
+   "ok": true
+  },
+  {
+   "name": "desktop points 例題作答：顯示結果與詳解、寫進作答紀錄、仍在課內",
+   "ok": true
+  },
+  {
+   "name": "desktop points 例題收藏寫進 App 收藏（Store.isFavorite）",
+   "ok": true
+  },
+  {
+   "name": "desktop points 目錄「#b-misc」在頁內捲到該區、網址不變",
+   "ok": true
+  },
+  {
+   "name": "desktop points 捲動時目錄列黏在頂部工具列正下方",
+   "ok": true
+  },
+  {
+   "name": "desktop points AI 脈絡附目前捲到的內容（零碎速記區）",
+   "ok": true
+  },
+  {
+   "name": "desktop points 題號開 App 題目練習視窗：作答前不露答案、有收藏、在畫面內、標楷體",
+   "ok": true
+  },
+  {
+   "name": "desktop points 練習視窗開著時 AI 脈絡附那一題（qid、還沒作答）",
+   "ok": true
+  },
+  {
+   "name": "desktop points Esc 只關練習視窗、仍在課內",
+   "ok": true
+  },
+  {
+   "name": "desktop points 課內打開 🧮 計算機",
+   "ok": true
+  },
+  {
+   "name": "desktop points 課內打開 📝 計算紙",
+   "ok": true
+  },
+  {
+   "name": "desktop points 課內打開 💬 AI 助教，顯示「把這頁講得更好懂」與本課頁名",
+   "ok": true
+  },
+  {
+   "name": "desktop points 課內打開 ⚙ 設定（切到設定頁）",
+   "ok": true
+  },
+  {
+   "name": "desktop points 按「完成本課」完成、記錄進度；離開後 .psheet 樣式移除",
+   "ok": true
+  },
+  {
+   "name": "desktop points 其他課（考前必讀）正文字型不受影響",
+   "ok": true
+  },
+  {
+   "name": "desktop points 沒有頁面錯誤",
+   "ok": true
+  },
+  {
+   "name": "desktop class 是一般課程（沒有 launch、一步「考點整理」）、順序不變",
+   "ok": true
+  },
+  {
+   "name": "desktop class 課程列表：一般課程列（不是外框頁）",
+   "ok": true
+  },
+  {
+   "name": "desktop class 在 App 課程播放器裡：頂部工具列、☰、離開、完成本課都在；沒有外框",
+   "ok": true
+  },
+  {
+   "name": "desktop class 沒有戰鬥條（只有考點整理的課）",
+   "ok": true
+  },
+  {
+   "name": "desktop class 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "desktop class 考點 38 個、順序＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop class 判斷口訣＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop class 題號按鈕 160 個＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop class 代表例題 38 題＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop class 零碎速記 14 行＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop class 目錄＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "desktop class 作答前不顯示答案與詳解",
+   "ok": true
+  },
+  {
+   "name": "desktop class 內容字型為標楷體（標題、口訣、題目按鈕）",
+   "ok": true
+  },
+  {
+   "name": "desktop class 課程標題列不受影響（不是被強制標楷體）",
+   "ok": true
+  },
+  {
+   "name": "desktop class 在例題按鈕上按 Enter 不會離開／完成本課",
+   "ok": true
+  },
+  {
+   "name": "desktop class 例題作答：顯示結果與詳解、寫進作答紀錄、仍在課內",
+   "ok": true
+  },
+  {
+   "name": "desktop class 例題收藏寫進 App 收藏（Store.isFavorite）",
+   "ok": true
+  },
+  {
+   "name": "desktop class 目錄「#b-misc」在頁內捲到該區、網址不變",
+   "ok": true
+  },
+  {
+   "name": "desktop class 捲動時目錄列黏在頂部工具列正下方",
+   "ok": true
+  },
+  {
+   "name": "desktop class AI 脈絡附目前捲到的內容（零碎速記區）",
+   "ok": true
+  },
+  {
+   "name": "desktop class 題號開 App 題目練習視窗：作答前不露答案、有收藏、在畫面內、標楷體",
+   "ok": true
+  },
+  {
+   "name": "desktop class 練習視窗開著時 AI 脈絡附那一題（qid、還沒作答）",
+   "ok": true
+  },
+  {
+   "name": "desktop class Esc 只關練習視窗、仍在課內",
+   "ok": true
+  },
+  {
+   "name": "desktop class 課內打開 🧮 計算機",
+   "ok": true
+  },
+  {
+   "name": "desktop class 課內打開 📝 計算紙",
+   "ok": true
+  },
+  {
+   "name": "desktop class 課內打開 💬 AI 助教，顯示「把這頁講得更好懂」與本課頁名",
+   "ok": true
+  },
+  {
+   "name": "desktop class 課內打開 ⚙ 設定（切到設定頁）",
+   "ok": true
+  },
+  {
+   "name": "desktop class 按「完成本課」完成、記錄進度；離開後 .psheet 樣式移除",
+   "ok": true
+  },
+  {
+   "name": "desktop class 其他課（考前必讀）正文字型不受影響",
+   "ok": true
+  },
+  {
+   "name": "desktop class 沒有頁面錯誤",
+   "ok": true
+  },
+  {
+   "name": "mobile points 是一般課程（沒有 launch、一步「考點整理」）、順序不變",
+   "ok": true
+  },
+  {
+   "name": "mobile points 課程列表：一般課程列（不是外框頁）",
+   "ok": true
+  },
+  {
+   "name": "mobile points 在 App 課程播放器裡：頂部工具列、☰、離開、完成本課都在；沒有外框",
+   "ok": true
+  },
+  {
+   "name": "mobile points 沒有戰鬥條（只有考點整理的課）",
+   "ok": true
+  },
+  {
+   "name": "mobile points 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "mobile points 考點 33 個、順序＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile points 判斷口訣＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile points 題號按鈕 499 個＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile points 代表例題 33 題＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile points 零碎速記 75 行＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile points 目錄＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile points 作答前不顯示答案與詳解",
+   "ok": true
+  },
+  {
+   "name": "mobile points 內容字型為標楷體（標題、口訣、題目按鈕）",
+   "ok": true
+  },
+  {
+   "name": "mobile points 課程標題列不受影響（不是被強制標楷體）",
+   "ok": true
+  },
+  {
+   "name": "mobile points 在例題按鈕上按 Enter 不會離開／完成本課",
+   "ok": true
+  },
+  {
+   "name": "mobile points 例題作答：顯示結果與詳解、寫進作答紀錄、仍在課內",
+   "ok": true
+  },
+  {
+   "name": "mobile points 例題收藏寫進 App 收藏（Store.isFavorite）",
+   "ok": true
+  },
+  {
+   "name": "mobile points 目錄「#b-misc」在頁內捲到該區、網址不變",
+   "ok": true
+  },
+  {
+   "name": "mobile points 捲動時目錄列黏在頂部工具列正下方",
+   "ok": true
+  },
+  {
+   "name": "mobile points AI 脈絡附目前捲到的內容（零碎速記區）",
+   "ok": true
+  },
+  {
+   "name": "mobile points 題號開 App 題目練習視窗：作答前不露答案、有收藏、在畫面內、標楷體",
+   "ok": true
+  },
+  {
+   "name": "mobile points 練習視窗開著時 AI 脈絡附那一題（qid、還沒作答）",
+   "ok": true
+  },
+  {
+   "name": "mobile points Esc 只關練習視窗、仍在課內",
+   "ok": true
+  },
+  {
+   "name": "mobile points 課內打開 🧮 計算機",
+   "ok": true
+  },
+  {
+   "name": "mobile points 課內打開 📝 計算紙",
+   "ok": true
+  },
+  {
+   "name": "mobile points 課內打開 💬 AI 助教，顯示「把這頁講得更好懂」與本課頁名",
+   "ok": true
+  },
+  {
+   "name": "mobile points 課內打開 ⚙ 設定（切到設定頁）",
+   "ok": true
+  },
+  {
+   "name": "mobile points 按「完成本課」完成、記錄進度；離開後 .psheet 樣式移除",
+   "ok": true
+  },
+  {
+   "name": "mobile points 其他課（考前必讀）正文字型不受影響",
+   "ok": true
+  },
+  {
+   "name": "mobile points 沒有頁面錯誤",
+   "ok": true
+  },
+  {
+   "name": "mobile class 是一般課程（沒有 launch、一步「考點整理」）、順序不變",
+   "ok": true
+  },
+  {
+   "name": "mobile class 課程列表：一般課程列（不是外框頁）",
+   "ok": true
+  },
+  {
+   "name": "mobile class 在 App 課程播放器裡：頂部工具列、☰、離開、完成本課都在；沒有外框",
+   "ok": true
+  },
+  {
+   "name": "mobile class 沒有戰鬥條（只有考點整理的課）",
+   "ok": true
+  },
+  {
+   "name": "mobile class 沒有橫向捲動",
+   "ok": true
+  },
+  {
+   "name": "mobile class 考點 38 個、順序＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile class 判斷口訣＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile class 題號按鈕 160 個＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile class 代表例題 38 題＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile class 零碎速記 14 行＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile class 目錄＝獨立頁",
+   "ok": true
+  },
+  {
+   "name": "mobile class 作答前不顯示答案與詳解",
+   "ok": true
+  },
+  {
+   "name": "mobile class 內容字型為標楷體（標題、口訣、題目按鈕）",
+   "ok": true
+  },
+  {
+   "name": "mobile class 課程標題列不受影響（不是被強制標楷體）",
+   "ok": true
+  },
+  {
+   "name": "mobile class 在例題按鈕上按 Enter 不會離開／完成本課",
+   "ok": true
+  },
+  {
+   "name": "mobile class 例題作答：顯示結果與詳解、寫進作答紀錄、仍在課內",
+   "ok": true
+  },
+  {
+   "name": "mobile class 例題收藏寫進 App 收藏（Store.isFavorite）",
+   "ok": true
+  },
+  {
+   "name": "mobile class 目錄「#b-misc」在頁內捲到該區、網址不變",
+   "ok": true
+  },
+  {
+   "name": "mobile class 捲動時目錄列黏在頂部工具列正下方",
+   "ok": true
+  },
+  {
+   "name": "mobile class AI 脈絡附目前捲到的內容（零碎速記區）",
+   "ok": true
+  },
+  {
+   "name": "mobile class 題號開 App 題目練習視窗：作答前不露答案、有收藏、在畫面內、標楷體",
+   "ok": true
+  },
+  {
+   "name": "mobile class 練習視窗開著時 AI 脈絡附那一題（qid、還沒作答）",
+   "ok": true
+  },
+  {
+   "name": "mobile class Esc 只關練習視窗、仍在課內",
+   "ok": true
+  },
+  {
+   "name": "mobile class 課內打開 🧮 計算機",
+   "ok": true
+  },
+  {
+   "name": "mobile class 課內打開 📝 計算紙",
+   "ok": true
+  },
+  {
+   "name": "mobile class 課內打開 💬 AI 助教，顯示「把這頁講得更好懂」與本課頁名",
+   "ok": true
+  },
+  {
+   "name": "mobile class 課內打開 ⚙ 設定（切到設定頁）",
+   "ok": true
+  },
+  {
+   "name": "mobile class 按「完成本課」完成、記錄進度；離開後 .psheet 樣式移除",
+   "ok": true
+  },
+  {
+   "name": "mobile class 其他課（考前必讀）正文字型不受影響",
+   "ok": true
+  },
+  {
+   "name": "mobile class 沒有頁面錯誤",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 載入後其他課進行中進度保留（l2 第 4 步）",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 launch 時代「已看過」的兩課仍記為完成",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 收藏保留",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 課程列表正常顯示全部課",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 已看過的 points 課可以開（原生課程）",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 l2 接著第 4 步",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 沒有頁面錯誤",
+   "ok": true
+  }
+ ]
+}

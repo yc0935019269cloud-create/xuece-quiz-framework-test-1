@@ -125,14 +125,14 @@ const canvasStat = () => {
         // 模擬舊使用者：每個單元原本第一課已完成、第二課進行中
         await page.evaluate(units => {
           const k = SKEY('learn'), D = JSON.parse(localStorage.getItem(k) || '{}'); D.les = D.les || {};
-          units.forEach(id => { const p = LEARN_UI.packs.find(x => x.id === id), ls = p.lessons.filter(l => !l.launch); D.les[id + '/' + ls[0].id] = { i: 0, done: 1, best: 3 }; D.les[id + '/' + ls[1].id] = { i: 2, done: 0, best: 0, run: { ok: 1, n: 1, sub: 0, pk: {}, t0: Date.now() } }; });
+          units.forEach(id => { const p = LEARN_UI.packs.find(x => x.id === id), ls = p.lessons.filter(l => !l.launch && l.steps.length > 2); D.les[id + '/' + ls[0].id] = { i: 0, done: 1, best: 3 }; D.les[id + '/' + ls[1].id] = { i: 2, done: 0, best: 0, run: { ok: 1, n: 1, sub: 0, pk: {}, t0: Date.now() } }; });
           D.last = { p: units[0], l: LEARN_UI.packs.find(x => x.id === units[0]).lessons.filter(l => !l.launch)[1].id };
           localStorage.setItem(k, JSON.stringify(D));
         }, Object.values(UNITS));
         // 期末考點總整理：同樣模擬第一個文字課已完成、第二個文字課進行中（不改 D.last）
         await page.evaluate(id => {
           const k = SKEY('learn'), D = JSON.parse(localStorage.getItem(k) || '{}'), p = LEARN_UI.packs.find(x => x.id === id); if (!p) return;
-          const ls = p.lessons.filter(l => !l.launch); D.les[id + '/' + ls[0].id] = { i: 0, done: 1, best: 3 }; D.les[id + '/' + ls[1].id] = { i: 2, done: 0, best: 0, run: { ok: 1, n: 1, sub: 0, pk: {}, t0: Date.now() } };
+          const ls = p.lessons.filter(l => !l.launch && l.steps.length > 2); D.les[id + '/' + ls[0].id] = { i: 0, done: 1, best: 3 }; D.les[id + '/' + ls[1].id] = { i: 2, done: 0, best: 0, run: { ok: 1, n: 1, sub: 0, pk: {}, t0: Date.now() } };
           localStorage.setItem(k, JSON.stringify(D));
         }, FINAL.unit);
         await page.reload();
@@ -211,10 +211,11 @@ const canvasStat = () => {
             }
             // 文字課的編號跳過 launch 課；種下的進度照常顯示
             await page.evaluate(id => App.go('learn', { pack: id }), unit);
-            const nums = await page.evaluate(id => { const p = LEARN_UI.packs.find(x => x.id === id); return [...document.querySelectorAll('.lles')].map((r, i) => ({ id: p.lessons[i].id, launch: !!p.lessons[i].launch, n: r.querySelector('.lles-n').textContent, done: r.classList.contains('done'), btn: r.querySelector('[data-play]').textContent, tag: r.querySelector('.tag, .gold-t')?.textContent || '' })); }, unit);
+            const nums = await page.evaluate(id => { const p = LEARN_UI.packs.find(x => x.id === id); return [...document.querySelectorAll('.lles')].map((r, i) => ({ id: p.lessons[i].id, launch: !!p.lessons[i].launch, steps: p.lessons[i].steps.length, n: r.querySelector('.lles-n').textContent, done: r.classList.contains('done'), btn: r.querySelector('[data-play]').textContent, tag: r.querySelector('.tag, .gold-t')?.textContent || '' })); }, unit);
             const texts = nums.filter(r => !r.launch);
             ok(`${ftag} 文字課編號 1..N 連續（跳過 launch 課）`, texts.every((r, i) => r.n === String(i + 1)) && nums.filter(r => r.launch).every(r => r.n === '⚡'), JSON.stringify(nums.map(r => r.n)));
-            ok(`${ftag} 文字課狀態：第 1 課重溫、第 2 課進行中`, texts[0] && texts[0].done && /重溫/.test(texts[0].btn) && texts[1] && /進行中 2\//.test(texts[1].tag) && /繼續/.test(texts[1].btn), JSON.stringify(texts.slice(0, 2)));
+            const seeded = texts.filter(r => r.steps > 2);   // 種進度的兩課（3 步以上的文字課；v229 起考點整理課是 1 步的文字課）
+            ok(`${ftag} 文字課狀態：第 1 課重溫、第 2 課進行中`, seeded[0] && seeded[0].done && /重溫/.test(seeded[0].btn) && seeded[1] && /進行中 2\//.test(seeded[1].tag) && /繼續/.test(seeded[1].btn), JSON.stringify(seeded.slice(0, 2)));
             // 3D 頁 launch 課剛好 4 個（a-3d～d-3d）；另外只允許非 3D 的單頁 launch 課（FINAL.other，例：公式總整理）
             const lp = await page.evaluate(({ id, pages, other }) => { const a = LEARN_UI.lessonPacks.find(x => x.id === id), p = LEARN_UI.packs.find(x => x.id === id); return a && { noLaunch: a.lessons.every(l => !l.launch), n: a.lessons.length, total: p.lessons.length, launches: p.lessons.filter(l => l.launch).length, launches3d: p.lessons.filter(l => pages.includes(l.launch)).length, others: p.lessons.filter(l => l.launch && !pages.includes(l.launch)).map(l => l.launch).filter(u => !other.includes(u)) }; }, { id: unit, pages: Object.values(FINAL.lessons).map(pg => `lab/physopt/${pg}.html`), other: FINAL.other });
             ok(`${ftag} lessonPacks 不含 launch 課`, lp && lp.noLaunch && lp.n === lp.total - lp.launches && lp.launches3d === 4 && !lp.others.length, JSON.stringify(lp));

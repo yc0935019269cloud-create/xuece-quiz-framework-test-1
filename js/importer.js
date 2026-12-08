@@ -386,6 +386,7 @@ const IMP = (() => {
         } else if (s.type === 'termlist') {
           if (!Array.isArray(s.groups) || !s.groups.length || !s.groups.every(g => g && g.name && Array.isArray(g.items) && g.items.length && g.items.every(x => x && x.zh && x.en && Array.isArray(x.views) && x.views.every(v => v && v.img && v.title && v.from && ['x','y'].every(k => typeof v[k] === 'number' && v[k] >= 0 && v[k] <= 100))))) { W.push(`${where}：構造清單格式錯誤，已略過`); return; }
         } else if (s.type === 'interactive') { s.html = str(s.html); if (!s.html) { W.push(`${where}：互動內容沒有 html，已略過`); return; } }
+        else if (s.type === 'sheet') { if (typeof s.html !== 'string' || !s.html || /<script|<link/i.test(s.html)) { W.push(`${where}：考點整理頁格式錯誤，已略過`); return; } s.css = typeof s.css === 'string' ? s.css : ''; }
         else { W.push(`${where}：未知的步驟類型「${s.type}」，已略過`); return; }
         if (s.flash && s.flash.front && s.flash.back) s.flash = { front: str(s.flash.front), back: str(s.flash.back), id: s.flash.id || 'f' + hash(base + str(s.flash.front)) }; else delete s.flash;
         steps.push(s);

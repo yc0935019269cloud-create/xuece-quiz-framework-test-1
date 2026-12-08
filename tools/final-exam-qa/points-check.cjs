@@ -1,4 +1,5 @@
-// 國考考點總整理單一頁面（lab/physopt/exam-points.html）與 physopt-final 的 launch 課檢查。
+// 國考考點總整理單一頁面（lab/physopt/exam-points.html，現為備援網址）與 physopt-final 的 points 課檢查。
+// v229 起 points 課是學習模式原生課程（sheet 步驟），App 部分改成檢查課程播放器裡的內容；更完整的原生課檢查見 native-check.cjs。
 // 執行：$env:NODE_PATH='E:\NEWTEST\skull-atlas-3d\node_modules'; node tools/final-exam-qa/points-check.cjs
 // 環境變數：POINTS_SHOT 截圖資料夾（預設 output/國考考點總整理）、POINTS_RESULT 結果檔（預設 docs/期末考點總整理/points-qa.json）
 // 檢查（file://，1280×900 與 390×844，獨立 context）：
@@ -85,30 +86,26 @@ async function appChecks(b, mode, vp) {
   const backup = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
   try {
     await page.evaluate(() => VOL.set('muted', true));
-    const info = await page.evaluate(({ id, lid }) => { const p = LEARN_UI.packs.find(x => x.id === id); if (!p) return null; const i = p.lessons.findIndex(l => l.id === lid); return { i, f: p.lessons.findIndex(l => l.id === 'formula'), launch: i >= 0 ? p.lessons[i].launch : null, tag: i >= 0 ? p.lessons[i].launchTag : null }; }, { id: UNIT, lid: LESSON });
-    ok(`${tag} ${UNIT} 有「${LESSON}」課、排在公式總整理之後`, info && info.i === info.f + 1 && info.launch === LAUNCH, info);
+    const info = await page.evaluate(({ id, lid }) => { const p = LEARN_UI.packs.find(x => x.id === id); if (!p) return null; const i = p.lessons.findIndex(l => l.id === lid); return { i, f: p.lessons.findIndex(l => l.id === 'formula'), launch: i >= 0 ? p.lessons[i].launch || null : null, steps: i >= 0 ? p.lessons[i].steps.map(s => s.type).join() : '' }; }, { id: UNIT, lid: LESSON });
+    ok(`${tag} ${UNIT} 有「${LESSON}」課、排在公式總整理之後、是原生課程（sheet）`, info && info.i === info.f + 1 && !info.launch && info.steps === 'sheet', info);
     if (!info || info.i < 0) return;
     await page.evaluate(id => App.go('learn', { pack: id }), UNIT);
-    const row = await page.evaluate(i => { const r = document.querySelectorAll('.lles')[i]; return r && { n: r.querySelector('.lles-n').textContent, t: r.querySelector('b').textContent, launchRow: r.classList.contains('lles-launch'), tag: (r.querySelector('.tag') || {}).textContent || '' }; }, info.i);
-    ok(`${tag} 課程列表：⚡、標題、標籤「單頁整理」`, row && row.launchRow && /國考考點總整理/.test(row.t) && row.tag === '單頁整理', row);
+    const row = await page.evaluate(i => { const r = document.querySelectorAll('.lles')[i]; return r && { t: r.querySelector('b').textContent, launchRow: r.classList.contains('lles-launch') }; }, info.i);
+    ok(`${tag} 課程列表：一般課程列、標題`, row && !row.launchRow && /國考考點總整理/.test(row.t), row);
     await page.screenshot({ path: path.join(SHOT, `app-list-${mode}.png`) });
     await page.click(`[data-play="${info.i}"]`);
-    const fr = await page.waitForSelector('.launch-ov iframe', { timeout: 5000 }).then(() => true, () => false);
-    ok(`${tag} 點了開外框`, fr); if (!fr) return;
-    let frame = null; const want = fileURL(path.join(ROOT, LAUNCH));
-    for (let t = 0; t < 40 && !frame; t++) { frame = page.frames().find(f => f.parentFrame() === page.mainFrame() && f.url() === want) || null; if (!frame) await page.waitForTimeout(200); }
-    const ready = frame ? await frame.waitForFunction(() => window.EXAM_POINTS && document.querySelectorAll('.tp').length > 0, null, { timeout: 10000 }).then(() => true, () => false) : false;
-    ok(`${tag} 外框內載入考點總整理`, ready);
+    const ready = await page.waitForSelector('#lpBody .psheet .tp', { timeout: 10000 }).then(() => true, () => false);
+    ok(`${tag} 課程播放器內載入考點總整理`, ready);
     if (ready) {
-      const r = await frame.evaluate(() => ({ n: document.querySelectorAll('.tp').length, sw: document.documentElement.scrollWidth <= innerWidth }));
-      ok(`${tag} 外框內考點數＝${CFG.topics.length}、沒有橫向捲動`, r.n === CFG.topics.length && r.sw, r);
+      const r = await page.evaluate(() => ({ n: document.querySelectorAll('.psheet .tp').length, sw: document.documentElement.scrollWidth <= innerWidth, ov: !!document.querySelector('.launch-ov') }));
+      ok(`${tag} 課內考點數＝${CFG.topics.length}、沒有橫向捲動、沒有外框`, r.n === CFG.topics.length && r.sw && !r.ov, r);
     }
     await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(SHOT, `app-${mode}.png`) });
-    if (ready) await frame.click('#back');
+    await page.click('#lpExit');
     await page.waitForTimeout(300);
-    const after = await page.evaluate(() => ({ ov: !!document.querySelector('.launch-ov'), list: !!document.querySelector('#lBack') }));
-    ok(`${tag} 按「← 回到課程」關外框、回到課程列表`, !after.ov && after.list, after);
+    const after = await page.evaluate(() => ({ lesson: !!document.querySelector('#lpBody'), list: !!document.querySelector('#lBack') }));
+    ok(`${tag} 按「✕ 離開」回到課程列表`, !after.lesson && after.list, after);
     ok(`${tag} 沒有頁面錯誤`, !errs.length, errs.slice(0, 4));
   } finally {
     await page.evaluate(bk => { localStorage.clear(); Object.entries(bk).forEach(([k, v]) => localStorage.setItem(k, v)); }, backup).catch(() => { });

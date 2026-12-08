@@ -4,7 +4,7 @@ const LEARN_UI = (() => {
   const STEP = {
     intro: { ic: '🚪', name: '導入' }, card: { ic: '📘', name: '概念' }, check: { ic: '❓', name: '檢核' },
     example: { ic: '🧩', name: '範例' }, practice: { ic: '⚔', name: '實戰' }, recap: { ic: '⭐', name: '回顧' },
-    diagram: { ic: '🔍', name: '圖解' }, interactive: { ic: '🎮', name: '互動' }, letters: { ic: '🔤', name: '字母' }, flashcards: { ic: '🃏', name: '單字卡' }, trial: { ic: '🏁', name: '試煉關' }, termlist: { ic: '📋', name: '構造清單' }
+    diagram: { ic: '🔍', name: '圖解' }, interactive: { ic: '🎮', name: '互動' }, letters: { ic: '🔤', name: '字母' }, flashcards: { ic: '🃏', name: '單字卡' }, trial: { ic: '🏁', name: '試煉關' }, termlist: { ic: '📋', name: '構造清單' }, sheet: { ic: '🗂', name: '考點整理' }
   };
   const LEVEL = ['', '基礎', '標準', '進階'];
   const BOX_DAYS = [0, 1, 2, 4, 7, 15, 30]; // 複習盒：答對升一盒，答錯回第 1 盒
@@ -214,7 +214,7 @@ const LEARN_UI = (() => {
     check: ['換你試試看！', '剛剛學的，馬上用用看。'], example: ['先自己想一下，再看下一步。', '一步一步拆開來看～'],
     practice: ['上戰場！這是題庫裡的題目。', '實戰時間到！'], recap: ['快完成了，最後整理一下重點！'],
     ok: ['答對了！好厲害！', '完全正確✨', '就是這樣！'], ng: ['沒關係，看提示再試一次。', '差一點點！'], reveal: ['這題放進複習盒了，之後再挑戰。'],
-    diagram: ['先點點看每個標記，認識一下～', '看圖認位置，最後要考喔！'], interactive: ['動手玩玩看，觀察會發生什麼！', '拉拉看、按按看～'], letters: ['點一個字母聽聽看！', '慢慢點，聽發音、看由來～'], flashcards: ['先自己念，再翻面聽聽看！', '左滑會念了，右滑還不會～'], termlist: ['點位置查看各個角度。']
+    diagram: ['先點點看每個標記，認識一下～', '看圖認位置，最後要考喔！'], interactive: ['動手玩玩看，觀察會發生什麼！', '拉拉看、按按看～'], letters: ['點一個字母聽聽看！', '慢慢點，聽發音、看由來～'], flashcards: ['先自己念，再翻面聽聽看！', '左滑會念了，右滑還不會～'], termlist: ['點位置查看各個角度。'], sheet: ['先背每個考點的判斷口訣，再做例題！', '題號點開可以直接練習～']
   };
   const imgList = v => (Array.isArray(v) ? v : v ? [v] : []);
   const imgsHTML = (v, src) => { const L = imgList(v), h = L.map(x => `<img class="lp-img" src="${U.esc(U.img(x))}" alt="" title="點圖放大">`).join(''); return (L.length > 1 ? `<div class="lp-imgs">${h}</div>` : h) + (src ? `<div class="lp-src">圖片來源：${inl(src)}</div>` : ''); };
@@ -296,11 +296,23 @@ const LEARN_UI = (() => {
       L.push(`標題：${s.title || '構造清單'}`, s.body || '', ...(s.groups || []).map(g => `【${g.name}】\n` + g.items.map(x => `${x.zh}｜${x.en}${x.count != null ? `（提及 ${x.count} 次）` : ''}`).join('\n')));
     } else if (s.type === 'diagram') {
       L.push(`標題：${s.title || '看圖認識'}`, s.body || '', '圖上的標記：\n' + (s.points || []).map((x, i) => `${i + 1}. ${pt(x)}`).join('\n'));
+    } else if (s.type === 'sheet') {
+      L.push(`標題：${s.title || '考點整理'}`, '（整頁考點整理：考點依出題次數排，每個考點有判斷口訣、代表例題與題號；學生目前看到的部分在【畫面上目前顯示的文字】）');
     } else if (s.type === 'recap') {
       L.push('本課重點：\n' + s.points.map((x, i) => `${i + 1}. ${x}`).join('\n'));
       if ((s.flash || []).length) L.push('記憶卡：\n' + s.flash.map(f => `- ${f.front} → ${f.back}`).join('\n'));
     } else if (s.type === 'check') L.push(checkText(s));
     return L.filter(Boolean).join('\n');
+  }
+  /* 考點整理頁（sheet）：取畫面上看得到的考點文字（還沒作答的題目沒有答案，收起來的詳解也不算） */
+  function sheetVisible(sh) {
+    const top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 0) + ((sh.querySelector('.stick') || {}).offsetHeight || 0), bot = innerHeight;
+    const parts = [...sh.querySelectorAll('.sec > h2, .hero, .tp, .sec > .lead, .mu, .misc > li')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > top && r.top < bot && r.height; });
+    return parts.map(x => x.innerText.trim()).filter(Boolean).join('\n\n');
+  }
+  function sheetModalQ() {
+    const bg = [...document.querySelectorAll('#modalRoot > .modal-bg.psheet-mdl')].pop(); if (!bg) return null;
+    const rb = bg.querySelector('.result-box'); return { id: bg.dataset.sheetQ, done: !!(rb && rb.textContent.trim()) || ![...bg.querySelectorAll('button')].some(x => x.textContent.includes('只看詳解')) };
   }
   function pageImages(el) {
     return [...el.querySelectorAll('img')].filter(im => !im.closest('details:not([open]), [hidden]') && im.getClientRects().length && (im.currentSrc || im.getAttribute('src'))).map(im => ({
@@ -358,7 +370,12 @@ const LEARN_UI = (() => {
       }
     }
     out.text = `【目前的學習頁面】\n${head.join('\n')}\n目前位置：${what}\n${cut(body, 3500)}${bg ? '\n\n' + bg : ''}`;
-    out.text += '\n\n【畫面上目前顯示的文字】\n' + cut(cur.el.innerText, 9000);
+    const sh = cur.el.querySelector('.psheet');
+    if (sh) {   // 考點整理頁很長：只附目前捲到的考點；練習視窗開著時附那一題
+      const vis = sheetVisible(sh); out.query = cut(vis, 1600) || out.query;
+      const mq = sheetModalQ(); if (mq) { out.qid = mq.id; out.todo = !mq.done; out.label += `・題目練習 ${mq.id}`; }
+      out.text += '\n\n【畫面上目前顯示的文字】\n' + cut(vis, 9000);
+    } else out.text += '\n\n【畫面上目前顯示的文字】\n' + cut(cur.el.innerText, 9000);
     out.images = pageImages(cur.el);
     return out;
   }
@@ -779,7 +796,8 @@ const LEARN_UI = (() => {
     if (l.launch) return launchOpen(p, l);
     cleanup();
     const key = lkey(p, l);
-    const BON = () => D.cfg.battle && !p.calm;   // calm 單元（例如韓文字母）不顯示戰鬥條
+    const calm = p.calm || l.steps.every(s => s.type === 'sheet');   // calm 單元（例如韓文字母）、只有考點整理頁的課不顯示戰鬥條
+    const BON = () => D.cfg.battle && !calm;
     const st = D.les[key] || (D.les[key] = { i: 0, done: 0, best: 0 });
     if (restart || !st.run || st.i >= l.steps.length) { st.i = 0; st.run = { ok: 0, n: 0, sub: 0, pk: {}, t0: Date.now() }; }
     D.last = { p: p.id, l: l.id };
@@ -788,7 +806,7 @@ const LEARN_UI = (() => {
     scr().innerHTML = `<div class="panel learn lp" data-pack="${U.esc(p.id)}" data-lesson="${U.esc(l.id)}"${p.style === 'novel' ? ' data-style="novel"' : ''} style="--sc:${S.color}">
       <div class="row lp-head"><button class="px-btn small" id="lpExit" title="進度會自動保存">✕ 離開</button>
         <div class="grow lp-title"><small>${U.esc(p.title)}</small><b>${U.esc(l.title)}</b></div>
-        <button class="px-btn small" id="lpBattle"${p.calm ? ' hidden' : ''} title="戰鬥模式：答對攻擊、答錯被反擊（不影響學習進度）">${BON() ? '⚔ 戰鬥中' : '🕊 平靜模式'}</button><button class="px-btn small" data-read-toggle title="閱讀模式：正文改成米色紙張底，長時間閱讀比較舒服">${readLight() ? '🌙 深色' : '📖 閱讀模式'}</button><span class="lp-cnt" id="lpCnt"></span></div>
+        <button class="px-btn small" id="lpBattle"${calm ? ' hidden' : ''} title="戰鬥模式：答對攻擊、答錯被反擊（不影響學習進度）">${BON() ? '⚔ 戰鬥中' : '🕊 平靜模式'}</button><button class="px-btn small" data-read-toggle title="閱讀模式：正文改成米色紙張底，長時間閱讀比較舒服">${readLight() ? '🌙 深色' : '📖 閱讀模式'}</button><span class="lp-cnt" id="lpCnt"></span></div>
       <div id="lpBattleAnchor" aria-hidden="true"></div>
       <div class="lp-battle-pin" id="lpBattlePin"><div class="lb" id="lbStage" style="--sc:${S.color}"></div></div>
       <div id="lpBattleSpacer" aria-hidden="true"></div>
@@ -802,6 +820,7 @@ const LEARN_UI = (() => {
       if (document.querySelector('.modal-bg') || !document.body.contains(next)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target.closest('[data-knowledge-star]')) return;
+      if (e.target.closest('.psheet')) return;   // 考點整理頁：按鈕與輸入框照原生行為，不觸發「繼續」
       const body = U.$('#lpBody');
       if (body && body._key && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && body._key(e)) { e.preventDefault(); return; }
       if ((e.key === 'Enter' || e.key === ' ') && !next.disabled && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); next.click(); }
@@ -1262,6 +1281,9 @@ const LEARN_UI = (() => {
       } else if (s.type === 'letters') {
         renderLetters(body, head, s);
         ready();
+      } else if (s.type === 'sheet') {
+        renderSheet(body, head, s);
+        ready();
       } else if (s.type === 'example') {
         let shown = 0;
         body.innerHTML = head + `<h3>${U.esc(s.title || '範例')}</h3><div class="lp-prob">${md(s.problem)}</div><div class="lp-steps"></div>
@@ -1657,6 +1679,43 @@ const LEARN_UI = (() => {
       const m = U.modal({ title: s.title || '互動內容', body: '<iframe class="lp-iframe big" sandbox="allow-scripts"></iframe>' });
       m.el.classList.add('wide'); m.body.querySelector('iframe').srcdoc = doc;
     };
+  }
+
+  /* ---------- 考點整理頁（sheet）：整頁考點＋判斷口訣＋代表例題（App 題目元件，可作答、可收藏）＋題號練習視窗＋零碎速記。
+   * 內容由 tools/final-exam-qa/sheet_lessons.py 從獨立頁（lab/physopt/*-points.html）轉來；樣式都在 .psheet 底下，只影響這一頁。
+   * 作答照 App 題庫練習記進作答紀錄（Store.record），不計入本課分數、不進複習盒。 */
+  function renderSheet(body, head, s) {
+    body.innerHTML = head + `<style>${s.css || ''}</style><div class="psheet" data-noswipe>${s.html}</div>`;
+    const sh = body.querySelector('.psheet');
+    sh.querySelectorAll('.qv[data-q]').forEach(slot => {
+      const q = Store.Q[slot.getAttribute('data-q')];
+      if (!q) { slot.innerHTML = '<p class="noex">這一題還沒載入題庫。</p>'; return; }
+      const ctl = QV.render(slot, q, { mode: 'practice', onAnswer: res => { Store.record(q.id, res.ok); try { SFX.play(res.ok ? 'correct' : 'wrong'); } catch (e) { } } });
+      ctl.destroy();   // 一頁有幾十題：拿掉每題的數字鍵快捷鍵，也不讓填答框搶焦點捲動頁面
+      slot.querySelectorAll('input').forEach(i => { i.focus = () => { }; setTimeout(() => { delete i.focus; }, 400); });
+    });
+    sh.addEventListener('click', e => {
+      const b = e.target.closest('.qb');
+      if (b && sh.contains(b)) {
+        const q = Store.Q[b.getAttribute('data-q')]; if (!q) return;
+        const m = QV.practiceModal(q);
+        const bg = m.el.parentElement; bg.classList.add('psheet-mdl'); bg.dataset.sheetQ = q.id;   // 標楷體與 AI 助教脈絡用
+        m.el.setAttribute('role', 'dialog'); m.el.setAttribute('aria-modal', 'true');
+        const onKey = ev => {   // Esc 關掉練習視窗（同獨立頁），不離開課程
+          if (!bg.isConnected) { document.removeEventListener('keydown', onKey, true); return; }
+          if (ev.key === 'Escape' && document.querySelector('#modalRoot > .modal-bg:last-child') === bg) { ev.preventDefault(); ev.stopPropagation(); m.close(); document.removeEventListener('keydown', onKey, true); }
+        };
+        document.addEventListener('keydown', onKey, true);
+        return;
+      }
+      const a = e.target.closest('a[href^="#"]');   // 目錄：在頁內捲動，不改網址
+      if (a && sh.contains(a)) {
+        e.preventDefault();
+        const t = sh.querySelector('#' + CSS.escape(a.getAttribute('href').slice(1))); if (!t) return;
+        const off = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 0) + (sh.querySelector('.stick')?.offsetHeight || 0) + 8;
+        window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - off, behavior: 'smooth' });
+      }
+    });
   }
 
   /* ---------- 字母卡牆：點一個字母 → 念發音、看字形由來（不計分，自由瀏覽；例如韓文子音母音） ---------- */
@@ -2094,6 +2153,7 @@ const LEARN_UI = (() => {
     keyH = e => {
       if (document.querySelector('.modal-bg') || !document.body.contains(next)) return;
       if (e.target.closest('[data-knowledge-star]')) return;
+      if (e.target.closest('.psheet')) return;   // 考點整理頁：按鈕與輸入框照原生行為，不觸發「繼續」
       const body = U.$('#lpBody');
       if (body && body._key && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && body._key(e)) { e.preventDefault(); return; }
       if ((e.key === 'Enter' || e.key === ' ') && !next.disabled && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); next.click(); }
@@ -2319,6 +2379,7 @@ const LEARN_UI = (() => {
       else if (s.type === 'letters') renderLetters(el, '', s);
       else if (s.type === 'flashcards') renderFlashcards(el, '', s, `${pid}/${lid}/${si}`);
       else if (s.type === 'trial') el.innerHTML = '<p>試煉關請在課程中進行。</p>';
+      else if (s.type === 'sheet') el.innerHTML = `<h4>${U.esc(stepTitle(s, l))}</h4><p>整頁考點整理請按「到這一頁」在課程中閱讀。</p>`;
       else el.innerHTML = `<h4>${U.esc(stepTitle(s, l))}</h4>${pageText(s) ? md(pageText(s).slice(0, 600)) : ''}`;
     });
     U.$$('[data-formula-jump]', body).forEach(a => a.onclick = e => { e.preventDefault(); const target = document.getElementById(a.getAttribute('href').slice(1)); if (target) { target.open = true; target.scrollIntoView({ block: 'start' }); target.querySelector('summary').focus({ preventScroll: true }); } });
