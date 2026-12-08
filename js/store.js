@@ -1,11 +1,12 @@
 /* 存檔：localStorage 自動儲存（角色成長、作答紀錄、錯題、遠征進度） */
 const Store = (() => {
   const K = { profile: SKEY('profile'), qs: SKEY('qstats'), wrong: SKEY('wrong'), run: SKEY('run'), set: SKEY('settings'), favorites: SKEY('favorites') };
+  const seen = {};   // 這一頁最後讀到／寫入的原始字串；和 localStorage 不同＝別的頁面改過
   function load(k, def) {
-    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; }
+    try { const v = localStorage.getItem(k); seen[k] = v; return v ? JSON.parse(v) : def; } catch (e) { return def; }
   }
   function save(k, v) {
-    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.warn('save failed', e); }
+    try { const t = JSON.stringify(v); localStorage.setItem(k, t); seen[k] = t; } catch (e) { console.warn('save failed', e); }
   }
   const defProfile = () => ({
     gems: 0, accXp: 0, accLv: 1, hero: 97, upg: {},
@@ -16,13 +17,17 @@ const Store = (() => {
     stats: { runs: 0, wins: 0, answered: 0, correct: 0, bestFloor: 0, kills: 0, bosses: 0, gemsEarned: 0, deaths: 0 },
     stages: {}, relicsVer: 2, created: Date.now()
   });
+  function normProfile(raw) {
+    const p = Object.assign(defProfile(), raw && typeof raw === 'object' ? raw : {});
+    p.abyss = Object.assign(defProfile().abyss, p.abyss || {});
+    p.classes = p.classes || { knight: { lv: 1, xp: 0 } }; p.activeClass = p.activeClass || 'knight'; p.bestiary = p.bestiary || {};
+    ['petNames', 'petSkin', 'petAcc', 'daily'].forEach(k => { p[k] = p[k] || {}; });
+    ['ownedSkins', 'ownedAcc', 'giftsClaimed'].forEach(k => { p[k] = p[k] || []; });
+    p.streak = p.streak || { last: '', n: 0 };
+    return p;
+  }
   const rawProfile = load(K.profile, {});
-  let profile = Object.assign(defProfile(), rawProfile);
-  profile.abyss = Object.assign(defProfile().abyss, profile.abyss || {});
-  profile.classes = profile.classes || { knight: { lv: 1, xp: 0 } }; profile.activeClass = profile.activeClass || 'knight'; profile.bestiary = profile.bestiary || {};
-  ['petNames', 'petSkin', 'petAcc', 'daily'].forEach(k => { profile[k] = profile[k] || {}; });
-  ['ownedSkins', 'ownedAcc', 'giftsClaimed'].forEach(k => { profile[k] = profile[k] || []; });
-  profile.streak = profile.streak || { last: '', n: 0 };
+  let profile = normProfile(rawProfile);
   // 新版加入的免費遺物（since 2）：舊存檔（含匯入、雲端下載的舊存檔）補進已解鎖清單
   function migrateRelics(raw, prof) {
     if (!raw.relicsUnlocked || (raw.relicsVer || 1) >= 2) return;
@@ -68,12 +73,14 @@ const Store = (() => {
   function isFavorite(id) { return Object.hasOwn(favorites.items, id); }
   function setFavorite(id, on) {
     if (!Q[id]) return;
+    pull();
     if (on) { if (!isFavorite(id)) favorites.items[id] = { folders: [], at: Date.now() }; }
     else delete favorites.items[id];
     saveFavorites();
   }
   function setFavoriteFolders(id, folders) {
     if (!Q[id]) return;
+    pull();
     const valid = new Set(favorites.folders.map(f => f.id));
     favorites.items[id] = { folders: [...new Set(folders.filter(fid => valid.has(fid)))], at: favorites.items[id]?.at || Date.now() };
     saveFavorites();
@@ -86,15 +93,18 @@ const Store = (() => {
     return name;
   }
   function createFavoriteFolder(name) {
+    pull();
     name = folderName(name);
     const id = 'f_' + (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '_' + Math.random().toString(36).slice(2));
     favorites.folders.push({ id, name }); saveFavorites(); return id;
   }
   function renameFavoriteFolder(id, name) {
+    pull();
     const f = favorites.folders.find(f => f.id === id); if (!f) return;
     f.name = folderName(name, id); saveFavorites();
   }
   function deleteFavoriteFolder(id) {
+    pull();
     favorites.folders = favorites.folders.filter(f => f.id !== id);
     Object.values(favorites.items).forEach(item => { item.folders = item.folders.filter(fid => fid !== id); });
     saveFavorites();
@@ -105,6 +115,7 @@ const Store = (() => {
 
   /* 作答紀錄 */
   function record(qid, ok) {
+    pull();   // 先讀回別的頁面剛寫入的紀錄，再加這一題，避免整份寫回時蓋掉
     const s = qs[qid] || (qs[qid] = { a: 0, c: 0, w: 0, last: 0, t: 0 });
     s.a++; ok ? s.c++ : s.w++; s.last = ok ? 1 : 0; s.t = Date.now();
     profile.stats.answered++; if (ok) profile.stats.correct++;
@@ -145,6 +156,7 @@ const Store = (() => {
   const inWrongbook = id => !!(wrong[id] && !wrong[id].done);
   function setWrongbook(id, on) {
     if (!Q[id]) return;
+    pull();
     if (on) { const w = wrong[id] || (wrong[id] = { t: Date.now(), n: 0, streak: 0, done: false }); w.done = false; w.streak = 0; w.t = Date.now(); if (!w.n) w.manual = true; }
     else delete wrong[id];
     saveWrong();
@@ -254,6 +266,7 @@ const Store = (() => {
   function loadRun() { return load(K.run, null); }
 
   function exportAll() {
+    pull();
     return JSON.stringify({ v: 1, project: (window.QB.meta || {}).id, profile, qs, wrong, settings, favorites, run: loadRun(), pomo: typeof POMO !== 'undefined' ? POMO.exportData() : null, learn: typeof LEARN_UI !== 'undefined' ? LEARN_UI.exportData() : null, peglin: typeof PEGLIN !== 'undefined' ? PEGLIN.exportData() : null, at: new Date().toISOString() });
   }
   function importAll(txt) {
@@ -268,15 +281,23 @@ const Store = (() => {
   function resetAll() { Object.values(K).concat([SKEY('pomo'), SKEY('learn')]).forEach(k => localStorage.removeItem(k)); location.reload(); }
   function saveSettings() { save(K.set, settings); }
 
-  /* 別的頁面（App 外框裡的單頁整理、其他分頁）改了同一份存檔時，把記憶體裡的資料換成新的，
-     避免這邊之後存檔時把對方的收藏／作答紀錄蓋掉；雲端同步讀的 exportAll 也就會帶到。原地更新、物件參照不變。 */
+  /* 別的頁面（App 外框裡的單頁整理、其他分頁）改了同一份存檔時，把記憶體裡的資料整份換成 localStorage 的版本
+     （被移除的鍵＝預設值、新版本沒有的欄位也一併移除）。寫入前（作答、收藏、錯題本）與匯出前也先做一次，
+     不必等 storage 事件送達，避免整份寫回時把對方的紀錄蓋掉。原地更新、物件參照不變。 */
   function refill(obj, v) { Object.keys(obj).forEach(k => { delete obj[k]; }); Object.assign(obj, v || {}); }
+  function changed(k) { try { return localStorage.getItem(k) !== seen[k]; } catch (e) { return false; } }
+  function pull() {
+    if (changed(K.qs)) refill(qs, load(K.qs, {}));
+    const w = changed(K.wrong); if (w) refill(wrong, load(K.wrong, {}));
+    const f = changed(K.favorites); if (f) favorites = normalizeFavorites(load(K.favorites, null));
+    const p = changed(K.profile); if (p) refill(profile, normProfile(load(K.profile, null)));
+    if (f) document.dispatchEvent(new Event('favoriteschange'));
+    if (w) document.dispatchEvent(new CustomEvent('wrongbookchange', { detail: {} }));
+    if (p && UI_refreshTop) UI_refreshTop();
+  }
   window.addEventListener('storage', e => {
-    if (e.storageArea !== localStorage || !e.key) return;
-    if (e.key === K.favorites) { favorites = normalizeFavorites(load(K.favorites, null)); document.dispatchEvent(new Event('favoriteschange')); }
-    else if (e.key === K.qs) refill(qs, load(K.qs, {}));
-    else if (e.key === K.wrong) { refill(wrong, load(K.wrong, {})); document.dispatchEvent(new CustomEvent('wrongbookchange', { detail: {} })); }
-    else if (e.key === K.profile) { const p = load(K.profile, null); if (p && typeof p === 'object') { Object.assign(profile, p); UI_refreshTop && UI_refreshTop(); } }
+    if (e.storageArea !== localStorage) return;
+    if (!e.key || [K.qs, K.wrong, K.favorites, K.profile].includes(e.key)) pull();   // key 為 null＝整個 localStorage 被清空
   });
 
   let UI_refreshTop = null;

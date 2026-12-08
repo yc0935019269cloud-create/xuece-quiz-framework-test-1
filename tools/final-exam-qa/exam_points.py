@@ -18,7 +18,7 @@ CFG = C.CFG
 OUT = os.path.join(ROOT, 'lab', 'physopt', 'exam-points.html')
 MD = os.path.join(ROOT, 'docs', '期末考點總整理', '國考考點清單.md')
 HOT, COMMON = 20, 10   # 🔥 高頻：≥20 題；常考：≥10 題
-APPV = '226'           # 頁面載入的 App 檔案（css/style.css、data/bank.js、js/*.js）快取版本，和 index.html 的 ?v= 一致
+APPV = '227'           # 頁面載入的 App 檔案（css/style.css、data/bank.js、js/*.js）快取版本，和 index.html 的 ?v= 一致
 FONT = '"DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", serif'   # 整頁字型（使用者指定；不加字型檔）
 GIST_TAGS = re.compile(r'</?(i|b|sub|sup)>')
 DROP = re.compile(r'^\*\*(網站答案|本站同題|出處|單元對應依據)\*\*|^以下為本站同題的詳解')

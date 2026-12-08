@@ -1,0 +1,151 @@
+{
+ "rev": "working tree",
+ "pass": 20,
+ "fail": 0,
+ "results": [
+  {
+   "name": "1a app 匯出含兩頁的收藏",
+   "ok": true,
+   "info": [
+    "qA",
+    "qB"
+   ]
+  },
+  {
+   "name": "1a app 匯出含兩頁的作答",
+   "ok": true,
+   "info": [
+    "qD",
+    "qA",
+    "qB"
+   ]
+  },
+  {
+   "name": "1a app 匯出含兩頁的錯題",
+   "ok": true,
+   "info": [
+    "qA",
+    "qB"
+   ]
+  },
+  {
+   "name": "1a app 總作答 = 1+2",
+   "ok": true,
+   "info": 3
+  },
+  {
+   "name": "1a points 匯出含兩頁的收藏",
+   "ok": true,
+   "info": [
+    "qA",
+    "qB"
+   ]
+  },
+  {
+   "name": "1a points 匯出含兩頁的作答",
+   "ok": true,
+   "info": [
+    "qD",
+    "qA",
+    "qB"
+   ]
+  },
+  {
+   "name": "1a points 匯出含兩頁的錯題",
+   "ok": true,
+   "info": [
+    "qA",
+    "qB"
+   ]
+  },
+  {
+   "name": "1a points 總作答 = 1+2",
+   "ok": true,
+   "info": 3
+  },
+  {
+   "name": "1a 存檔含 qA、qB 作答／收藏／錯題",
+   "ok": true
+  },
+  {
+   "name": "1a 存檔總作答 = 3",
+   "ok": true,
+   "info": 3
+  },
+  {
+   "name": "1b 錯題本含 qB（App 手動）與 qC",
+   "ok": true,
+   "info": [
+    "qB",
+    "qC"
+   ]
+  },
+  {
+   "name": "1b 收藏 qA 仍在且資料夾已建",
+   "ok": true
+  },
+  {
+   "name": "1b App 匯出總作答 = 3",
+   "ok": true,
+   "info": 3
+  },
+  {
+   "name": "3a 收到重置後個人作答統計歸零",
+   "ok": true,
+   "info": {
+    "answered": 0,
+    "gems": 0
+   }
+  },
+  {
+   "name": "3a 再答一題後存檔魂晶不回到 50、總作答 = 1",
+   "ok": true,
+   "info": {
+    "gems": 0,
+    "answered": 1,
+    "qs": [
+     "qA"
+    ]
+   }
+  },
+  {
+   "name": "3b 匯入舊備份後本頁不再匯出舊造型",
+   "ok": true,
+   "info": {
+    "gems": 7
+   }
+  },
+  {
+   "name": "3b 本頁存檔不寫回 heroSkin",
+   "ok": true
+  },
+  {
+   "name": "3c 事件未送達時匯出也是新版本",
+   "ok": true
+  },
+  {
+   "name": "2 雲端回應延後期間寫入（storage 事件已送達）：收藏／作答／錯題留在本機或已備份",
+   "ok": true,
+   "info": {
+    "keptLocal": false,
+    "inBak": true,
+    "reloads": 1,
+    "toasts": [
+     "雲端與這台都有改動，正在載入雲端的進度（這台的進度已備份）"
+    ]
+   }
+  },
+  {
+   "name": "2 雲端回應延後期間寫入（storage 事件未送達）：收藏／作答／錯題留在本機或已備份",
+   "ok": true,
+   "info": {
+    "keptLocal": false,
+    "inBak": true,
+    "reloads": 1,
+    "toasts": [
+     "雲端與這台都有改動，正在載入雲端的進度（這台的進度已備份）"
+    ]
+   }
+  }
+ ]
+}

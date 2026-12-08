@@ -195,6 +195,8 @@ const CLOUD = (() => {
   async function sync(mode = 'tick') {
     if (busy || !cfg() || !M.sess) return;
     busy = true; status();
+    // 等網路或等使用者選擇的期間，這台（或同源的其他頁面）可能又寫入了進度：套用雲端前重新比對，變了就重新判斷（會走「兩邊都改過」並先備份）
+    const moved = cur => snap().hash !== cur.hash;
     try {
       for (let tries = 0; tries < 3; tries++) {
         const cur = snap(); touch(cur);
@@ -204,12 +206,12 @@ const CLOUD = (() => {
         if (M.rev == null) {                                   // 這台第一次連上已有雲端存檔的帳號
           const row = await full(); if (!row) continue;
           const lp = progress(cur.obj), cp = progress(row.data);
-          if (!hasProgress() && isEmpty(lp)) return apply(row);   // 這台是空的（沒作答、沒上課、沒經驗）：直接載入雲端
+          if (!hasProgress() && isEmpty(lp)) { if (moved(cur)) continue; return apply(row); }   // 這台是空的（沒作答、沒上課、沒經驗）：直接載入雲端
           if (isEmpty(cp)) { if (await keepLocal(cur, row)) break; continue; }   // 雲端是空存檔：保留這台
           const c = cmpProgress(lp, cp);
           if (c === 0) { if (await keepLocal(cur, row)) break; continue; }   // 進度一樣：保留這台（雲端那份仍備份）
           const pick = await askPick('雲端已有存檔', '這台裝置和雲端都有進度，要用哪一份？', lp, cp, row, c === 1 ? 'local' : 'cloud');
-          if (pick === 'cloud') return useCloud(cur, row);
+          if (pick === 'cloud') { if (moved(cur)) continue; return useCloud(cur, row); }
           if (await keepLocal(cur, row)) break; continue;
         }
         if (h.rev === M.rev) { if (dirty && !(await push(cur, mode === 'hide'))) continue; break; }
@@ -220,12 +222,12 @@ const CLOUD = (() => {
           // 這台沒有新改動：通常直接載入雲端；但雲端進度比這台少（或各有多有少）時，不默默載入
           if (c === 1 || c !== c) {
             const pick = await askPick('雲端的進度比這台少', `${U.esc(row.device || '其他裝置')} 在 ${when(row.updated_at)} 上傳的進度，比這台裝置${c === 1 ? '少' : '有些項目少'}。要載入雲端那份嗎？`, lp, cp, row, 'local');
-            if (pick === 'cloud') return useCloud(cur, row);
+            if (pick === 'cloud') { if (moved(cur)) continue; return useCloud(cur, row); }
             if (await keepLocal(cur, row)) break; continue;
           }
-          if (mode === 'start' || mode === 'manual') return apply(row);
+          if (mode === 'start' || mode === 'manual') { if (moved(cur)) continue; return apply(row); }
           const pick = await ask('雲端有新進度', `${U.esc(row.device || '其他裝置')} 在 ${when(row.updated_at)} 更新了進度。要現在載入嗎？（畫面會重新整理）`, '稍後', '載入');
-          if (pick === 1) return apply(row);
+          if (pick === 1) { if (moved(cur)) continue; return apply(row); }
           break;
         }
         // 兩邊都改過：進度多的一方為準（進度一樣才看修改時間）；
@@ -243,6 +245,7 @@ const CLOUD = (() => {
           U.toast('雲端與這台都有改動，已保留這台的進度（雲端那份已備份）', 5000);
           if (await push(cur)) break; continue;
         }
+        if (moved(cur)) continue;
         mustBackup('這台裝置', cur.obj);
         U.toast('雲端與這台都有改動，正在載入雲端的進度（這台的進度已備份）', 5000);
         return apply(row);

@@ -24,7 +24,7 @@
    "example": "physopt-s115b-teacher-u3-5",
    "qids": ["physopt-s115b-teacher-u3-3", "physopt-s115b-teacher-u3-5", "physopt-teacher-u3-5", "physopt-teacher-u3-6", "physopt-teacher-u3-7", "physopt-teacher-u3-10", "physopt-teacher-u3-15", "physopt-teacher-u3-20", "physopt-teacher-u3-22", "physopt-teacher-u3-25", "physopt-teacher-u4-18"]},
   {"id": "g-equiv", "section": "geo", "title": "等效屈光力 Pe（兩片透鏡、厚透鏡、隱形眼鏡）",
-   "rule": "Pe = P₁ + P₂ − d̄P₁P₂，d̄ = d/n（空氣中 d̄ = d，單位 m）；相貼 d = 0 直接相加。P₁P₂ 同號 → 越厚 Pe 越小；異號（如隱形眼鏡）→ 厚度項是加上去。厚透鏡的焦點由兩面屈光力、厚度、折射率決定（與物距無關）。",
+   "rule": "Pe = P₁ + P₂ − d̄P₁P₂，d̄ = d/n（空氣中 d̄ = d，單位 m）；相貼 d = 0 直接相加。P₁P₂ 同號 → 減去正的厚度項（雙凸變弱、雙凹更負）；異號（如隱形眼鏡）→ 厚度項是加上去。厚透鏡的焦點由兩面屈光力、厚度、折射率決定（與物距無關）。",
    "example": "physopt-s115b-teacher-u4-4",
    "qids": ["physopt-s115b-teacher-u4-3", "physopt-s115b-teacher-u4-4", "physopt-s115b-teacher-u4-11", "physopt-s115b-teacher-u4-12", "physopt-s115b-teacher-u4-13", "physopt-teacher-u4-2", "physopt-teacher-u4-5", "physopt-teacher-u4-6", "physopt-teacher-u4-20", "physopt-teacher-u5-2", "physopt-teacher-u5-3"]},
   {"id": "g-vertex", "section": "geo", "title": "前、後頂點屈光力 Pf／Pv（逐面追跡）",
