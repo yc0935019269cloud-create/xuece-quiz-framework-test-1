@@ -8,7 +8,9 @@
 //   - 標楷體只在這兩課的內容：課程標題列與其他課的正文字型不變；390px 沒有橫向捲動；
 //   - AI 助教：LEARN_UI.pageCtx() 附目前捲到的考點文字；練習視窗開著時附那一題（qid）；AI 視窗顯示「本頁」；
 //   - 在課內打開 ☰ 多功能：⚙ 設定、🧮 計算機、📝 計算紙、💬 AI 助教都能開（截圖）；
-//   - 舊存檔（launch 時代已看過 points／class、其他課有進度、有收藏）載入：課程列表與進度、收藏照舊，課程能開能完成。
+//   - 舊存檔（launch 時代已看過 points／class、其他課有進度、有收藏）載入：課程列表與進度、收藏照舊，課程能開能完成；
+//     launch 時代只打開過的兩課（done:1、沒有 last）當作未完成，第一次按「完成本課」拿首次完成獎勵；正式完成過（有 last）與其他課不受影響（v230）。
+//   - 桌機鍵盤（v230）：焦點在頁面本身（點正文後）按 Space／Enter 不會完成本課、Space 照常往下捲；焦點在「完成本課」按鈕上按 Enter 才完成。
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), url = require('url');
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -179,6 +181,47 @@ async function lessonChecks(b, mode, vp, L, ref) {
   }
 }
 
+// 桌機鍵盤：焦點在頁面本身時 Space／Enter 不觸發「完成本課」，Space 照常捲動；焦點在「完成本課」按鈕上按 Enter 才完成
+async function keyChecks(b) {
+  const { ctx, page, errs } = await newPage(b, { width: 1280, height: 900 }, 'desktop');
+  await openApp(page);
+  const backup = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage)));
+  try {
+    for (const L of LESSONS) {
+      const tag = `鍵盤 ${L.id}`;
+      const i = await page.evaluate(({ id, lid }) => { App.go('learn', { pack: id }); return LEARN_UI.packs.find(x => x.id === id).lessons.findIndex(l => l.id === lid); }, { id: UNIT, lid: L.id });
+      await page.click(`[data-play="${i}"]`); await page.waitForSelector('#lpBody .psheet .tp');
+      await page.evaluate(() => scrollTo(0, 0));
+      // 點正文（非互動元素）讓焦點回到頁面本身
+      await page.click('.psheet .tp .rule', { position: { x: 2, y: 2 } });
+      const foc = await page.evaluate(() => document.activeElement.tagName);
+      const y0 = await page.evaluate(() => scrollY);
+      await page.keyboard.press('Space'); await page.waitForTimeout(500);
+      const a = await page.evaluate(() => ({ y: scrollY, inLesson: !!document.querySelector('#lpBody .psheet'), done: !!document.querySelector('.lp-done') }));
+      ok(`${tag} 焦點在頁面（${foc}）按 Space：不完成本課、頁面往下捲`, foc === 'BODY' && a.inLesson && !a.done && a.y > y0, { a, y0, foc });
+      await page.keyboard.press('Enter'); await page.waitForTimeout(300);
+      const c = await page.evaluate(() => ({ inLesson: !!document.querySelector('#lpBody .psheet'), done: !!document.querySelector('.lp-done') }));
+      ok(`${tag} 焦點在頁面按 Enter：不完成本課`, c.inLesson && !c.done, c);
+      await page.focus('#lpNext'); await page.keyboard.press('Enter');
+      const d = await page.waitForSelector('.lp-done', { timeout: 3000 }).then(() => true, () => false);
+      ok(`${tag} 焦點在「完成本課」按鈕上按 Enter：照原生行為完成`, d);
+      if (d) await page.click('#dBack');
+    }
+    // 其他一般課照舊：Enter 仍可繼續
+    const j = await page.evaluate(id => { App.go('learn', { pack: id }); return LEARN_UI.packs.find(x => x.id === id).lessons.findIndex(l => l.id === 'l1'); }, UNIT);
+    await page.click(`[data-play="${j}"]`); await page.waitForSelector('#lpCnt');
+    const c0 = await page.evaluate(() => document.querySelector('#lpCnt').textContent);
+    await page.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur());
+    await page.keyboard.press('Enter'); await page.waitForTimeout(400);
+    const c1 = await page.evaluate(() => document.querySelector('#lpCnt').textContent);
+    ok('鍵盤 其他課（l1）Enter 仍會「繼續」到下一頁', c0 !== c1, [c0, c1]);
+    ok('鍵盤 沒有頁面錯誤', !errs.length, errs.slice(0, 4));
+  } finally {
+    await page.evaluate(bk => { localStorage.clear(); Object.entries(bk).forEach(([k, v]) => localStorage.setItem(k, v)); }, backup).catch(() => { });
+    await ctx.close();
+  }
+}
+
 // 舊存檔：launch 時代看過 points／class（D.les 只有 done:1）、其他課有進行中進度、有收藏
 async function oldSaveChecks(b) {
   const { ctx, page, errs } = await newPage(b, { width: 390, height: 844 }, 'mobile');
@@ -190,8 +233,9 @@ async function oldSaveChecks(b) {
       const learnKey = SKEY('learn');
       const D = LEARN_UI.exportData();   // 記憶體裡的同一份（避免重整前被自動存檔蓋掉），改完也寫回 localStorage
       D.les = D.les || {};
-      D.les[id + '/points'] = { i: 0, done: 1, best: 0 };
-      D.les[id + '/class'] = { i: 0, done: 1, best: 0 };
+      D.les[id + '/points'] = { i: 0, done: 1, best: 0 };                      // launch 時代只打開過
+      D.les[id + '/class'] = { i: 0, done: 1, best: 2, last: 1765000000000 };   // v229 起正式完成過（有 last）
+      D.les[id + '/l1'] = { i: 0, done: 1, best: 0 };                           // 其他課同形狀的紀錄不受影響
       D.les[id + '/l2'] = { i: 3, done: 0, best: 0, run: { ok: 1, n: 1, sub: 0, pk: {}, t0: Date.now(), far: 3 } };
       localStorage.setItem(learnKey, JSON.stringify(D));
       Store.setFavorite(q, true);
@@ -202,19 +246,30 @@ async function oldSaveChecks(b) {
       const d = LEARN_UI.exportData(), p = LEARN_UI.packs.find(x => x.id === id);
       App.go('learn', { pack: id });
       const rows = [...document.querySelectorAll('.lles')].map(x => x.textContent.replace(/\s+/g, ' ').slice(0, 40));
-      return { l2: d.les[id + '/l2'], pts: d.les[id + '/points'], cls: d.les[id + '/class'], fav: Store.isFavorite(q), rows: rows.length, n: p.lessons.length };
+      return { l2: d.les[id + '/l2'], pts: d.les[id + '/points'], cls: d.les[id + '/class'], l1: d.les[id + '/l1'], fav: Store.isFavorite(q), rows: rows.length, n: p.lessons.length, ptsDone: (document.querySelectorAll('.lles')[p.lessons.findIndex(l => l.id === 'points')] || {}).className || '' };
     }, prep);
     ok('舊存檔 載入後其他課進行中進度保留（l2 第 4 步）', r.l2 && r.l2.i === 3 && r.l2.run && r.l2.run.far === 3, r.l2);
-    ok('舊存檔 launch 時代「已看過」的兩課仍記為完成', r.pts && r.pts.done === 1 && r.cls && r.cls.done === 1, [r.pts, r.cls]);
+    ok('舊存檔 launch 時代只打開過的 points 改記為未完成（列表不是已完成）', r.pts && r.pts.done === 0 && !/\bdone\b/.test(r.ptsDone), [r.pts, r.ptsDone]);
+    ok('舊存檔 正式完成過（有 last）的 class 仍記為完成', r.cls && r.cls.done === 1 && r.cls.best === 2, r.cls);
+    ok('舊存檔 其他課（l1，同樣沒有 last）的完成紀錄不動', r.l1 && r.l1.done === 1, r.l1);
     ok('舊存檔 收藏保留', prep.fav === undefined || r.fav === prep.fav, [prep.fav, r.fav]);
     ok('舊存檔 課程列表正常顯示全部課', r.rows === r.n, [r.rows, r.n]);
     const i = await page.evaluate(id => LEARN_UI.packs.find(x => x.id === id).lessons.findIndex(l => l.id === 'points'), UNIT);
     await page.click(`[data-play="${i}"]`);
     const opened = await page.waitForSelector('#lpBody .psheet .tp', { timeout: 5000 }).then(() => true, () => false);
     ok('舊存檔 已看過的 points 課可以開（原生課程）', opened);
+    const g0 = await page.evaluate(() => Store.profile.gems);
+    await page.click('#lpNext'); await page.waitForSelector('.lp-done');
+    const fin = await page.evaluate(({ id, g0 }) => ({ gain: Store.profile.gems - g0, first: C.GEMS.learn.first, st: LEARN_UI.exportData().les[id + '/points'], txt: document.querySelector('.lp-done').textContent.replace(/\s+/g, ' ') }), { id: UNIT, g0 });
+    ok('舊存檔 points 第一次按「完成本課」拿首次完成獎勵（魂晶≥首次固定值、帳號經驗 +25）', fin.gain >= fin.first && /帳號經驗 \+25/.test(fin.txt) && !/重上/.test(fin.txt) && fin.st.done === 1 && fin.st.last, fin);
+    await page.click('#dBack');
     const j = await page.evaluate(id => LEARN_UI.packs.find(x => x.id === id).lessons.findIndex(l => l.id === 'l2'), UNIT);
-    await page.click('#lpExit'); await page.click(`[data-play="${j}"]`); await page.waitForSelector('#lpCnt');
+    if (await page.$('#lpExit')) await page.click('#lpExit');
+    await page.click(`[data-play="${j}"]`); await page.waitForSelector('#lpCnt');
     const cnt = await page.evaluate(() => document.querySelector('#lpCnt').textContent);
+    await page.click('#lpExit');
+    const ptsAfter = await page.evaluate(id => LEARN_UI.exportData().les[id + '/points'], UNIT);
+    ok('舊存檔 完成後重新整理不會又被當成未完成（有 last）', ptsAfter && ptsAfter.done === 1 && ptsAfter.last, ptsAfter);
     ok('舊存檔 l2 接著第 4 步', /^4 \//.test(cnt), cnt);
     ok('舊存檔 沒有頁面錯誤', !errs.length, errs.slice(0, 4));
   } finally {
@@ -239,6 +294,7 @@ async function oldSaveChecks(b) {
     }
     for (const [mode, vp] of [['desktop', { width: 1280, height: 900 }], ['mobile', { width: 390, height: 844 }]])
       for (const L of LESSONS) { try { await lessonChecks(b, mode, vp, L, REF[L.id]); } catch (e) { ok(`${mode} ${L.id} 測試流程例外`, false, String(e && e.stack || e).slice(0, 600)); } }
+    try { await keyChecks(b); } catch (e) { ok('鍵盤 測試流程例外', false, String(e && e.stack || e).slice(0, 600)); }
     try { await oldSaveChecks(b); } catch (e) { ok('舊存檔 測試流程例外', false, String(e && e.stack || e).slice(0, 600)); }
   } finally { await b.close(); }
   fs.writeFileSync(RESULT, JSON.stringify({ date: new Date().toISOString(), pass, fail, failed: checks.filter(c => !c.ok), checks }, null, 1));

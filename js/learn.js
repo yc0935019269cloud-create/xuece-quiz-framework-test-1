@@ -17,7 +17,13 @@ const LEARN_UI = (() => {
   let D = load();
   D.cfg.open = {};   // 每次開啟遊戲，課程與筆記的樹狀清單一律從全部收合開始（本次使用中的展開狀態仍會保留）
   function load() {
-    try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); const b = blank(); return Object.assign(b, d, { stat: Object.assign(b.stat, d.stat || {}), cfg: Object.assign(b.cfg, d.cfg || {}) }); } catch (e) { return blank(); }
+    try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); const b = blank(); return oldLaunchSeen(Object.assign(b, d, { stat: Object.assign(b.stat, d.stat || {}), cfg: Object.assign(b.cfg, d.cfg || {}) })); } catch (e) { return blank(); }
+  }
+  /* v229 前這兩課是外框單頁（launch）：打開就寫 done:1、不寫 last。改成課程裡的考點整理頁後，那筆「看過」不算完成，
+     第一次按「完成本課」才拿首次完成獎勵。正式完成（finish／彈珠）一定有 last，不受影響。 */
+  function oldLaunchSeen(d) {
+    ['physopt-final/points', 'physopt-final/class'].forEach(k => { const st = d.les && d.les[k]; if (st && st.done && !st.last) st.done = 0; });
+    return d;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { console.warn('learn save failed', e); } }
   const lkey = (p, l) => p.id + '/' + l.id;
@@ -796,7 +802,8 @@ const LEARN_UI = (() => {
     if (l.launch) return launchOpen(p, l);
     cleanup();
     const key = lkey(p, l);
-    const calm = p.calm || l.steps.every(s => s.type === 'sheet');   // calm 單元（例如韓文字母）、只有考點整理頁的課不顯示戰鬥條
+    const sheetOnly = l.steps.length > 0 && l.steps.every(s => s.type === 'sheet');
+    const calm = p.calm || sheetOnly;   // calm 單元（例如韓文字母）、只有考點整理頁的課不顯示戰鬥條
     const BON = () => D.cfg.battle && !calm;
     const st = D.les[key] || (D.les[key] = { i: 0, done: 0, best: 0 });
     if (restart || !st.run || st.i >= l.steps.length) { st.i = 0; st.run = { ok: 0, n: 0, sub: 0, pk: {}, t0: Date.now() }; }
@@ -820,7 +827,7 @@ const LEARN_UI = (() => {
       if (document.querySelector('.modal-bg') || !document.body.contains(next)) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.target.closest('[data-knowledge-star]')) return;
-      if (e.target.closest('.psheet')) return;   // 考點整理頁：按鈕與輸入框照原生行為，不觸發「繼續」
+      if (sheetOnly || e.target.closest('.psheet')) return;   // 考點整理課整課不攔快捷鍵（空白鍵照常捲動；焦點在按鈕上才照原生行為按下）
       const body = U.$('#lpBody');
       if (body && body._key && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && body._key(e)) { e.preventDefault(); return; }
       if ((e.key === 'Enter' || e.key === ' ') && !next.disabled && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); next.click(); }

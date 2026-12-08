@@ -1,6 +1,6 @@
 {
- "date": "2026-12-08T13:05:51.147Z",
- "pass": 129,
+ "date": "2026-12-08T13:19:04.866Z",
+ "pass": 141,
  "fail": 0,
  "failed": [],
  "checks": [
@@ -493,11 +493,51 @@
    "ok": true
   },
   {
+   "name": "鍵盤 points 焦點在頁面（BODY）按 Space：不完成本課、頁面往下捲",
+   "ok": true
+  },
+  {
+   "name": "鍵盤 points 焦點在頁面按 Enter：不完成本課",
+   "ok": true
+  },
+  {
+   "name": "鍵盤 points 焦點在「完成本課」按鈕上按 Enter：照原生行為完成",
+   "ok": true
+  },
+  {
+   "name": "鍵盤 class 焦點在頁面（BODY）按 Space：不完成本課、頁面往下捲",
+   "ok": true
+  },
+  {
+   "name": "鍵盤 class 焦點在頁面按 Enter：不完成本課",
+   "ok": true
+  },
+  {
+   "name": "鍵盤 class 焦點在「完成本課」按鈕上按 Enter：照原生行為完成",
+   "ok": true
+  },
+  {
+   "name": "鍵盤 其他課（l1）Enter 仍會「繼續」到下一頁",
+   "ok": true
+  },
+  {
+   "name": "鍵盤 沒有頁面錯誤",
+   "ok": true
+  },
+  {
    "name": "舊存檔 載入後其他課進行中進度保留（l2 第 4 步）",
    "ok": true
   },
   {
-   "name": "舊存檔 launch 時代「已看過」的兩課仍記為完成",
+   "name": "舊存檔 launch 時代只打開過的 points 改記為未完成（列表不是已完成）",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 正式完成過（有 last）的 class 仍記為完成",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 其他課（l1，同樣沒有 last）的完成紀錄不動",
    "ok": true
   },
   {
@@ -510,6 +550,14 @@
   },
   {
    "name": "舊存檔 已看過的 points 課可以開（原生課程）",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 points 第一次按「完成本課」拿首次完成獎勵（魂晶≥首次固定值、帳號經驗 +25）",
+   "ok": true
+  },
+  {
+   "name": "舊存檔 完成後重新整理不會又被當成未完成（有 last）",
    "ok": true
   },
   {
