@@ -12,7 +12,7 @@ const PAGES = args.filter(a => !a.startsWith('--')).length ? args.filter(a => !a
 const UNITS = { u6: 'physopt-u6-wave', u7: 'physopt-u7-eye', u8: 'physopt-u8-refraction', u9: 'physopt-u9-accommodation', u10: 'physopt-u10-pupil', u11: 'physopt-u11-aberration', u12: 'physopt-u12-quality' };
 // 期末考點總整理：一個單元 4 個 launch 課（課 id → 頁面），第一課是文字課
 const FINAL = { unit: 'physopt-final', lessons: { 'a-3d': 'final-a', 'b-3d': 'final-b', 'c-3d': 'final-c', 'd-3d': 'final-d' },
-  other: ['lab/physopt/formula-sheet.html'] };   // 非 3D 的單頁 launch 課（公式總整理，另由 tools/final-exam-qa/formula-check.cjs 檢查）
+  other: ['lab/physopt/formula-sheet.html', 'lab/physopt/exam-points.html'] };   // 非 3D 的單頁 launch 課（公式總整理，另由 tools/final-exam-qa/formula-check.cjs 檢查）
 const fileURL = rel => url.pathToFileURL(path.join(ROOT, rel)).href;
 const SHOT = path.join(ROOT, 'output', 'playwright');
 const checks = []; let pass = 0, fail = 0;

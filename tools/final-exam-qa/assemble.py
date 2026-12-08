@@ -12,7 +12,7 @@ import io, json, os, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'tools', 'final-exam-qa', 'src')
 OUT = os.path.join(ROOT, 'content', 'learn', 'physopt', 'physopt-final-review.json')
-ORDER = ['10-info', '15-formula', '20-launch-a', '21-u6', '22-u7u8', '23-u9', '30-launch-b', '31-u11',
+ORDER = ['10-info', '15-formula', '16-points', '20-launch-a', '21-u6', '22-u7u8', '23-u9', '30-launch-b', '31-u11',
          '40-launch-c', '41-u12', '50-launch-d', '51-geo', '60-cram']
 
 
